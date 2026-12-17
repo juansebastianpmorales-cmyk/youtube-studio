@@ -247,7 +247,12 @@ def cmd_analytics(a):
          "metrics": "views,estimatedMinutesWatched,averageViewDuration,averageViewPercentage,likes,comments,subscribersGained,subscribersLost"}
     if a.by == "video": p.update(dimensions="video", sort="-views", maxResults=a.n)
     elif a.by == "day": p.update(dimensions="day", sort="day")
-    elif a.by: p.update(dimensions=a.by, sort="-views", maxResults=a.n)
+    elif a.by:  # friendly aliases for the Analytics API dimension names
+        dim = {"trafficSourceType": "insightTrafficSourceType", "traffic": "insightTrafficSourceType",
+               "device": "deviceType"}.get(a.by, a.by)
+        p.update(dimensions=dim, sort="-views")
+        if dim == "country": p.update(maxResults=a.n)  # the other reports reject maxResults
+        else: p["metrics"] = "views,estimatedMinutesWatched"  # all that traffic/device reports accept
     if a.video: p["filters"] = f"video=={a.video}"
     r = call("GET", ANALYTICS, p); cols = [h["name"] for h in r.get("columnHeaders", [])]
     out([dict(zip(cols, row)) for row in r.get("rows", [])])
@@ -286,7 +291,7 @@ sub("playlists", cmd_playlists)
 s = sub("playlist-create", cmd_playlist_create); s.add_argument("title"); s.add_argument("--description"); s.add_argument("--privacy", default="public", choices=["private", "unlisted", "public"])
 s = sub("playlist-add", cmd_playlist_add); s.add_argument("playlist"); s.add_argument("video")
 s = sub("analytics", cmd_analytics, "channel analytics"); s.add_argument("--days", type=int, default=28)
-s.add_argument("--by", help="video | day | country | trafficSourceType | deviceType"); s.add_argument("--video"); s.add_argument("-n", type=int, default=10)
+s.add_argument("--by", help="video | day | country | trafficSourceType (traffic) | deviceType (device)"); s.add_argument("--video"); s.add_argument("-n", type=int, default=10)
 
 if __name__ == "__main__":
     a = P.parse_args(); a.fn(a)
