@@ -8,7 +8,8 @@ Storyboard (JSON):
 {
   "format": "short" | "landscape",          # 1080x1920 or 1920x1080 (default landscape)
   "voice": "auto",                           # auto = piper voice if installed, else espeak-ng "es-419";
-                                             # or an espeak-ng voice name, or a path to a piper .onnx model
+                                             # or an espeak-ng voice name, or a path to a piper .onnx model,
+                                             # or "elevenlabs:<voice name or ID>" (needs an ElevenLabs API key)
   "speed": 1.0,                              # narration speed factor
   "music": "music.mp3", "music_volume": 0.12, # optional background music
   "style": {"bg": "#101820", "fg": "#FFFFFF", "accent": "#FFD400", "font": "/path/font.ttf"},
@@ -23,7 +24,7 @@ Storyboard (JSON):
 }
 A scene's length is its narration length + 0.6 s, or "duration" if longer / no narration.
 """
-import argparse, json, os, shutil, subprocess, sys, tempfile, textwrap, wave
+import argparse, json, os, re, shutil, subprocess, sys, tempfile, textwrap, wave
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 FONTS = ["/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
@@ -196,7 +197,39 @@ def draw_circles(img, items, fg, fontpath, area=(0.16, 0.72)):
             dm = max(min_d, sizes[i] * scale); ccx = x + dm / 2; ccy = cy
             circle(ccx, ccy, dm / 2, items[i].get("color", "#3FA7FF")); tag(ccx, ccy, dm / 2, items[i]["label"]); x += max(dm, W * 0.06) + W * 0.05
 
+def elevenlabs_voice_id(name_or_id):
+    """Accepts a voice ID or a name: looks in My Voices, then in the shared Voice Library."""
+    import requests
+    h = {"xi-api-key": os.environ.get("ELEVENLABS_API_KEY", "injected-by-proxy")}
+    if re.fullmatch(r"[A-Za-z0-9]{20}", name_or_id): return name_or_id
+    r = requests.get("https://api.elevenlabs.io/v1/voices", headers=h, timeout=30)
+    if r.status_code == 401: sys.exit("ElevenLabs: missing or invalid API key")
+    for v in r.json().get("voices", []):
+        if v["name"].lower().startswith(name_or_id.lower()): return v["voice_id"]
+    r = requests.get("https://api.elevenlabs.io/v1/shared-voices", params={"search": name_or_id, "page_size": 10}, headers=h, timeout=30)
+    vs = r.json().get("voices", []) if r.ok else []
+    if not vs: sys.exit(f"ElevenLabs: no voice named '{name_or_id}' in My Voices or the Voice Library")
+    v = vs[0]; print(f"(ElevenLabs library voice: {v['name']} — {v.get('description', '')[:80]})", file=sys.stderr)
+    return v["voice_id"]
+
+def elevenlabs_tts(text, voice, speed, out_wav):
+    import requests, hashlib
+    vid = elevenlabs_voice_id(voice)
+    model = os.environ.get("ELEVENLABS_MODEL", "eleven_multilingual_v2")
+    cache = os.path.expanduser(f"~/.cache/youtube-studio/tts/{hashlib.sha1(f'{vid}|{model}|{speed}|{text}'.encode()).hexdigest()}.pcm")
+    if not os.path.exists(cache):  # cache so re-renders don't spend credits again
+        r = requests.post(f"https://api.elevenlabs.io/v1/text-to-speech/{vid}", params={"output_format": "pcm_22050"},
+                          headers={"xi-api-key": os.environ.get("ELEVENLABS_API_KEY", "injected-by-proxy")},
+                          json={"text": text, "model_id": model,
+                                "voice_settings": {"stability": 0.5, "similarity_boost": 0.75, "speed": max(0.7, min(1.2, speed))}},
+                          timeout=120)
+        if r.status_code != 200: sys.exit(f"ElevenLabs TTS failed ({r.status_code}): {r.text[:300]}")
+        os.makedirs(os.path.dirname(cache), exist_ok=True); open(cache, "wb").write(r.content)
+    with wave.open(out_wav, "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(22050); w.writeframes(open(cache, "rb").read())
+
 def tts(text, voice, speed, out_wav):
+    if voice.startswith("elevenlabs:"): return elevenlabs_tts(text, voice.split(":", 1)[1], speed, out_wav)
     if voice == "auto": voice = PIPER_DEFAULT if os.path.exists(PIPER_DEFAULT) else "es-419"
     if voice.endswith(".onnx") and os.path.exists(voice):
         p = subprocess.run([sys.executable, "-m", "piper", "-m", voice, "-f", out_wav,

@@ -44,6 +44,10 @@ ffmpeg -v error -ss 3 -i video.mp4 -frames:v 1 -vf scale=400:-1 frame.png   # th
 - Fact-check every figure before narrating it; hedge estimates ("según las estimaciones").
 - Voice: `"voice": "auto"` (default) uses the natural piper Spanish voice that install.sh fetches,
   falling back to espeak-ng (robotic). Any espeak-ng voice name or piper .onnx path also works.
+- ElevenLabs: `"voice": "elevenlabs:<voice name or ID>"` (name searched in My Voices, then the
+  Voice Library). The key is injected by the environment's network secret for api.elevenlabs.io
+  (or env ELEVENLABS_API_KEY). Audio is cached in ~/.cache/youtube-studio/tts, so re-renders
+  don't spend credits. ~1 credit per character: check the user's plan before long videos.
 - Images: only ones the user owns or that are licensed for reuse. No copyrighted music.
 - Deliver files in the user's working directory and send them (SendUserFile) for review.
 
