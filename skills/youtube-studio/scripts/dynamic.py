@@ -238,11 +238,26 @@ def ambient_music(seconds):
     return (out / (np.abs(out).max() + 1e-9) * 0.5).astype(np.float32)
 
 # ---------------------------------------------------------------- motion look layout
-def motion_elements(mo, sc, W, H, st, glow, card_accent, at, pops):
+def motion_elements(mo, sc, W, H, st, glow, card_accent, at, pops, dur=5.0):
     """Build the animated elements of one scene in the 'motion' look."""
     els, top = [], []
     icons = list(sc.get("icons", []))[:4]; chips = list(sc.get("chips", []))[:6]
     tall = H > W; tile = int(min(W, H) * 0.12)
+    if sc.get("anim"):  # animated cartoon in a rounded panel (scenes.py)
+        import scenes
+        ill = scenes.Illustration(sc["anim"], W, H, at, dur - 0.12)
+        els.append(ill); pops.append(at)
+        x, y, w, h = ill.box
+        spots = [(x + w - tile * 0.1, y - tile * 0.2), (x + tile * 0.1, y + h + tile * 0.05)]
+        for k, ch in enumerate(icons[:2]):
+            sx, sy = spots[k]
+            els.append(mo.Anim(mo.icon_tile(ch, tile), sx, sy, at + 0.5 + 0.15 * k, "pop", 0.4, bob=H * 0.006, bob_phase=k,
+                               rot=(8 if k == 0 else -8)))
+            pops.append(at + 0.5 + 0.15 * k)
+        if sc.get("kicker"):
+            s_ = to_sprite(lambda c: mv.draw_kicker(c, sc["kicker"], st["accent"], st["font"]), W, H, at, "slide", 0.3)
+            if s_: els.append(s_)
+        return els, at
     if sc.get("title"):
         hero_y = H * (0.28 if tall else 0.33); hs = int(min(W, H) * (0.24 if tall else 0.26))
         els.append(mo.Hero(icons[0] if icons else None, W / 2, hero_y, hs, glow, at)); pops.append(at + 0.1)
@@ -340,7 +355,7 @@ def render(a, sb, base):
         else:
             bg = mv.background(bw, bh, sc.get("bg", st["bg"]), rel(sc.get("image"))).convert("RGB")
         if look == "motion":
-            els, at = motion_elements(mo, sc, W, H, st, glow, card_accent, t + 0.12, pops)
+            els, at = motion_elements(mo, sc, W, H, st, glow, card_accent, t + 0.12, pops, dur)
             if i > 0: whooshes.append(t)
             scenes.append({"start": t, "frames": frames, "bg": bg, "els": els, "blur": i > 0})
             t += dur

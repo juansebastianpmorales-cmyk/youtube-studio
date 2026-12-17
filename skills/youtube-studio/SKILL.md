@@ -49,6 +49,12 @@ ffmpeg -v error -ss 3 -i video.mp4 -frames:v 1 -vf scale=400:-1 frame.png   # th
   selection box, blur-in cuts, bobbing icon tiles. `"look": "classic"` = the older layout.
   Use `bars` for 2-6 comparable numbers (`{"title","unit","items":[{"label","value","highlight"}]}`,
   negatives allowed) and `chips` for 2-4 teaser facts on the title scene.
+- Illustrations: `"anim": {"type": ...}` draws an animated cartoon in a rounded panel (scenes.py):
+  blackout (family at home, the lights and the Sun go out), orbit (Sun vanishes, Earth flies off),
+  light_travel, moon_dark, freeze (ocean freezing, fish below, thermometer), vents (deep-sea
+  vent), spin (slow vs fast planet), sunrise_west, greenhouse, journey (emoji vehicle to the Sun
+  or Moon with a count-up). The user asked for "more animation, like people at home going dark":
+  use an illustration in roughly every other scene, alternating with cards.
   Pace: change scene every 3-8 s; give every scene a visual or 1-2 icons. Rendering takes about
   1 min per minute of video. Word timing uses faster-whisper "base" (downloaded on first use).
 - Visuals per scene: `"bg": "stars"` (space background), `"kicker"` (top label), `"stat"`
