@@ -63,6 +63,11 @@ ffmpeg -v error -ss 3 -i video.mp4 -frames:v 1 -vf scale=400:-1 frame.png   # th
   Voice Library). The key is injected by the environment's network secret for api.elevenlabs.io
   (or env ELEVENLABS_API_KEY). Audio is cached in ~/.cache/youtube-studio/tts, so re-renders
   don't spend credits. ~1 credit per character: check the user's plan before long videos.
+  Model/language per storyboard: `"elevenlabs": {"model": "eleven_v4", "language": "es"}`.
+  eleven_v4 understands audio tags in the narration (`[whispers]`, `[laughs]`, `[excited]`);
+  tags are spoken by ElevenLabs but stripped from captions/subtitles and from other voices.
+  User's ElevenLabs voice ID: NOpBlnGInO9m6vDvFkFC (only once they provide an API key;
+  the default voice stays sharvard).
 - Images: only ones the user owns or that are licensed for reuse. No copyrighted music.
 - Deliver files in the user's working directory and send them (SendUserFile) for review.
 

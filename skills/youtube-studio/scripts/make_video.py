@@ -12,6 +12,7 @@ Storyboard (JSON):
   "voice": "auto",                           # auto = piper sharvard (male) if installed, else espeak-ng;
                                              # or an espeak-ng voice name, or a path to a piper .onnx model ("#1" = speaker 1),
                                              # or "elevenlabs:<voice name or ID>" (needs an ElevenLabs API key)
+  "elevenlabs": {"model": "eleven_v4", "language": "es"},  # optional; narration may use tags like [whispers]
   "speed": 1.0,                              # narration speed factor
   "piper": {"noise_scale": 0.5, "noise_w": 0.6, "sentence_silence": 0.3},  # optional voice tuning
   "music": "music.mp3", "music_volume": 0.12, # optional background music
@@ -114,6 +115,9 @@ FPS, SR = 30, 48000
 LEAD, TAIL = 0.2, 0.45   # silence before / after each scene's narration (seconds)
 MASTER = ("highpass=f=70,acompressor=threshold=0.1:ratio=3:attack=5:release=120:makeup=1.6,"
           "loudnorm=I=-15:TP=-1.5:LRA=9")
+ELEVEN = {}  # from storyboard "elevenlabs": {"model": "eleven_v4", "language": "es"}
+TAGS = re.compile(r"\s*\[[^\]]+\]\s*")  # ElevenLabs audio tags like [whispers]: spoken, never shown
+def clean(text): return re.sub(r"\s{2,}", " ", TAGS.sub(" ", text)).strip()
 PIPER_DEFAULT = os.path.expanduser("~/.local/share/piper/es_ES-sharvard-medium.onnx")  # speaker 0 = male
 
 def draw_lines(d, lines, f, W, y, fg, size):
@@ -224,12 +228,12 @@ def elevenlabs_voice_id(name_or_id):
 def elevenlabs_tts(text, voice, speed, out_wav):
     import requests, hashlib
     vid = elevenlabs_voice_id(voice)
-    model = os.environ.get("ELEVENLABS_MODEL", "eleven_multilingual_v2")
-    cache = os.path.expanduser(f"~/.cache/youtube-studio/tts/{hashlib.sha1(f'{vid}|{model}|{speed}|{text}'.encode()).hexdigest()}.pcm")
+    model = ELEVEN.get("model") or os.environ.get("ELEVENLABS_MODEL", "eleven_multilingual_v2")
+    cache = os.path.expanduser(f"~/.cache/youtube-studio/tts/{hashlib.sha1(f'{vid}|{model}|{speed}|{ELEVEN.get("language", "es")}|{text}'.encode()).hexdigest()}.pcm")
     if not os.path.exists(cache):  # cache so re-renders don't spend credits again
         r = requests.post(f"https://api.elevenlabs.io/v1/text-to-speech/{vid}", params={"output_format": "pcm_22050"},
                           headers={"xi-api-key": os.environ.get("ELEVENLABS_API_KEY", "injected-by-proxy")},
-                          json={"text": text, "model_id": model,
+                          json={"text": text, "model_id": model, "language_code": ELEVEN.get("language", "es"),
                                 "voice_settings": {"stability": 0.5, "similarity_boost": 0.75, "speed": max(0.7, min(1.2, speed))}},
                           timeout=120)
         if r.status_code != 200: sys.exit(f"ElevenLabs TTS failed ({r.status_code}): {r.text[:300]}")
@@ -239,6 +243,7 @@ def elevenlabs_tts(text, voice, speed, out_wav):
 
 def tts(text, voice, speed, out_wav):
     if voice.startswith("elevenlabs:"): return elevenlabs_tts(text, voice.split(":", 1)[1], speed, out_wav)
+    text = clean(text)
     if voice == "auto": voice = PIPER_DEFAULT + "#0" if os.path.exists(PIPER_DEFAULT) else "es-419"
     spk = "0"
     if ".onnx#" in voice: voice, spk = voice.split("#", 1)
@@ -268,6 +273,7 @@ def load_pcm(path):
 def render(a):
     sb = json.load(open(a.storyboard))
     base = os.path.dirname(os.path.abspath(a.storyboard))
+    ELEVEN.update(sb.get("elevenlabs", {}))
     if sb.get("edit", "dynamic") == "dynamic":  # animated, high-retention edit (see dynamic.py)
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import dynamic; return dynamic.render(a, sb, base)
@@ -304,7 +310,7 @@ def render(a):
         run(["ffmpeg", "-y", "-loop", "1", "-framerate", str(FPS), "-i", png, "-vf", f"scale={W*2}:{H*2},{zoom},format=yuv420p",
              "-frames:v", str(frames), "-r", str(FPS), "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-an", clip])
         clips.append(clip)
-        if speech: subs.append((t + LEAD, t + LEAD + speech_s, sc["narration"]))
+        if speech: subs.append((t + LEAD, t + LEAD + speech_s, clean(sc["narration"])))
         t += dur
     raw = f"{tmp}/voice.raw"; open(raw, "wb").write(audio)
     lst = f"{tmp}/list.txt"; open(lst, "w").write("".join(f"file '{c}'\n" for c in clips))

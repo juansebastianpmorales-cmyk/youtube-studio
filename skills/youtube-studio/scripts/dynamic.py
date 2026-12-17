@@ -244,7 +244,7 @@ def render(a, sb, base):
     st = {"bg": "#101820", "fg": "#FFFFFF", "accent": "#FFD400", "font": None, **sb.get("style", {})}
     v = str(sb.get("voice", "auto"))
     voice = rel(v.split("#")[0]) + ("#" + v.split("#")[1] if "#" in v else "") if ".onnx" in v else v
-    speed = sb.get("speed", 1.0); mv.PIPER.update(sb.get("piper", {}))
+    speed = sb.get("speed", 1.0); mv.PIPER.update(sb.get("piper", {})); mv.ELEVEN.update(sb.get("elevenlabs", {}))
     use_caps, use_sfx, use_prog = sb.get("captions", True), sb.get("sfx", True), sb.get("progress", True)
     tmp = tempfile.mkdtemp()
     caps = Captions(W, H, st["fg"], st["accent"], st["font"])
@@ -261,8 +261,9 @@ def render(a, sb, base):
         seg = bytes(int(mv.LEAD * SR) * 2 if speech else 0) + speech
         voice_pcm += seg[:n * 2] + bytes(max(0, n * 2 - len(seg)))
         if speech:
-            subs.append((t + mv.LEAD, t + mv.LEAD + speech_s, sc["narration"]))
-            if use_caps: caps.add(t + mv.LEAD, caption_groups(word_times(speech, sc["narration"])))
+            said = mv.clean(sc["narration"])
+            subs.append((t + mv.LEAD, t + mv.LEAD + speech_s, said))
+            if use_caps: caps.add(t + mv.LEAD, caption_groups(word_times(speech, said)))
         # background, a little larger for drift
         bw, bh = int(W * 1.1), int(H * 1.1)
         bg = mv.background(bw, bh, sc.get("bg", st["bg"]), rel(sc.get("image"))).convert("RGB")
