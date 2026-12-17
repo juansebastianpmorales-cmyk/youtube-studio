@@ -254,15 +254,26 @@ def title_text(text, W, H, cy, fg, accent, fontpath):
     f, lines, size = fit_font(text, fontpath, size, W * 0.86, H * 0.22)
     d = ImageDraw.Draw(Image.new("RGB", (8, 8))); lh = int(size * 1.15); sw = max(3, size // 12)
     wmax = int(max(d.textlength(l, font=f) for l in lines)) + sw * 4
-    im = Image.new("RGBA", (wmax, lh * len(lines) + sw * 4), (0, 0, 0, 0)); dd = ImageDraw.Draw(im)
     words = text.split(); import dynamic; ki = dynamic.keyword_index(words); kw = words[ki] if ki is not None else None
+    top = cy - (lh * len(lines)) / 2; x0 = W / 2 - wmax / 2; sprites = []
     for i, l in enumerate(lines):
-        x = (wmax - d.textlength(l, font=f)) / 2; y = sw * 2 + i * lh
+        x = x0 + (wmax - d.textlength(l, font=f)) / 2; y = top + i * lh
         for w in l.split(" "):
+            ww = int(d.textlength(w, font=f)) + sw * 4; im = Image.new("RGBA", (ww, lh + sw * 4), (0, 0, 0, 0))
             col = rgb(accent) if w == kw else rgb(fg)
-            dd.text((x, y), w, font=f, fill=col, stroke_width=sw, stroke_fill=(0, 0, 0))
+            ImageDraw.Draw(im).text((sw * 2, sw * 2), w, font=f, fill=col, stroke_width=sw, stroke_fill=(0, 0, 0))
+            sprites.append((im, x - sw * 2 + im.width / 2, y - sw * 2 + im.height / 2, w == kw))
             x += d.textlength(w + " ", font=f)
-    return Anim(im, W / 2, cy, 0, "spring", 0.5)
+    return TitleWords(sprites)
+
+class TitleWords:
+    """Title that drops in word by word; the key word lands last with a bigger bounce."""
+    def __init__(self, sprites): self.sprites, self.start = sprites, 0.0
+    def draw(self, frame, t):
+        n = len(self.sprites)
+        for i, (im, cx, cy, key) in enumerate(self.sprites):
+            st = self.start + 0.07 * i + (0.12 if key else 0)
+            Anim(im, cx, cy, st, "pop", 0.45 if key else 0.3).draw(frame, t)
 
 # ---------------------------------------------------------------- cards
 def card_box(W, H):
@@ -300,6 +311,11 @@ class StatCard:
         self.card = card; self.anim = Anim(card, x + w / 2, y + h / 2, start, "spring", 0.5, bob=H * 0.003)
         self.nf, _, self.ns = fit_font(value + "00", fontpath, min(W, H) * 0.2, w - m * 3, th * 0.5)
         self.ca, self.acc = rgb(card_accent), rgb(accent); self.cache = {}
+
+    def events(self):
+        x, y, w, h = self.box; t = self.start + 1.2
+        pos = (x + w / 2, y - self.p + self.num_cy)
+        return [{"t": t, "burst": pos, "n": 22, "sound": "sparkle"}, {"t": t, "shake": 7, "dur": 0.3, "sound": None}]
 
     def num(self, txt):
         if txt not in self.cache:
@@ -440,6 +456,9 @@ class BoxCaptions:
                 ki = dynamic.keyword_index(words)
                 boxk = (t - starts[ki]) / 0.18 if ki is not None and ki < nvis else 0
                 im = self.render(words, nvis, min(1.0, boxk))
+                bump = (t - starts[nvis - 1]) / 0.14 if nvis else 1  # bounce when a new word appears
+                if 0 <= bump < 1:
+                    sc = 1 + 0.07 * (1 - bump); im = im.resize((int(im.width * sc), int(im.height * sc)), Image.BILINEAR)
                 k = (t - s) / 0.15; y = self.y + (1 - ease_out_cubic(k)) * 14 if k < 1 else self.y
                 frame.alpha_composite(im, (int(self.W / 2 - im.width / 2), int(y - im.height / 2)))
                 return

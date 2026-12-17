@@ -143,13 +143,19 @@ def word_times(pcm, text):
         a = a[::3]  # 48k -> 16k
         segs, _ = _whisper.transcribe(a, language="es", word_timestamps=True, initial_prompt=text)
         heard = [(w.start, w.end, w.word.strip()) for s in segs for w in s.words if w.word.strip()]
-        if heard:  # use the script's spelling wherever the words match; keep digits the model wrote
+        if heard:  # always show the script's words; take only the timing from what the model heard
             sm = difflib.SequenceMatcher(a=[norm(h[2]) for h in heard], b=[norm(w) for w in words], autojunk=False)
-            out = [list(h) for h in heard]
+            out = []
             for op, i1, i2, j1, j2 in sm.get_opcodes():
                 if op == "equal":
-                    for k in range(i2 - i1): out[i1 + k][2] = words[j1 + k]
-            return [tuple(o) for o in out]
+                    out += [(heard[i1 + k][0], heard[i1 + k][1], words[j1 + k]) for k in range(i2 - i1)]
+                elif j2 > j1:  # script words the model heard differently (or not at all): spread over that span
+                    t0 = heard[i1][0] if i2 > i1 else (out[-1][1] if out else 0.0)
+                    t1 = heard[i2 - 1][1] if i2 > i1 else (heard[i1][0] if i1 < len(heard) else t0 + 0.3 * (j2 - j1))
+                    t1 = max(t1, t0 + 0.12 * (j2 - j1)); tot = sum(len(w) + 1 for w in words[j1:j2]); c = t0
+                    for w in words[j1:j2]:
+                        dd = (t1 - t0) * (len(w) + 1) / tot; out.append((c, c + dd, w)); c += dd
+            return out
     except Exception as e:  # noqa: BLE001
         print(f"(word timing: whisper unavailable, using estimate: {type(e).__name__})", file=sys.stderr)
     dur = len(pcm) / 2 / SR; total = sum(len(w) + 1 for w in words); t, out = 0.0, []
@@ -331,7 +337,7 @@ def render(a, sb, base):
     else:
         caps = Captions(W, H, st["fg"], st["accent"], st["font"])
     scenes, voice_pcm, subs, t = [], bytearray(), [], 0.0
-    pops, whooshes = [], []
+    pops, whooshes, fx_sounds = [], [], []
     print(f"preparing {len(sb['scenes'])} scenes…", file=sys.stderr)
     for i, sc in enumerate(sb["scenes"]):
         speech = b""
@@ -357,7 +363,21 @@ def render(a, sb, base):
         if look == "motion":
             els, at = motion_elements(mo, sc, W, H, st, glow, card_accent, t + 0.12, pops, dur)
             if i > 0: whooshes.append(t)
-            scenes.append({"start": t, "frames": frames, "bg": bg, "els": els, "blur": i > 0})
+            ev, focus = [], None
+            for el in els:
+                if hasattr(el, "events"): ev += el.events()
+                if hasattr(el, "box") and type(el).__name__ == "Illustration":
+                    bx, by, bw_, bh_ = el.box; focus = (bx + bw_ / 2, by + bh_ / 2)
+            cam = sc.get("camera")
+            if cam:
+                fxy = cam.get("focus", [0.5, 0.45])
+                ev.append({"t": t + dur * cam.get("at", 0.3), "zoom": cam.get("zoom", 0.12), "focus": (W * fxy[0], H * fxy[1]), "dur": cam.get("dur", 0.8)})
+            if sc.get("shake_at") is not None: ev.append({"t": t + dur * sc["shake_at"], "shake": 18})
+            for e in ev:
+                snd = e.get("sound", "boom" if e.get("shake", 0) >= 12 else ("sparkle" if "burst" in e else None))
+                if snd: fx_sounds.append((e["t"], snd))
+            trans = sc.get("transition", ["zoom", "whip", "wipe"][i % 3] if i > 0 else "none")
+            scenes.append({"start": t, "frames": frames, "bg": bg, "els": els, "fx": ev, "focus": focus, "trans": trans, "dur": dur})
             t += dur
             continue
         # elements, staggered
@@ -394,7 +414,39 @@ def render(a, sb, base):
                            stdin=subprocess.PIPE)
     bar_h = max(6, H // 140); accent = mv.hex2rgb(st["accent"])
     fi = 0
-    for sc in scenes:
+    if look == "motion":
+        import fx as FX
+        prev_last = None; S = min(W, H)
+        for sc in scenes:
+            bg = sc["bg"]; bw, bh = bg.size; ev = sc["fx"]; bursts = FX.Bursts(ev, S); trans = sc["trans"]
+            for f in range(sc["frames"]):
+                tt = fi / FPS; k = f / max(1, sc["frames"] - 1); lt = tt - sc["start"]
+                z, fx_, fy_ = FX.camera(ev, sc["start"], sc["dur"], W, H, lt, sc["focus"])
+                ox = (bw - W) * (0.2 + 0.6 * k); oy = (bh - H) * (0.5 + 0.3 * math.sin(k * math.pi) - 0.15)
+                frame = bg.crop((int(ox), int(oy), int(ox) + W, int(oy) + H)).convert("RGBA")
+                # the background only drifts; the camera zooms the foreground layer: depth for free
+                particles.draw(frame, tt)
+                layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+                for el in sc["els"]: el.draw(layer, tt)
+                bursts.draw(layer, tt)
+                layer = FX.zoom(layer, z, fx_, fy_)
+                dx, dy = FX.shake(ev, tt, fi)
+                frame.alpha_composite(FX.offset(layer, dx, dy))
+                FX.flash(frame, ev, tt)
+                if trans == "zoom":
+                    pk = f / (0.28 * FPS)
+                    if pk < 1:
+                        zz = 1 + 0.07 * (1 - ease_out_cubic(pk)); frame = FX.zoom(frame, zz, W / 2, H / 2)
+                    if f < 5 and prev_last is not None: frame = frame.filter(ImageFilter.GaussianBlur(S / 70 * (1 - f / 5)))
+                else:
+                    frame = FX.transition(trans, prev_last, frame, f / (0.32 * FPS))
+                if f == sc["frames"] - 1: prev_last = frame.copy()
+                if use_caps: caps.draw(frame, tt)
+                if use_prog:
+                    ImageDraw.Draw(frame).rectangle([0, H - bar_h, int(W * tt / total), H], fill=accent + (255,))
+                enc.stdin.write(frame.convert("RGB").tobytes()); fi += 1
+            print(f"  {fi}/{int(total * FPS)} frames", file=sys.stderr, flush=True)
+    for sc in (scenes if look != "motion" else []):
         bg = sc["bg"]; bw, bh = bg.size
         for f in range(sc["frames"]):
             tt = fi / FPS; k = f / max(1, sc["frames"] - 1)
@@ -428,6 +480,13 @@ def render(a, sb, base):
             i0 = max(0, int((s - 0.18) * SR)); fx[i0:i0 + wh.size] += wh[:max(0, n - i0)]
         for s in pops:
             i0 = int(s * SR); fx[i0:i0 + pp.size] += pp[:max(0, n - i0)]
+        if fx_sounds:
+            import fx as FX
+            bank = {"boom": FX.boom(SR), "sparkle": FX.sparkle(SR)}
+            for s, name in fx_sounds:
+                snd = bank.get(name)
+                if snd is None: continue
+                i0 = max(0, int(s * SR)); fx[i0:i0 + snd.size] += snd[:max(0, n - i0)]
     music = sb.get("music", "ambient")
     mtrack = np.zeros(n, np.float32)
     if music == "ambient":

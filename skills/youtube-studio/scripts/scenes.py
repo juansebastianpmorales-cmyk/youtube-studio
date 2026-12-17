@@ -11,6 +11,14 @@ inside a rounded panel, animated over the scene.
   "anim": {"type": "sunrise_west"}             the Sun rising on the WEST side of the horizon
   "anim": {"type": "greenhouse"}               sunlight comes in, heat bounces back under a thick atmosphere
   "anim": {"type": "journey", "vehicle": "✈️", "count": "19 años", "from": "Tierra", "target": "sun"|"moon", "to": "Luna"}
+  "anim": {"type": "reaction", "emoji": "😱", "text": "¡66 millones!"}   three people jump with their jaws open
+  "anim": {"type": "rocket"}                   countdown-free launch: smoke, flame, sky turns to space
+  "anim": {"type": "meteor", "dinos": true}    meteor streak, impact flash, shockwave, dust darkens the sky
+  "anim": {"type": "supernova"}                a red giant pulses and explodes into rings
+  "anim": {"type": "black_hole"}               spinning accretion disk, matter spiralling in
+  "anim": {"type": "astronaut", "emoji": "🧑‍🚀"}   floating astronaut above a turning Earth
+  "anim": {"type": "telescope", "target": "🪐"}  person stargazing; a telescope view pops in
+  "anim": {"type": "calendar", "count": "66 millones de años"}  pages flying off, clock spinning
 Common keys: "at": 0.0-1.0 = when the key event happens (fraction of the scene).
 """
 import math, random
@@ -42,7 +50,16 @@ def glow_disc(r, color, blur=0.5, alpha=200):
     ImageDraw.Draw(g).ellipse([s / 2 - r, s / 2 - r, s / 2 + r, s / 2 + r], fill=color + (alpha,))
     return g.filter(ImageFilter.GaussianBlur(r * blur))
 
+_starry = {}
 def starry(w, h, top=(6, 8, 22), bot=(18, 22, 48), seed=1, n=None):
+    """Cached gradient sky with stars; returns a fresh copy you can draw on."""
+    key = (w, h, top, bot, seed, n)
+    if key not in _starry:
+        if len(_starry) > 12: _starry.clear()
+        _starry[key] = _starry_make(w, h, top, bot, seed, n)
+    return _starry[key].copy()
+
+def _starry_make(w, h, top, bot, seed, n):
     im = Image.new("RGB", (w, h)); grad = Image.linear_gradient("L").resize((w, h))
     im = Image.composite(Image.new("RGB", (w, h), bot), Image.new("RGB", (w, h), top), grad)
     d = ImageDraw.Draw(im, "RGBA"); r = random.Random(seed)
@@ -62,8 +79,17 @@ def sun(img, x, y, r, k=1.0):
     d = ImageDraw.Draw(img, "RGBA"); rr = r * k
     d.ellipse([x - rr, y - rr, x + rr, y + rr], fill=(255, 196, 40), outline=(220, 120, 20), width=max(2, int(r / 14)))
 
-def person(d, cx, cy, s, hoodie, hair=(35, 30, 30), skin=(255, 214, 170), dark=0.0, mouth="smile"):
-    """Cartoon person sitting: big round head, hoodie. cy = neck position, s = head radius."""
+def person(d, cx, cy, s, hoodie, hair=(35, 30, 30), skin=(255, 214, 170), dark=0.0, mouth="smile", arms=None):
+    """Cartoon person: big round head, hoodie. cy = neck position, s = head radius.
+    mouth: smile | o (surprised);  arms: None | up | cheeks | wave (drawn behind the body)."""
+    lw = max(3, int(s / 6))
+    if arms == "up":
+        for sg in (-1, 1):
+            d.line([cx + sg * s * 0.8, cy + s * 0.4, cx + sg * s * 1.5, cy - s * 0.9, cx + sg * s * 1.6, cy - s * 1.6], fill=hoodie, width=lw * 2, joint="curve")
+            d.ellipse([cx + sg * s * 1.6 - s * 0.25, cy - s * 1.85, cx + sg * s * 1.6 + s * 0.25, cy - s * 1.35], fill=skin, outline=(20, 20, 30), width=2)
+    elif arms == "wave":
+        d.line([cx + s * 0.8, cy + s * 0.4, cx + s * 1.5, cy - s * 0.5, cx + s * 1.7, cy - s * 1.2], fill=hoodie, width=lw * 2, joint="curve")
+        d.ellipse([cx + s * 1.45, cy - s * 1.5, cx + s * 1.95, cy - s * 1.0], fill=skin, outline=(20, 20, 30), width=2)
     # body
     d.rounded_rectangle([cx - s * 0.95, cy - s * 0.05, cx + s * 0.95, cy + s * 1.9], radius=s * 0.6, fill=hoodie, outline=(20, 20, 30), width=max(2, int(s / 12)))
     d.line([cx - s * 0.2, cy + s * 0.15, cx - s * 0.22, cy + s * 0.8], fill=(245, 245, 245), width=max(2, int(s / 14)))
@@ -76,7 +102,11 @@ def person(d, cx, cy, s, hoodie, hair=(35, 30, 30), skin=(255, 214, 170), dark=0
     for ex in (cx - s * 0.35, cx + s * 0.35):
         d.ellipse([ex - s * 0.09, ey - s * 0.14, ex + s * 0.09, ey + s * 0.14], fill=(25, 25, 30))
     if mouth == "smile": d.arc([cx - s * 0.3, ey + s * 0.05, cx + s * 0.3, ey + s * 0.45], 20, 160, fill=(40, 25, 25), width=max(2, int(s / 12)))
+    elif mouth == "o": d.ellipse([cx - s * 0.17, ey + s * 0.24, cx + s * 0.17, ey + s * 0.66], fill=(90, 25, 30), outline=(20, 20, 30), width=2)
     else: d.ellipse([cx - s * 0.12, ey + s * 0.28, cx + s * 0.12, ey + s * 0.5], fill=(60, 30, 30))
+    if arms == "cheeks":
+        for sg in (-1, 1):
+            d.ellipse([cx + sg * s * 0.95 - s * 0.28, ey + s * 0.05, cx + sg * s * 0.95 + s * 0.28, ey + s * 0.6], fill=skin, outline=(20, 20, 30), width=2)
     return hy
 
 class Illustration:
@@ -414,4 +444,209 @@ class Illustration:
         d.text((w * 0.45, h * 0.14), dynamic.count_text(self.p.get("count", "19 años"), k), font=mo.ff(None, u * 11), fill=(255, 255, 255), anchor="mm", stroke_width=3, stroke_fill=(0, 0, 0))
         f = mo.ff(None, u * 5)
         d.text((ex, ey + u * 10), self.p.get("from", "Tierra"), font=f, fill=(255, 255, 255), anchor="mm")
+        return img
+
+    # ------------------------------------------------------------ key moments for fx.py
+    def events(self):
+        """Camera / shake / flash events, in absolute time and frame coordinates."""
+        x, y, w, h = self.box; S = self.start
+        P = lambda fx_, fy_: (x + w * fx_, y + h * fy_)
+        T = lambda d: S + self.at(d)
+        k = self.kind
+        if k == "blackout":
+            t = T(0.45) + 0.55; return [{"t": t, "shake": 16, "dur": 0.5}, {"t": t + 0.2, "zoom": 0.22, "focus": P(0.6, 0.45), "dur": 0.8}]
+        if k == "orbit": return [{"t": T(0.35), "flash": (255, 240, 200), "dur": 0.35}, {"t": T(0.35), "shake": 14}]
+        if k == "moon_dark": return [{"t": T(0.35), "zoom": 0.15, "focus": P(0.62, 0.47), "dur": 1.2}]
+        if k == "freeze": return [{"t": S + self.dur * 0.35, "zoom": 0.12, "focus": P(0.4, 0.4), "dur": 1.5}]
+        if k == "vents": return [{"t": S + 0.8, "zoom": 0.15, "focus": P(0.45, 0.5), "dur": 1.5}]
+        if k == "sunrise_west": return [{"t": S + 0.6, "zoom": 0.12, "focus": P(0.25, 0.55), "dur": 2.0}]
+        if k == "journey": return [{"t": S + self.dur * 0.85, "burst": P(0.9, 0.5), "n": 18}]
+        if k == "meteor":
+            t = T(0.4); return [{"t": t, "flash": (255, 250, 230), "dur": 0.5}, {"t": t, "shake": 34, "dur": 0.8},
+                                {"t": t + 0.1, "zoom": 0.12, "focus": P(0.55, 0.75), "dur": 0.5}]
+        if k == "supernova":
+            t = T(0.45); return [{"t": t, "flash": (255, 255, 255), "dur": 0.45}, {"t": t, "shake": 26, "dur": 0.7}]
+        if k == "rocket":
+            t = T(0.25); return [{"t": t, "shake": 10, "dur": 1.6}, {"t": t + 0.3, "zoom": 0.1, "focus": P(0.5, 0.4), "dur": 1.5}]
+        if k == "reaction": return [{"t": T(0.15), "shake": 12, "dur": 0.4}, {"t": T(0.15), "burst": P(0.5, 0.3)}]
+        if k == "telescope": return [{"t": T(0.4), "zoom": 0.14, "focus": P(0.7, 0.3), "dur": 1.0}]
+        if k == "black_hole": return [{"t": S + 0.5, "zoom": 0.15, "focus": P(0.5, 0.5), "dur": self.dur * 0.8}]
+        return []
+
+    # ------------------------------------------------------------ reaction
+    def draw_reaction(self, lt):
+        w, h, u = self.w, self.h, self.u; T = self.at(0.15)
+        img = Image.new("RGB", (w, h), (255, 120, 60)); d = ImageDraw.Draw(img, "RGBA")
+        cx, cy = w / 2, h * 0.32; a0 = lt * 0.3
+        for i in range(18):  # comic rays
+            a = a0 + i * math.pi / 9
+            d.polygon([(cx, cy), (cx + w * 1.2 * math.cos(a), cy + w * 1.2 * math.sin(a)), (cx + w * 1.2 * math.cos(a + 0.17), cy + w * 1.2 * math.sin(a + 0.17))], fill=(255, 170, 70))
+        k = clamp((lt - T) / 0.35); jump = -math.sin(min(1, (lt - T) / 0.45) * math.pi) * u * 6 if lt > T else 0
+        cols = [(40, 70, 200), (230, 90, 60), (60, 160, 90)]
+        xs = [0.22, 0.5, 0.78] if w > h else [0.2, 0.5, 0.8]
+        for i, (px, col) in enumerate(zip(xs, cols)):
+            s_ = u * (10 if i == 1 else 8.5); jj = jump * (1 if i != 1 else 1.2)
+            person(d, w * px, h * 0.72 + jj, s_, col, hair=[(35, 30, 30), (120, 70, 30), (20, 20, 20)][i],
+                   mouth="o" if lt > T else "smile", arms=(["cheeks", "up", "cheeks"][i] if lt > T else None))
+        big = self.p.get("emoji")
+        if big and k > 0: paste_c(img, emoji(big, u * 22 * mo.ease_out_back(k)), cx, cy - (u * 6 if self.p.get("text") else 0))
+        txt = self.p.get("text")
+        if txt and k > 0:
+            f = mo.ff(None, max(6, u * 9 * min(1, mo.ease_out_back(k))))
+            d.text((cx, cy + (u * 14 if big else 0)), txt, font=f, fill=(255, 255, 255), anchor="mm", stroke_width=max(2, int(u * 0.8)), stroke_fill=(0, 0, 0))
+        return img
+
+    # ------------------------------------------------------------ rocket
+    def draw_rocket(self, lt):
+        w, h, u = self.w, self.h, self.u; T = self.at(0.25); s = max(0.0, lt - T)
+        alt = clamp(s / max(1.0, self.dur - T))
+        img = Image.new("RGB", (w, h)); d = ImageDraw.Draw(img, "RGBA")
+        for i in range(20):
+            yy = h * i / 20; d.rectangle([0, yy, w, yy + h / 20 + 1], fill=mix(mix((110, 180, 250), (8, 10, 30), alt), mix((190, 225, 255), (20, 25, 60), alt), i / 20))
+        if alt > 0.3:
+            r = random.Random(1)
+            for _ in range(40):
+                sx, sy = r.uniform(0, w), r.uniform(0, h); a = int(255 * clamp((alt - 0.3) / 0.4))
+                d.ellipse([sx - 2, sy - 2, sx + 2, sy + 2], fill=(255, 255, 255, a))
+        rise = (s ** 2) * u * 9
+        gy = h * 0.86 + rise * 0.5
+        d.rectangle([0, gy, w, h + rise], fill=(80, 140, 70))
+        tx = w * 0.62; d.rectangle([tx, gy - h * 0.45, tx + u * 3, gy], fill=(120, 120, 130))
+        for j in range(8): d.line([tx, gy - h * 0.45 + j * h * 0.055, tx + u * 3, gy - h * 0.45 + (j + 1) * h * 0.055], fill=(90, 90, 100), width=2)
+        rx, ry = w * 0.5, gy - h * 0.25 - rise
+        for i in range(12):  # smoke at the base
+            if lt < T - 0.4: break
+            q = ((lt * 0.8 + i / 12) % 1); sr = u * (4 + 10 * q); sx = rx + (i % 2 * 2 - 1) * q * w * 0.25
+            d.ellipse([sx - sr, gy - sr * 0.6, sx + sr, gy + sr * 0.6], fill=(235, 235, 235, int(220 * (1 - q))))
+        if lt > T - 0.3:  # flame
+            fl = u * (6 + 3 * math.sin(lt * 40))
+            d.polygon([(rx - u * 3, ry + u * 13), (rx + u * 3, ry + u * 13), (rx, ry + u * 13 + fl * 2.2)], fill=(255, 140, 30))
+            d.polygon([(rx - u * 1.6, ry + u * 13), (rx + u * 1.6, ry + u * 13), (rx, ry + u * 13 + fl * 1.3)], fill=(255, 240, 120))
+        d.polygon([(rx - u * 4, ry + u * 8), (rx - u * 8, ry + u * 14), (rx - u * 4, ry + u * 13)], fill=(220, 50, 50))
+        d.polygon([(rx + u * 4, ry + u * 8), (rx + u * 8, ry + u * 14), (rx + u * 4, ry + u * 13)], fill=(220, 50, 50))
+        d.rounded_rectangle([rx - u * 4, ry - u * 10, rx + u * 4, ry + u * 13], radius=u * 3, fill=(245, 245, 250), outline=(40, 40, 60), width=2)
+        d.polygon([(rx - u * 4, ry - u * 8), (rx + u * 4, ry - u * 8), (rx, ry - u * 18)], fill=(220, 50, 50))
+        d.ellipse([rx - u * 2, ry - u * 4, rx + u * 2, ry], fill=(90, 170, 240), outline=(40, 40, 60), width=2)
+        return img
+
+    # ------------------------------------------------------------ meteor
+    def draw_meteor(self, lt):
+        w, h, u = self.w, self.h, self.u; T = self.at(0.4); s = lt - T
+        img = starry(w, h, top=(10, 12, 40), bot=(60, 40, 70), seed=21); d = ImageDraw.Draw(img, "RGBA")
+        ix, iy = w * 0.55, h * 0.78
+        if s < 0:
+            k = clamp(lt / T); mx, my = lerp(w * 1.1, ix, k ** 1.6), lerp(-h * 0.1, iy, k ** 1.6)
+            for j in range(22):
+                q = j / 22; tx_, ty_ = mx + (w * 1.1 - ix) * 0.6 * q, my - (iy + h * 0.1) * 0.6 * q
+                rq = u * (6 - 5 * q)
+                d.ellipse([tx_ - rq, ty_ - rq, tx_ + rq, ty_ + rq], fill=(255, int(210 - 130 * q), 60, int(230 * (1 - q))))
+            paste_c(img, glow_disc(u * 9, (255, 200, 100), 0.8, 230), mx, my)
+            d.ellipse([mx - u * 5, my - u * 5, mx + u * 5, my + u * 5], fill=(110, 80, 60), outline=(255, 200, 120), width=max(2, int(u * 0.6)))
+        else:
+            r = u * 60 * mo.ease_out_cubic(s / 1.2)
+            paste_c(img, glow_disc(max(2, r * 0.6), (255, 160, 60), 0.6, int(230 * clamp(1 - s / 3))), ix, iy)
+            d.ellipse([ix - r, iy - r * 0.35, ix + r, iy + r * 0.35], outline=(255, 230, 180, int(255 * clamp(1 - s))), width=int(u))
+            dust = clamp((s - 0.5) / 2.5)
+            if dust > 0: d.rectangle([0, 0, w, h], fill=(70, 50, 40, int(200 * dust)))
+            rr = random.Random(5)
+            for _ in range(20):
+                a = rr.uniform(math.pi, 2 * math.pi); v = rr.uniform(0.3, 1) * u * 50
+                px = ix + math.cos(a) * v * s; py = iy + math.sin(a) * v * s + 30 * u * s * s
+                if py < h: d.ellipse([px - u, py - u, px + u, py + u], fill=(255, 150, 60))
+        d.polygon([(0, h), (0, h * 0.8), (w * 0.3, h * 0.74), (w * 0.6, h * 0.8), (w, h * 0.75), (w, h)], fill=(40, 30, 30))
+        if self.p.get("dinos", True):
+            for dx_, sc_ in ((0.18, 1.0), (0.82, 0.8)):
+                bx, by, q = w * dx_, h * 0.8, u * 6 * sc_
+                d.ellipse([bx - q * 2, by - q * 1.6, bx + q * 1.2, by], fill=(25, 20, 20))
+                d.line([bx + q * 0.8, by - q * 1.2, bx + q * 2.2, by - q * 3.2], fill=(25, 20, 20), width=int(q * 0.6))
+                d.ellipse([bx + q * 1.8, by - q * 3.8, bx + q * 3.0, by - q * 3.0], fill=(25, 20, 20))
+                d.line([bx - q * 1.8, by - q * 0.8, bx - q * 3.8, by - q * 0.3], fill=(25, 20, 20), width=int(q * 0.5))
+        return img
+
+    # ------------------------------------------------------------ supernova
+    def draw_supernova(self, lt):
+        w, h, u = self.w, self.h, self.u; T = self.at(0.45); s = lt - T
+        img = starry(w, h, seed=23); d = ImageDraw.Draw(img, "RGBA"); cx, cy = w / 2, h / 2
+        if s < 0:
+            r = u * (16 + 6 * clamp(lt / T) + 1.5 * math.sin(lt * 9 * (1 + lt / T)))
+            paste_c(img, glow_disc(r * 1.3, (255, 90, 40), 0.6, 160), cx, cy)
+            d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(255, 110, 60))
+        else:
+            for i, col in enumerate([(120, 200, 255), (200, 120, 255), (255, 140, 80)]):
+                r = u * (10 + 70 * mo.ease_out_cubic(s / (1.5 + i * 0.4))); al = int(220 * clamp(1 - s / 4))
+                d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=col + (al,), width=int(u * (3 - i * 0.6)))
+            paste_c(img, glow_disc(u * 6, (200, 230, 255), 0.6, 230), cx, cy)
+            rr = random.Random(7)
+            for _ in range(40):
+                a = rr.uniform(0, 6.28); v = rr.uniform(0.4, 1) * u * 45
+                d.ellipse([cx + math.cos(a) * v * s - 2, cy + math.sin(a) * v * s - 2, cx + math.cos(a) * v * s + 2, cy + math.sin(a) * v * s + 2], fill=(255, 230, 200, int(255 * clamp(1 - s / 3))))
+        return img
+
+    # ------------------------------------------------------------ black hole
+    def draw_black_hole(self, lt):
+        w, h, u = self.w, self.h, self.u; img = starry(w, h, seed=29); d = ImageDraw.Draw(img, "RGBA"); cx, cy = w / 2, h / 2
+        R = u * 38
+        for i in range(26, 0, -1):  # accretion disk
+            r = R * (0.35 + i / 26 * 0.75); col = mix((255, 240, 200), (200, 60, 20), i / 26)
+            a0 = (lt * (200 / i) + i * 37) % 360
+            d.arc([cx - r, cy - r * 0.32, cx + r, cy + r * 0.32], a0, a0 + 250, fill=col + (200,), width=max(2, int(u * 0.9)))
+        r = R * 0.33
+        paste_c(img, glow_disc(r * 1.1, (255, 200, 120), 0.3, 200), cx, cy)
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(0, 0, 0))
+        for i in range(14):  # matter spiralling in
+            q = (lt * 0.25 + i / 14) % 1; rr_ = R * 1.3 * (1 - q) + r; a = i * 0.45 + q * 9
+            d.ellipse([cx + math.cos(a) * rr_ - 3, cy + math.sin(a) * rr_ * 0.32 - 3, cx + math.cos(a) * rr_ + 3, cy + math.sin(a) * rr_ * 0.32 + 3], fill=(255, 220, 160, int(255 * (1 - q))))
+        return img
+
+    # ------------------------------------------------------------ astronaut
+    def draw_astronaut(self, lt):
+        if not hasattr(self, "tex_fast"): self.setup_spin()
+        w, h, u = self.w, self.h, self.u; img = self.bg.copy() if hasattr(self, "bg") else starry(w, h, seed=31)
+        self.planet(img, self.tex_fast, w * 0.15, h * 1.05, u * 55, lt * 0.03)
+        ai = emoji(self.p.get("emoji", "🧑‍🚀"), u * 32)
+        if ai is not None:
+            ai = ai.rotate(math.sin(lt * 0.6) * 18 + lt * 6, Image.BICUBIC, expand=True)
+            paste_c(img, ai, w * 0.6 + math.sin(lt * 0.5) * u * 4, h * 0.42 + math.sin(lt * 0.8) * u * 5)
+        return img
+
+    # ------------------------------------------------------------ telescope
+    def draw_telescope(self, lt):
+        w, h, u = self.w, self.h, self.u; T = self.at(0.4)
+        img = starry(w, h, top=(5, 8, 25), bot=(25, 30, 70), seed=37); d = ImageDraw.Draw(img, "RGBA")
+        r = random.Random(3)
+        for i in range(12):
+            sx, sy = r.uniform(0, w), r.uniform(0, h * 0.6); tw = 0.5 + 0.5 * math.sin(lt * 4 + i)
+            d.line([sx - u * tw, sy, sx + u * tw, sy], fill=(255, 255, 220)); d.line([sx, sy - u * tw, sx, sy + u * tw], fill=(255, 255, 220))
+        q = (lt % 4) / 0.6
+        if q < 1: d.line([w * (0.9 - 0.3 * q), h * (0.1 + 0.1 * q), w * (0.95 - 0.3 * q), h * (0.08 + 0.1 * q)], fill=(255, 255, 255), width=3)
+        d.ellipse([-w * 0.2, h * 0.78, w * 0.9, h * 1.4], fill=(30, 50, 40))
+        px, py = w * 0.3, h * 0.72
+        d.line([px + u * 8, py, px + u * 4, py + u * 14], fill=(90, 90, 100), width=int(u)); d.line([px + u * 8, py, px + u * 12, py + u * 14], fill=(90, 90, 100), width=int(u))
+        d.line([px + u * 2, py + u * 4, px + u * 20, py - u * 8], fill=(220, 220, 230), width=int(u * 3.5))
+        person(d, px - u * 2, py + u * 2, u * 6.5, (40, 70, 200))
+        if lt > T:
+            k = clamp((lt - T) / 0.5); vr = u * 22 * mo.ease_out_back(k); vx, vy = w * 0.7, h * 0.32
+            d.ellipse([vx - vr - u, vy - vr - u, vx + vr + u, vy + vr + u], fill=(240, 240, 240))
+            d.ellipse([vx - vr, vy - vr, vx + vr, vy + vr], fill=(5, 5, 15))
+            paste_c(img, emoji(self.p.get("target", "🪐"), max(6, vr * 1.2)), vx, vy)
+        return img
+
+    # ------------------------------------------------------------ calendar
+    def draw_calendar(self, lt):
+        w, h, u = self.w, self.h, self.u; img = Image.new("RGB", (w, h), (40, 50, 90)); d = ImageDraw.Draw(img, "RGBA")
+        cx, cy = w / 2, h * 0.56
+        cr = u * 40; a = lt * 360 * 1.5
+        for ang, ln, wd in ((a, 0.75, 1.2), (a / 12, 0.5, 1.8)):  # clock hands spinning in the back
+            rd = math.radians(ang - 90); d.line([cx, cy, cx + math.cos(rd) * cr * ln, cy + math.sin(rd) * cr * ln], fill=(90, 110, 170), width=int(u * wd))
+        d.ellipse([cx - cr, cy - cr, cx + cr, cy + cr], outline=(90, 110, 170), width=int(u))
+        cw, ch = u * 34, u * 36
+        d.rounded_rectangle([cx - cw / 2, cy - ch / 2, cx + cw / 2, cy + ch / 2], radius=u * 3, fill=(250, 250, 250))
+        d.rounded_rectangle([cx - cw / 2, cy - ch / 2, cx + cw / 2, cy - ch / 2 + u * 9], radius=u * 3, fill=(230, 60, 60))
+        k = clamp((lt - 0.3) / max(0.5, self.dur * 0.8)); n = int(lt * 9)
+        d.text((cx, cy + u * 4), str((n * 7) % 31 + 1), font=mo.ff(None, u * 16), fill=(30, 30, 40), anchor="mm")
+        fp = (lt * 9) % 1  # page flying away
+        pw = cw * (1 - fp); py0 = cy - ch / 2 - fp * u * 30
+        d.polygon([(cx - pw / 2, py0 + u * 9), (cx + pw / 2, py0 + u * 9), (cx + pw / 2 + fp * u * 20, py0 + ch), (cx - pw / 2 + fp * u * 25, py0 + ch)], fill=(255, 255, 255, int(255 * (1 - fp))))
+        import dynamic
+        d.text((cx, h * 0.12), dynamic.count_text(self.p.get("count", "100 años"), k), font=mo.ff(None, u * 10), fill=(255, 255, 255), anchor="mm", stroke_width=3, stroke_fill=(0, 0, 0))
         return img

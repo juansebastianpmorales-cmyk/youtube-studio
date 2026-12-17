@@ -55,6 +55,14 @@ ffmpeg -v error -ss 3 -i video.mp4 -frames:v 1 -vf scale=400:-1 frame.png   # th
   vent), spin (slow vs fast planet), sunrise_west, greenhouse, journey (emoji vehicle to the Sun
   or Moon with a count-up). The user asked for "more animation, like people at home going dark":
   use an illustration in roughly every other scene, alternating with cards.
+  More types: reaction (people jump with jaws open + emoji/text), rocket, meteor (impact),
+  supernova, black_hole, astronaut, telescope, calendar (time passing with a count-up).
+- Camera & effects (fx.py, automatic): slow push-in every scene, zoom toward each illustration's
+  key moment, screen shake + "boom" on impacts, flashes, confetti burst + sparkle when a stat
+  lands, titles that drop in word by word, captions that bounce on each new word. Cuts rotate
+  zoom-blur / whip pan / circle wipe (`"transition"` per scene to force one). Extra manual
+  hooks per scene: `"camera": {"zoom": 0.15, "focus": [0.5, 0.4], "at": 0.3}`, `"shake_at": 0.5`.
+  Rendering now takes about 4 min per minute of video.
   Pace: change scene every 3-8 s; give every scene a visual or 1-2 icons. Rendering takes about
   1 min per minute of video. Word timing uses faster-whisper "base" (downloaded on first use).
 - Visuals per scene: `"bg": "stars"` (space background), `"kicker"` (top label), `"stat"`
