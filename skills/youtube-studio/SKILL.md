@@ -44,6 +44,12 @@ ffmpeg -v error -ss 3 -i video.mp4 -frames:v 1 -vf scale=400:-1 frame.png   # th
 - Fact-check every figure before narrating it; hedge estimates ("según las estimaciones").
 - Voice: `"voice": "auto"` (default) uses the natural piper Spanish voice that install.sh fetches,
   falling back to espeak-ng (robotic). Any espeak-ng voice name or piper .onnx path also works.
+- Sync & sound: each scene lasts a whole number of frames (narration + 0.2 s lead + 0.45 s tail);
+  the voice is one continuous track, mastered to -15 LUFS (YouTube level). Piper delivery is
+  tuned for steadiness (`"piper": {"noise_scale":0.5,"noise_w":0.6,"sentence_silence":0.3}`).
+- Male Spanish piper voices: es_MX-ald-medium (Latin American, default), es_ES-davefx-medium,
+  es_ES-sharvard-medium (speaker 0). es_MX-claude-high is female.
+- Write narration for the ear: numbers in words, short sentences, commas where a pause is wanted.
 - ElevenLabs: `"voice": "elevenlabs:<voice name or ID>"` (name searched in My Voices, then the
   Voice Library). The key is injected by the environment's network secret for api.elevenlabs.io
   (or env ELEVENLABS_API_KEY). Audio is cached in ~/.cache/youtube-studio/tts, so re-renders

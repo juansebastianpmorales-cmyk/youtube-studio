@@ -8,9 +8,10 @@ Storyboard (JSON):
 {
   "format": "short" | "landscape",          # 1080x1920 or 1920x1080 (default landscape)
   "voice": "auto",                           # auto = piper voice if installed, else espeak-ng "es-419";
-                                             # or an espeak-ng voice name, or a path to a piper .onnx model,
+                                             # or an espeak-ng voice name, or a path to a piper .onnx model ("#1" = speaker 1),
                                              # or "elevenlabs:<voice name or ID>" (needs an ElevenLabs API key)
   "speed": 1.0,                              # narration speed factor
+  "piper": {"noise_scale": 0.5, "noise_w": 0.6, "sentence_silence": 0.3},  # optional voice tuning
   "music": "music.mp3", "music_volume": 0.12, # optional background music
   "style": {"bg": "#101820", "fg": "#FFFFFF", "accent": "#FFD400", "font": "/path/font.ttf"},
   "scenes": [
@@ -105,6 +106,12 @@ def draw_text(img, text, fg, accent, fontpath, title=False, scale=1.0):
         bw = int(W * 0.18); d.rectangle([(W - bw) // 2, y + 10, (W + bw) // 2, y + 10 + max(6, size // 10)], fill=hex2rgb(accent))
     return img
 
+# Steadier, clearer piper delivery than the defaults (0.667 / 0.8): less wobble in timbre and rhythm.
+PIPER = {"noise_scale": 0.5, "noise_w": 0.6, "sentence_silence": 0.3}
+FPS, SR = 30, 48000
+LEAD, TAIL = 0.2, 0.45   # silence before / after each scene's narration (seconds)
+MASTER = ("highpass=f=70,acompressor=threshold=0.1:ratio=3:attack=5:release=120:makeup=1.6,"
+          "loudnorm=I=-15:TP=-1.5:LRA=9")
 PIPER_DEFAULT = os.path.expanduser("~/.local/share/piper/es_MX-ald-medium.onnx")
 
 def draw_lines(d, lines, f, W, y, fg, size):
@@ -231,9 +238,13 @@ def elevenlabs_tts(text, voice, speed, out_wav):
 def tts(text, voice, speed, out_wav):
     if voice.startswith("elevenlabs:"): return elevenlabs_tts(text, voice.split(":", 1)[1], speed, out_wav)
     if voice == "auto": voice = PIPER_DEFAULT if os.path.exists(PIPER_DEFAULT) else "es-419"
+    spk = "0"
+    if ".onnx#" in voice: voice, spk = voice.split("#", 1)
     if voice.endswith(".onnx") and os.path.exists(voice):
-        p = subprocess.run([sys.executable, "-m", "piper", "-m", voice, "-f", out_wav,
-                            "--length-scale", str(round(1 / speed, 3))], input=text, text=True, capture_output=True)
+        p = subprocess.run([sys.executable, "-m", "piper", "-m", voice, "-s", spk, "-f", out_wav,
+                            "--length-scale", str(round(1 / speed, 3)),
+                            "--noise-scale", str(PIPER["noise_scale"]), "--noise-w-scale", str(PIPER["noise_w"]),
+                            "--sentence-silence", str(PIPER["sentence_silence"])], input=text, text=True, capture_output=True)
         if p.returncode == 0: return
         print(f"(piper failed, using espeak-ng) {p.stderr[-300:]}", file=sys.stderr)
         voice = "es-419"
@@ -247,14 +258,22 @@ def srt_time(t):
     h, r = divmod(t, 3600); m, s = divmod(r, 60)
     return f"{int(h):02d}:{int(m):02d}:{int(s):02d},{int((s % 1) * 1000):03d}"
 
+def load_pcm(path):
+    """Any audio file -> mono 48 kHz int16 samples (bytes)."""
+    return subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-f", "s16le", "-ac", "1", "-ar", str(SR), "-"],
+                          capture_output=True, check=True).stdout
+
 def render(a):
     sb = json.load(open(a.storyboard))
     base = os.path.dirname(os.path.abspath(a.storyboard))
     rel = lambda p: p if not p or os.path.isabs(p) else os.path.join(base, p)
     W, H = SIZES.get(sb.get("format", "landscape"), SIZES["landscape"])
     st = {"bg": "#101820", "fg": "#FFFFFF", "accent": "#FFD400", "font": None, **sb.get("style", {})}
-    voice, speed = rel(sb["voice"]) if str(sb.get("voice", "")).endswith(".onnx") else sb.get("voice", "auto"), sb.get("speed", 1.0)
-    tmp = tempfile.mkdtemp(); clips, subs, t = [], [], 0.0
+    v = str(sb.get("voice", "auto"))
+    voice = rel(v.split("#")[0]) + ("#" + v.split("#")[1] if "#" in v else "") if ".onnx" in v else v
+    speed = sb.get("speed", 1.0)
+    PIPER.update(sb.get("piper", {}))
+    tmp = tempfile.mkdtemp(); clips, subs, audio, t = [], [], bytearray(), 0.0
     for i, sc in enumerate(sb["scenes"]):
         img = background(W, H, sc.get("bg", st["bg"]), rel(sc.get("image")))
         visual = sc.get("stat") or sc.get("circles")
@@ -265,35 +284,41 @@ def render(a):
             if visual: draw_caption(img, sc["text"], st["fg"], st["font"])
             else: draw_text(img, sc["text"], st["fg"], st["accent"], st["font"], sc.get("title", False))
         png = f"{tmp}/s{i}.png"; img.save(png)
-        wav = f"{tmp}/s{i}.wav"
+        # audio: lead silence + speech + tail, padded to a whole number of frames
+        speech = b""
         if sc.get("narration"):
-            tts(sc["narration"], voice, speed, wav); dur = max(wav_len(wav) + 0.6, sc.get("duration", 0))
-        else:
-            dur = sc.get("duration", 3); run(["ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=22050:cl=mono", "-t", str(dur), wav])
-        frames = int(dur * 30)
-        zoom = f"zoompan=z='min(zoom+0.0006,1.08)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={W}x{H}:fps=30"
+            wav = f"{tmp}/s{i}.wav"; tts(sc["narration"], voice, speed, wav); speech = load_pcm(wav)
+        speech_s = len(speech) / 2 / SR
+        want = max(LEAD + speech_s + TAIL if speech else 0, float(sc.get("duration", 0)), 1.0)
+        frames = int(-(-want * FPS // 1)); dur = frames / FPS
+        n = int(round(dur * SR))
+        seg = bytes(int(LEAD * SR) * 2 if speech else 0) + speech
+        audio += seg[:n * 2] + bytes(max(0, n * 2 - len(seg)))
+        zoom = f"zoompan=z='min(zoom+0.0006,1.08)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={W}x{H}:fps={FPS}"
         clip = f"{tmp}/c{i}.mp4"
-        run(["ffmpeg", "-y", "-loop", "1", "-i", png, "-i", wav, "-filter_complex",
-             f"[0:v]scale={W*2}:{H*2},{zoom},format=yuv420p[v];[1:a]aresample=44100,apad[a]",
-             "-map", "[v]", "-map", "[a]", "-t", f"{dur:.2f}", "-c:v", "libx264", "-preset", "veryfast",
-             "-crf", "20", "-c:a", "aac", "-b:a", "160k", "-ac", "2", clip])
+        run(["ffmpeg", "-y", "-loop", "1", "-framerate", str(FPS), "-i", png, "-vf", f"scale={W*2}:{H*2},{zoom},format=yuv420p",
+             "-frames:v", str(frames), "-r", str(FPS), "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-an", clip])
         clips.append(clip)
-        if sc.get("narration"): subs.append((t, t + dur - 0.3, sc["narration"]))
+        if speech: subs.append((t + LEAD, t + LEAD + speech_s, sc["narration"]))
         t += dur
+    raw = f"{tmp}/voice.raw"; open(raw, "wb").write(audio)
     lst = f"{tmp}/list.txt"; open(lst, "w").write("".join(f"file '{c}'\n" for c in clips))
-    joined = f"{tmp}/joined.mp4"; run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", joined])
+    video = f"{tmp}/video.mp4"; run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", video])
+    cmd = ["ffmpeg", "-y", "-i", video, "-f", "s16le", "-ar", str(SR), "-ac", "1", "-i", raw]
     music = rel(sb.get("music"))
     if music and os.path.exists(music):
         vol = sb.get("music_volume", 0.12)
-        run(["ffmpeg", "-y", "-i", joined, "-stream_loop", "-1", "-i", music, "-filter_complex",
-             f"[1:a]volume={vol},afade=t=out:st={max(0, t-2):.2f}:d=2[m];[0:a][m]amix=inputs=2:duration=first:normalize=0[a]",
-             "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", a.output])
+        cmd += ["-stream_loop", "-1", "-i", music, "-filter_complex",
+                f"[1:a]{MASTER}[v];[2:a]volume={vol},afade=t=out:st={max(0, t-2):.2f}:d=2[m];"
+                f"[v][m]amix=inputs=2:duration=first:normalize=0[a]"]
     else:
-        shutil.move(joined, a.output)
+        cmd += ["-filter_complex", f"[1:a]{MASTER}[a]"]
+    run(cmd + ["-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", str(SR), "-ac", "2",
+               "-t", f"{t:.3f}", "-movflags", "+faststart", a.output])
     srt = os.path.splitext(a.output)[0] + ".srt"
     open(srt, "w").write("".join(f"{n}\n{srt_time(s)} --> {srt_time(e)}\n{txt}\n\n" for n, (s, e, txt) in enumerate(subs, 1)))
     shutil.rmtree(tmp, ignore_errors=True)
-    print(json.dumps({"video": a.output, "subtitles": srt, "seconds": round(t, 1), "size": f"{W}x{H}"}))
+    print(json.dumps({"video": a.output, "subtitles": srt, "seconds": round(t, 2), "size": f"{W}x{H}"}))
 
 def thumbnail(a):
     W, H = 1280, 720
