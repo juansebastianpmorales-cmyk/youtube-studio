@@ -1,0 +1,77 @@
+---
+name: youtube-studio
+description: >-
+  Run the user's own YouTube channel end to end: plan content, write scripts, generate narrated videos
+  (Shorts or landscape) and thumbnails, upload and schedule them, edit titles/descriptions/tags,
+  manage playlists, read and reply to comments, moderate, and review analytics. Use when the user
+  wants to create, publish or manage videos on their channel, answer comments, or grow the channel.
+  For researching other people's videos or transcripts, use the `youtube` skill.
+---
+
+# YouTube Studio
+
+Scripts live in `scripts/` next to this file (`S=~/.claude/skills/youtube-studio/scripts`).
+
+## 0. Check setup first
+```bash
+python3 $S/yt_api.py channel     # shows the channel, or says what is missing
+```
+- "no OAuth client" or "not authorized": walk the user through `references/setup-google.md`
+  (in Spanish, step by step), then run `python3 $S/yt_api.py auth` in the background and relay
+  the URL + code it prints. The user approves on their phone/PC; no secret goes through the chat.
+- "no YouTube channel": the user must create it at youtube.com (Google forbids automating this).
+- Video-making (section 2) needs no Google setup at all.
+
+## 1. Plan
+Agree on niche, audience, format (Shorts 1080x1920 vs landscape 1920x1080), tone and cadence.
+Use the `youtube` skill to study what works in the niche before writing.
+
+## 2. Make a video
+1. Write the script, then a storyboard JSON (format in `make_video.py` docstring; example in the
+   repo's `examples/demo.json`). Keep one idea per scene; Shorts under 60 s; hook in the first 2 s.
+2. Render, then look at a few frames before showing it to the user:
+```bash
+python3 $S/make_video.py render story.json -o video.mp4          # also writes video.srt
+python3 $S/make_video.py thumbnail "Texto corto" -o thumb.jpg [--image bg.jpg]
+ffmpeg -v error -ss 3 -i video.mp4 -frames:v 1 -vf scale=400:-1 frame.png   # then Read frame.png
+```
+- Voice: `"voice": "es-419"` (espeak-ng, robotic) or a piper model path for a natural voice
+  (`~/.local/share/piper/es_MX-ald-medium.onnx` if install.sh fetched it).
+- Images: only ones the user owns or that are licensed for reuse. No copyrighted music.
+- Deliver files in the user's working directory and send them (SendUserFile) for review.
+
+## 3. Publish
+```bash
+python3 $S/yt_api.py upload video.mp4 --title "..." --description "..." --tags "a,b" \
+  --privacy private|unlisted|public [--publish-at 2027-01-05T15:00:00Z] \
+  --thumbnail thumb.jpg --captions video.srt --language es --kids false --ai true
+python3 $S/yt_api.py update VIDEO_ID --title "..." --privacy public
+python3 $S/yt_api.py uploads -n 10            # latest videos + stats
+python3 $S/yt_api.py playlists | playlist-create "Name" | playlist-add PLAYLIST VIDEO
+python3 $S/yt_api.py channel-update --description "..." --keywords "..."
+```
+- Uploads from an unverified Google Cloud project are forced private until Google's audit:
+  tell the user they can switch it to public in YouTube Studio (or after the audit, with `update`).
+- `--ai true` declares realistic synthetic content (required by YouTube when it applies).
+- Quota: 10,000 units/day; an upload costs ~1,600, captions 400, a reply/edit ~50, reads 1.
+
+## 4. Comments
+```bash
+python3 $S/yt_api.py comments --unanswered -n 50 [--video ID]
+python3 $S/yt_api.py reply COMMENT_ID "texto"
+python3 $S/yt_api.py moderate ID... --status heldForReview|rejected|published [--ban]
+python3 $S/yt_api.py comments --held             # held for review
+```
+Draft replies in the channel's voice and show them to the user before posting, unless the user
+has said to reply on their own. Never reply to spam or trolls; suggest moderating instead.
+
+## 5. Analytics
+```bash
+python3 $S/yt_api.py analytics --days 28 [--by video|day|country|trafficSourceType|deviceType] [--video ID]
+```
+Turn the numbers into 2–3 concrete next steps (topics, hooks, length, posting time).
+
+## Always ask before
+Making a video public, deleting anything (`delete-video` requires `--yes`), banning users,
+posting many replies at once, or changing channel settings. Never buy views, sub4sub, or
+post misleading titles/thumbnails: they break YouTube policy and can get the channel removed.

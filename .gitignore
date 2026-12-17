@@ -1,0 +1,9 @@
+*.mp4
+*.srt
+*.jpg
+*.png
+*.wav
+token.json
+client.json
+client_secret*.json
+__pycache__/

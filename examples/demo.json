@@ -1,0 +1,13 @@
+{
+  "format": "short",
+  "voice": "es-419",
+  "speed": 1.0,
+  "style": {"bg": "#0F2027", "accent": "#FFD400"},
+  "scenes": [
+    {"text": "3 datos curiosos del océano", "narration": "Tres datos curiosos del océano que seguro no sabías.", "title": true},
+    {"text": "1. Conocemos menos del 25% del fondo marino", "narration": "Uno. Hemos cartografiado en detalle menos de una cuarta parte del fondo marino.", "bg": "#203A43"},
+    {"text": "2. El océano produce gran parte de nuestro oxígeno", "narration": "Dos. El fitoplancton del océano produce una gran parte del oxígeno que respiramos.", "bg": "#2C5364"},
+    {"text": "3. Hay cascadas bajo el agua", "narration": "Tres. Existen cascadas submarinas, como la del estrecho de Dinamarca.", "bg": "#0F2027"},
+    {"text": "¡Suscríbete para más!", "narration": "Suscríbete para más datos como estos.", "title": true}
+  ]
+}
