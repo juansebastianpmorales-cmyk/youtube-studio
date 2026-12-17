@@ -35,6 +35,13 @@ python3 $S/make_video.py render story.json -o video.mp4          # also writes v
 python3 $S/make_video.py thumbnail "Texto corto" -o thumb.jpg [--image bg.jpg]
 ffmpeg -v error -ss 3 -i video.mp4 -frames:v 1 -vf scale=400:-1 frame.png   # then Read frame.png
 ```
+- Visuals per scene: `"bg": "stars"` (space background), `"kicker"` (top label), `"stat"`
+  (big number + label), `"circles"` (true-scale size comparison; huge ratios are drawn as a
+  giant curved limb with the small body to scale). With a visual, `"text"` becomes a caption.
+- Thumbnail with a scale drawing: `thumbnail "TEXT" --bg stars --circles '[{"label":"Tierra","size":1},{"label":"Sol","size":109}]'`
+- Keep each video in `videos/NNN-slug/` of the repo: storyboard.json + metadata.md
+  (title, description with chapters from the .srt, tags). Media files are git-ignored.
+- Fact-check every figure before narrating it; hedge estimates ("según las estimaciones").
 - Voice: `"voice": "auto"` (default) uses the natural piper Spanish voice that install.sh fetches,
   falling back to espeak-ng (robotic). Any espeak-ng voice name or piper .onnx path also works.
 - Images: only ones the user owns or that are licensed for reuse. No copyrighted music.

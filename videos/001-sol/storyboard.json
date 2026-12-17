@@ -1,0 +1,77 @@
+{
+  "format": "landscape",
+  "voice": "auto",
+  "speed": 1.0,
+  "style": {"bg": "stars", "fg": "#FFFFFF", "accent": "#FFB000"},
+  "scenes": [
+    {"bg": "stars", "text": "¿Qué tan grande es el Sol en realidad?", "title": true,
+     "narration": "Todos sabemos que el Sol es grande. Pero, ¿qué tan grande? Hoy lo vamos a poner a escala, y te aseguro que no lo vas a volver a ver igual."},
+
+    {"bg": "stars", "kicker": "Tamaño", "circles": [{"label": "Tierra", "size": 12742, "color": "#3FA7FF"}, {"label": "Sol", "size": 1392700, "color": "#FFB000"}],
+     "text": "Así se ven, a escala real",
+     "narration": "Empecemos por lo básico. Aquí están la Tierra y el Sol, dibujados a escala real. Ese puntito azul somos nosotros."},
+
+    {"bg": "stars", "kicker": "Tamaño", "stat": {"value": "109", "label": "Tierras, una al lado de otra"},
+     "narration": "El Sol mide casi un millón cuatrocientos mil kilómetros de diámetro. Para cruzarlo de un lado a otro necesitarías poner ciento nueve planetas Tierra en fila."},
+
+    {"bg": "stars", "kicker": "Volumen", "stat": {"value": "1.300.000", "label": "Tierras cabrían dentro del Sol"},
+     "narration": "Y si en lugar de ponerlas en fila las metiéramos adentro, cabrían alrededor de un millón trescientas mil Tierras."},
+
+    {"bg": "stars", "kicker": "Masa", "stat": {"value": "99,86 %", "label": "de toda la masa del sistema solar"},
+     "narration": "Hay algo todavía más impresionante. El Sol contiene el noventa y nueve coma ocho seis por ciento de toda la masa del sistema solar. Júpiter, Saturno, la Tierra y todo lo demás juntos son apenas las sobras."},
+
+    {"bg": "stars", "kicker": "Distancia", "stat": {"value": "150 millones de km", "label": "entre la Tierra y el Sol"},
+     "narration": "Ahora hablemos de distancia. El Sol está a unos ciento cincuenta millones de kilómetros de nosotros. Es un número tan grande que no significa nada, así que traduzcámoslo."},
+
+    {"bg": "stars", "kicker": "Distancia", "stat": {"value": "19 años", "label": "en avión, sin escalas, a 900 km/h"},
+     "narration": "Si pudieras volar hasta el Sol en un avión comercial, a novecientos kilómetros por hora y sin detenerte nunca, tardarías unos diecinueve años."},
+
+    {"bg": "stars", "kicker": "Distancia", "stat": {"value": "171 años", "label": "en carro, a 100 km/h"},
+     "narration": "En carro, a cien kilómetros por hora, serían ciento setenta y un años. Nadie que empezara ese viaje llegaría vivo."},
+
+    {"bg": "stars", "kicker": "Distancia", "stat": {"value": "8 min 20 s", "label": "tarda su luz en llegar a ti"},
+     "narration": "La luz, que es lo más rápido que existe, tarda ocho minutos y veinte segundos. O sea que cuando miras el Sol, lo estás viendo como era hace más de ocho minutos."},
+
+    {"bg": "stars", "kicker": "Modelo a escala", "circles": [{"label": "Sol: 1 metro", "size": 1, "color": "#FFB000"}],
+     "text": "Imagina el Sol como una esfera de un metro",
+     "narration": "Hagamos un modelo para entenderlo de verdad. Imagina que el Sol es una esfera de un metro de diámetro, más o menos del tamaño de una pelota de playa gigante."},
+
+    {"bg": "stars", "kicker": "Modelo a escala", "stat": {"value": "9 mm", "label": "la Tierra: un garbanzo a 107 metros"},
+     "narration": "En esa escala, la Tierra sería del tamaño de un garbanzo, de unos nueve milímetros, y estaría a ciento siete metros de distancia. Más o menos la longitud de una cancha de fútbol."},
+
+    {"bg": "stars", "kicker": "Modelo a escala", "stat": {"value": "10 cm", "label": "Júpiter: una naranja a 560 metros"},
+     "narration": "Júpiter, el planeta más grande, sería como una naranja de diez centímetros, a más de medio kilómetro."},
+
+    {"bg": "stars", "kicker": "Modelo a escala", "stat": {"value": "3,2 km", "label": "Neptuno: una canica a más de 3 kilómetros"},
+     "narration": "Y Neptuno, el último planeta, sería una canica de unos tres centímetros y medio, a más de tres kilómetros del Sol. Casi todo el sistema solar es espacio vacío."},
+
+    {"bg": "stars", "kicker": "Modelo a escala", "stat": {"value": "28.800 km", "label": "la estrella más cercana, Próxima Centauri"},
+     "narration": "¿Y la estrella más cercana, Próxima Centauri? En este mismo modelo, estaría a unos veintiocho mil ochocientos kilómetros. Casi tres cuartas partes de la vuelta a la Tierra."},
+
+    {"bg": "stars", "kicker": "Temperatura", "stat": {"value": "15.000.000 °C", "label": "en el núcleo del Sol"},
+     "narration": "Pero el Sol no solo es enorme. En su núcleo, la temperatura llega a unos quince millones de grados. Su superficie, en cambio, está a unos cinco mil quinientos grados, que ya es casi el triple de lo que se necesita para fundir el hierro."},
+
+    {"bg": "stars", "kicker": "Energía", "stat": {"value": "4 millones de t", "label": "de materia convertida en energía cada segundo"},
+     "narration": "Para brillar así, el Sol convierte unos cuatro millones de toneladas de materia en energía cada segundo. Cada segundo. Y lleva haciéndolo miles de millones de años."},
+
+    {"bg": "stars", "kicker": "Energía", "text": "La luz de hoy pudo nacer en el núcleo hace decenas de miles de años",
+     "narration": "Y aquí viene algo curioso. La energía que se produce en el núcleo tarda muchísimo en salir, porque choca una y otra vez con la materia del interior. La luz que hoy te calienta la cara pudo haber empezado su viaje hace decenas de miles de años."},
+
+    {"bg": "stars", "kicker": "Comparación", "circles": [{"label": "Sol", "size": 1, "color": "#FFD34D"}, {"label": "Sirio A", "size": 1.71, "color": "#CFE3FF"}],
+     "text": "Sirio, la estrella más brillante de la noche",
+     "narration": "Ahora, ¿es el Sol una estrella grande? Comparado con Sirio, la estrella más brillante de nuestro cielo nocturno, el Sol se queda corto: Sirio mide casi el doble."},
+
+    {"bg": "stars", "kicker": "Comparación", "circles": [{"label": "Betelgeuse", "size": 764, "color": "#FF5A36"}, {"label": "Sol", "size": 1, "color": "#FFD34D"}],
+     "text": "Betelgeuse: unas 700 veces más ancha que el Sol",
+     "narration": "Y al lado de Betelgeuse, la estrella roja de la constelación de Orión, el Sol prácticamente desaparece. Según las estimaciones, Betelgeuse es unas setecientas veces más ancha. Si estuviera en el lugar del Sol, se tragaría a Mercurio, Venus, la Tierra y hasta Marte."},
+
+    {"bg": "stars", "kicker": "Comparación", "text": "Pero la mayoría de las estrellas son más pequeñas que el Sol",
+     "narration": "Eso sí, no te sientas mal por el Sol. La mayoría de las estrellas de nuestra galaxia son enanas rojas, más pequeñas y menos brillantes que él. Nuestro Sol está por encima del promedio."},
+
+    {"bg": "stars", "kicker": "Futuro", "stat": {"value": "4.600 millones", "label": "de años tiene el Sol, más o menos la mitad de su vida"},
+     "narration": "El Sol tiene unos cuatro mil seiscientos millones de años, y va más o menos por la mitad de su vida. Dentro de unos cinco mil millones de años se hinchará hasta convertirse en una gigante roja, y después se apagará lentamente como una enana blanca."},
+
+    {"bg": "stars", "text": "La próxima vez que veas el Sol, recuerda la escala", "title": true,
+     "narration": "Así que la próxima vez que veas un atardecer, recuerda: estás viendo una esfera en la que cabe más de un millón de Tierras, a una distancia que un avión tardaría diecinueve años en recorrer, con una luz que salió hace ocho minutos. Si te gustó, suscríbete, que en el próximo vídeo ponemos a escala otra cosa que crees conocer."}
+  ]
+}

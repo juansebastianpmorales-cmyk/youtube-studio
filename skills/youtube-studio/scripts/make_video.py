@@ -14,8 +14,12 @@ Storyboard (JSON):
   "style": {"bg": "#101820", "fg": "#FFFFFF", "accent": "#FFD400", "font": "/path/font.ttf"},
   "scenes": [
     {"text": "On-screen text", "narration": "What the voice says", "image": "img.jpg",
-     "duration": 4, "bg": "#223344", "title": true}
-  ]
+     "duration": 4, "bg": "#223344" | "stars", "title": true,
+     "kicker": "DATO #3",                                    # small label at the top
+     "stat": {"value": "109", "label": "Tierras de lado a lado"},  # big number
+     "circles": [{"label": "Tierra", "size": 12742, "color": "#3FA7FF"},
+                 {"label": "Sol", "size": 1392700, "color": "#FFB000"}]}  # true-scale comparison
+  ]   # with stat/circles, "text" becomes a caption in the lower band
 }
 A scene's length is its narration length + 0.6 s, or "duration" if longer / no narration.
 """
@@ -44,7 +48,21 @@ def cover(img, W, H):
     x, y = (img.width - W) // 2, (img.height - H) // 2
     return img.crop((x, y, x + W, y + H))
 
+def starfield(W, H, seed=7):
+    import random
+    rnd = random.Random(seed)
+    img = Image.new("RGB", (W, H), (6, 10, 24))
+    glow = Image.radial_gradient("L").resize((W * 2, H * 2)).crop((W // 2, H // 2, W // 2 + W, H // 2 + H))
+    img = Image.composite(img, Image.new("RGB", (W, H), (22, 32, 70)), glow)
+    d = ImageDraw.Draw(img)
+    for _ in range(int(W * H / 2500)):
+        x, y, b = rnd.randrange(W), rnd.randrange(H), rnd.randint(90, 255)
+        r = rnd.choice([0, 0, 0, 1, 1, 2]) * W / 1920
+        d.ellipse([x - r, y - r, x + r, y + r], fill=(b, b, min(255, b + 20)))
+    return img
+
 def background(W, H, bg, image):
+    if bg == "stars": return starfield(W, H)
     if image and os.path.exists(image):
         img = cover(Image.open(image).convert("RGB"), W, H)
         dark = Image.new("RGB", (W, H), (0, 0, 0))
@@ -88,6 +106,96 @@ def draw_text(img, text, fg, accent, fontpath, title=False, scale=1.0):
 
 PIPER_DEFAULT = os.path.expanduser("~/.local/share/piper/es_MX-ald-medium.onnx")
 
+def draw_lines(d, lines, f, W, y, fg, size):
+    lh = int(size * 1.25)
+    for line in lines:
+        w = d.textlength(line, font=f)
+        d.text(((W - w) / 2, y), line, font=f, fill=hex2rgb(fg), stroke_width=max(2, size // 14), stroke_fill=(0, 0, 0))
+        y += lh
+    return y
+
+def fit(d, text, fontpath, size, maxw, maxh):
+    for _ in range(20):
+        f = font(fontpath, size); lines = wrap(d, text, f, maxw)
+        if int(size * 1.25) * len(lines) <= maxh and all(d.textlength(l, font=f) <= maxw for l in lines): break
+        size = int(size * 0.9)
+    return f, lines, size
+
+def draw_kicker(img, text, accent, fontpath):
+    W, H = img.size; d = ImageDraw.Draw(img)
+    f = font(fontpath, int(min(W, H) * 0.04)); w = d.textlength(text.upper(), font=f)
+    pad = int(min(W, H) * 0.018); x = (W - w) / 2; y = int(H * 0.07)
+    d.rounded_rectangle([x - pad * 1.5, y - pad, x + w + pad * 1.5, y + f.size + pad], radius=pad, fill=hex2rgb(accent))
+    d.text((x, y - f.size * 0.05), text.upper(), font=f, fill=(15, 15, 15))
+
+def draw_caption(img, text, fg, fontpath):
+    """Text in the lower band, used when the scene has a visual."""
+    W, H = img.size; d = ImageDraw.Draw(img)
+    f, lines, size = fit(d, text, fontpath, int(min(W, H) * 0.06), W * 0.86, H * 0.2)
+    lh = int(size * 1.25); draw_lines(d, lines, f, W, int(H * 0.93) - lh * len(lines), fg, size)
+
+def draw_stat(img, value, label, fg, accent, fontpath):
+    W, H = img.size; d = ImageDraw.Draw(img)
+    f, lines, size = fit(d, value, fontpath, int(min(W, H) * 0.3), W * 0.86, H * 0.36)
+    y = int(H * 0.2)
+    y = draw_lines(d, lines, f, W, y, accent, size)
+    if label:
+        f2, l2, s2 = fit(d, label, fontpath, int(min(W, H) * 0.06), W * 0.8, H * 0.14)
+        draw_lines(d, l2, f2, W, y, fg, s2)
+
+def shade(rgb, k): return tuple(max(0, min(255, int(c * k))) for c in rgb)
+
+def draw_circles(img, items, fg, fontpath, area=(0.16, 0.72)):
+    """Side-by-side circles with true size ratios. If the largest is too big to show whole,
+    it is drawn as a huge arc rising from the left edge ("edge" mode)."""
+    W, H = img.size; d = ImageDraw.Draw(img)
+    top, bot = int(H * area[0]), int(H * area[1]); avail_h = bot - top
+    sizes = [float(i["size"]) for i in items]; big, small = max(sizes), min(sizes)
+    fl = font(fontpath, int(min(W, H) * 0.035))
+    def circle(cx, cy, r, color):
+        c = hex2rgb(color)
+        n = max(2, min(40, int(r / 3)))
+        for k in range(n, 0, -1):  # soft radial shading
+            rr = r * k / n; d.ellipse([cx - rr, cy - rr, cx + rr, cy + rr], fill=shade(c, 0.7 + 0.45 * (1 - k / n)))
+    def label(cx, y, text):
+        w = d.textlength(text, font=fl)
+        d.text((cx - w / 2, y), text, font=fl, fill=hex2rgb(fg), stroke_width=2, stroke_fill=(0, 0, 0))
+    min_d = 3
+    def tag(cx, cy, r, text):  # label with a pointer for tiny bodies
+        if r * 2 >= 24: label(cx, bot + 8, text); return
+        y0 = cy - r - 8; y1 = y0 - H * 0.09
+        d.line([(cx, y0), (cx, y1)], fill=hex2rgb(fg), width=max(2, W // 900))
+        w = d.textlength(text, font=fl)
+        d.text((cx - w / 2, y1 - fl.size - 6), text, font=fl, fill=hex2rgb(fg), stroke_width=2, stroke_fill=(0, 0, 0))
+    if big / small * min_d <= avail_h:  # everything fits whole, true scale
+        scale = avail_h / big
+        diam = [max(min_d, s_ * scale) for s_ in sizes]
+        gap = W * 0.05; total = sum(diam) + gap * (len(diam) - 1)
+        if total > W * 0.9:
+            scale *= W * 0.9 / total; diam = [max(min_d, s_ * scale) for s_ in sizes]; total = sum(diam) + gap * (len(diam) - 1)
+        x = (W - total) / 2
+        for it, dm in zip(items, diam):
+            cx, cy = x + dm / 2, bot - dm / 2
+            circle(cx, cy, dm / 2, it.get("color", "#FFD400")); tag(cx, cy, dm / 2, it["label"]); x += dm + gap
+    else:  # edge mode: a giant curved limb from the left, the rest at true scale on the right
+        order = sorted(range(len(items)), key=lambda i: -sizes[i]); gi = order[0]; rest = order[1:]
+        R = H * 2.2; scale = 2 * R / big
+        cy = (top + bot) / 2; edge_x = W * 0.5; cx = edge_x - R
+        c = hex2rgb(items[gi].get("color", "#FFB000"))
+        bands = 24
+        for k in range(bands + 1):  # smooth limb darkening
+            kk = 0.7 + 0.4 * (k / bands); r = R - (R * 0.05) * (k / bands)
+            pts = [(0, 0)]
+            for yy in range(0, H + 1, 6):
+                dy = yy - cy; dx = (r * r - dy * dy) ** 0.5 if r * r > dy * dy else -1e9
+                pts.append((max(0, cx + dx), yy))
+            pts.append((0, H)); d.polygon(pts, fill=shade(c, kk))
+        d.text((W * 0.08, top), items[gi]["label"], font=fl, fill=(20, 20, 20))
+        x = edge_x + W * 0.08
+        for i in rest:
+            dm = max(min_d, sizes[i] * scale); ccx = x + dm / 2; ccy = cy
+            circle(ccx, ccy, dm / 2, items[i].get("color", "#3FA7FF")); tag(ccx, ccy, dm / 2, items[i]["label"]); x += max(dm, W * 0.06) + W * 0.05
+
 def tts(text, voice, speed, out_wav):
     if voice == "auto": voice = PIPER_DEFAULT if os.path.exists(PIPER_DEFAULT) else "es-419"
     if voice.endswith(".onnx") and os.path.exists(voice):
@@ -116,7 +224,13 @@ def render(a):
     tmp = tempfile.mkdtemp(); clips, subs, t = [], [], 0.0
     for i, sc in enumerate(sb["scenes"]):
         img = background(W, H, sc.get("bg", st["bg"]), rel(sc.get("image")))
-        if sc.get("text"): draw_text(img, sc["text"], st["fg"], st["accent"], st["font"], sc.get("title", False))
+        visual = sc.get("stat") or sc.get("circles")
+        if sc.get("circles"): draw_circles(img, sc["circles"], st["fg"], st["font"])
+        if sc.get("stat"): draw_stat(img, sc["stat"]["value"], sc["stat"].get("label"), st["fg"], st["accent"], st["font"])
+        if sc.get("kicker"): draw_kicker(img, sc["kicker"], st["accent"], st["font"])
+        if sc.get("text"):
+            if visual: draw_caption(img, sc["text"], st["fg"], st["font"])
+            else: draw_text(img, sc["text"], st["fg"], st["accent"], st["font"], sc.get("title", False))
         png = f"{tmp}/s{i}.png"; img.save(png)
         wav = f"{tmp}/s{i}.wav"
         if sc.get("narration"):
@@ -153,8 +267,16 @@ def thumbnail(a):
     img = background(W, H, a.bg, a.image)
     if a.image: img = img.filter(ImageFilter.GaussianBlur(1))
     d = ImageDraw.Draw(img)
+    if a.circles:
+        x0 = int(W * 0.5); right = img.crop((x0, 0, W, H))
+        draw_circles(right, json.loads(a.circles), "#FFFFFF", a.font, area=(0.1, 0.86)); img.paste(right, (x0, 0))
+        f, lines, size = fit(d, a.text.upper(), a.font, int(H * 0.16), W * 0.46, H * 0.8)
+        y = (H - int(size * 1.25) * len(lines)) // 2
+        for line in lines:
+            d.text((W * 0.04, y), line, font=f, fill=(255, 255, 255), stroke_width=max(3, size // 10), stroke_fill=(0, 0, 0)); y += int(size * 1.25)
+    else:
+        draw_text(img, a.text.upper(), "#FFFFFF", a.accent, a.font, title=True, scale=1.6)
     d.rectangle([0, H - 24, W, H], fill=hex2rgb(a.accent))
-    draw_text(img, a.text.upper(), "#FFFFFF", a.accent, a.font, title=True, scale=1.6)
     img.save(a.output, quality=92)
     print(json.dumps({"thumbnail": a.output, "size": f"{W}x{H}"}))
 
@@ -164,4 +286,6 @@ r = sp.add_parser("render"); r.add_argument("storyboard"); r.add_argument("-o", 
 t = sp.add_parser("thumbnail"); t.add_argument("text"); t.add_argument("-o", "--output", default="thumbnail.jpg")
 t.add_argument("--image"); t.add_argument("--bg", default="#101820"); t.add_argument("--accent", default="#FFD400")
 t.add_argument("--font"); t.set_defaults(fn=thumbnail)
-a = p.parse_args(); a.fn(a)
+t.add_argument("--circles", help='JSON list like the storyboard "circles"; text goes on the left')
+if __name__ == "__main__":
+    a = p.parse_args(); a.fn(a)
