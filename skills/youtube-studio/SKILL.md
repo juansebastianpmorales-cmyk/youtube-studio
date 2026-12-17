@@ -41,6 +41,14 @@ ffmpeg -v error -ss 3 -i video.mp4 -frames:v 1 -vf scale=400:-1 frame.png   # th
   that grow in, punch-zoom + whoosh on each cut, background drift, progress bar, pop sounds and
   a generated ambient music bed (`"music": "ambient"|"none"|file`, `"music_volume": 0.10`),
   mixed to -14 LUFS. `"edit": "simple"` = static slides with Ken Burns (faster).
+- Look: `"look": "motion"` (default, the user's chosen style, modelled on the explainer
+  TikToks they shared) = smoke/nebula background with glowing particles, white UI cards that
+  spring in (stat card with count-up number + highlight ring, text card, `"bars"` chart card),
+  title scenes with a hero emoji over rotating light rays and floating `"chips"`
+  (`["🔥 465 °C", "☁️ CO₂"]`), captions revealed word by word with the key word in a blue
+  selection box, blur-in cuts, bobbing icon tiles. `"look": "classic"` = the older layout.
+  Use `bars` for 2-6 comparable numbers (`{"title","unit","items":[{"label","value","highlight"}]}`,
+  negatives allowed) and `chips` for 2-4 teaser facts on the title scene.
   Pace: change scene every 3-8 s; give every scene a visual or 1-2 icons. Rendering takes about
   1 min per minute of video. Word timing uses faster-whisper "base" (downloaded on first use).
 - Visuals per scene: `"bg": "stars"` (space background), `"kicker"` (top label), `"stat"`

@@ -15,7 +15,7 @@ Extra top-level keys:  "music": "ambient" | "none" | path,  "sfx": true|false,
 """
 import difflib, json, math, os, re, subprocess, sys, tempfile, unicodedata
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 import make_video as mv
 
@@ -237,6 +237,64 @@ def ambient_music(seconds):
     k = int(SR * 0.004); out = np.convolve(out, np.ones(k) / k, mode="same")  # soften
     return (out / (np.abs(out).max() + 1e-9) * 0.5).astype(np.float32)
 
+# ---------------------------------------------------------------- motion look layout
+def motion_elements(mo, sc, W, H, st, glow, card_accent, at, pops):
+    """Build the animated elements of one scene in the 'motion' look."""
+    els, top = [], []
+    icons = list(sc.get("icons", []))[:4]; chips = list(sc.get("chips", []))[:6]
+    tall = H > W; tile = int(min(W, H) * 0.12)
+    if sc.get("title"):
+        hero_y = H * (0.28 if tall else 0.33); hs = int(min(W, H) * (0.24 if tall else 0.26))
+        els.append(mo.Hero(icons[0] if icons else None, W / 2, hero_y, hs, glow, at)); pops.append(at + 0.1)
+        chips = icons[1:] + chips
+        if chips:
+            els += mo.chips_around(chips, W / 2, hero_y, W * (0.33 if tall else 0.26), hs * 0.85, at + 0.35, W, H, st["font"])
+        if sc.get("text"):
+            tt = mo.title_text(sc["text"], W, H, H * (0.52 if tall else 0.66), st["fg"], st["accent"], st["font"]); tt.start = at + 0.25
+            els.append(tt); pops.append(at + 0.25)
+        if sc.get("kicker"):
+            s_ = to_sprite(lambda c: mv.draw_kicker(c, sc["kicker"], st["accent"], st["font"]), W, H, at, "slide", 0.3)
+            if s_: els.append(s_)
+        return els, at
+    if sc.get("stat") or sc.get("bars") or (sc.get("text") and not sc.get("circles")):
+        if sc.get("stat"):
+            el = mo.StatCard(W, H, sc.get("kicker"), sc["stat"]["value"], sc["stat"].get("label"), card_accent, st["accent"],
+                             st["font"], at, icons[0] if icons else None)
+        elif sc.get("bars"):
+            el = mo.BarsCard(W, H, sc["bars"], card_accent, st["accent"], st["font"], at)
+        else:
+            el = mo.text_card(W, H, sc.get("kicker"), sc["text"], st["accent"], st["font"], at, icons[0] if icons else None)
+        els.append(el); pops.append(at)
+        x, y, w, h = mo.card_box(W, H)
+        rest = icons[1:] if (sc.get("stat") or sc.get("kicker")) else icons
+        spots = [(x + w - tile * 0.15, y - tile * 0.25), (x + tile * 0.15, y + h + tile * 0.1),
+                 (x + w + tile * 0.05, y + h * 0.55), (x - tile * 0.05, y + h * 0.3)]
+        for k, ch in enumerate(rest[:4]):
+            sx, sy = spots[k]
+            els.append(mo.Anim(mo.icon_tile(ch, tile), sx, sy, at + 0.45 + 0.15 * k, "pop", 0.4, bob=H * 0.006, bob_phase=k,
+                               rot=(-8 if k % 2 else 8)))
+            pops.append(at + 0.45 + 0.15 * k)
+        if chips:
+            els += mo.chips_around(chips, W / 2, y + h / 2, w * 0.55, h * 0.58, at + 0.6, W, H, st["font"])
+        return els, at
+    # circles or empty scene: dark stage
+    if sc.get("kicker"):
+        s_ = to_sprite(lambda c: mv.draw_kicker(c, sc["kicker"], st["accent"], st["font"]), W, H, at, "slide", 0.3)
+        if s_: top.append(s_); at += 0.12
+    if sc.get("circles"):
+        area = (0.14, 0.6) if tall else (0.16, 0.72)
+        s_ = to_sprite(lambda c: mv.draw_circles(c, sc["circles"], st["fg"], st["font"], area), W, H, at, "pop", 0.5)
+        if s_: els.append(s_); pops.append(at); at += 0.2
+    slots = [(W * 0.1, H * 0.16), (W * 0.9, H * 0.16), (W * 0.1, H * 0.4), (W * 0.9, H * 0.4)] if W > H else \
+            [(W * 0.15, H * 0.12), (W * 0.85, H * 0.12), (W * 0.15, H * 0.6), (W * 0.85, H * 0.6)]
+    for k, ch in enumerate(icons):
+        x_, y_ = slots[k]
+        els.append(mo.Anim(mo.icon_tile(ch, tile), x_, y_, at + 0.1 + 0.15 * k, "pop", 0.4, bob=H * 0.006, bob_phase=k))
+        pops.append(at + 0.1 + 0.15 * k)
+    if chips:
+        els += mo.chips_around(chips, W / 2, H * 0.45, W * 0.36, H * 0.2, at + 0.4, W, H, st["font"])
+    return els + top, at
+
 # ---------------------------------------------------------------- render
 def render(a, sb, base):
     rel = lambda p: p if not p or os.path.isabs(p) else os.path.join(base, p)
@@ -247,7 +305,15 @@ def render(a, sb, base):
     speed = sb.get("speed", 1.0); mv.PIPER.update(sb.get("piper", {}))
     use_caps, use_sfx, use_prog = sb.get("captions", True), sb.get("sfx", True), sb.get("progress", True)
     tmp = tempfile.mkdtemp()
-    caps = Captions(W, H, st["fg"], st["accent"], st["font"])
+    look = sb.get("look", "motion")
+    if look == "motion":
+        import motion as mo
+        if not st["font"]: st["font"] = next((f for f in mo.INTER if os.path.exists(f)), None)
+        glow = mv.hex2rgb(st.get("glow", "#FF9A3C")); card_accent = st.get("card_accent", "#2563EB")
+        caps = mo.BoxCaptions(W, H, st["fg"], st["font"], H * (0.72 if H > W else 0.88))
+        particles = mo.Particles(W, H, glow); bg_cache = {}
+    else:
+        caps = Captions(W, H, st["fg"], st["accent"], st["font"])
     scenes, voice_pcm, subs, t = [], bytearray(), [], 0.0
     pops, whooshes = [], []
     print(f"preparing {len(sb['scenes'])} scenes…", file=sys.stderr)
@@ -265,7 +331,19 @@ def render(a, sb, base):
             if use_caps: caps.add(t + mv.LEAD, caption_groups(word_times(speech, sc["narration"])))
         # background, a little larger for drift
         bw, bh = int(W * 1.1), int(H * 1.1)
-        bg = mv.background(bw, bh, sc.get("bg", st["bg"]), rel(sc.get("image"))).convert("RGB")
+        if look == "motion" and not sc.get("image"):
+            kind = "stars" if sc.get("bg", st["bg"]) == "stars" else "smoke"
+            if kind not in bg_cache:
+                bg_cache[kind] = mo.smoke_background(bw, bh, kind, mv.hex2rgb(st.get("smoke", "#3A3F55")), glow)
+            bg = bg_cache[kind]
+        else:
+            bg = mv.background(bw, bh, sc.get("bg", st["bg"]), rel(sc.get("image"))).convert("RGB")
+        if look == "motion":
+            els, at = motion_elements(mo, sc, W, H, st, glow, card_accent, t + 0.12, pops)
+            if i > 0: whooshes.append(t)
+            scenes.append({"start": t, "frames": frames, "bg": bg, "els": els, "blur": i > 0})
+            t += dur
+            continue
         # elements, staggered
         els, top, at = [], [], t + 0.12
         if sc.get("kicker"):  # drawn last so big visuals never cover it
@@ -306,12 +384,15 @@ def render(a, sb, base):
             tt = fi / FPS; k = f / max(1, sc["frames"] - 1)
             ox = (bw - W) * (0.2 + 0.6 * k); oy = (bh - H) * (0.5 + 0.3 * math.sin(k * math.pi) - 0.15)
             frame = bg.crop((int(ox), int(oy), int(ox) + W, int(oy) + H)).convert("RGBA")
+            if look == "motion": particles.draw(frame, tt)
             for el in sc["els"]: el.draw(frame, tt)
             # punch-zoom on scene entry
             pk = f / (0.28 * FPS)
             if pk < 1:
                 z = 1 + 0.07 * (1 - ease_out_cubic(pk)); zw, zh = int(W * z), int(H * z)
                 big = frame.resize((zw, zh), Image.BILINEAR); frame = big.crop(((zw - W) // 2, (zh - H) // 2, (zw - W) // 2 + W, (zh - H) // 2 + H))
+            if sc.get("blur") and f < 5:
+                frame = frame.filter(ImageFilter.GaussianBlur(min(W, H) / 70 * (1 - f / 5)))
             if use_caps: caps.draw(frame, tt)
             if use_prog:
                 ImageDraw.Draw(frame).rectangle([0, H - bar_h, int(W * tt / total), H], fill=accent + (255,))
@@ -353,4 +434,4 @@ def render(a, sb, base):
     srt = os.path.splitext(a.output)[0] + ".srt"
     open(srt, "w").write("".join(f"{k}\n{mv.srt_time(s)} --> {mv.srt_time(e)}\n{txt}\n\n" for k, (s, e, txt) in enumerate(subs, 1)))
     import shutil; shutil.rmtree(tmp, ignore_errors=True)
-    print(json.dumps({"video": a.output, "subtitles": srt, "seconds": round(total, 2), "size": f"{W}x{H}", "edit": "dynamic"}))
+    print(json.dumps({"video": a.output, "subtitles": srt, "seconds": round(total, 2), "size": f"{W}x{H}", "edit": "dynamic", "look": look}))

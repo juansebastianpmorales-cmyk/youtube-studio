@@ -9,6 +9,8 @@ Storyboard (JSON):
   "format": "short" | "landscape",          # 1080x1920 or 1920x1080 (default landscape)
   "edit": "dynamic" | "simple",              # dynamic (default): animated captions, pop-ins, sfx, music;
                                              # see dynamic.py for its extra keys ("icons", "music", ...)
+  "look": "motion" | "classic",              # motion (default): cards, light rays, chips, bars, boxed captions
+                                             # (see motion.py for "chips", "bars", style "card_accent"/"glow")
   "voice": "auto",                           # auto = piper sharvard (male) if installed, else espeak-ng;
                                              # or an espeak-ng voice name, or a path to a piper .onnx model ("#1" = speaker 1),
                                              # or "elevenlabs:<voice name or ID>" (needs an ElevenLabs API key)
