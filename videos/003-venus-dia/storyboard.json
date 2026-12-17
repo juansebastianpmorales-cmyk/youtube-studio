@@ -45,9 +45,12 @@
   {
    "bg": "stars",
    "kicker": "Un giro",
-   "stat": {
-    "value": "243",
-    "label": "días terrestres en girar sobre sí mismo"
+   "anim": {
+    "type": "spin",
+    "slow": "Venus",
+    "fast": "Tierra",
+    "slow_label": "243 días",
+    "fast_label": "1 día"
    },
    "icons": [
     "🔄"
@@ -69,10 +72,11 @@
   {
    "bg": "stars",
    "kicker": "Al revés",
-   "text": "Allá el Sol sale por el oeste",
+   "anim": {
+    "type": "sunrise_west"
+   },
    "icons": [
-    "🌅",
-    "↩️"
+    "🌅"
    ],
    "narration": "Y hay más. Venus gira al revés que casi todos los planetas, así que allá el Sol sale por el oeste y se oculta por el este."
   },
@@ -106,10 +110,11 @@
   {
    "bg": "stars",
    "kicker": "¿Por qué?",
-   "text": "Una atmósfera que atrapa todo el calor",
+   "anim": {
+    "type": "greenhouse"
+   },
    "icons": [
-    "☁️",
-    "🌡️"
+    "☁️"
    ],
    "narration": "La culpa es de su atmósfera, llena de dióxido de carbono, que atrapa el calor como un invernadero gigante."
   },

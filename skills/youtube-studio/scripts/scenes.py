@@ -3,7 +3,7 @@ inside a rounded panel, animated over the scene.
 
   "anim": {"type": "blackout"}                 people at home, the lights (and the Sun) go out
   "anim": {"type": "orbit"}                    the Sun vanishes, the Earth flies off in a straight line
-  "anim": {"type": "light_travel", "label": "8 min 20 s"}   a ray of light crossing from the Sun to the Earth
+  "anim": {"type": "light_travel", "seconds": 500}   a ray of light crossing from the Sun to the Earth
   "anim": {"type": "moon_dark"}                the Sun's light stops reaching the Moon and it fades out
   "anim": {"type": "freeze", "from": 15, "to": -73}         ocean cross-section freezing on top, fish below
   "anim": {"type": "vents"}                    deep-sea hydrothermal vent with smoke, worms and crabs
@@ -209,8 +209,11 @@ class Illustration:
         k = clamp((lt - 0.4) / max(0.5, self.dur * 0.75)); px = lerp(sx + u * 22, ex - u * 5, k)
         for j in range(10): d.line([px - u * 2 * j, y, px - u * 2 * (j + 1), y], fill=(255, 230 - j * 15, 120 - j * 10), width=int(u * (1.4 - j * 0.1)))
         paste_c(img, glow_disc(u * 3, (255, 240, 180), 0.8, 230), px, y)
-        lab = self.p.get("label", "8 min 20 s"); import dynamic
-        d.text((w / 2, h * 0.2), dynamic.count_text(lab, k), font=mo.ff(None, u * 10), fill=(255, 255, 255), anchor="mm")
+        import dynamic
+        if self.p.get("seconds"):  # count a duration as minutes + seconds
+            sec = int(round(float(self.p["seconds"]) * k)); lab = f"{sec // 60} min {sec % 60:02d} s" if sec >= 60 else f"{sec} s"
+        else: lab = dynamic.count_text(self.p.get("label", "8 min"), k)
+        d.text((w / 2, h * 0.2), lab, font=mo.ff(None, u * 10), fill=(255, 255, 255), anchor="mm")
         if k >= 1: paste_c(img, glow_disc(u * 7, (255, 240, 180), 0.9, 160), ex, y)
         return img
 
@@ -404,7 +407,9 @@ class Illustration:
             k0 = i / 30; x = lerp(ex + u * 7, sx - rr - u * 2, k0); y = lerp(ey, sy, k0) - math.sin(k0 * math.pi) * h * 0.18
             d.ellipse([x - 2, y - 2, x + 2, y + 2], fill=(150, 160, 200))
         k = clamp((lt - 0.3) / max(0.5, self.dur * 0.85)); x = lerp(ex + u * 7, sx - rr - u * 2, k); y = lerp(ey, sy, k) - math.sin(k * math.pi) * h * 0.18
-        paste_c(img, emoji(self.p.get("vehicle", "✈️"), u * 12), x, y - u * 3)
+        veh = self.p.get("vehicle", "✈️"); vi = emoji(veh, u * 12)
+        if self.p.get("flip", veh in ("🚗", "🚶", "🏃", "🚲", "🚀")) and vi is not None: vi = vi.transpose(Image.FLIP_LEFT_RIGHT)
+        paste_c(img, vi, x, y - u * 3)
         import dynamic
         d.text((w * 0.45, h * 0.14), dynamic.count_text(self.p.get("count", "19 años"), k), font=mo.ff(None, u * 11), fill=(255, 255, 255), anchor="mm", stroke_width=3, stroke_fill=(0, 0, 0))
         f = mo.ff(None, u * 5)

@@ -96,42 +96,43 @@
   },
   {
    "bg": "stars",
-   "kicker": "Distancia",
-   "stat": {
-    "value": "19 años",
-    "label": "en avión, sin escalas, a 900 km/h"
+   "kicker": "En avión",
+   "anim": {
+    "type": "journey",
+    "vehicle": "✈️",
+    "count": "19 años",
+    "target": "sun"
    },
-   "narration": "Si pudieras volar hasta el Sol en un avión comercial, a novecientos kilómetros por hora y sin detenerte nunca, tardarías unos diecinueve años.",
    "icons": [
-    "✈️",
-    "⏳"
-   ]
+    "✈️"
+   ],
+   "narration": "Si pudieras volar hasta el Sol en un avión comercial, a novecientos kilómetros por hora y sin detenerte nunca, tardarías unos diecinueve años."
   },
   {
    "bg": "stars",
-   "kicker": "Distancia",
-   "stat": {
-    "value": "171 años",
-    "label": "en carro, a 100 km/h"
+   "kicker": "En carro",
+   "anim": {
+    "type": "journey",
+    "vehicle": "🚗",
+    "count": "171 años",
+    "target": "sun"
    },
-   "narration": "En carro, a cien kilómetros por hora, serían ciento setenta y un años. Nadie que empezara ese viaje llegaría vivo.",
    "icons": [
-    "🚗",
-    "⏳"
-   ]
+    "🚗"
+   ],
+   "narration": "En carro, a cien kilómetros por hora, serían ciento setenta y un años. Nadie que empezara ese viaje llegaría vivo."
   },
   {
    "bg": "stars",
-   "kicker": "Distancia",
-   "stat": {
-    "value": "8 min 20 s",
-    "label": "tarda su luz en llegar a ti"
+   "kicker": "La luz",
+   "anim": {
+    "type": "light_travel",
+    "seconds": 500
    },
-   "narration": "La luz, que es lo más rápido que existe, tarda ocho minutos y veinte segundos. O sea que cuando miras el Sol, lo estás viendo como era hace más de ocho minutos.",
    "icons": [
-    "💡",
-    "⏱️"
-   ]
+    "💡"
+   ],
+   "narration": "La luz, que es lo más rápido que existe, tarda ocho minutos y veinte segundos. O sea que cuando miras el Sol, lo estás viendo como era hace más de ocho minutos."
   },
   {
    "bg": "stars",
