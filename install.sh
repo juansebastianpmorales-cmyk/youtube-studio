@@ -7,15 +7,15 @@ command -v ffmpeg >/dev/null || apt-get install -y -qq ffmpeg >/dev/null 2>&1 ||
 command -v espeak-ng >/dev/null || apt-get install -y -qq espeak-ng >/dev/null 2>&1 \
   || (apt-get update -qq >/dev/null 2>&1 && apt-get install -y -qq espeak-ng >/dev/null 2>&1) || true
 # Optional natural Spanish voice (needs huggingface.co reachable)
-V=~/.local/share/piper; HF=https://huggingface.co/rhasspy/piper-voices/resolve/main/es/es_MX/ald/medium
-if [ ! -f "$V/es_MX-ald-medium.onnx" ]; then
+V=~/.local/share/piper; HF=https://huggingface.co/rhasspy/piper-voices/resolve/main/es/es_ES/sharvard/medium
+if [ ! -f "$V/es_ES-sharvard-medium.onnx" ]; then
   mkdir -p "$V"
   if pip install -q --root-user-action=ignore piper-tts \
-     && curl -fsSL -o "$V/es_MX-ald-medium.onnx.json" "$HF/es_MX-ald-medium.onnx.json" \
-     && curl -fsSL -o "$V/es_MX-ald-medium.onnx" "$HF/es_MX-ald-medium.onnx"; then
+     && curl -fsSL -o "$V/es_ES-sharvard-medium.onnx.json" "$HF/es_ES-sharvard-medium.onnx.json" \
+     && curl -fsSL -o "$V/es_ES-sharvard-medium.onnx" "$HF/es_ES-sharvard-medium.onnx"; then
     echo "piper voice installed"
   else
-    rm -f "$V"/es_MX-ald-medium.*; echo "piper voice not installed (espeak-ng will be used)"
+    rm -f "$V"/es_ES-sharvard-medium.*; echo "piper voice not installed (espeak-ng will be used)"
   fi
 fi
 mkdir -p ~/.claude/skills

@@ -42,13 +42,14 @@ ffmpeg -v error -ss 3 -i video.mp4 -frames:v 1 -vf scale=400:-1 frame.png   # th
 - Keep each video in `videos/NNN-slug/` of the repo: storyboard.json + metadata.md
   (title, description with chapters from the .srt, tags). Media files are git-ignored.
 - Fact-check every figure before narrating it; hedge estimates ("según las estimaciones").
-- Voice: `"voice": "auto"` (default) uses the natural piper Spanish voice that install.sh fetches,
-  falling back to espeak-ng (robotic). Any espeak-ng voice name or piper .onnx path also works.
+- Voice: the user chose **sharvard (male, speaker 0)** for all videos. `"voice": "auto"` (default)
+  uses it (install.sh fetches it); don't switch voices unless the user asks. Falls back
+  to espeak-ng (robotic) if it is missing. Any espeak-ng voice name or piper .onnx path also works.
 - Sync & sound: each scene lasts a whole number of frames (narration + 0.2 s lead + 0.45 s tail);
   the voice is one continuous track, mastered to -15 LUFS (YouTube level). Piper delivery is
   tuned for steadiness (`"piper": {"noise_scale":0.5,"noise_w":0.6,"sentence_silence":0.3}`).
-- Male Spanish piper voices: es_MX-ald-medium (Latin American, default), es_ES-davefx-medium,
-  es_ES-sharvard-medium (speaker 0). es_MX-claude-high is female.
+- Other male Spanish piper voices: es_MX-ald-medium (Latin American), es_ES-davefx-medium.
+  es_MX-claude-high and sharvard speaker 1 are female.
 - Write narration for the ear: numbers in words, short sentences, commas where a pause is wanted.
 - ElevenLabs: `"voice": "elevenlabs:<voice name or ID>"` (name searched in My Voices, then the
   Voice Library). The key is injected by the environment's network secret for api.elevenlabs.io

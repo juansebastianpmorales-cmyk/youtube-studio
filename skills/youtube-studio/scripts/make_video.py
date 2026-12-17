@@ -7,7 +7,7 @@
 Storyboard (JSON):
 {
   "format": "short" | "landscape",          # 1080x1920 or 1920x1080 (default landscape)
-  "voice": "auto",                           # auto = piper voice if installed, else espeak-ng "es-419";
+  "voice": "auto",                           # auto = piper sharvard (male) if installed, else espeak-ng;
                                              # or an espeak-ng voice name, or a path to a piper .onnx model ("#1" = speaker 1),
                                              # or "elevenlabs:<voice name or ID>" (needs an ElevenLabs API key)
   "speed": 1.0,                              # narration speed factor
@@ -112,7 +112,7 @@ FPS, SR = 30, 48000
 LEAD, TAIL = 0.2, 0.45   # silence before / after each scene's narration (seconds)
 MASTER = ("highpass=f=70,acompressor=threshold=0.1:ratio=3:attack=5:release=120:makeup=1.6,"
           "loudnorm=I=-15:TP=-1.5:LRA=9")
-PIPER_DEFAULT = os.path.expanduser("~/.local/share/piper/es_MX-ald-medium.onnx")
+PIPER_DEFAULT = os.path.expanduser("~/.local/share/piper/es_ES-sharvard-medium.onnx")  # speaker 0 = male
 
 def draw_lines(d, lines, f, W, y, fg, size):
     lh = int(size * 1.25)
@@ -237,7 +237,7 @@ def elevenlabs_tts(text, voice, speed, out_wav):
 
 def tts(text, voice, speed, out_wav):
     if voice.startswith("elevenlabs:"): return elevenlabs_tts(text, voice.split(":", 1)[1], speed, out_wav)
-    if voice == "auto": voice = PIPER_DEFAULT if os.path.exists(PIPER_DEFAULT) else "es-419"
+    if voice == "auto": voice = PIPER_DEFAULT + "#0" if os.path.exists(PIPER_DEFAULT) else "es-419"
     spk = "0"
     if ".onnx#" in voice: voice, spk = voice.split("#", 1)
     if voice.endswith(".onnx") and os.path.exists(voice):

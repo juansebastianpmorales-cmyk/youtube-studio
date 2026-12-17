@@ -1,6 +1,6 @@
 # Vídeo 001 — ¿Qué tan grande es el Sol en realidad?
 
-- **Archivo:** `sol.mp4` (1920x1080, 4:24) · **Subtítulos:** `sol.srt` · **Miniatura:** `miniatura.jpg`
+- **Archivo:** `sol.mp4` (1920x1080, 4:06) · **Subtítulos:** `sol.srt` · **Miniatura:** `miniatura.jpg`
 - **Regenerar:** `python3 ~/.claude/skills/youtube-studio/scripts/make_video.py render storyboard.json -o sol.mp4`
 
 ## Título
@@ -10,13 +10,13 @@
 El Sol es tan grande que los números dejan de tener sentido. Así que lo ponemos a escala: cuántas Tierras caben dentro, cuánto tardarías en llegar en avión, cómo se vería el sistema solar si el Sol midiera un metro y qué tan pequeño es frente a estrellas como Betelgeuse.
 
 0:00 Introducción
-0:08 Tamaño
-0:35 Masa
-0:50 Distancia
-1:29 El sistema solar a escala
-2:24 Temperatura y energía
-3:07 El Sol frente a otras estrellas
-3:47 El futuro del Sol
+0:09 Tamaño
+0:33 Masa
+0:47 Distancia
+1:24 El sistema solar a escala
+2:13 Temperatura y energía
+2:52 El Sol frente a otras estrellas
+3:32 El futuro del Sol
 
 Fuentes: NASA (Sun Fact Sheet, Solar System Exploration), ESA. Las cifras están redondeadas; el tamaño de Betelgeuse es una estimación y varía según el estudio.
 
