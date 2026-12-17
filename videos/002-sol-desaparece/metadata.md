@@ -20,3 +20,6 @@ qué pasaría si el sol desapareciera, sol, espacio, curiosidades, datos curioso
 
 ## Ajustes
 - Categoría: 27 (Educación) · Idioma: es · Hecho para niños: no
+
+## Publicación
+- https://youtu.be/G6AxPa_8STI · público desde 2026-12-17 02:43 (hora de México) · playlist PLAhngMqxNbt0

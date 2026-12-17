@@ -20,3 +20,6 @@ venus, día en venus, planetas, sistema solar, curiosidades del espacio, datos c
 
 ## Ajustes
 - Categoría: 27 (Educación) · Idioma: es · Hecho para niños: no
+
+## Publicación
+- https://youtu.be/K3zdDcNpImw · programado: 2026-12-17 18:00 (hora de México) · playlist PLAhngMqxNbt0

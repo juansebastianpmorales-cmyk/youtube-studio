@@ -20,3 +20,6 @@ luna, cuánto tardarías en llegar a la luna, distancia a la luna, apolo 11, cur
 
 ## Ajustes
 - Categoría: 27 (Educación) · Idioma: es · Hecho para niños: no
+
+## Publicación
+- https://youtu.be/dArB1KN2dmg · programado: 2026-12-17 12:00 (hora de México) · playlist PLAhngMqxNbt0
