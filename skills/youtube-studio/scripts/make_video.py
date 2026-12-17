@@ -7,6 +7,8 @@
 Storyboard (JSON):
 {
   "format": "short" | "landscape",          # 1080x1920 or 1920x1080 (default landscape)
+  "edit": "dynamic" | "simple",              # dynamic (default): animated captions, pop-ins, sfx, music;
+                                             # see dynamic.py for its extra keys ("icons", "music", ...)
   "voice": "auto",                           # auto = piper sharvard (male) if installed, else espeak-ng;
                                              # or an espeak-ng voice name, or a path to a piper .onnx model ("#1" = speaker 1),
                                              # or "elevenlabs:<voice name or ID>" (needs an ElevenLabs API key)
@@ -266,6 +268,9 @@ def load_pcm(path):
 def render(a):
     sb = json.load(open(a.storyboard))
     base = os.path.dirname(os.path.abspath(a.storyboard))
+    if sb.get("edit", "dynamic") == "dynamic":  # animated, high-retention edit (see dynamic.py)
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import dynamic; return dynamic.render(a, sb, base)
     rel = lambda p: p if not p or os.path.isabs(p) else os.path.join(base, p)
     W, H = SIZES.get(sb.get("format", "landscape"), SIZES["landscape"])
     st = {"bg": "#101820", "fg": "#FFFFFF", "accent": "#FFD400", "font": None, **sb.get("style", {})}

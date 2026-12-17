@@ -1,0 +1,355 @@
+#!/usr/bin/env python3
+"""Dynamic ("energetic") renderer for make_video.py storyboards.
+
+Frame-by-frame animation in the style of high-retention Shorts/TikToks:
+  - word-by-word captions (2-3 words, key word in the accent colour), timed to the voice
+  - elements pop in with a bounce (kicker, icons, big numbers that count up, scale circles)
+  - punch-zoom transition + whoosh on every scene change, slow background drift
+  - progress bar, pop/whoosh sound effects, optional generated ambient music
+  - frame-exact audio: one continuous voice track, mixed and loudness-normalised
+
+Used by `make_video.py render` (style "edit": "dynamic", the default).
+Extra per-scene keys:  "icons": ["☀️", "✈️"]   emoji tiles that pop in
+Extra top-level keys:  "music": "ambient" | "none" | path,  "sfx": true|false,
+                       "captions": true|false, "progress": true|false
+"""
+import difflib, json, math, os, re, subprocess, sys, tempfile, unicodedata
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
+import make_video as mv
+
+EMOJI_FONT = "/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf"
+FPS, SR = mv.FPS, mv.SR
+
+# ---------------------------------------------------------------- easing
+def ease_out_back(t, s=1.70158):
+    t = min(1.0, max(0.0, t)) - 1
+    return t * t * ((s + 1) * t + s) + 1
+
+def ease_out_cubic(t):
+    t = min(1.0, max(0.0, t)); return 1 - (1 - t) ** 3
+
+# ---------------------------------------------------------------- sprites
+class Sprite:
+    """An RGBA image placed by its centre, with an entrance animation."""
+    def __init__(self, img, cx, cy, start, anim="pop", dur=0.35):
+        self.img, self.cx, self.cy, self.start, self.anim, self.dur = img, cx, cy, start, anim, dur
+
+    def draw(self, frame, t):
+        k = (t - self.start) / self.dur
+        if k < 0: return
+        img = self.img
+        if k < 1:
+            if self.anim == "pop":
+                s = max(0.01, ease_out_back(k))
+                img = img.resize((max(1, int(img.width * s)), max(1, int(img.height * s))), Image.BILINEAR)
+            elif self.anim == "slide":
+                e = ease_out_cubic(k)
+                img = img.copy(); img.putalpha(img.getchannel("A").point(lambda a: int(a * e)))
+                frame.alpha_composite(img, (int(self.cx - img.width / 2), int(self.cy - img.height / 2 - (1 - e) * 40)))
+                return
+            elif self.anim == "fade":
+                img = img.copy(); img.putalpha(img.getchannel("A").point(lambda a: int(a * ease_out_cubic(k))))
+        frame.alpha_composite(img, (int(self.cx - img.width / 2), int(self.cy - img.height / 2)))
+
+def to_sprite(draw_fn, W, H, start, anim="pop", dur=0.35):
+    """Run a make_video draw function on a transparent canvas and cut it out."""
+    canvas = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    draw_fn(canvas)
+    box = canvas.getchannel("A").getbbox()
+    if not box: return None
+    pad = 6; box = (max(0, box[0] - pad), max(0, box[1] - pad), min(W, box[2] + pad), min(H, box[3] + pad))
+    return Sprite(canvas.crop(box), (box[0] + box[2]) / 2, (box[1] + box[3]) / 2, start, anim, dur)
+
+def emoji_tile(ch, size):
+    tile = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    d = ImageDraw.Draw(tile)
+    d.rounded_rectangle([4, 8, size - 4, size - 2], radius=size // 4, fill=(0, 0, 0, 90))          # shadow
+    d.rounded_rectangle([4, 2, size - 4, size - 8], radius=size // 4, fill=(255, 255, 255, 255), outline=(30, 30, 30, 255), width=max(3, size // 30))
+    try:
+        ef = ImageFont.truetype(EMOJI_FONT, 109)
+        g = Image.new("RGBA", (160, 160), (0, 0, 0, 0))
+        ImageDraw.Draw(g).text((80, 80), ch, font=ef, embedded_color=True, anchor="mm")
+        gb = g.getbbox(); g = g.crop(gb) if gb else g
+        gs = int(size * 0.6); g = g.resize((gs, int(gs * g.height / max(1, g.width))), Image.LANCZOS)
+        tile.alpha_composite(g, ((size - g.width) // 2, (size - 6 - g.height) // 2))
+    except OSError:
+        f = mv.font(None, int(size * 0.5)); d.text((size / 2, size / 2 - 3), ch, font=f, fill=(20, 20, 20), anchor="mm")
+    return tile
+
+# ---------------------------------------------------------------- count-up numbers
+NUM = re.compile(r"\d{1,3}(?:\.\d{3})+|\d+(?:,\d+)?")
+
+def count_text(value, k):
+    """Return value with its first number scaled by k (0..1), keeping Spanish formatting."""
+    m = NUM.search(value)
+    if not m or k >= 1: return value
+    s = m.group(); dec = s.split(",")[1] if "," in s else ""
+    target = float(s.replace(".", "").replace(",", "."))
+    cur = target * ease_out_cubic(k)
+    if dec: txt = f"{cur:.{len(dec)}f}".replace(".", ",")
+    else:
+        txt = f"{int(round(cur)):,}".replace(",", ".") if "." in s else str(int(round(cur)))
+    return value[:m.start()] + txt + value[m.end():]
+
+class StatSprite:
+    def __init__(self, value, label, W, H, fg, accent, fontpath, start):
+        self.value, self.start, self.W, self.H, self.accent = value, start, W, H, accent
+        d = ImageDraw.Draw(Image.new("RGB", (8, 8)))
+        self.f, lines, self.size = mv.fit(d, value, fontpath, int(min(W, H) * 0.3), W * 0.86, H * 0.36)
+        self.cy = int(H * 0.2) + int(self.size * 1.25) * len(lines) / 2
+        self.label = None
+        if label:
+            ly = int(H * 0.2) + int(self.size * 1.25) * len(lines)
+            def dl(c):
+                dd = ImageDraw.Draw(c); f2, l2, s2 = mv.fit(dd, label, fontpath, int(min(W, H) * 0.06), W * 0.8, H * 0.14)
+                mv.draw_lines(dd, l2, f2, W, ly, fg, s2)
+            self.label = to_sprite(dl, W, H, start + 0.25, "slide", 0.35)
+        self.cache = {}
+
+    def render_value(self, txt):
+        if txt not in self.cache:
+            d = ImageDraw.Draw(Image.new("RGB", (8, 8)))
+            w = int(d.textlength(txt, font=self.f)) + 40; h = int(self.size * 1.4)
+            im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+            ImageDraw.Draw(im).text((w / 2, h / 2), txt, font=self.f, fill=mv.hex2rgb(self.accent), anchor="mm",
+                                     stroke_width=max(2, self.size // 14), stroke_fill=(0, 0, 0))
+            if len(self.cache) > 200: self.cache.clear()
+            self.cache[txt] = im
+        return self.cache[txt]
+
+    def draw(self, frame, t):
+        k = (t - self.start)
+        if k < 0: return
+        txt = count_text(self.value, k / 0.8)
+        Sprite(self.render_value(txt), self.W / 2, self.cy, self.start, "pop", 0.3).draw(frame, t)
+        if self.label: self.label.draw(frame, t)
+
+# ---------------------------------------------------------------- captions
+def norm(w): return re.sub(r"[^\w]", "", unicodedata.normalize("NFKD", w.lower()).encode("ascii", "ignore").decode())
+
+_whisper = None
+def word_times(pcm, text):
+    """[(start, end, word)] for 48 kHz int16 speech. faster-whisper if available, else proportional."""
+    global _whisper
+    words = text.split()
+    try:
+        os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
+        from faster_whisper import WhisperModel
+        if _whisper is None:
+            _whisper = WhisperModel(os.environ.get("YT_STUDIO_WHISPER", "base"), device="cpu", compute_type="int8")
+        a = np.frombuffer(pcm, np.int16).astype(np.float32) / 32768
+        a = a[::3]  # 48k -> 16k
+        segs, _ = _whisper.transcribe(a, language="es", word_timestamps=True, initial_prompt=text)
+        heard = [(w.start, w.end, w.word.strip()) for s in segs for w in s.words if w.word.strip()]
+        if heard:  # use the script's spelling wherever the words match; keep digits the model wrote
+            sm = difflib.SequenceMatcher(a=[norm(h[2]) for h in heard], b=[norm(w) for w in words], autojunk=False)
+            out = [list(h) for h in heard]
+            for op, i1, i2, j1, j2 in sm.get_opcodes():
+                if op == "equal":
+                    for k in range(i2 - i1): out[i1 + k][2] = words[j1 + k]
+            return [tuple(o) for o in out]
+    except Exception as e:  # noqa: BLE001
+        print(f"(word timing: whisper unavailable, using estimate: {type(e).__name__})", file=sys.stderr)
+    dur = len(pcm) / 2 / SR; total = sum(len(w) + 1 for w in words); t, out = 0.0, []
+    for w in words:
+        d = dur * (len(w) + 1) / total; out.append((t, t + d, w)); t += d
+    return out
+
+def caption_groups(wt, max_words=3):
+    groups, cur = [], []
+    for w in wt:
+        cur.append(w)
+        if len(cur) >= max_words or re.search(r"[.,;:!?]$", w[2]):
+            groups.append(cur); cur = []
+    if cur: groups.append(cur)
+    return groups
+
+def keyword_index(words):
+    for i, w in enumerate(words):
+        if re.search(r"\d", w): return i
+    cand = [(len(norm(w)), i) for i, w in enumerate(words) if len(norm(w)) >= 5]
+    return max(cand)[1] if cand else None
+
+class Captions:
+    def __init__(self, W, H, fg, accent, fontpath):
+        self.W, self.H, self.fg, self.accent, self.fontpath = W, H, fg, accent, fontpath
+        self.size = int(min(W, H) * (0.075 if W > H else 0.07))
+        self.y = H * (0.86 if W > H else 0.72)
+        self.items, self.cache = [], {}
+
+    def add(self, t0, groups):
+        for gi, g in enumerate(groups):
+            start = t0 + g[0][0]
+            end = t0 + (groups[gi + 1][0][0] if gi + 1 < len(groups) else g[-1][1] + 0.25)
+            self.items.append((start, end, [w[2] for w in g]))
+
+    def render(self, words):
+        key = tuple(words)
+        if key not in self.cache:
+            f = mv.font(self.fontpath, self.size)
+            ki = keyword_index(words)
+            up = [re.sub(r"[.,;:]$", "", w).upper() for w in words]
+            d = ImageDraw.Draw(Image.new("RGB", (8, 8)))
+            space = d.textlength(" ", font=f); widths = [d.textlength(w, font=f) for w in up]
+            while sum(widths) + space * (len(up) - 1) > self.W * 0.9 and f.size > 20:
+                f = mv.font(self.fontpath, int(f.size * 0.9)); widths = [d.textlength(w, font=f) for w in up]; space = d.textlength(" ", font=f)
+            sw = max(3, f.size // 9); w_total = int(sum(widths) + space * (len(up) - 1)) + sw * 4; h = int(f.size * 1.5)
+            im = Image.new("RGBA", (w_total, h), (0, 0, 0, 0)); dd = ImageDraw.Draw(im); x = sw * 2
+            for i, (w, ww) in enumerate(zip(up, widths)):
+                col = self.accent if i == ki else self.fg
+                dd.text((x, h / 2), w, font=f, fill=mv.hex2rgb(col), anchor="lm", stroke_width=sw, stroke_fill=(0, 0, 0))
+                x += ww + space
+            self.cache[key] = im
+        return self.cache[key]
+
+    def draw(self, frame, t):
+        for s, e, words in self.items:
+            if s <= t < e:
+                Sprite(self.render(words), self.W / 2, self.y, s, "pop", 0.18).draw(frame, t); return
+
+# ---------------------------------------------------------------- audio synthesis
+def sfx_whoosh(dur=0.35):
+    n = int(SR * dur); rng = np.random.default_rng(1); x = rng.standard_normal(n)
+    env = np.sin(np.linspace(0, np.pi, n)) ** 2
+    out, y, a0 = np.zeros(n), 0.0, 0.02
+    for i in range(n):  # one-pole low-pass sweeping up
+        a = a0 + 0.25 * (i / n); y += a * (x[i] - y); out[i] = y
+    return (out * env / (np.abs(out).max() + 1e-9) * 0.35).astype(np.float32)
+
+def sfx_pop(dur=0.07):
+    t = np.linspace(0, dur, int(SR * dur), endpoint=False)
+    f = np.linspace(500, 1300, t.size); ph = 2 * np.pi * np.cumsum(f) / SR
+    return (np.sin(ph) * np.exp(-t * 55) * 0.3).astype(np.float32)
+
+def ambient_music(seconds):
+    """Soft evolving pad (Am-F-C-G), royalty-free because it is generated here."""
+    n = int(SR * seconds); t = np.arange(n) / SR; out = np.zeros(n, np.float32)
+    chords = [[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]]; bar = 4.0
+    for ci in range(int(seconds / bar) + 1):
+        notes = chords[ci % 4]; s0 = int(ci * bar * SR); s1 = min(n, int((ci + 1) * bar * SR + SR * 1.5))
+        if s0 >= n: break
+        tt = t[s0:s1] - ci * bar; env = np.minimum(1, tt / 1.2) * np.minimum(1, np.maximum(0, (bar + 1.5 - tt) / 1.5))
+        for m in notes + [notes[0] - 12]:
+            fr = 440 * 2 ** ((m - 69) / 12)
+            out[s0:s1] += (np.sin(2 * np.pi * fr * tt) + 0.3 * np.sin(2 * np.pi * fr * 2.003 * tt)) * env * 0.05
+    k = int(SR * 0.004); out = np.convolve(out, np.ones(k) / k, mode="same")  # soften
+    return (out / (np.abs(out).max() + 1e-9) * 0.5).astype(np.float32)
+
+# ---------------------------------------------------------------- render
+def render(a, sb, base):
+    rel = lambda p: p if not p or os.path.isabs(p) else os.path.join(base, p)
+    W, H = mv.SIZES.get(sb.get("format", "landscape"), mv.SIZES["landscape"])
+    st = {"bg": "#101820", "fg": "#FFFFFF", "accent": "#FFD400", "font": None, **sb.get("style", {})}
+    v = str(sb.get("voice", "auto"))
+    voice = rel(v.split("#")[0]) + ("#" + v.split("#")[1] if "#" in v else "") if ".onnx" in v else v
+    speed = sb.get("speed", 1.0); mv.PIPER.update(sb.get("piper", {}))
+    use_caps, use_sfx, use_prog = sb.get("captions", True), sb.get("sfx", True), sb.get("progress", True)
+    tmp = tempfile.mkdtemp()
+    caps = Captions(W, H, st["fg"], st["accent"], st["font"])
+    scenes, voice_pcm, subs, t = [], bytearray(), [], 0.0
+    pops, whooshes = [], []
+    print(f"preparing {len(sb['scenes'])} scenes…", file=sys.stderr)
+    for i, sc in enumerate(sb["scenes"]):
+        speech = b""
+        if sc.get("narration"):
+            wav = f"{tmp}/s{i}.wav"; mv.tts(sc["narration"], voice, speed, wav); speech = mv.load_pcm(wav)
+        speech_s = len(speech) / 2 / SR
+        want = max(mv.LEAD + speech_s + mv.TAIL if speech else 0, float(sc.get("duration", 0)), 1.0)
+        frames = int(-(-want * FPS // 1)); dur = frames / FPS; n = int(round(dur * SR))
+        seg = bytes(int(mv.LEAD * SR) * 2 if speech else 0) + speech
+        voice_pcm += seg[:n * 2] + bytes(max(0, n * 2 - len(seg)))
+        if speech:
+            subs.append((t + mv.LEAD, t + mv.LEAD + speech_s, sc["narration"]))
+            if use_caps: caps.add(t + mv.LEAD, caption_groups(word_times(speech, sc["narration"])))
+        # background, a little larger for drift
+        bw, bh = int(W * 1.1), int(H * 1.1)
+        bg = mv.background(bw, bh, sc.get("bg", st["bg"]), rel(sc.get("image"))).convert("RGB")
+        # elements, staggered
+        els, top, at = [], [], t + 0.12
+        if sc.get("kicker"):  # drawn last so big visuals never cover it
+            s_ = to_sprite(lambda c: mv.draw_kicker(c, sc["kicker"], st["accent"], st["font"]), W, H, at, "slide", 0.3)
+            if s_: top.append(s_); at += 0.12
+        if sc.get("circles"):
+            s_ = to_sprite(lambda c: mv.draw_circles(c, sc["circles"], st["fg"], st["font"]), W, H, at, "pop", 0.5)
+            if s_: els.append(s_); pops.append(at); at += 0.2
+        if sc.get("stat"):
+            els.append(StatSprite(sc["stat"]["value"], sc["stat"].get("label"), W, H, st["fg"], st["accent"], st["font"], at)); pops.append(at); at += 0.2
+        visual = sc.get("stat") or sc.get("circles")
+        if sc.get("text") and (not visual or not use_caps):
+            fn = (lambda c: mv.draw_caption(c, sc["text"], st["fg"], st["font"])) if visual else \
+                 (lambda c: mv.draw_text(c, sc["text"], st["fg"], st["accent"], st["font"], sc.get("title", False)))
+            s_ = to_sprite(fn, W, H, at, "pop", 0.4)
+            if s_: els.append(s_); pops.append(at); at += 0.15
+        size = int(min(W, H) * 0.13)
+        slots = [(W * 0.1, H * 0.16), (W * 0.9, H * 0.16), (W * 0.1, H * 0.4), (W * 0.9, H * 0.4)] if W > H else \
+                [(W * 0.15, H * 0.12), (W * 0.85, H * 0.12), (W * 0.15, H * 0.5), (W * 0.85, H * 0.5)]
+        for k, ch in enumerate(sc.get("icons", [])[:4]):
+            tile = emoji_tile(ch, size); x, y = slots[k]
+            els.append(Sprite(tile, x, y, at + 0.1 + 0.15 * k, "pop", 0.35)); pops.append(at + 0.1 + 0.15 * k)
+        if i > 0: whooshes.append(t)
+        scenes.append({"start": t, "frames": frames, "bg": bg, "els": els + top})
+        t += dur
+    total = t
+    # ---- video: frame by frame into ffmpeg
+    print(f"rendering {int(total * FPS)} frames…", file=sys.stderr)
+    video = f"{tmp}/video.mp4"
+    enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
+                            "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", video],
+                           stdin=subprocess.PIPE)
+    bar_h = max(6, H // 140); accent = mv.hex2rgb(st["accent"])
+    fi = 0
+    for sc in scenes:
+        bg = sc["bg"]; bw, bh = bg.size
+        for f in range(sc["frames"]):
+            tt = fi / FPS; k = f / max(1, sc["frames"] - 1)
+            ox = (bw - W) * (0.2 + 0.6 * k); oy = (bh - H) * (0.5 + 0.3 * math.sin(k * math.pi) - 0.15)
+            frame = bg.crop((int(ox), int(oy), int(ox) + W, int(oy) + H)).convert("RGBA")
+            for el in sc["els"]: el.draw(frame, tt)
+            # punch-zoom on scene entry
+            pk = f / (0.28 * FPS)
+            if pk < 1:
+                z = 1 + 0.07 * (1 - ease_out_cubic(pk)); zw, zh = int(W * z), int(H * z)
+                big = frame.resize((zw, zh), Image.BILINEAR); frame = big.crop(((zw - W) // 2, (zh - H) // 2, (zw - W) // 2 + W, (zh - H) // 2 + H))
+            if use_caps: caps.draw(frame, tt)
+            if use_prog:
+                ImageDraw.Draw(frame).rectangle([0, H - bar_h, int(W * tt / total), H], fill=accent + (255,))
+            enc.stdin.write(frame.convert("RGB").tobytes()); fi += 1
+        print(f"  {fi}/{int(total * FPS)} frames", file=sys.stderr, flush=True)
+    enc.stdin.close(); enc.wait()
+    if enc.returncode: sys.exit("video encoding failed")
+    # ---- audio: voice (mastered) + sfx + music
+    n = int(round(total * SR))
+    vtrack = np.frombuffer(bytes(voice_pcm), np.int16).astype(np.float32)[:n] / 32768
+    vtrack = np.pad(vtrack, (0, max(0, n - vtrack.size)))
+    raw_v = f"{tmp}/voice.f32"; vtrack.astype(np.float32).tofile(raw_v)
+    fx = np.zeros(n, np.float32)
+    if use_sfx:
+        wh, pp = sfx_whoosh(), sfx_pop()
+        for s in whooshes:
+            i0 = max(0, int((s - 0.18) * SR)); fx[i0:i0 + wh.size] += wh[:max(0, n - i0)]
+        for s in pops:
+            i0 = int(s * SR); fx[i0:i0 + pp.size] += pp[:max(0, n - i0)]
+    music = sb.get("music", "ambient")
+    mtrack = np.zeros(n, np.float32)
+    if music == "ambient": mtrack = ambient_music(total)[:n] * float(sb.get("music_volume", 0.10))
+    elif music and music != "none" and os.path.exists(rel(music)):
+        m = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-stream_loop", "-1", "-i", rel(music), "-t", f"{total:.3f}",
+                                          "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True).stdout, np.float32)
+        mtrack[:m.size] = m[:n] * float(sb.get("music_volume", 0.12))
+    if mtrack.any():
+        fade = int(SR * 2); mtrack[-fade:] *= np.linspace(1, 0, fade)
+    bed = f"{tmp}/bed.f32"; (fx + mtrack).astype(np.float32).tofile(bed)
+    voice_chain = mv.MASTER.split(",loudnorm")[0]
+    mv.run(["ffmpeg", "-y", "-i", video,
+            "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", raw_v,
+            "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", bed,
+            "-filter_complex", f"[1:a]{voice_chain}[v];[v][2:a]amix=inputs=2:duration=first:normalize=0,"
+                               f"loudnorm=I=-14:TP=-1.5:LRA=9[a]",
+            "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", str(SR), "-ac", "2",
+            "-t", f"{total:.3f}", "-movflags", "+faststart", a.output])
+    srt = os.path.splitext(a.output)[0] + ".srt"
+    open(srt, "w").write("".join(f"{k}\n{mv.srt_time(s)} --> {mv.srt_time(e)}\n{txt}\n\n" for k, (s, e, txt) in enumerate(subs, 1)))
+    import shutil; shutil.rmtree(tmp, ignore_errors=True)
+    print(json.dumps({"video": a.output, "subtitles": srt, "seconds": round(total, 2), "size": f"{W}x{H}", "edit": "dynamic"}))

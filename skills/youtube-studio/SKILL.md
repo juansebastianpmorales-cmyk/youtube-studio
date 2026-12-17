@@ -35,6 +35,14 @@ python3 $S/make_video.py render story.json -o video.mp4          # also writes v
 python3 $S/make_video.py thumbnail "Texto corto" -o thumb.jpg [--image bg.jpg]
 ffmpeg -v error -ss 3 -i video.mp4 -frames:v 1 -vf scale=400:-1 frame.png   # then Read frame.png
 ```
+- Editing: `"edit": "dynamic"` (default) animates every frame like high-retention Shorts:
+  word-by-word captions timed to the voice (key word in the accent colour), pop-in kicker,
+  emoji icon tiles (`"icons": ["☀️","✈️"]`, up to 4), big numbers that count up, scale circles
+  that grow in, punch-zoom + whoosh on each cut, background drift, progress bar, pop sounds and
+  a generated ambient music bed (`"music": "ambient"|"none"|file`, `"music_volume": 0.10`),
+  mixed to -14 LUFS. `"edit": "simple"` = static slides with Ken Burns (faster).
+  Pace: change scene every 3-8 s; give every scene a visual or 1-2 icons. Rendering takes about
+  1 min per minute of video. Word timing uses faster-whisper "base" (downloaded on first use).
 - Visuals per scene: `"bg": "stars"` (space background), `"kicker"` (top label), `"stat"`
   (big number + label), `"circles"` (true-scale size comparison; huge ratios are drawn as a
   giant curved limb with the small body to scale). With a visual, `"text"` becomes a caption.
