@@ -333,7 +333,8 @@ def render(a, sb, base):
             i0 = int(s * SR); fx[i0:i0 + pp.size] += pp[:max(0, n - i0)]
     music = sb.get("music", "ambient")
     mtrack = np.zeros(n, np.float32)
-    if music == "ambient": mtrack = ambient_music(total)[:n] * float(sb.get("music_volume", 0.10))
+    if music == "ambient":
+        m = ambient_music(total)[:n]; mtrack[:m.size] = m * float(sb.get("music_volume", 0.10))
     elif music and music != "none" and os.path.exists(rel(music)):
         m = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-stream_loop", "-1", "-i", rel(music), "-t", f"{total:.3f}",
                                           "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True).stdout, np.float32)

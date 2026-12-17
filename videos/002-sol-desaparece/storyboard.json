@@ -1,0 +1,23 @@
+{
+ "format": "short",
+ "voice": "auto",
+ "style": {"bg": "stars", "fg": "#FFFFFF", "accent": "#FFB000"},
+ "scenes": [
+  {"bg": "stars", "title": true, "text": "¿Y si el Sol desapareciera ahora mismo?", "icons": ["☀️", "❓"],
+   "narration": "¿Qué pasaría si el Sol desapareciera ahora mismo? Lo primero te va a sorprender."},
+  {"bg": "stars", "kicker": "Minuto 0", "stat": {"value": "8 min", "label": "no notarías absolutamente nada"}, "icons": ["⏱️"],
+   "narration": "Durante unos ocho minutos, no notarías nada. Es lo que tarda la luz del Sol en llegar hasta nosotros."},
+  {"bg": "stars", "kicker": "Minuto 8", "text": "Todo se apaga… y la Tierra sale disparada", "icons": ["🌑", "🌍"],
+   "narration": "Y la gravedad viaja igual de rápido. Así que, al mismo tiempo que todo se oscurece, la Tierra deja de girar alrededor del Sol y sigue en línea recta hacia el espacio."},
+  {"bg": "stars", "kicker": "Esa noche", "text": "La Luna también desaparece", "icons": ["🌕", "🌑"],
+   "narration": "La Luna también se apagaría, porque no brilla por sí sola. Solo refleja la luz del Sol."},
+  {"bg": "stars", "kicker": "Una semana", "stat": {"value": "-18 °C", "label": "temperatura media aproximada"}, "icons": ["🥶"],
+   "narration": "En una semana, según las estimaciones, la temperatura media del planeta bajaría a unos dieciocho grados bajo cero. Las plantas ya habrían dejado de hacer fotosíntesis."},
+  {"bg": "stars", "kicker": "Un año", "stat": {"value": "-73 °C", "label": "y seguiría bajando"}, "icons": ["🧊", "🌊"],
+   "narration": "En un año, llegaríamos a unos setenta y tres grados bajo cero. Los océanos se congelarían por arriba, pero el hielo funcionaría como una manta, y debajo el agua seguiría líquida durante muchísimo tiempo."},
+  {"bg": "stars", "kicker": "¿Quién sobrevive?", "text": "La vida en las fuentes hidrotermales", "icons": ["🦠", "🌋"],
+   "narration": "Y ahí, en el fondo del mar, junto a las fuentes hidrotermales, hay seres que no necesitan el Sol. Podrían ser los últimos habitantes de la Tierra."},
+  {"bg": "stars", "title": true, "text": "Síguenos para más curiosidades", "icons": ["🪐"],
+   "narration": "Síguenos para más curiosidades del universo."}
+ ]
+}
