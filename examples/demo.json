@@ -1,6 +1,6 @@
 {
   "format": "short",
-  "voice": "es-419",
+  "voice": "auto",
   "speed": 1.0,
   "style": {"bg": "#0F2027", "accent": "#FFD400"},
   "scenes": [

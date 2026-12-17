@@ -7,7 +7,8 @@
 Storyboard (JSON):
 {
   "format": "short" | "landscape",          # 1080x1920 or 1920x1080 (default landscape)
-  "voice": "es",                             # espeak-ng voice, or path to a piper .onnx model
+  "voice": "auto",                           # auto = piper voice if installed, else espeak-ng "es-419";
+                                             # or an espeak-ng voice name, or a path to a piper .onnx model
   "speed": 1.0,                              # narration speed factor
   "music": "music.mp3", "music_volume": 0.12, # optional background music
   "style": {"bg": "#101820", "fg": "#FFFFFF", "accent": "#FFD400", "font": "/path/font.ttf"},
@@ -85,13 +86,16 @@ def draw_text(img, text, fg, accent, fontpath, title=False, scale=1.0):
         bw = int(W * 0.18); d.rectangle([(W - bw) // 2, y + 10, (W + bw) // 2, y + 10 + max(6, size // 10)], fill=hex2rgb(accent))
     return img
 
+PIPER_DEFAULT = os.path.expanduser("~/.local/share/piper/es_MX-ald-medium.onnx")
+
 def tts(text, voice, speed, out_wav):
+    if voice == "auto": voice = PIPER_DEFAULT if os.path.exists(PIPER_DEFAULT) else "es-419"
     if voice.endswith(".onnx") and os.path.exists(voice):
         p = subprocess.run([sys.executable, "-m", "piper", "-m", voice, "-f", out_wav,
                             "--length-scale", str(round(1 / speed, 3))], input=text, text=True, capture_output=True)
         if p.returncode == 0: return
         print(f"(piper failed, using espeak-ng) {p.stderr[-300:]}", file=sys.stderr)
-        voice = "es"
+        voice = "es-419"
     if not shutil.which("espeak-ng"): sys.exit("no TTS: install espeak-ng (apt-get install espeak-ng) or piper-tts + a voice")
     run(["espeak-ng", "-v", voice, "-s", str(int(165 * speed)), "-w", out_wav, text])
 
@@ -108,7 +112,7 @@ def render(a):
     rel = lambda p: p if not p or os.path.isabs(p) else os.path.join(base, p)
     W, H = SIZES.get(sb.get("format", "landscape"), SIZES["landscape"])
     st = {"bg": "#101820", "fg": "#FFFFFF", "accent": "#FFD400", "font": None, **sb.get("style", {})}
-    voice, speed = rel(sb["voice"]) if str(sb.get("voice", "")).endswith(".onnx") else sb.get("voice", "es"), sb.get("speed", 1.0)
+    voice, speed = rel(sb["voice"]) if str(sb.get("voice", "")).endswith(".onnx") else sb.get("voice", "auto"), sb.get("speed", 1.0)
     tmp = tempfile.mkdtemp(); clips, subs, t = [], [], 0.0
     for i, sc in enumerate(sb["scenes"]):
         img = background(W, H, sc.get("bg", st["bg"]), rel(sc.get("image")))

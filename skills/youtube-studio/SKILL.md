@@ -35,8 +35,8 @@ python3 $S/make_video.py render story.json -o video.mp4          # also writes v
 python3 $S/make_video.py thumbnail "Texto corto" -o thumb.jpg [--image bg.jpg]
 ffmpeg -v error -ss 3 -i video.mp4 -frames:v 1 -vf scale=400:-1 frame.png   # then Read frame.png
 ```
-- Voice: `"voice": "es-419"` (espeak-ng, robotic) or a piper model path for a natural voice
-  (`~/.local/share/piper/es_MX-ald-medium.onnx` if install.sh fetched it).
+- Voice: `"voice": "auto"` (default) uses the natural piper Spanish voice that install.sh fetches,
+  falling back to espeak-ng (robotic). Any espeak-ng voice name or piper .onnx path also works.
 - Images: only ones the user owns or that are licensed for reuse. No copyrighted music.
 - Deliver files in the user's working directory and send them (SendUserFile) for review.
 
