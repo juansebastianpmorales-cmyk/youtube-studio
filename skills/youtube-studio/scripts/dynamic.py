@@ -244,9 +244,21 @@ def ambient_music(seconds):
     return (out / (np.abs(out).max() + 1e-9) * 0.5).astype(np.float32)
 
 # ---------------------------------------------------------------- motion look layout
-def motion_elements(mo, sc, W, H, st, glow, card_accent, at, pops, dur=5.0):
-    """Build the animated elements of one scene in the 'motion' look."""
+def motion_elements(mo, sc, W, H, st, glow, card_accent, at, pops, dur=5.0, host=None):
+    """Build the animated elements of one scene in the 'motion' look (and 'studio', which adds the host)."""
+    els, top = _motion_elements(mo, sc, W, H, st, glow, card_accent, at, pops, dur, host)
+    if host is not None:
+        import studio
+        lay, env, prev = host
+        if lay:
+            pos, pose = lay
+            els.append(studio.Host(W, H, pos, pose, at, env, enter=(prev is None or prev[0] != pos)))
+            if prev is None or prev[0] != pos: pops.append(at)
+    return els, top
+
+def _motion_elements(mo, sc, W, H, st, glow, card_accent, at, pops, dur=5.0, host=None):
     els, top = [], []
+    studio_look = host is not None
     icons = list(sc.get("icons", []))[:4]; chips = list(sc.get("chips", []))[:6]
     tall = H > W; tile = int(min(W, H) * 0.12)
     if sc.get("anim"):  # animated cartoon in a rounded panel (scenes.py)
@@ -266,6 +278,8 @@ def motion_elements(mo, sc, W, H, st, glow, card_accent, at, pops, dur=5.0):
         return els, at
     if sc.get("title"):
         hero_y = H * (0.28 if tall else 0.33); hs = int(min(W, H) * (0.24 if tall else 0.26))
+        if studio_look and host[0] and host[0][0] == "center":   # host stands below: lift the title
+            hero_y = H * (0.13 if tall else 0.2); hs = int(min(W, H) * (0.18 if tall else 0.2))
         if sc.get("globe"):  # a spinning 3D planet as the hero (globe3d.py)
             import globe3d
             els.append(globe3d.GlobeHero(sc["globe"], W / 2, hero_y, hs, glow, at)); pops.append(at + 0.1)
@@ -275,7 +289,9 @@ def motion_elements(mo, sc, W, H, st, glow, card_accent, at, pops, dur=5.0):
         if chips:
             els += mo.chips_around(chips, W / 2, hero_y, W * (0.33 if tall else 0.26), hs * 0.85, at + 0.35, W, H, st["font"])
         if sc.get("text"):
-            tt = mo.title_text(sc["text"], W, H, H * (0.52 if tall else 0.66), st["fg"], st["accent"], st["font"]); tt.start = at + 0.25
+            ty = H * (0.52 if tall else 0.66)
+            if studio_look and host[0] and host[0][0] == "center": ty = H * (0.3 if tall else 0.62)
+            tt = mo.title_text(sc["text"], W, H, ty, st["fg"], st["accent"], st["font"]); tt.start = at + 0.25
             els.append(tt); pops.append(at + 0.25)
         if sc.get("kicker"):
             s_ = to_sprite(lambda c: mv.draw_kicker(c, sc["kicker"], st["accent"], st["font"]), W, H, at, "slide", 0.3)
@@ -332,11 +348,13 @@ def render(a, sb, base):
     use_caps, use_sfx, use_prog = sb.get("captions", True), sb.get("sfx", True), sb.get("progress", True)
     tmp = tempfile.mkdtemp()
     look = sb.get("look", "motion")
+    studio_look = look == "studio"
+    if studio_look: look = "motion"; import studio; host_env, prev_host = {}, None
     if look == "motion":
         import motion as mo
         if not st["font"]: st["font"] = next((f for f in mo.INTER if os.path.exists(f)), None)
         glow = mv.hex2rgb(st.get("glow", "#FF9A3C")); card_accent = st.get("card_accent", "#2563EB")
-        caps = mo.BoxCaptions(W, H, st["fg"], st["font"], H * (0.72 if H > W else 0.88))
+        caps = studio.ChunkCaptions(W, H) if studio_look else mo.BoxCaptions(W, H, st["fg"], st["font"], H * (0.72 if H > W else 0.88))
         particles = mo.Particles(W, H, glow); bg_cache = {}
     else:
         caps = Captions(W, H, st["fg"], st["accent"], st["font"])
@@ -354,10 +372,17 @@ def render(a, sb, base):
         voice_pcm += seg[:n * 2] + bytes(max(0, n * 2 - len(seg)))
         if speech:
             subs.append((t + mv.LEAD, t + mv.LEAD + speech_s, sc["narration"]))
-            if use_caps: caps.add(t + mv.LEAD, caption_groups(word_times(speech, sc["narration"])))
+            if use_caps and studio_look:
+                lay = studio.host_layout(sc, W, H)
+                caps.add(t + mv.LEAD, caption_groups(word_times(speech, sc["narration"])), studio.caption_y(lay, W, H))
+            elif use_caps: caps.add(t + mv.LEAD, caption_groups(word_times(speech, sc["narration"])))
         # background, a little larger for drift
         bw, bh = int(W * 1.1), int(H * 1.1)
-        if look == "motion" and not sc.get("image"):
+        if studio_look and not sc.get("image"):
+            kind = sc.get("bg") if sc.get("bg") in ("studio", "stage", "stars", "space") else ("stage" if sc.get("title") else "studio")
+            if kind not in bg_cache: bg_cache[kind] = studio.background(kind, bw, bh)
+            bg = bg_cache[kind]
+        elif look == "motion" and not sc.get("image"):
             kind = "stars" if sc.get("bg", st["bg"]) == "stars" else "smoke"
             if kind not in bg_cache:
                 bg_cache[kind] = mo.smoke_background(bw, bh, kind, mv.hex2rgb(st.get("smoke", "#3A3F55")), glow)
@@ -365,7 +390,10 @@ def render(a, sb, base):
         else:
             bg = mv.background(bw, bh, sc.get("bg", st["bg"]), rel(sc.get("image"))).convert("RGB")
         if look == "motion":
-            els, at = motion_elements(mo, sc, W, H, st, glow, card_accent, t + 0.12, pops, dur)
+            hl = None
+            if studio_look:
+                lay = studio.host_layout(sc, W, H); hl = (lay, host_env, prev_host); prev_host = lay
+            els, at = motion_elements(mo, sc, W, H, st, glow, card_accent, t + 0.12, pops, dur, hl)
             if i > 0: whooshes.append(t)
             ev, focus = [], None
             for el in els:
@@ -410,6 +438,7 @@ def render(a, sb, base):
         scenes.append({"start": t, "frames": frames, "bg": bg, "els": els + top})
         t += dur
     total = t
+    if studio_look: host_env["a"] = studio.voice_envelope(voice_pcm, SR, FPS); host_env["fps"] = FPS
     # ---- video: frame by frame into ffmpeg
     print(f"rendering {int(total * FPS)} frames…", file=sys.stderr)
     video = f"{tmp}/video.mp4"

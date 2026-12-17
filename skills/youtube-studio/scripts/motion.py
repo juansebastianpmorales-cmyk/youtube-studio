@@ -245,7 +245,9 @@ def chips_around(texts, cx, cy, rx, ry, start, W, H, fontpath=None):
         a = -math.pi / 2 + (i + 0.5) * 2 * math.pi / max(n, 1) + 0.4
         x, y = cx + rx * math.cos(a), cy + ry * math.sin(a)
         rot = random.Random(i * 7 + len(tx)).uniform(-9, 9)
-        out.append(Anim(chip(tx, min(W, H), fontpath), x, y, start + 0.18 * i, "fly", 0.55, bob=H * 0.004, bob_phase=i,
+        im = chip(tx, min(W, H), fontpath); m = W * 0.02 + im.width / 2   # keep the whole chip on screen
+        x = min(max(x, m), W - m)
+        out.append(Anim(im, x, y, start + 0.18 * i, "fly", 0.55, bob=H * 0.004, bob_phase=i,
                         rot=rot, src=((x - cx) * 0.9, (y - cy) * 0.9)))
     return out
 

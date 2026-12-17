@@ -57,6 +57,16 @@ ffmpeg -v error -ss 3 -i video.mp4 -frames:v 1 -vf scale=400:-1 frame.png   # th
   use an illustration in roughly every other scene, alternating with cards.
   More types: reaction (people jump with jaws open + emoji/text), rocket, meteor (impact),
   supernova, black_hole, astronaut, telescope, calendar (time passing with a count-up).
+- Look "studio" (`"look": "studio"`, studio.py; the user's preferred style from 2026-12-17): flat 2D
+  cartoon world in the style of a TikTok they showed, with OUR OWN original host (curly hair,
+  round glasses, teal hoodie with a planet badge; never copy another creator's character).
+  Backgrounds: "studio" (orange acoustic-panel wall + desk, default), "stage" (spotlight rays,
+  default on title scenes), "stars". The host lip-syncs to the voice and takes a pose per scene:
+  `"host": "talk"|"wave"|"point"|"cheer"|"think"|"shrug"|"shock"` or `{"pose","pos":"center"|"right"|"left"}`
+  or `false`. Content scenes put the host bottom-right pointing at the panel; title scenes put
+  him center stage. Captions are 2-3 UPPERCASE words with the key word in yellow. Planets stay 3D.
+  Voice for this look: sharvard with `"piper": {"pitch": 1.26, "tempo": 1.07}` (brighter and
+  faster, closest to the reference's energetic delivery). Don't clone a real person's voice.
 - 3D bodies (globe3d.py, shaded spheres rendered with numpy, procedural textures; the user asked
   for 3D objects inside the current style): planets earth moon sun mars venus mercury jupiter
   saturn uranus neptune (Spanish names work too). Scene kinds: planet3d (one big turning planet,
