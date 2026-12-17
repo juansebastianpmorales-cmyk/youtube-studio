@@ -283,9 +283,10 @@ def motion_elements(mo, sc, W, H, st, glow, card_accent, at, pops):
         if s_: top.append(s_); at += 0.12
     if sc.get("circles"):
         area = (0.14, 0.6) if tall else (0.16, 0.72)
-        s_ = to_sprite(lambda c: mv.draw_circles(c, sc["circles"], st["fg"], st["font"], area), W, H, at, "pop", 0.5)
+        s_ = to_sprite(lambda c: mv.draw_circles(c, sc["circles"], st["fg"], st["font"], area), W, H, at, "fade", 0.5)
         if s_: els.append(s_); pops.append(at); at += 0.2
-    slots = [(W * 0.1, H * 0.16), (W * 0.9, H * 0.16), (W * 0.1, H * 0.4), (W * 0.9, H * 0.4)] if W > H else \
+    # right-hand column in landscape: a huge body is drawn as a curved limb from the left edge
+    slots = [(W * 0.92, H * 0.16), (W * 0.92, H * 0.4), (W * 0.92, H * 0.64), (W * 0.08, H * 0.84)] if W > H else \
             [(W * 0.15, H * 0.12), (W * 0.85, H * 0.12), (W * 0.15, H * 0.6), (W * 0.85, H * 0.6)]
     for k, ch in enumerate(icons):
         x_, y_ = slots[k]
