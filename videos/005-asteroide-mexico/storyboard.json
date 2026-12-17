@@ -1,27 +1,130 @@
 {
  "format": "short",
  "voice": "auto",
- "style": {"bg": "stars", "fg": "#FFFFFF", "accent": "#FFB000"},
+ "style": {
+  "bg": "stars",
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
  "scenes": [
-  {"bg": "stars", "title": true, "text": "El asteroide de los dinosaurios cayó en México", "icons": ["☄️", "🦖"],
-   "chips": ["📏 10 km", "📍 Yucatán", "💥 Chicxulub"],
-   "narration": "El asteroide que acabó con los dinosaurios cayó aquí, en México. Y lo que pasó después fue brutal."},
-  {"bg": "stars", "kicker": "Hace", "anim": {"type": "calendar", "count": "66 millones de años"}, "icons": ["⏳"],
-   "narration": "Fue hace unos sesenta y seis millones de años."},
-  {"bg": "stars", "kicker": "El impacto", "anim": {"type": "meteor", "dinos": true, "at": 0.55}, "icons": ["☄️"],
-   "narration": "Una roca de unos diez kilómetros llegó del espacio a unos veinte kilómetros por segundo, según los cálculos, y chocó contra lo que hoy es la península de Yucatán."},
-  {"bg": "stars", "kicker": "El cráter", "stat": {"value": "180 km", "label": "de ancho mide el cráter de Chicxulub"}, "icons": ["🕳️", "📍"],
-   "narration": "Dejó un cráter de unos ciento ochenta kilómetros de ancho. Hoy está enterrado, pero sigue ahí."},
-  {"bg": "stars", "kicker": "Energía", "anim": {"type": "reaction", "emoji": "💥", "text": "¡Mil millones de bombas!", "at": 0.25},
-   "narration": "Se calcula que liberó más energía que mil millones de bombas atómicas juntas."},
-  {"bg": "stars", "kicker": "Oscuridad", "text": "El polvo tapó el Sol durante meses", "icons": ["🌑", "🥶"], "chips": ["🌱 Sin luz", "❄️ Frío global"],
-   "narration": "El polvo y el hollín cubrieron el cielo y taparon la luz del Sol durante meses, y el planeta se enfrió."},
-  {"bg": "stars", "kicker": "Extinción", "bars": {"title": "Especies después del impacto", "unit": " %",
-   "items": [{"label": "Sobrevivieron", "value": 25}, {"label": "Desaparecieron", "value": 75, "highlight": true}]},
-   "narration": "Sin luz, muchas plantas murieron, y detrás de ellas los animales. Cerca de tres de cada cuatro especies desaparecieron."},
-  {"bg": "stars", "kicker": "Plot twist", "anim": {"type": "reaction", "emoji": "🐦", "text": "¡Son dinosaurios!", "at": 0.3},
-   "narration": "Pero los dinosaurios no desaparecieron del todo. Las aves son sus descendientes. Así que la próxima vez que veas una paloma, saluda a un dinosaurio."},
-  {"bg": "stars", "title": true, "text": "Síguenos para más curiosidades", "icons": ["🪐"],
-   "narration": "Síguenos para más curiosidades del universo."}
+  {
+   "bg": "stars",
+   "title": true,
+   "text": "El asteroide de los dinosaurios cayó en México",
+   "icons": [
+    "☄️",
+    "🦖"
+   ],
+   "chips": [
+    "📏 10 km",
+    "📍 Yucatán",
+    "💥 Chicxulub"
+   ],
+   "narration": "El asteroide que acabó con los dinosaurios cayó aquí, en México. Y lo que pasó después fue brutal.",
+   "globe": "earth"
+  },
+  {
+   "bg": "stars",
+   "kicker": "Hace",
+   "anim": {
+    "type": "calendar",
+    "count": "66 millones de años"
+   },
+   "icons": [
+    "⏳"
+   ],
+   "narration": "Fue hace unos sesenta y seis millones de años."
+  },
+  {
+   "bg": "stars",
+   "kicker": "El impacto",
+   "anim": {
+    "type": "impact3d",
+    "at": 0.68,
+    "label": "Yucatán, México"
+   },
+   "icons": [
+    "☄️"
+   ],
+   "narration": "Una roca de unos diez kilómetros llegó del espacio a unos veinte kilómetros por segundo, según los cálculos, y chocó contra lo que hoy es la península de Yucatán."
+  },
+  {
+   "bg": "stars",
+   "kicker": "El cráter",
+   "stat": {
+    "value": "180 km",
+    "label": "de ancho mide el cráter de Chicxulub"
+   },
+   "icons": [
+    "🕳️",
+    "📍"
+   ],
+   "narration": "Dejó un cráter de unos ciento ochenta kilómetros de ancho. Hoy está enterrado, pero sigue ahí."
+  },
+  {
+   "bg": "stars",
+   "kicker": "Energía",
+   "anim": {
+    "type": "reaction",
+    "emoji": "💥",
+    "text": "¡Mil millones de bombas!",
+    "at": 0.25
+   },
+   "narration": "Se calcula que liberó más energía que mil millones de bombas atómicas juntas."
+  },
+  {
+   "bg": "stars",
+   "kicker": "Oscuridad",
+   "text": "El polvo tapó el Sol durante meses",
+   "icons": [
+    "🌑",
+    "🥶"
+   ],
+   "chips": [
+    "🌱 Sin luz",
+    "❄️ Frío global"
+   ],
+   "narration": "El polvo y el hollín cubrieron el cielo y taparon la luz del Sol durante meses, y el planeta se enfrió."
+  },
+  {
+   "bg": "stars",
+   "kicker": "Extinción",
+   "bars": {
+    "title": "Especies después del impacto",
+    "unit": " %",
+    "items": [
+     {
+      "label": "Sobrevivieron",
+      "value": 25
+     },
+     {
+      "label": "Desaparecieron",
+      "value": 75,
+      "highlight": true
+     }
+    ]
+   },
+   "narration": "Sin luz, muchas plantas murieron, y detrás de ellas los animales. Cerca de tres de cada cuatro especies desaparecieron."
+  },
+  {
+   "bg": "stars",
+   "kicker": "Plot twist",
+   "anim": {
+    "type": "reaction",
+    "emoji": "🐦",
+    "text": "¡Son dinosaurios!",
+    "at": 0.3
+   },
+   "narration": "Pero los dinosaurios no desaparecieron del todo. Las aves son sus descendientes. Así que la próxima vez que veas una paloma, saluda a un dinosaurio."
+  },
+  {
+   "bg": "stars",
+   "title": true,
+   "text": "Síguenos para más curiosidades",
+   "icons": [
+    "🪐"
+   ],
+   "narration": "Síguenos para más curiosidades del universo."
+  }
  ]
 }

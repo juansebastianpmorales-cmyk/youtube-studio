@@ -266,8 +266,12 @@ def motion_elements(mo, sc, W, H, st, glow, card_accent, at, pops, dur=5.0):
         return els, at
     if sc.get("title"):
         hero_y = H * (0.28 if tall else 0.33); hs = int(min(W, H) * (0.24 if tall else 0.26))
-        els.append(mo.Hero(icons[0] if icons else None, W / 2, hero_y, hs, glow, at)); pops.append(at + 0.1)
-        chips = icons[1:] + chips
+        if sc.get("globe"):  # a spinning 3D planet as the hero (globe3d.py)
+            import globe3d
+            els.append(globe3d.GlobeHero(sc["globe"], W / 2, hero_y, hs, glow, at)); pops.append(at + 0.1)
+        else:
+            els.append(mo.Hero(icons[0] if icons else None, W / 2, hero_y, hs, glow, at)); pops.append(at + 0.1)
+        chips = (icons if sc.get("globe") else icons[1:]) + chips
         if chips:
             els += mo.chips_around(chips, W / 2, hero_y, W * (0.33 if tall else 0.26), hs * 0.85, at + 0.35, W, H, st["font"])
         if sc.get("text"):

@@ -57,6 +57,14 @@ ffmpeg -v error -ss 3 -i video.mp4 -frames:v 1 -vf scale=400:-1 frame.png   # th
   use an illustration in roughly every other scene, alternating with cards.
   More types: reaction (people jump with jaws open + emoji/text), rocket, meteor (impact),
   supernova, black_hole, astronaut, telescope, calendar (time passing with a count-up).
+- 3D bodies (globe3d.py, shaded spheres rendered with numpy, procedural textures; the user asked
+  for 3D objects inside the current style): planets earth moon sun mars venus mercury jupiter
+  saturn uranus neptune (Spanish names work too). Scene kinds: planet3d (one big turning planet,
+  light sweeps day/night), orbit3d (a moon passing in front of and behind a planet), impact3d
+  (tumbling asteroid burns in and hits, set "at" to the word of the impact), compare3d (size
+  comparison: `a`, `b`, `ratio`, `a_label`, `b_label`, `text`). On a title scene,
+  `"globe": "earth"` makes the hero a spinning 3D planet. Prefer these over emoji for planets.
+  3D scenes cost ~0.1-0.3 s a frame, so a Short with a few of them renders in ~4 min.
 - Camera & effects (fx.py, automatic): slow push-in every scene, zoom toward each illustration's
   key moment, screen shake + "boom" on impacts, flashes, confetti burst + sparkle when a stat
   lands, titles that drop in word by word, captions that bounce on each new word. Cuts rotate

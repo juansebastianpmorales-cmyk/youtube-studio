@@ -19,6 +19,12 @@ inside a rounded panel, animated over the scene.
   "anim": {"type": "astronaut", "emoji": "🧑‍🚀"}   floating astronaut above a turning Earth
   "anim": {"type": "telescope", "target": "🪐"}  person stargazing; a telescope view pops in
   "anim": {"type": "calendar", "count": "66 millones de años"}  pages flying off, clock spinning
+3D bodies (shaded spheres from globe3d.py; planets: earth moon sun mars venus mercury jupiter saturn uranus neptune):
+  "anim": {"type": "planet3d", "planet": "earth", "label": "La Tierra"}   one big turning planet, light sweeps day/night
+  "anim": {"type": "orbit3d", "planet": "earth", "moon": "moon"}          a moon orbiting in front of and behind it
+  "anim": {"type": "impact3d", "label": "¡Impacto!"}                      tumbling asteroid burns in, hits, dust covers it
+  "anim": {"type": "compare3d", "a": "earth", "b": "jupiter", "ratio": 11, "a_label": "Tierra", "b_label": "Júpiter",
+           "text": "¡11 veces más grande!"}                              size comparison, the giant rolls in
 Common keys: "at": 0.0-1.0 = when the key event happens (fraction of the scene).
 """
 import math, random
@@ -470,6 +476,12 @@ class Illustration:
             t = T(0.25); return [{"t": t, "shake": 10, "dur": 1.6}, {"t": t + 0.3, "zoom": 0.1, "focus": P(0.5, 0.4), "dur": 1.5}]
         if k == "reaction": return [{"t": T(0.15), "shake": 12, "dur": 0.4}, {"t": T(0.15), "burst": P(0.5, 0.3)}]
         if k == "telescope": return [{"t": T(0.4), "zoom": 0.14, "focus": P(0.7, 0.3), "dur": 1.0}]
+        if k == "impact3d":
+            t = T(0.45); return [{"t": t, "flash": (255, 245, 225), "dur": 0.5}, {"t": t, "shake": 34, "dur": 0.9},
+                                {"t": t + 0.05, "zoom": 0.14, "focus": P(0.45, 0.4), "dur": 0.7}]
+        if k == "planet3d": return [{"t": S + 0.6, "zoom": 0.1, "focus": P(0.5, 0.52), "dur": self.dur * 0.7}]
+        if k == "compare3d":
+            t = T(0.3) + 0.8; return [{"t": t, "shake": 14, "dur": 0.5}, {"t": t, "burst": P(0.5, 0.85), "n": 16}]
         if k == "black_hole": return [{"t": S + 0.5, "zoom": 0.15, "focus": P(0.5, 0.5), "dur": self.dur * 0.8}]
         return []
 
@@ -649,4 +661,110 @@ class Illustration:
         d.polygon([(cx - pw / 2, py0 + u * 9), (cx + pw / 2, py0 + u * 9), (cx + pw / 2 + fp * u * 20, py0 + ch), (cx - pw / 2 + fp * u * 25, py0 + ch)], fill=(255, 255, 255, int(255 * (1 - fp))))
         import dynamic
         d.text((cx, h * 0.12), dynamic.count_text(self.p.get("count", "100 años"), k), font=mo.ff(None, u * 10), fill=(255, 255, 255), anchor="mm", stroke_width=3, stroke_fill=(0, 0, 0))
+        return img
+
+    # ------------------------------------------------------------ 3D (globe3d.py)
+    def _g(self, name):
+        import globe3d
+        if not hasattr(self, "_globes"): self._globes = {}
+        if name not in self._globes: self._globes[name] = globe3d.Globe(name)
+        return self._globes[name]
+
+    def _space(self, lt, seed=31, drift=0.02):
+        """Starfield a bit larger than the panel, drifting slowly (parallax behind the 3D bodies)."""
+        if not hasattr(self, "_sky"): self._sky = starry(int(self.w * 1.2), int(self.h * 1.2), seed=seed)
+        ox = int((self.w * 0.1) + math.sin(lt * drift * 6) * self.w * 0.08); oy = int(self.h * 0.1)
+        return self._sky.crop((ox, oy, ox + self.w, oy + self.h))
+
+    def _label(self, d, x, y, text, size=6.5, col=(255, 255, 255)):
+        d.text((x, y), text, font=mo.ff(None, self.u * size), fill=col, anchor="mm", stroke_width=max(2, int(self.u * 0.6)), stroke_fill=(0, 0, 0))
+
+    def draw_planet3d(self, lt):
+        """One big planet (or the Sun) turning; the light sweeps so you see day and night."""
+        w, h, u = self.w, self.h, self.u; img = self._space(lt); d = ImageDraw.Draw(img, "RGBA")
+        g = self._g(self.p.get("planet", "earth")); k = clamp(lt / max(0.1, self.dur))
+        size = min(w, h) * self.p.get("size", 0.42 if g.kind == "saturn" else 0.78) * (1 + 0.08 * k) * (0.6 + 0.4 * mo.ease_out_back(clamp(lt / 0.7), 1.4))
+        la = -0.9 + 0.5 * k if self.p.get("sweep", True) else -0.75
+        im = g.render(size, spin=lt * self.p.get("speed", 0.35), t=lt, light=(la, 0.35, 0.6))
+        paste_c(img, im, w * 0.5, h * 0.52)
+        if self.p.get("label"): self._label(d, w * 0.5, h * 0.92, self.p["label"])
+        return img
+
+    def draw_orbit3d(self, lt):
+        """A moon going round a planet in 3D: it passes in front, then behind it."""
+        w, h, u = self.w, self.h, self.u; img = self._space(lt, 33); d = ImageDraw.Draw(img, "RGBA")
+        big, small = self._g(self.p.get("planet", "earth")), self._g(self.p.get("moon", "moon"))
+        cx, cy = w * 0.5, h * 0.52; B = min(w, h) * 0.42; rx, ry = min(w * 0.42, h * 0.75), h * 0.13
+        th = lt * self.p.get("speed", 0.9) + 1.2; mz = math.sin(th)          # +1 = nearest to us
+        mx, my = cx + rx * math.cos(th), cy + ry * math.sin(th)
+        ms = B * self.p.get("ratio", 0.27) * (1 + 0.25 * mz)
+        def path(front):
+            for a in range(0, 360, 6):
+                if (math.sin(math.radians(a + 3)) > 0) == front and (a // 6) % 2 == 0:
+                    d.arc([cx - rx, cy - ry, cx + rx, cy + ry], a, a + 4, fill=(255, 255, 255, 120), width=max(2, int(u * 0.5)))
+        L = (-0.8, 0.3, 0.55)
+        moon = small.render(ms, spin=-th, t=lt, light=L)
+        path(False)
+        if mz < 0: paste_c(img, moon, mx, my)
+        paste_c(img, big.render(B, spin=lt * 0.4, t=lt, light=L), cx, cy)
+        d = ImageDraw.Draw(img, "RGBA"); path(True)
+        if mz >= 0: paste_c(img, moon, mx, my)
+        if self.p.get("label"): self._label(d, w * 0.5, h * 0.92, self.p["label"])
+        return img
+
+    def draw_impact3d(self, lt):
+        """A tumbling 3D asteroid flies at a 3D planet, burns in the air, hits: flash, shock ring, dust."""
+        w, h, u = self.w, self.h, self.u; T = self.at(0.45); s = lt - T
+        img = self._space(lt, 35); d = ImageDraw.Draw(img, "RGBA")
+        E = self._g(self.p.get("planet", "earth")); A = self._g("asteroid")
+        R = max(w, h) * 0.62; ex, ey = w * 0.5, h * 0.52 + R * 0.62          # big planet filling the bottom
+        hx, hy = ex - R * 0.1, ey - R * 0.4                                   # impact point on the visible cap
+        haze = clamp((s - 0.4) / 2.5) * 0.75 if s > 0 else 0
+        L = (-0.55, 0.55, 0.62)
+        planet = E.render(R, spin=0.9 + lt * 0.05, t=lt, light=L, haze=haze)
+        paste_c(img, planet, ex, ey)
+        d = ImageDraw.Draw(img, "RGBA")
+        if s < 0:
+            k = clamp(lt / T); e = k ** 2.2
+            sx, sy = w * 0.95, -h * 0.05
+            ax, ay = lerp(sx, hx, e), lerp(sy, hy, e); size = lerp(u * 5, u * 22, e)
+            heat = clamp((k - 0.55) / 0.4)
+            if heat > 0:                      # entry fire: glow trail pointing back along the path
+                for j in range(16):
+                    q = j / 16; tx_, ty_ = lerp(ax, sx, q * 0.35), lerp(ay, sy, q * 0.35)
+                    paste_c(img, glow_disc(max(2, size * (1 - q) * 0.9), (255, int(200 - 120 * q), 60), 0.6, int(200 * heat * (1 - q))), tx_, ty_)
+            paste_c(img, A.render(size, spin=lt * 3, t=lt, light=L), ax, ay)
+            if heat > 0: paste_c(img, glow_disc(size * 0.8, (255, 220, 140), 0.5, int(150 * heat)), ax, ay)
+        else:
+            ring = R * 0.75 * mo.ease_out_cubic(clamp(s / 2.2))
+            fade = clamp(1 - s / 2.4)
+            paste_c(img, glow_disc(max(2, u * 14 * (1 + s)), (255, 190, 90), 0.6, int(240 * fade)), hx, hy)
+            if ring > 2:
+                d.ellipse([hx - ring, hy - ring * 0.3, hx + ring, hy + ring * 0.3], outline=(255, 235, 190, int(255 * fade)), width=max(2, int(u * 1.2)))
+            rr = random.Random(7)
+            for _ in range(26):                # debris thrown up and falling back
+                a = rr.uniform(math.pi * 1.1, math.pi * 1.9); v = rr.uniform(0.4, 1) * u * 45
+                px = hx + math.cos(a) * v * s; py = hy + math.sin(a) * v * s + 22 * u * s * s
+                if py < hy + u * 3: d.ellipse([px - u * 0.8, py - u * 0.8, px + u * 0.8, py + u * 0.8], fill=(255, 150, 60, int(255 * fade)))
+        if self.p.get("label"): self._label(d, w * 0.5, h * 0.1, self.p["label"])
+        return img
+
+    def draw_compare3d(self, lt):
+        """Size comparison: a small body, then a giant one rolls in next to it."""
+        w, h, u = self.w, self.h, self.u; img = self._space(lt, 37); d = ImageDraw.Draw(img, "RGBA")
+        ratio = float(self.p.get("ratio", 11)); a, b = self._g(self.p.get("a", "earth")), self._g(self.p.get("b", "jupiter"))
+        T = self.at(0.3); k = mo.ease_out_cubic(clamp((lt - T) / 0.9))
+        B = h * (0.86 if ratio <= 14 else 1.9)
+        bx = lerp(w + B * 0.6, (w * 0.66 if ratio <= 14 else w * 0.62 + B * 0.5), k); by = h * 0.5
+        A_ = max(u * 3, B / ratio); ax = w * (0.2 if ratio <= 14 else 0.16)
+        L = (-0.75, 0.3, 0.6)
+        if k > 0: paste_c(img, b.render(B, spin=lt * 0.25, t=lt, light=L), bx, by)
+        sa = mo.ease_out_back(clamp(lt / 0.5), 1.8)
+        if sa > 0.02: paste_c(img, a.render(max(4, A_ * sa * (1.6 if k <= 0 else 1)), spin=lt * 0.6, t=lt, light=L), ax, by)
+        d = ImageDraw.Draw(img, "RGBA")
+        self._label(d, ax, by + max(A_, u * 6) * 0.9 + u * 6, self.p.get("a_label", "Tierra"), 6)
+        if k > 0.6:
+            q = clamp((k - 0.6) / 0.4)
+            self._label(d, min(bx, w * 0.75), h * 0.1, self.p.get("b_label", "Júpiter"), 7)
+            if self.p.get("text"): self._label(d, w * 0.5, h * 0.9, self.p["text"], 8 * (0.6 + 0.4 * mo.ease_out_back(q)), (255, 212, 0))
         return img
