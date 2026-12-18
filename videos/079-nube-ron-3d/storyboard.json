@@ -1,0 +1,281 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "space",
+    "props": [
+     {
+      "m": "satellite",
+      "at": [
+       1.5,
+       1.5,
+       6
+      ],
+      "scale": 1.2,
+      "spin": 15
+     }
+    ],
+    "actors": [
+     {
+      "who": "astronaut",
+      "at": [
+       0,
+       0.4,
+       3
+      ],
+      "pose": "shock",
+      "float": true
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     3.5
+    ],
+    "dist": 3.8
+   },
+   "narration": "En el espacio hay una nube gigante que huele a ron… y sabe a frambuesa."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "props": [
+     {
+      "m": "desk",
+      "at": [
+       0,
+       0,
+       3.2
+      ]
+     },
+     {
+      "m": "tv",
+      "at": [
+       0,
+       0.88,
+       3.3
+      ],
+      "scale": 0.6
+     }
+    ],
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -1.1,
+       0,
+       3.4
+      ],
+      "pose": "point"
+     },
+     {
+      "who": "woman",
+      "at": [
+       1.2,
+       0,
+       3.4
+      ],
+      "pose": "think",
+      "face": "left",
+      "shirt": "#ffffff"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.2,
+     3.5
+    ],
+    "dist": 4.2,
+    "label": "Sagitario B2"
+   },
+   "narration": "Se llama Sagitario B dos, y está cerca del centro de nuestra galaxia, a unos veintiséis mil años luz."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "props": [
+     {
+      "m": "table",
+      "at": [
+       0,
+       0,
+       3
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       0,
+       0,
+       3.9
+      ],
+      "pose": "cheer"
+     },
+     {
+      "emoji": "🍓",
+      "at": [
+       -0.4,
+       1.3,
+       3
+      ],
+      "size": 0.3,
+      "float": true,
+      "keep_emoji": true
+     },
+     {
+      "emoji": "🥃",
+      "at": [
+       0.4,
+       1.3,
+       3
+      ],
+      "size": 0.3,
+      "float": true,
+      "keep_emoji": true
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.1,
+     3.4
+    ],
+    "dist": 3.6,
+    "label": "2009"
+   },
+   "narration": "En dos mil nueve, unos astrónomos que buscaban moléculas en esa nube encontraron una llamada formiato de etilo."
+  },
+  {
+   "story": {
+    "set": "room",
+    "props": [
+     {
+      "m": "table",
+      "at": [
+       0,
+       0,
+       3
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       0,
+       0,
+       3.9
+      ],
+      "pose": "shock"
+     },
+     {
+      "emoji": "🍓",
+      "at": [
+       -0.4,
+       0.95,
+       3
+      ],
+      "size": 0.3,
+      "keep_emoji": true
+     },
+     {
+      "emoji": "🍷",
+      "at": [
+       0.4,
+       0.88,
+       3
+      ],
+      "size": 0.35
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.1,
+     3.3
+    ],
+    "dist": 3.8,
+    "big": {
+     "text": "RON",
+     "sub": "+ frambuesa",
+     "at": 0.35,
+     "y": 0.13,
+     "scale": 0.8
+    }
+   },
+   "narration": "Esa molécula es justo la que le da a las frambuesas parte de su sabor, y es la que tiene ese olor dulce que recuerda al ron."
+  },
+  {
+   "story": {
+    "set": "space",
+    "actors": [
+     {
+      "who": "astronaut",
+      "at": [
+       0,
+       0.4,
+       3
+      ],
+      "pose": "shrug",
+      "float": true
+     }
+    ],
+    "shot": "pull",
+    "look": [
+     0,
+     1.4,
+     3.5
+    ],
+    "dist": 3.4
+   },
+   "narration": "Pero no vayas a querer probarla: esa nube también tiene otras sustancias muy tóxicas, y está tan fría que no se podría ni respirar ahí."
+  },
+  {
+   "story": {
+    "set": "space",
+    "actors": [
+     {
+      "who": "astronaut",
+      "at": [
+       0,
+       0.4,
+       3
+      ],
+      "pose": "wave",
+      "float": true
+     },
+     {
+      "emoji": "🍓",
+      "at": [
+       0.8,
+       1.8,
+       3
+      ],
+      "size": 0.35,
+      "float": true,
+      "keep_emoji": true
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     3.5
+    ],
+    "dist": 3.8
+   },
+   "narration": "Así que, en cierto modo, el centro de la galaxia huele a postre. ¿A qué crees tú que huele el espacio? Dímelo en los comentarios."
+  }
+ ]
+}

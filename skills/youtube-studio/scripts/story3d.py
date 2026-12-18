@@ -558,6 +558,10 @@ def obj_model(name, opt):
     elif name == "wallframe": F += [(pts, cc) for pts, cc in obj_model("frame", opt)]
     elif name == "hydrant": F += cyl((0, 0, 0), 0.15, 0.6, (210, 50, 40), n=8) + sphere((0, 0.6, 0), 0.15, (210, 50, 40), n=8, m=3) + cyl((-0.25, 0.4, 0), 0.06, 0.5, (210, 50, 40), n=6, axis="x")
     elif name == "flask": F += cyl((0, 0, 0), 0.25, 0.3, (190, 225, 240), n=8, r2=0.08) + cyl((0, 0.3, 0), 0.07, 0.25, (190, 225, 240), n=6) + cyl((0, 0.01, 0), 0.2, 0.15, col or (90, 220, 120), n=8, r2=0.14)
+    elif name == "goo":   # a flood / wave of thick liquid: slab with a lumpy crest
+        w, h, d = float(opt.get("w", 10)), float(opt.get("h", 1.0)), float(opt.get("d", 3)); c = col or (90, 50, 20)
+        F += cbox((0, 0, 0), (w, h, d), c)
+        for k in range(int(w / 1.2) + 1): F += blob((-w / 2 + k * 1.2, h, -d / 2 + 0.3), 0.7, tuple(min(255, int(v * 1.15)) for v in c), n=6, m=4, squash=0.6, jag=0.3, seed=k)
     elif name == "wheat":
         for k in range(5):
             x = -0.2 + k * 0.1; F += _rotz(cyl((x, 0, 0), 0.015, 0.7, (200, 170, 80), n=4), (k - 2) * 0.12, (x, 0, 0))
