@@ -343,7 +343,9 @@ def model(name, opt, rng):
         F += cone((0, 0.76, 0), 0.13, 0.16, (190, 235, 255), n=6) + cone((0, 0.76, 0), 0.13, -0.1, (150, 210, 240), n=6)
     elif name == "flag":
         F += cyl((0, 0, 0), 0.025, 1.0, WHITE, n=5) + [([(0.02, 1.0, 0), (0.45, 0.88, 0), (0.02, 0.76, 0)], col or (220, 40, 40))]
-    else: F += obj_model(name, opt)
+    else:
+        am = animal_model(name, opt)
+        F += am if am is not None else obj_model(name, opt)
     return F
 
 # ================================================================== small objects (3D props instead of emoji)
@@ -575,6 +577,90 @@ EMOJI3D = {"🖼": "frame", "🎟": "ticket", "📄": "paper", "📃": "paper", 
            "🛰": "satellite", "💰": "moneybag", "🧮": "abacus", "🖨": "printer", "🥁": "drum", "🎺": "trumpet", "🍯": "honey", "🧊": "ice",
            "💡": "bulb", "🥄": "spoon", "🍴": "fork", "✂": "scissors", "🧼": "soap", "🧻": "toilet", "🌾": "wheat", "🏠": "house", "🏡": "house"}
 
+# ================================================================== animals (low-poly, facing +x, ~1 unit tall)
+def _eyes(x, y, zr, r=0.045):
+    F = []
+    for s in (-1, 1):
+        F += sphere((x, y, s * zr), r * 2.1, (250, 250, 250), n=7, m=4) + sphere((x + r * 0.9, y + r * 0.2, s * (zr + r * 1.3)), r * 1.15, (25, 25, 30), n=6, m=3)
+    return F
+
+def _legs(xs, zs, h, r, col):
+    F = []
+    for x in xs:
+        for z in zs: F += cyl((x, 0, z), r, h, col, n=5)
+    return F
+
+def _quadruped(L, Hb, leg, hr, col, belly=None, ears="dog", tail=0.3, snout=None, ecol=None, neck=0.0):
+    """Body length L, body height Hb, leg length, head radius hr."""
+    F = _legs((-L * 0.32, L * 0.32), (-Hb * 0.28, Hb * 0.28), leg + 0.05, Hb * 0.11, col)
+    by = leg + Hb / 2
+    F += sphere((0, by, 0), L / 2, col, n=10, m=6, squash=Hb / L) if False else blob((0, by, 0), L / 2, col, n=10, m=6, squash=Hb / L, jag=0.0)
+    F = [(([(x, y, z * (Hb * 0.9) / (L / 2) if False else z * 0.62 * Hb / (L / 2) * (L / 2) / max(1e-6, L / 2) ) for x, y, z in pts]), c) for pts, c in F] if False else F
+    hx, hy = L / 2 + hr * 0.5, by + Hb * 0.35 + neck
+    if neck: F += cyl((L * 0.4, by, 0), hr * 0.45, neck + Hb * 0.3, col, n=6)
+    F += sphere((hx, hy, 0), hr, col, n=10, m=6)
+    if snout: F += sphere((hx + hr * 0.85, hy - hr * 0.25, 0), hr * 0.5, snout, n=8, m=4, squash=0.8) + sphere((hx + hr * 1.3, hy - hr * 0.15, 0), hr * 0.14, (30, 30, 35), n=5, m=3)
+    F += _eyes(hx + hr * 0.45, hy + hr * 0.25, hr * 0.62, hr * 0.16)
+    ec = ecol or col
+    if ears == "dog":
+        for s in (-1, 1): F += blob((hx - hr * 0.2, hy + hr * 0.55, s * hr * 0.75), hr * 0.38, ec, n=6, m=3, squash=1.4, jag=0.0)
+    elif ears == "cat":
+        for s in (-1, 1): F += cone((hx - hr * 0.1, hy + hr * 0.6, s * hr * 0.5), hr * 0.35, hr * 0.7, ec, n=4)
+    elif ears == "rabbit":
+        for s in (-1, 1): F += blob((hx - hr * 0.3, hy + hr * 1.5, s * hr * 0.35), hr * 0.25, ec, n=6, m=4, squash=3.2, jag=0.0) + blob((hx - hr * 0.25, hy + hr * 1.5, s * hr * 0.42), hr * 0.13, (245, 170, 180), n=5, m=3, squash=3.4, jag=0.0)
+    elif ears == "bear":
+        for s in (-1, 1): F += sphere((hx - hr * 0.2, hy + hr * 0.75, s * hr * 0.6), hr * 0.3, ec, n=6, m=3)
+    elif ears == "cow":
+        for s in (-1, 1): F += cone((hx - hr * 0.1, hy + hr * 0.7, s * hr * 0.4), hr * 0.12, hr * 0.5, (240, 230, 210), n=4) + blob((hx - hr * 0.3, hy + hr * 0.3, s * hr * 1.0), hr * 0.3, ec, n=5, m=3, squash=0.6, jag=0.0)
+    if tail: F += cyl((-L / 2 - tail * 0.8, by + Hb * 0.2, 0), Hb * 0.07, tail, col, n=5, axis="x") if tail > 0.15 else sphere((-L / 2, by + Hb * 0.15, 0), Hb * 0.22, (250, 250, 250), n=6, m=3)
+    if belly: F += blob((0, by - Hb * 0.1, 0), L * 0.38, belly, n=8, m=4, squash=Hb / L * 0.9, jag=0.0)
+    return F
+
+def _bird(col, body=0.38, leg=0.3, beak=(250, 170, 40), wing=None, neck=0.0, tall=False, flying=False):
+    F = [] if flying else _legs((0.0,), (-0.08, 0.08), leg + 0.05, 0.025, (240, 150, 50))
+    by = leg + body * 0.8
+    F += blob((0, by, 0), body, col, n=10, m=6, squash=0.8, jag=0.0)
+    hx, hy, hr = body * 0.9, by + body * 0.6 + neck, body * 0.5
+    if neck: F += cyl((body * 0.6, by, 0), body * 0.18, neck + body * 0.4, col, n=6)
+    F += sphere((hx, hy, 0), hr, col, n=8, m=5) + _eyes(hx + hr * 0.4, hy + hr * 0.2, hr * 0.6, hr * 0.17)
+    F += cyl((hx + hr * 0.8, hy - hr * 0.1, 0), hr * 0.25, hr * 0.7, beak, n=5, axis="x", r2=0.01)
+    wc = wing or tuple(int(v * 0.85) for v in col)
+    for s in (-1, 1):
+        if flying: F += [([(-body * 0.4, by + body * 0.3, s * body * 0.5), (body * 0.4, by + body * 0.3, s * body * 0.5), (0.0, by + body * 1.1, s * body * 1.6)], wc)]
+        else: F += blob((-body * 0.15, by + body * 0.05, s * body * 0.7), body * 0.55, wc, n=6, m=3, squash=0.6, jag=0.0)
+    F += [([(-body * 0.8, by, 0), (-body * 1.5, by + body * 0.4, -0.1), (-body * 1.5, by + body * 0.4, 0.1)], wc)]
+    return F
+
+def animal_model(name, opt):
+    col = _hex(opt.get("color"), None)
+    if name == "dog": return _quadruped(0.9, 0.42, 0.32, 0.25, col or (200, 140, 80), ears="dog", ecol=(140, 90, 50), tail=0.3, snout=(220, 170, 120))
+    if name == "cat": return _quadruped(0.8, 0.36, 0.28, 0.22, col or (240, 160, 70), ears="cat", tail=0.45, belly=(250, 230, 200))
+    if name == "rabbit": return _quadruped(0.6, 0.42, 0.12, 0.2, col or (235, 235, 240), ears="rabbit", tail=0.1, snout=(250, 220, 225))
+    if name == "bear": return _quadruped(1.2, 0.7, 0.4, 0.32, col or (245, 245, 250), ears="bear", tail=0.1, snout=(250, 250, 250))
+    if name == "pig": return _quadruped(0.95, 0.55, 0.22, 0.26, col or (245, 175, 185), ears="cat", tail=0.12, snout=(240, 150, 165))
+    if name == "cow": return _quadruped(1.3, 0.6, 0.5, 0.28, col or (250, 250, 250), ears="cow", ecol=(60, 50, 50), tail=0.5, snout=(240, 190, 190), belly=(60, 50, 50))
+    if name == "sheep": return _quadruped(0.9, 0.55, 0.3, 0.2, col or (245, 245, 235), ears="cow", ecol=(60, 55, 55), tail=0.1, snout=(70, 60, 60))
+    if name == "horse": return _quadruped(1.3, 0.55, 0.7, 0.24, col or (150, 95, 55), ears="cat", tail=0.55, snout=(130, 80, 45), neck=0.35)
+    if name == "mouse": return _quadruped(0.5, 0.26, 0.06, 0.15, col or (170, 170, 175), ears="bear", ecol=(240, 180, 190), tail=0.45)
+    if name == "bird": return _bird(col or (90, 160, 230))
+    if name == "dove": return _bird(col or (245, 245, 250), wing=(225, 228, 235), flying=bool(opt.get("flying", True)))
+    if name == "chicken": return _bird(col or (250, 250, 245), beak=(250, 180, 40)) + cone((0.42, 0.95, 0), 0.06, 0.12, (220, 40, 40), n=4)
+    if name == "emu": return _bird(col or (110, 90, 70), body=0.45, leg=0.7, beak=(60, 50, 45), neck=0.45)
+    if name == "penguin": return _bird(col or (35, 35, 45), body=0.4, leg=0.08, beak=(250, 160, 40), neck=0.15) + blob((0.12, 0.42, 0), 0.3, (250, 250, 250), n=8, m=4, squash=1.2, jag=0.0)
+    if name == "fish":
+        c = col or (250, 140, 50)
+        F = blob((0, 0.5, 0), 0.4, c, n=10, m=6, squash=0.6, jag=0.0) + [([(-0.35, 0.5, 0), (-0.7, 0.75, 0), (-0.7, 0.25, 0)], c)]
+        return F + _eyes(0.25, 0.58, 0.12, 0.05)
+    if name == "turtle":
+        F = _legs((-0.25, 0.25), (-0.22, 0.22), 0.15, 0.08, (120, 170, 90))
+        F += blob((0, 0.15, 0), 0.45, col or (70, 120, 60), n=10, m=5, squash=0.6, jag=0.0) + sphere((0.5, 0.25, 0), 0.15, (120, 170, 90), n=8, m=4)
+        return F + _eyes(0.58, 0.3, 0.09, 0.03)
+    return None
+
+ANIMAL3D = {"🐕": "dog", "🐶": "dog", "🦮": "dog", "🐈": "cat", "🐱": "cat", "🐰": "rabbit", "🐇": "rabbit", "🐻‍❄": "bear", "🐻": "bear",
+            "🐖": "pig", "🐷": "pig", "🐄": "cow", "🐮": "cow", "🐑": "sheep", "🐎": "horse", "🐴": "horse", "🐁": "mouse", "🐭": "mouse",
+            "🐦": "bird", "🕊": "dove", "🐔": "chicken", "🐓": "chicken", "🐧": "penguin", "🐟": "fish", "🐠": "fish", "🐢": "turtle"}
+
 # ================================================================== 2D characters
 OUTFITS = {
     "man":        dict(skin=(236, 184, 140), hair=(70, 45, 30), style="short", top=(70, 120, 190), bottom=(50, 55, 80)),
@@ -769,7 +855,8 @@ class Story:
         if spec.get("dress", True): self._dress(spec, rng)
         self.people = []
         for a in spec.get("actors", []):
-            m3 = EMOJI3D.get(a["emoji"].replace("\ufe0f", "")) if a.get("emoji") and not a.get("keep_emoji") else None
+            key = a["emoji"].replace("\ufe0f", "") if a.get("emoji") else ""
+            m3 = (EMOJI3D.get(key) or ANIMAL3D.get(key)) if key and not a.get("keep_emoji") else None
             if m3:   # objects are real 3D models, not flat emoji
                 p = self._emoji_prop(a, m3); self.props.append((p, model(m3, p, rng))); continue
             self.people.append((a, Person(a) if not a.get("emoji") else None))
@@ -849,14 +936,22 @@ class Story:
 
     def _emoji_prop(self, a, m3):
         size = float(a.get("size", 0.6)) * float(a.get("scale", 1.0))
-        sc = size * 0.12 if m3 == "house" else max(0.32, size * 1.6)
+        animal = m3 in ANIMAL3D.values()
+        sc = size * 0.12 if m3 == "house" else (max(0.3, size * 1.15) if animal else max(0.32, size * 1.6))
         dy = -size * 0.5 if a.get("center") else 0.0
         at = list(a.get("at", [0, 0, 0])); at[1] += dy
         p = {"m": m3, "at": at, "scale": sc, "yaw": float(a.get("yaw", 0)), "small": True,
              "float": a.get("float"), "leave": a.get("leave"), "color": a.get("color")}
         if a.get("move") or a.get("walk"):
             w = dict(a.get("move") or a.get("walk")); to = list(w["to"]); to[1] += dy; w["to"] = to; p["move"] = w
-        if a.get("spin"): p["spin"] = 60.0 * (1 if float(a["spin"]) > 0 else -1)
+        if animal:
+            p["animal"] = True; p["small"] = True
+            face = -1 if (a.get("face") == "left" or a.get("flip")) else 1
+            if p.get("move"): face = 1 if p["move"]["to"][0] >= at[0] else -1
+            p["yaw"] = (180.0 if face < 0 else 0.0) + (-25 if face > 0 else 25)   # three-quarter view toward the camera
+            if m3 in ("dove", "bird") and (a.get("float") or at[1] > 0.6): p["flap"] = True
+            p["breathe"] = True
+        elif a.get("spin"): p["spin"] = 60.0 * (1 if float(a["spin"]) > 0 else -1)
         else: p["wobble"] = True
         if a.get("appear") is not None: p["pop"] = float(a["appear"]) * self.dur
         if a.get("hop"): p["hop"] = True
@@ -1050,6 +1145,11 @@ class Story:
         if p.get("wobble"): yaw += 22 * math.sin(lt * 1.3 + pos[0] * 2)
         if p.get("float"): pos[1] += 0.12 * math.sin(lt * 1.5 + pos[0])
         if p.get("hop"): pos[1] += abs(math.sin(lt * 5 + pos[0])) * 0.25
+        if p.get("animal") and p.get("move"):
+            m = p["move"]; k0 = (k - m.get("at", 0)) / max(0.05, m.get("dur", 1))
+            if 0 < k0 < 1: pos[1] += abs(math.sin(lt * 11 + pos[0])) * 0.08 * sc; roll += 0.05 * math.sin(lt * 11)
+        if p.get("breathe"): sc *= 1 + 0.025 * math.sin(lt * 3 + pos[0])
+        if p.get("flap"): pos[1] += 0.06 * math.sin(lt * 9 + pos[0])
         if p.get("pop") is not None:
             e = mo.ease_out_back(min(1, max(0, (lt - float(p["pop"])) / 0.5))); sc *= max(0.001, e)
         if p.get("fall"):    # topples over
@@ -1171,15 +1271,15 @@ class Story:
                 if any(q is None for q in P2): continue
                 lam = amb + (1 - amb) * max(0.0, float(np.dot(n, sun))) * 1.15
                 cc = tuple(int(min(255, v * lam * tt)) for v, tt in zip(col, tint))
-                items.append((float(np.linalg.norm(c - cam.p)) - (0.35 if p.get("small") else 0.0), "poly", ([(q[0], q[1]) for q in P2], cc)))
+                items.append((float(np.linalg.norm(c - cam.p)) - (0.35 if p.get("small") else 0.0), "poly", ([(q[0], q[1]) for q in P2], cc, 0.88 if p.get("small") else 0.55)))
         # actors
         for a, person in self.people:
             spr = self._actor_sprite(a, person, cam, lt, t)
             if spr: items.append((spr[0] * 1.0 - 0.05, "spr", spr))
         for dist, kind, data in sorted(items, key=lambda q: -q[0]):
             if kind == "poly":
-                pts, cc = data
-                d.polygon(pts, fill=cc, outline=tuple(int(v * 0.55) for v in cc))
+                pts, cc, ol = data
+                d.polygon(pts, fill=cc, outline=tuple(int(v * ol) for v in cc))
             else:
                 z, im, x, y, shw, P = data
                 if not self.set.get("under") and not self.set.get("ground") is None:
