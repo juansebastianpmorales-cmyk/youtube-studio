@@ -845,7 +845,7 @@ class Story:
 
     def _emoji_prop(self, a, m3):
         size = float(a.get("size", 0.6)) * float(a.get("scale", 1.0))
-        sc = size * (0.12 if m3 == "house" else 1.0)
+        sc = size * 0.12 if m3 == "house" else max(0.32, size * 1.6)
         dy = -size * 0.5 if a.get("center") else 0.0
         at = list(a.get("at", [0, 0, 0])); at[1] += dy
         p = {"m": m3, "at": at, "scale": sc, "yaw": float(a.get("yaw", 0)), "small": True,
