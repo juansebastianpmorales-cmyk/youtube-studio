@@ -1,0 +1,323 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "room",
+    "props": [
+     {
+      "m": "table",
+      "at": [
+       0,
+       0,
+       3
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "who": "doctor",
+      "at": [
+       0,
+       0,
+       3.9
+      ],
+      "pose": "point"
+     },
+     {
+      "emoji": "🍅",
+      "at": [
+       0,
+       0.95,
+       3
+      ],
+      "size": 0.4
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.1,
+     3.3
+    ],
+    "dist": 3.4
+   },
+   "narration": "Hace doscientos años, el ketchup se vendía en farmacias. Como medicina."
+  },
+  {
+   "story": {
+    "set": "street",
+    "props": [
+     {
+      "m": "house",
+      "at": [
+       -3,
+       0,
+       8
+      ]
+     },
+     {
+      "m": "sign",
+      "at": [
+       1.4,
+       0,
+       4
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "who": "doctor",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "wave"
+     },
+     {
+      "emoji": "💊",
+      "at": [
+       1.4,
+       1.6,
+       3.9
+      ],
+      "size": 0.35
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.2,
+     4
+    ],
+    "dist": 5,
+    "label": "Estados Unidos · 1834"
+   },
+   "narration": "En mil ochocientos treinta y cuatro, un médico de Estados Unidos, John Cook Bennett, dijo que los tomates curaban casi todo."
+  },
+  {
+   "story": {
+    "set": "room",
+    "props": [
+     {
+      "m": "table",
+      "at": [
+       0,
+       0,
+       3
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -1,
+       0,
+       3.6
+      ],
+      "pose": "sad"
+     },
+     {
+      "emoji": "🤢",
+      "at": [
+       -1,
+       2,
+       3.6
+      ],
+      "size": 0.35,
+      "float": true
+     },
+     {
+      "who": "doctor",
+      "at": [
+       1,
+       0,
+       3.6
+      ],
+      "pose": "point",
+      "face": "left"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.1,
+     3.4
+    ],
+    "dist": 4.2
+   },
+   "narration": "Según él, servían para la diarrea, la indigestión, y hasta para enfermedades del hígado."
+  },
+  {
+   "story": {
+    "set": "room",
+    "props": [
+     {
+      "m": "desk",
+      "at": [
+       0,
+       0,
+       3.2
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "who": "businessman",
+      "at": [
+       0,
+       0,
+       4
+      ],
+      "pose": "cheer"
+     },
+     {
+      "emoji": "💊",
+      "at": [
+       -0.4,
+       0.95,
+       3.1
+      ],
+      "size": 0.3
+     },
+     {
+      "emoji": "💊",
+      "at": [
+       0.4,
+       0.95,
+       3.1
+      ],
+      "size": 0.3
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.1,
+     3.5
+    ],
+    "dist": 3.6,
+    "big": {
+     "text": "PASTILLAS",
+     "sub": "de tomate",
+     "at": 0.35,
+     "y": 0.13,
+     "scale": 0.7
+    }
+   },
+   "narration": "Y los vendedores lo aprovecharon: empezaron a vender pastillas de extracto de tomate, que se hicieron súper populares."
+  },
+  {
+   "story": {
+    "set": "street",
+    "props": [
+     {
+      "m": "crate",
+      "at": [
+       -1,
+       0,
+       4
+      ]
+     },
+     {
+      "m": "crate",
+      "at": [
+       1,
+       0,
+       4
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "who": "businessman",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     },
+     {
+      "who": "officer",
+      "at": [
+       1.8,
+       0,
+       3.4
+      ],
+      "pose": "point",
+      "face": "left"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.1,
+     3.6
+    ],
+    "dist": 4
+   },
+   "narration": "Hasta que muchas resultaron ser falsas, con cualquier otra cosa adentro. Para mediados del siglo, la moda se acabó."
+  },
+  {
+   "story": {
+    "set": "room",
+    "props": [
+     {
+      "m": "table",
+      "at": [
+       0,
+       0,
+       3
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       0,
+       0,
+       3.9
+      ],
+      "pose": "cheer"
+     },
+     {
+      "emoji": "🍟",
+      "at": [
+       -0.4,
+       0.95,
+       3
+      ],
+      "size": 0.35
+     },
+     {
+      "emoji": "🍅",
+      "at": [
+       0.4,
+       0.95,
+       3
+      ],
+      "size": 0.35
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1,
+     3.3
+    ],
+    "dist": 3.8
+   },
+   "narration": "Y el ketchup se quedó donde está hoy: en las papas fritas. ¿Con qué comes tú el ketchup? Dímelo en los comentarios."
+  }
+ ]
+}

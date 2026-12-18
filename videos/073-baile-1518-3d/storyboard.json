@@ -1,0 +1,403 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "street",
+    "props": [
+     {
+      "m": "house",
+      "at": [
+       -3,
+       0,
+       8
+      ],
+      "color": "#a0522d"
+     },
+     {
+      "m": "house",
+      "at": [
+       3,
+       0,
+       8
+      ],
+      "color": "#8b7355"
+     }
+    ],
+    "actors": [
+     {
+      "who": "woman",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "cheer",
+      "hop": true
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.1,
+     3.5
+    ],
+    "dist": 4
+   },
+   "narration": "Una mujer empezó a bailar en la calle… y no pudo parar durante días."
+  },
+  {
+   "story": {
+    "set": "street",
+    "props": [
+     {
+      "m": "house",
+      "at": [
+       -3,
+       0,
+       8
+      ],
+      "color": "#a0522d"
+     },
+     {
+      "m": "castle",
+      "at": [
+       0,
+       0,
+       22
+      ]
+     },
+     {
+      "m": "house",
+      "at": [
+       3,
+       0,
+       8
+      ],
+      "color": "#8b7355"
+     }
+    ],
+    "actors": [
+     {
+      "who": "woman",
+      "at": [
+       0,
+       0,
+       3.5
+      ],
+      "pose": "cheer",
+      "hop": true
+     },
+     {
+      "who": "man",
+      "at": [
+       -1.6,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.3,
+     5
+    ],
+    "dist": 5.5,
+    "label": "Estrasburgo · 1518"
+   },
+   "narration": "Pasó en Estrasburgo, en el verano de mil quinientos dieciocho. Se llamaba Frau Troffea, y bailaba sola, sin música, en medio de la calle."
+  },
+  {
+   "story": {
+    "set": "street",
+    "props": [
+     {
+      "m": "house",
+      "at": [
+       -3,
+       0,
+       8
+      ],
+      "color": "#a0522d"
+     },
+     {
+      "m": "house",
+      "at": [
+       3,
+       0,
+       8
+      ],
+      "color": "#8b7355"
+     }
+    ],
+    "actors": [
+     {
+      "who": "woman",
+      "at": [
+       0,
+       0,
+       3.5
+      ],
+      "pose": "cheer",
+      "hop": true
+     },
+     {
+      "who": "man",
+      "at": [
+       -1.3,
+       0,
+       3.2
+      ],
+      "pose": "cheer",
+      "hop": true
+     },
+     {
+      "who": "oldwoman",
+      "at": [
+       1.3,
+       0,
+       3.2
+      ],
+      "pose": "wave",
+      "hop": true
+     },
+     {
+      "who": "farmer",
+      "at": [
+       -2.4,
+       0,
+       4
+      ],
+      "pose": "cheer",
+      "hop": true
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.1,
+     3.5
+    ],
+    "dist": 5,
+    "big": {
+     "text": "+ GENTE",
+     "sub": "se unía al baile",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.7
+    }
+   },
+   "narration": "Y lo raro: en pocos días, más y más personas se le unieron. Según los registros de la época, llegaron a ser decenas."
+  },
+  {
+   "story": {
+    "set": "street",
+    "props": [
+     {
+      "m": "palace",
+      "at": [
+       0,
+       0,
+       10
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "who": "noble",
+      "at": [
+       0,
+       0,
+       3.2
+      ],
+      "pose": "think"
+     },
+     {
+      "who": "doctor",
+      "at": [
+       1.4,
+       0,
+       3.4
+      ],
+      "pose": "point",
+      "face": "left"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.2,
+     3.8
+    ],
+    "dist": 4
+   },
+   "narration": "Las autoridades pidieron ayuda a los médicos. ¿Y su conclusión? Que era una enfermedad de la sangre caliente… y que la cura era… bailar más."
+  },
+  {
+   "story": {
+    "set": "street",
+    "props": [
+     {
+      "m": "wall",
+      "at": [
+       0,
+       0,
+       6
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -1.2,
+       0,
+       3
+      ],
+      "pose": "cheer",
+      "hop": true
+     },
+     {
+      "who": "woman",
+      "at": [
+       0,
+       0,
+       3.3
+      ],
+      "pose": "cheer",
+      "hop": true
+     },
+     {
+      "who": "farmer",
+      "at": [
+       1.2,
+       0,
+       3
+      ],
+      "pose": "cheer",
+      "hop": true
+     },
+     {
+      "emoji": "🥁",
+      "at": [
+       2.3,
+       0.6,
+       3.5
+      ],
+      "size": 0.5
+     },
+     {
+      "emoji": "🎺",
+      "at": [
+       -2.3,
+       1.2,
+       3.5
+      ],
+      "size": 0.45,
+      "float": true
+     }
+    ],
+    "shot": "dolly",
+    "look": [
+     0,
+     1.1,
+     3.5
+    ],
+    "dist": 5
+   },
+   "narration": "Así que les pusieron un escenario y hasta contrataron músicos para que siguieran bailando."
+  },
+  {
+   "story": {
+    "set": "street",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.7,
+       0,
+       3.2
+      ],
+      "pose": "lie"
+     },
+     {
+      "who": "woman",
+      "at": [
+       0.8,
+       0,
+       3.2
+      ],
+      "pose": "sad"
+     }
+    ],
+    "shot": "high",
+    "look": [
+     0,
+     0.6,
+     3.2
+    ],
+    "dist": 4
+   },
+   "narration": "Fue peor. Bailaban hasta el agotamiento, y algunos relatos dicen que hubo quienes se desmayaron y hasta murieron, aunque eso no está del todo confirmado."
+  },
+  {
+   "story": {
+    "set": "street",
+    "props": [
+     {
+      "m": "house",
+      "at": [
+       -3,
+       0,
+       8
+      ],
+      "color": "#a0522d"
+     },
+     {
+      "m": "house",
+      "at": [
+       3,
+       0,
+       8
+      ],
+      "color": "#8b7355"
+     }
+    ],
+    "actors": [
+     {
+      "who": "woman",
+      "at": [
+       0,
+       0,
+       3.3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.1,
+     3.5
+    ],
+    "dist": 3.8,
+    "big": {
+     "text": "¿POR QUÉ?",
+     "sub": "nadie lo sabe con certeza",
+     "at": 0.3,
+     "y": 0.13,
+     "scale": 0.7
+    }
+   },
+   "narration": "Hasta hoy nadie sabe por qué pasó. Unos creen que fue estrés extremo por el hambre y las enfermedades. ¿Tú qué crees que fue? Dímelo en los comentarios."
+  }
+ ]
+}

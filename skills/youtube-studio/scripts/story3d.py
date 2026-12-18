@@ -338,7 +338,238 @@ def model(name, opt, rng):
     elif name == "lamp": F += cyl((0, 0, 0), 0.07, 3.6, (50, 50, 60), n=5) + cbox((0, 3.6, 0), (0.35, 0.4, 0.35), (255, 230, 150))
     elif name == "sign": F += cyl((0, 0, 0), 0.06, 1.6, WOOD, n=5) + cbox((0, 1.4, 0), (1.4, 0.7, 0.08), col or (240, 220, 150))
     elif name == "wall": F += cbox((0, 0, 0), (float(opt.get("w", 6)), float(opt.get("h", 3)), 0.4), col or (180, 170, 160))
+    elif name == "ring":
+        F += torus((0, 0.4, 0), 0.32, 0.06, col or GOLD, n=18, m=5)
+        F += cone((0, 0.76, 0), 0.13, 0.16, (190, 235, 255), n=6) + cone((0, 0.76, 0), 0.13, -0.1, (150, 210, 240), n=6)
+    elif name == "flag":
+        F += cyl((0, 0, 0), 0.025, 1.0, WHITE, n=5) + [([(0.02, 1.0, 0), (0.45, 0.88, 0), (0.02, 0.76, 0)], col or (220, 40, 40))]
+    else: F += obj_model(name, opt)
     return F
+
+# ================================================================== small objects (3D props instead of emoji)
+def sphere(c, r, col, n=10, m=6, squash=1.0):
+    return blob(c, r, col, n=n, m=m, jag=0.0, squash=squash)
+
+def torus(c, R, r, col, n=16, m=6, axis="z", a0=0.0, a1=2 * math.pi):
+    """Ring of radius R (tube r); axis z = ring stands in the x-y plane, facing the camera."""
+    def P(i, j):
+        u = a0 + (a1 - a0) * i / n; v = 2 * math.pi * j / m
+        x = (R + r * math.cos(v)) * math.cos(u); y = (R + r * math.cos(v)) * math.sin(u); z = r * math.sin(v)
+        if axis == "y": x, y, z = x, z, y
+        return (c[0] + x, c[1] + y, c[2] + z)
+    return [([P(i, j), P(i + 1, j), P(i + 1, j + 1), P(i, j + 1)], col) for i in range(n) for j in range(m)]
+
+def _rotz(faces, ang, c=(0, 0, 0)):
+    ca, sa = math.cos(ang), math.sin(ang); out = []
+    for pts, col in faces:
+        out.append(([(c[0] + (x - c[0]) * ca - (y - c[1]) * sa, c[1] + (x - c[0]) * sa + (y - c[1]) * ca, z) for x, y, z in pts], col))
+    return out
+
+def quad(x0, y0, x1, y1, z, col):   # flat rectangle facing the camera (-z)
+    return [([(x0, y0, z), (x1, y0, z), (x1, y1, z), (x0, y1, z)], col)]
+
+def _disc(c, r, col, n=14, z=0.0):
+    return [([(c[0] + r * math.cos(2 * math.pi * i / n), c[1] + r * math.sin(2 * math.pi * i / n), c[2] + z) for i in range(n)], col)]
+
+def _sheet(w, h, col, lines=(130, 130, 140), nl=6, y0=0.0):
+    F = cbox((0, y0, 0), (w, h, 0.015), col)
+    for k in range(nl):
+        y = y0 + h * (0.8 - k * 0.6 / max(1, nl - 1)); ww = w * (0.7 if k % 3 == 2 else 0.8)
+        F += quad(-ww / 2, y, ww / 2 - (0.1 * w if k == nl - 1 else 0), y + h * 0.035, -0.012, lines)
+    return F
+
+WOOD = (150, 98, 58); GOLD = (232, 180, 40); SILVER = (200, 205, 215); WHITE = (246, 246, 240); DARK = (45, 45, 55)
+
+def obj_model(name, opt):
+    """Small objects, about 1 unit tall, origin at the bottom centre, front facing -z (the camera)."""
+    col = _hex(opt.get("color"), None); F = []
+    if name == "paper": F += _sheet(0.72, 0.95, col or WHITE)
+    elif name == "note": F += _sheet(0.72, 0.95, col or (255, 240, 150)) + _rotz(cyl((0, 0.1, -0.05), 0.035, 0.75, (250, 200, 40), n=6), -0.6, (0, 0.1, 0)) + _rotz(cone((0, 0.1, -0.05), 0.035, -0.08, (230, 190, 150), n=6), -0.6, (0, 0.1, 0))
+    elif name == "scroll":
+        F += _sheet(0.7, 0.9, col or (236, 214, 165), (140, 110, 80), 5, 0.06)
+        F += cyl((-0.42, 0.05, 0), 0.06, 0.84, (200, 170, 120), n=8, axis="x") + cyl((-0.42, 0.97, 0), 0.06, 0.84, (200, 170, 120), n=8, axis="x")
+    elif name == "map":
+        F += cbox((0, 0, 0), (1.0, 0.75, 0.015), col or (236, 220, 170))
+        for x, y, w, h, c in ((-0.3, 0.2, 0.3, 0.3, (110, 170, 90)), (0.15, 0.35, 0.35, 0.25, (120, 175, 95)), (-0.05, 0.08, 0.2, 0.12, (150, 190, 110))):
+            F += quad(x, y, x + w, y + h, -0.012, c)
+        F += quad(0.25, 0.15, 0.3, 0.2, -0.014, (200, 50, 40))
+    elif name == "ticket":
+        c = col or (250, 150, 60)
+        F += cbox((0, 0, 0), (1.0, 0.5, 0.015), c) + quad(0.22, 0.0, 0.24, 0.5, -0.012, (255, 255, 255))
+        F += quad(-0.42, 0.18, 0.12, 0.32, -0.012, (255, 235, 200))
+    elif name == "bill":
+        F += cbox((0, 0, 0), (1.0, 0.48, 0.015), col or (120, 185, 120)) + _disc((0, 0.24, -0.012), 0.14, (190, 230, 180)) + quad(-0.46, 0.03, 0.46, 0.06, -0.012, (90, 150, 90))
+    elif name == "frame":
+        F += cbox((0, 0, 0), (1.0, 0.8, 0.07), col or GOLD) + quad(-0.4, 0.1, 0.4, 0.7, -0.04, (130, 190, 240)) + quad(-0.4, 0.1, 0.4, 0.32, -0.045, (90, 160, 80))
+        F += _disc((0.2, 0.55, 0), 0.07, (255, 220, 80), z=-0.05)
+    elif name == "disc":
+        F += cyl((0, 0.5, -0.01), 0.5, 0.02, col or GOLD, n=20, axis="z") + _disc((0, 0.5, -0.02), 0.12, (120, 90, 30)) + _disc((0, 0.5, -0.025), 0.04, DARK)
+        F += [(pts, (255, 230, 120)) for pts, _ in torus((0, 0.5, -0.022), 0.32, 0.01, GOLD, n=20, m=3)]
+    elif name == "medal":
+        F += cbox((-0.12, 0.55, 0), (0.12, 0.45, 0.02), (40, 80, 180)) + cbox((0.12, 0.55, 0), (0.12, 0.45, 0.02), (200, 40, 50))
+        F += cyl((0, 0.32, -0.02), 0.3, 0.06, col or GOLD, n=14, axis="z") + _disc((0, 0.32, -0.03), 0.18, (255, 215, 90))
+    elif name == "ball": F += sphere((0, 0.5, 0), 0.5, col or WHITE)
+    elif name == "egg": F += sphere((0, 0.5, 0), 0.38, col or (245, 232, 205), squash=1.3)
+    elif name == "tomato":
+        F += sphere((0, 0.42, 0), 0.45, col or (220, 50, 40), squash=0.85)
+        for k in range(5): F += _rotz(cbox((0, 0.78, 0), (0.06, 0.18, 0.06), (60, 150, 60)), (k - 2) * 0.45, (0, 0.78, 0))
+    elif name == "potato": F += blob((0, 0.35, 0), 0.45, col or (190, 140, 80), squash=0.7, jag=0.25, seed=4)
+    elif name == "carrot":
+        F += cyl((0, 0.0, 0), 0.02, 0.75, col or (240, 130, 30), n=8, r2=0.16)
+        for k in range(3): F += _rotz(cone((0, 0.75, 0), 0.05, 0.3, (70, 160, 60), n=5), (k - 1) * 0.35, (0, 0.75, 0))
+    elif name == "banana":
+        for k in range(6):
+            a = -0.9 + k * 0.36; b = a + 0.36
+            F += _rotz(cyl((0, 0, 0), 0.09, 0.2, col or (250, 215, 60), n=7, axis="x"), 0, (0, 0, 0)) if False else []
+            p0 = (0.45 * math.sin(a), 0.45 - 0.45 * math.cos(a) + 0.1); p1 = (0.45 * math.sin(b), 0.45 - 0.45 * math.cos(b) + 0.1)
+            F += cbox(((p0[0] + p1[0]) / 2, min(p0[1], p1[1]) - 0.04, 0), (abs(p1[0] - p0[0]) + 0.06, abs(p1[1] - p0[1]) + 0.12, 0.16), col or (250, 215, 60))
+    elif name == "croissant":
+        for k in range(5):
+            a = math.pi * (0.15 + 0.7 * k / 4); F += sphere((0.4 * math.cos(a), 0.1 + 0.25 * math.sin(a), 0), 0.2 - 0.04 * abs(k - 2), col or (215, 150, 60), squash=0.8)
+    elif name == "onigiri":
+        V = [(-0.45, 0, 0), (0.45, 0, 0), (0, 0.8, 0)]
+        F += [([(x, y, -0.15) for x, y, _ in V], WHITE), ([(x, y, 0.15) for x, y, _ in V], WHITE)]
+        for i in range(3):
+            a, b = V[i], V[(i + 1) % 3]; F.append(([(a[0], a[1], -0.15), (b[0], b[1], -0.15), (b[0], b[1], 0.15), (a[0], a[1], 0.15)], WHITE))
+        F += quad(-0.18, 0.0, 0.18, 0.3, -0.16, (30, 45, 35))
+    elif name == "cup":
+        F += cyl((0, 0, 0), 0.5, 0.05, WHITE, n=14) + cyl((0, 0.05, 0), 0.26, 0.5, col or WHITE, n=12, r2=0.32)
+        F += cyl((0, 0.5, 0), 0.3, 0.01, (110, 65, 35), n=12) + torus((0.36, 0.33, 0), 0.11, 0.035, col or WHITE, n=10, m=4)
+    elif name == "milk": F += cyl((0, 0, 0), 0.25, 0.85, (215, 230, 245), n=12) + cyl((0, 0.01, 0), 0.23, 0.7, WHITE, n=12)
+    elif name == "wine":
+        F += cyl((0, 0, 0), 0.22, 0.03, (220, 235, 245), n=12) + cyl((0, 0.03, 0), 0.03, 0.45, (220, 235, 245), n=6)
+        F += cyl((0, 0.48, 0), 0.1, 0.42, (220, 235, 245), n=12, r2=0.26) + cyl((0, 0.5, 0), 0.12, 0.2, col or (150, 30, 50), n=12, r2=0.2)
+    elif name == "honey":
+        F += cyl((0, 0, 0), 0.34, 0.7, col or (235, 160, 30), n=12) + cyl((0, 0.7, 0), 0.36, 0.14, (200, 60, 50), n=12) + cbox((0, 0.25, -0.33), (0.4, 0.25, 0.02), (250, 235, 190))
+    elif name == "ice": F += cbox((0, 0, 0), (0.75, 0.75, 0.75), col or (190, 230, 250))
+    elif name == "pill":
+        F += cyl((-0.25, 0.25, 0), 0.22, 0.25, col or (220, 60, 60), n=10, axis="x", cap=False) + cyl((0, 0.25, 0), 0.22, 0.25, WHITE, n=10, axis="x", cap=False)
+        F += sphere((-0.25, 0.25, 0), 0.22, col or (220, 60, 60), n=10, m=5) + sphere((0.25, 0.25, 0), 0.22, WHITE, n=10, m=5)
+    elif name == "cake":
+        F += cyl((0, 0, 0), 0.5, 0.35, col or (250, 190, 210), n=16) + cyl((0, 0.35, 0), 0.34, 0.3, WHITE, n=14) + cyl((0, 0.65, 0), 0.03, 0.22, (90, 160, 240), n=5)
+        F += cone((0, 0.87, 0), 0.04, 0.1, (255, 200, 40), n=5)
+        for k in range(8): F += sphere((0.5 * math.cos(k * 0.785), 0.36, 0.5 * math.sin(k * 0.785)), 0.06, (220, 40, 60), n=6, m=3)
+    elif name == "fries":
+        for k in range(7): F += _rotz(cbox((-0.24 + k * 0.08, 0.3, 0.02 * (k % 3)), (0.06, 0.6, 0.06), (250, 210, 70)), (k - 3) * 0.06, (0, 0.3, 0))
+        F += cyl((0, 0, 0), 0.24, 0.55, col or (220, 40, 40), n=4, r2=0.34)
+    elif name == "spoon":
+        c = col or SILVER
+        F += cbox((0, 0, 0), (0.09, 0.62, 0.035), c) + sphere((0, 0.78, 0), 0.2, c, n=10, m=5, squash=1.35)
+        F += [([(x, y, -0.07) for x, y, _ in pts], tuple(int(v * 0.8) for v in c)) for pts, _ in _disc((0, 0.78, 0), 0.13, c, n=10)]
+    elif name == "fork":
+        c = col or SILVER; F += cbox((0, 0, 0), (0.09, 0.6, 0.035), c) + cbox((0, 0.6, 0), (0.3, 0.08, 0.035), c)
+        for k in range(4): F += cbox((-0.12 + k * 0.08, 0.68, 0), (0.035, 0.3, 0.03), c)
+    elif name == "scissors":
+        c = col or (220, 50, 50); ang = 0.28 * float(opt.get("open", 1))
+        for s in (-1, 1):
+            blade = cbox((0, 0.5, 0.01 * s), (0.08, 0.55, 0.02), SILVER) + [(([(x, y, z) for x, y, z in pts]), SILVER) for pts, _ in cone((0, 1.05, 0.01 * s), 0.04, 0.0, SILVER, n=4)]
+            ring = torus((0, 0.28, 0.01 * s), 0.13, 0.04, c, n=12, m=4)
+            F += _rotz([(pts, cc) for pts, cc in blade] + [([(x + 0.0, y, z) for x, y, z in pts], cc) for pts, cc in ring], s * ang, (0, 0.5, 0))
+        F += sphere((0, 0.5, -0.03), 0.04, DARK, n=6, m=3)
+    elif name == "toilet":
+        F += cyl((-0.4, 0.4, 0), 0.38, 0.8, col or WHITE, n=14, axis="x") + _disc((0, 0.4, 0), 0.14, (160, 130, 100))
+        F += [([(y, x, z) for x, y, z in pts], cc) for pts, cc in []]
+        F += cbox((0.0, 0.0, -0.38), (0.75, 0.4, 0.01), col or WHITE)
+        F = [([(x, y, z - 0.0) for x, y, z in pts], cc) for pts, cc in F]
+        F += [([(0.4 + 0.001, y, z) for _, y, z in pts], (160, 130, 100)) for pts, _ in _disc((0, 0.4, 0), 0.14, WHITE)] if False else []
+    elif name == "soap":
+        F += cbox((0, 0, 0), (0.75, 0.38, 0.45), col or (250, 170, 200))
+        for k in range(3): F += sphere((-0.2 + k * 0.25, 0.5 + 0.1 * (k % 2), 0), 0.07 + 0.03 * k, (210, 235, 250), n=8, m=4)
+    elif name == "books":
+        for k, c in enumerate([(190, 60, 60), (60, 110, 180), (70, 150, 90)]):
+            F += cbox((0.04 * (k % 2) - 0.02, k * 0.22, 0), (0.85 - k * 0.06, 0.2, 0.6), c) + cbox((0.04 * (k % 2) - 0.02 + 0.02, k * 0.22 + 0.02, 0), (0.85 - k * 0.06, 0.16, 0.56), (245, 240, 225))
+    elif name == "clapper":
+        F += cbox((0, 0, 0), (0.9, 0.55, 0.06), DARK) + _rotz(cbox((0, 0.58, 0), (0.92, 0.14, 0.06), DARK), 0.25, (-0.45, 0.58, 0))
+        for k in range(4): F += _rotz(quad(-0.4 + k * 0.23, 0.6, -0.3 + k * 0.23, 0.7, -0.035, WHITE), 0.25, (-0.45, 0.58, 0))
+    elif name == "clock":
+        c = col or (220, 50, 50)
+        F += cyl((0, 0.45, -0.12), 0.38, 0.24, c, n=16, axis="z") + _disc((0, 0.45, -0.13), 0.3, WHITE)
+        F += quad(-0.015, 0.45, 0.015, 0.68, -0.135, DARK) + _rotz(quad(-0.015, 0.45, 0.015, 0.62, -0.136, DARK), -1.6, (0, 0.45, 0))
+        F += sphere((-0.26, 0.86, 0), 0.12, SILVER, n=8, m=4) + sphere((0.26, 0.86, 0), 0.12, SILVER, n=8, m=4)
+        F += cyl((-0.25, 0.0, 0), 0.04, 0.16, DARK, n=5) + cyl((0.25, 0.0, 0), 0.04, 0.16, DARK, n=5)
+    elif name == "bulb":
+        F += cyl((0, 0, 0), 0.15, 0.25, (150, 150, 160), n=10) + sphere((0, 0.58, 0), 0.35, col or (255, 235, 120), n=12, m=6)
+    elif name == "trash":
+        F += cyl((0, 0, 0), 0.3, 0.85, col or (150, 160, 170), n=12, r2=0.36) + cyl((0, 0.85, 0), 0.4, 0.06, (120, 130, 140), n=12) + cbox((0, 0.91, 0), (0.25, 0.06, 0.06), DARK)
+    elif name == "drum":
+        F += cyl((0, 0, 0), 0.45, 0.55, col or (200, 50, 50), n=16) + cyl((0, 0.55, 0), 0.46, 0.03, WHITE, n=16)
+        F += _rotz(cyl((-0.1, 0.62, 0), 0.025, 0.5, WOOD, n=5, axis="x"), 0.4, (0, 0.62, 0)) + _rotz(cyl((-0.4, 0.62, 0.1), 0.025, 0.5, WOOD, n=5, axis="x"), -0.4, (0, 0.62, 0))
+    elif name == "trumpet":
+        F += cyl((-0.5, 0.4, 0), 0.04, 0.7, col or GOLD, n=8, axis="x") + cyl((0.2, 0.4, 0), 0.06, 0.35, col or GOLD, n=12, axis="x", r2=0.25)
+        F += torus((-0.1, 0.4, 0), 0.13, 0.03, col or GOLD, n=10, m=4, a0=math.pi, a1=2 * math.pi)
+        for k in range(3): F += cyl((-0.2 + k * 0.1, 0.44, 0), 0.025, 0.14, SILVER, n=5)
+    elif name == "tv":
+        F += cbox((0, 0.1, 0), (1.0, 0.7, 0.4), col or (90, 70, 60)) + quad(-0.4, 0.18, 0.25, 0.72, -0.205, (120, 200, 230))
+        F += _disc((0.36, 0.6, 0), 0.05, (220, 200, 160), z=-0.21) + cbox((0, 0, 0), (0.6, 0.1, 0.3), DARK)
+        F += _rotz(cyl((0, 0.8, 0), 0.015, 0.45, DARK, n=4), 0.5, (0, 0.8, 0)) + _rotz(cyl((0, 0.8, 0), 0.015, 0.45, DARK, n=4), -0.5, (0, 0.8, 0))
+    elif name == "bike":
+        c = col or (60, 140, 220)
+        F += torus((-0.45, 0.35, 0), 0.32, 0.035, DARK, n=16, m=4) + torus((0.45, 0.35, 0), 0.32, 0.035, DARK, n=16, m=4)
+        for (x0, y0, x1, y1) in ((-0.45, 0.35, 0.0, 0.35), (0.0, 0.35, 0.3, 0.75), (-0.2, 0.75, 0.3, 0.75), (-0.45, 0.35, -0.2, 0.75), (0.0, 0.35, -0.2, 0.75), (0.45, 0.35, 0.3, 0.75)):
+            L = math.hypot(x1 - x0, y1 - y0); a = math.atan2(y1 - y0, x1 - x0)
+            F += _rotz(cbox((x0 + L / 2, y0 - 0.025, 0), (L, 0.05, 0.05), c), a, (x0, y0, 0))
+        F += cbox((-0.2, 0.78, 0), (0.25, 0.06, 0.12), DARK) + cbox((0.3, 0.88, 0), (0.06, 0.06, 0.4), DARK)
+    elif name == "cart":
+        c = col or SILVER
+        F += cbox((0, 0.3, 0), (0.9, 0.5, 0.55), c) + cbox((0, 0.32, 0), (0.84, 0.46, 0.5), (90, 100, 110))
+        F += cbox((-0.5, 0.75, 0), (0.05, 0.25, 0.5), (220, 50, 50))
+        for x in (-0.35, 0.35):
+            for z in (-0.2, 0.2): F += cyl((x, 0.0, z), 0.08, 0.06, DARK, n=8, axis="z") if False else sphere((x, 0.08, z), 0.08, DARK, n=6, m=3)
+    elif name == "bolt":
+        F += cyl((0, 0.7, 0), 0.25, 0.18, col or SILVER, n=6) + cyl((0, 0, 0), 0.11, 0.7, col or (170, 175, 185), n=8)
+        for k in range(6): F += cyl((0, 0.05 + k * 0.11, 0), 0.125, 0.03, (150, 155, 165), n=8)
+    elif name == "satellite":
+        F += cbox((0, 0.3, 0), (0.4, 0.4, 0.4), col or GOLD) + cbox((-0.55, 0.45, 0), (0.6, 0.1, 0.35), (50, 80, 160)) + cbox((0.55, 0.45, 0), (0.6, 0.1, 0.35), (50, 80, 160))
+        F += cone((0, 0.7, 0), 0.25, -0.15, WHITE, n=10) + cyl((0, 0.7, 0), 0.02, 0.2, SILVER, n=4)
+    elif name == "moneybag":
+        F += blob((0, 0.4, 0), 0.4, col or (205, 170, 110), squash=1.0, jag=0.1, seed=2) + cyl((0, 0.75, 0), 0.12, 0.1, (150, 110, 60), n=8) + cone((0, 0.85, 0), 0.18, 0.15, (205, 170, 110), n=8)
+        F += _disc((0, 0.4, -0.42), 0.14, (60, 150, 70))
+    elif name == "abacus":
+        F += cbox((0, 0, 0), (1.0, 0.08, 0.15), WOOD) + cbox((0, 0.72, 0), (1.0, 0.08, 0.15), WOOD) + cbox((-0.46, 0, 0), (0.08, 0.8, 0.15), WOOD) + cbox((0.46, 0, 0), (0.08, 0.8, 0.15), WOOD)
+        for r in range(4):
+            y = 0.17 + r * 0.16; F += cyl((-0.42, y, 0), 0.01, 0.84, DARK, n=4, axis="x")
+            for b in range(5): F += sphere((-0.3 + b * 0.09 + (0.2 if b > 2 else 0) * (r % 2), y, 0), 0.045, [(220, 60, 60), (60, 130, 220), (240, 200, 40), (70, 170, 90)][r], n=6, m=3)
+    elif name == "printer":
+        F += cbox((0, 0, 0), (0.9, 0.4, 0.6), col or (220, 222, 228)) + cbox((0, 0.4, 0.1), (0.6, 0.25, 0.04), WHITE) + cbox((0, 0.15, -0.35), (0.6, 0.03, 0.15), WHITE) + quad(0.25, 0.28, 0.4, 0.34, -0.305, (80, 200, 120))
+    elif name == "flower":
+        F += [([(-0.015, 0, 0), (0.015, 0, 0), (0.015, 0.5, 0), (-0.015, 0.5, 0)], (60, 140, 50))]
+        F += cone((0, 0.45, 0), 0.14, 0.12, col or (240, 80, 120), n=5) + sphere((0, 0.56, 0), 0.05, (255, 220, 60), n=5, m=3)
+    elif name == "bush": F += blob((0, 0.35, 0), 0.6, col or (60, 135, 60), n=7, m=4, squash=0.75, jag=0.35, seed=int(opt.get("seed", 3)))
+    elif name == "fence":
+        for k in range(5): F += cbox((-1.6 + k * 0.8, 0, 0), (0.1, 0.8, 0.1), col or (235, 230, 220))
+        F += cbox((0, 0.5, 0), (3.4, 0.08, 0.05), col or (235, 230, 220)) + cbox((0, 0.25, 0), (3.4, 0.08, 0.05), col or (235, 230, 220))
+    elif name == "cactus":
+        c = col or (70, 150, 80); F += cyl((0, 0, 0), 0.2, 1.8, c, n=7) + cyl((0.2, 0.7, 0), 0.12, 0.35, c, n=6, axis="x") + cyl((0.5, 0.7, 0), 0.12, 0.6, c, n=6)
+        F += cyl((-0.55, 1.0, 0), 0.11, 0.35, c, n=6, axis="x") + cyl((-0.5, 1.0, 0), 0.11, 0.5, c, n=6)
+    elif name == "umbrella":
+        F += cyl((0, 0, 0), 0.04, 2.0, WHITE, n=5)
+        for k in range(8):
+            a0, a1 = k * math.pi / 4, (k + 1) * math.pi / 4
+            F.append(([(0, 2.3, 0), (1.2 * math.cos(a0), 1.8, 1.2 * math.sin(a0)), (1.2 * math.cos(a1), 1.8, 1.2 * math.sin(a1))], (230, 60, 60) if k % 2 else WHITE))
+    elif name == "pot":
+        F += cyl((0, 0, 0), 0.22, 0.4, col or (190, 100, 60), n=8, r2=0.3) + blob((0, 0.75, 0), 0.38, (60, 140, 60), n=7, m=4, squash=1.2, jag=0.3, seed=5)
+    elif name == "shelf":
+        F += cbox((0, 0, 0), (2.0, 2.2, 0.4), col or (130, 85, 50))
+        for r in range(3):
+            y = 0.25 + r * 0.7
+            for k in range(9):
+                F += cbox((-0.85 + k * 0.2, y, -0.12), (0.15, 0.45 + 0.1 * ((k * 7 + r) % 3), 0.25), [(190, 60, 60), (60, 110, 180), (70, 150, 90), (230, 190, 60), (140, 90, 160)][(k + r) % 5])
+    elif name == "rug": F += [([(-1.4, 0.01, -0.9), (1.4, 0.01, -0.9), (1.4, 0.01, 0.9), (-1.4, 0.01, 0.9)], col or (170, 60, 60)), ([(-1.1, 0.015, -0.6), (1.1, 0.015, -0.6), (1.1, 0.015, 0.6), (-1.1, 0.015, 0.6)], (220, 180, 90))]
+    elif name == "wallframe": F += [(pts, cc) for pts, cc in obj_model("frame", opt)]
+    elif name == "hydrant": F += cyl((0, 0, 0), 0.15, 0.6, (210, 50, 40), n=8) + sphere((0, 0.6, 0), 0.15, (210, 50, 40), n=8, m=3) + cyl((-0.25, 0.4, 0), 0.06, 0.5, (210, 50, 40), n=6, axis="x")
+    elif name == "flask": F += cyl((0, 0, 0), 0.25, 0.3, (190, 225, 240), n=8, r2=0.08) + cyl((0, 0.3, 0), 0.07, 0.25, (190, 225, 240), n=6) + cyl((0, 0.01, 0), 0.2, 0.15, col or (90, 220, 120), n=8, r2=0.14)
+    elif name == "wheat":
+        for k in range(5):
+            x = -0.2 + k * 0.1; F += _rotz(cyl((x, 0, 0), 0.015, 0.7, (200, 170, 80), n=4), (k - 2) * 0.12, (x, 0, 0))
+            F += _rotz(blob((x, 0.85, 0), 0.08, (225, 185, 80), squash=2.2, jag=0.1, seed=k), (k - 2) * 0.12, (x, 0, 0))
+    return F
+
+EMOJI3D = {"🖼": "frame", "🎟": "ticket", "📄": "paper", "📃": "paper", "📝": "note", "📜": "scroll", "🗺": "map", "⚪": "ball", "🥕": "carrot",
+           "💍": "ring", "💊": "pill", "☕": "cup", "🎖": "medal", "🏅": "medal", "⛳": "flag", "💶": "bill", "💵": "bill", "🍅": "tomato", "💿": "disc", "📀": "disc",
+           "📚": "books", "🥐": "croissant", "🎬": "clapper", "🍷": "wine", "🥔": "potato", "🗑": "trash", "⏰": "clock", "🎂": "cake",
+           "🍟": "fries", "🚲": "bike", "📺": "tv", "🛒": "cart", "🔩": "bolt", "🥛": "milk", "🍌": "banana", "🥚": "egg", "🍙": "onigiri",
+           "🛰": "satellite", "💰": "moneybag", "🧮": "abacus", "🖨": "printer", "🥁": "drum", "🎺": "trumpet", "🍯": "honey", "🧊": "ice",
+           "💡": "bulb", "🥄": "spoon", "🍴": "fork", "✂": "scissors", "🧼": "soap", "🧻": "toilet", "🌾": "wheat", "🏠": "house", "🏡": "house"}
 
 # ================================================================== 2D characters
 OUTFITS = {
@@ -531,8 +762,12 @@ class Story:
             for k in range(12):
                 side = -1 if k % 2 else 1; x = side * rng.uniform(6, 9); z = 4 + (k // 2) * 4.2 + rng.uniform(-0.5, 0.5)
                 self.props.append(({"m": "building", "at": [x, 0, z], "yaw": 0}, model("building", {"lit": self.set.get("lit"), "h": rng.uniform(5, 13)}, rng)))
+        if spec.get("dress", True): self._dress(spec, rng)
         self.people = []
         for a in spec.get("actors", []):
+            m3 = EMOJI3D.get(a["emoji"].replace("\ufe0f", "")) if a.get("emoji") and not a.get("keep_emoji") else None
+            if m3:   # objects are real 3D models, not flat emoji
+                p = self._emoji_prop(a, m3); self.props.append((p, model(m3, p, rng))); continue
             self.people.append((a, Person(a) if not a.get("emoji") else None))
         self.title = title
         self.stars = None
@@ -542,6 +777,86 @@ class Story:
         self.fx = spec.get("fx", [])
         self._ray = {}
         self._font = None
+
+    def _dress(self, spec, rng):
+        """Fill the place with scenery (flowers, houses, lamps, furniture…) away from the action."""
+        used = [p.get("at", [0, 0, 0]) for p in spec.get("props", [])] + [a.get("at", [0, 0, 0]) for a in spec.get("actors", [])]
+        fx, _, fz = (list(spec["look"]) if spec.get("look") else (np.mean(np.array(used, float), 0).tolist() if used else [0, 0, 3]))
+        def free(x, z, r=1.6):
+            if z < fz - 1.0 and abs(x - fx) < 4.0: return False          # between camera and subject
+            if abs(x - fx) < 2.2 and z < fz + 1.8: return False            # the stage itself
+            return all((x - u[0]) ** 2 + (z - u[2]) ** 2 > r * r for u in used)
+        def put(m, x, z, opt=None, **kw):
+            if not free(x, z, kw.pop("r", 1.6)): return
+            o = dict(opt or {}); p = {"m": m, "at": [x, 0, z], **kw}; p.update(o)
+            self.props.append((p, model(m, p, rng))); used.append([x, 0, z])
+        G = self.set.get("ground"); n = self.setname
+        pal = [(230, 80, 110), (250, 200, 50), (150, 90, 220), (255, 255, 255), (250, 130, 50), (90, 150, 240)]
+        hc = ["#c0392b", "#e8d4a8", "#7fa7c9", "#d98c5f", "#9bc48a", "#f2c14e", "#b5838d"]
+        if self.set.get("room"):
+            if n == "room":
+                put("shelf", rng.choice([-4.2, 4.2]), 6.6, r=0.5); put("pot", -5.2, 5.5, r=0.5); put("pot", 5.2, 5.5, r=0.5)
+                for x in (-2.6, 2.6):
+                    p = {"m": "wallframe", "at": [x + fx * 0.0, 1.9, 6.95], "scale": 1.2, "color": rng.choice(["#d4a017", "#8b5a2b"])}
+                    self.props.append((p, model("frame", p, rng)))
+                put("lamp", -5.3, 3.5, r=0.5, scale=0.55)
+            elif n == "lab":
+                for x in (-4.5, 4.5):
+                    p = {"m": "table", "at": [x, 0, 6.0]}; self.props.append((p, model("table", p, rng)))
+                    for k in range(3):
+                        q = {"m": "flask", "at": [x - 0.6 + k * 0.6, 0.85, 6.0], "scale": 0.8, "color": rng.choice(["#5ad17a", "#4aa3ff", "#ff6b9a"]), "small": True}
+                        self.props.append((q, model("flask", q, rng)))
+                put("shelf", 0 if abs(fx) > 2 else 3.8, 6.7, r=0.3)
+            return
+        if G == "grass" and n in ("field", "wheat", "night", "forest", "forest_storm"):
+            for k in range(46):
+                x, z = rng.uniform(-9, 9), rng.uniform(fz - 2, fz + 14)
+                put("flower", x, z, {"color": "#%02x%02x%02x" % rng.choice(pal)}, r=0.5, scale=rng.uniform(1.2, 1.9))
+            for k in range(10): put("bush", rng.uniform(-12, 12), rng.uniform(fz + 3, fz + 22), {"seed": k}, scale=rng.uniform(0.8, 1.6))
+            if n in ("field", "night"):
+                for k in range(5): put("house", rng.choice([-1, 1]) * rng.uniform(5, 14), rng.uniform(fz + 8, fz + 26), {"color": rng.choice(hc)}, yaw=rng.uniform(-30, 30), r=3)
+                for k in range(6): put("tree", rng.uniform(-14, 14), rng.uniform(fz + 5, fz + 25), scale=rng.uniform(1.0, 1.6), r=2)
+                put("fence", fx + rng.choice([-1, 1]) * 4.5, fz + 3.5, yaw=rng.uniform(-20, 20), r=1)
+        elif G == "street" or n == "station":
+            for side in (-1, 1):
+                for k in range(5):
+                    z = fz + 1 + k * 3.2
+                    put("lamp", side * 4.6, z, r=0.6) if k % 2 == 0 else put("tree", side * 5.2, z, scale=0.8, r=1.0)
+            for k in range(3 if n != "station" else 0): put("car", rng.choice([-1, 1]) * 2.4, fz + 5 + k * 4, {"color": rng.choice(hc)}, yaw=90, r=1.5)
+            put("bench", rng.choice([-1, 1]) * 5.0, fz + 2.6, yaw=90, r=0.8); put("hydrant", -4.5, fz + 1.5, r=0.4, scale=1.0)
+            if n == "street":
+                for side in (-1, 1):
+                    for k in range(4): put("house", side * 8.0, fz + 3 + k * 5.5, {"color": rng.choice(hc)}, yaw=90 * side, r=2.5)
+            for k in range(14): put("flower", rng.choice([-1, 1]) * rng.uniform(4.4, 5.6), rng.uniform(fz, fz + 10), {"color": "#%02x%02x%02x" % rng.choice(pal)}, r=0.3)
+        elif G == "beach":
+            for k in range(6): put("palm", rng.uniform(-12, 12), rng.uniform(fz + 2, fz + 14), scale=rng.uniform(0.9, 1.4), r=2)
+            for k in range(3): put("umbrella", rng.uniform(-8, 8), rng.uniform(fz + 1, fz + 8), r=1.8)
+            for k in range(5): put("rock", rng.uniform(-12, 12), rng.uniform(fz + 3, fz + 16), scale=rng.uniform(0.4, 0.9), r=1)
+        elif G == "sand":
+            for k in range(8): put("cactus", rng.uniform(-14, 14), rng.uniform(fz + 2, fz + 22), scale=rng.uniform(0.8, 1.5), r=2)
+            for k in range(8): put("rock", rng.uniform(-14, 14), rng.uniform(fz + 1, fz + 20), scale=rng.uniform(0.4, 1.2), r=1)
+        elif G == "snow":
+            for k in range(10): put("pine", rng.uniform(-14, 14), rng.uniform(fz + 3, fz + 24), scale=rng.uniform(1.0, 1.8), r=2)
+            for k in range(5): put("house", rng.choice([-1, 1]) * rng.uniform(4.5, 12), rng.uniform(fz + 5, fz + 20), {"color": rng.choice(hc)}, yaw=rng.uniform(-30, 30), r=3)
+            for k in range(5): put("rock", rng.uniform(-10, 10), rng.uniform(fz + 2, fz + 14), {"color": "#e6edf5"}, scale=rng.uniform(0.4, 0.8), r=1)
+        elif G == "water" and n in ("sea", "beach"):
+            for k in range(2): put("island", rng.choice([-1, 1]) * rng.uniform(14, 25), rng.uniform(fz + 25, fz + 45), scale=rng.uniform(0.8, 1.4), r=6)
+            put("boat", rng.choice([-1, 1]) * rng.uniform(6, 10), fz + rng.uniform(8, 14), yaw=rng.uniform(0, 180), r=3)
+
+    def _emoji_prop(self, a, m3):
+        size = float(a.get("size", 0.6)) * float(a.get("scale", 1.0))
+        sc = size * (0.12 if m3 == "house" else 1.0)
+        dy = -size * 0.5 if a.get("center") else 0.0
+        at = list(a.get("at", [0, 0, 0])); at[1] += dy
+        p = {"m": m3, "at": at, "scale": sc, "yaw": float(a.get("yaw", 0)), "small": True,
+             "float": a.get("float"), "leave": a.get("leave"), "color": a.get("color")}
+        if a.get("move") or a.get("walk"):
+            w = dict(a.get("move") or a.get("walk")); to = list(w["to"]); to[1] += dy; w["to"] = to; p["move"] = w
+        if a.get("spin"): p["spin"] = 60.0 * (1 if float(a["spin"]) > 0 else -1)
+        else: p["wobble"] = True
+        if a.get("appear") is not None: p["pop"] = float(a["appear"]) * self.dur
+        if a.get("hop"): p["hop"] = True
+        return p
 
     # ---------------------------------------------------- camera
     def focus(self):
@@ -728,6 +1043,9 @@ class Story:
             a, b = p["sink"]; e = _smooth((k - a) / max(0.05, b - a))
             pitch += e * float(p.get("sink_tilt", 0.35)); pos[1] -= e * float(p.get("sink_depth", 5.0)); roll += e * 0.15
         if p.get("spin"): yaw += lt * float(p["spin"])
+        if p.get("wobble"): yaw += 22 * math.sin(lt * 1.3 + pos[0] * 2)
+        if p.get("float"): pos[1] += 0.12 * math.sin(lt * 1.5 + pos[0])
+        if p.get("hop"): pos[1] += abs(math.sin(lt * 5 + pos[0])) * 0.25
         if p.get("pop") is not None:
             e = mo.ease_out_back(min(1, max(0, (lt - float(p["pop"])) / 0.5))); sc *= max(0.001, e)
         if p.get("fall"):    # topples over
@@ -834,6 +1152,7 @@ class Story:
         items = []
         # props -> faces
         for p, faces in self.props:
+            if p.get("leave") is not None and lt > float(p["leave"]) * self.dur: continue
             for pts, col in self._prop_faces(p, faces, lt, t):
                 if clip_water or True: pts = _clip_y(pts, 0.0 if clip_water else -50)
                 if len(pts) < 3: continue
@@ -848,7 +1167,7 @@ class Story:
                 if any(q is None for q in P2): continue
                 lam = amb + (1 - amb) * max(0.0, float(np.dot(n, sun))) * 1.15
                 cc = tuple(int(min(255, v * lam * tt)) for v, tt in zip(col, tint))
-                items.append((float(np.linalg.norm(c - cam.p)), "poly", ([(q[0], q[1]) for q in P2], cc)))
+                items.append((float(np.linalg.norm(c - cam.p)) - (0.35 if p.get("small") else 0.0), "poly", ([(q[0], q[1]) for q in P2], cc)))
         # actors
         for a, person in self.people:
             spr = self._actor_sprite(a, person, cam, lt, t)
