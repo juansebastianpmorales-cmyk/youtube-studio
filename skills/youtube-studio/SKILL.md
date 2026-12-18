@@ -26,6 +26,28 @@ python3 $S/yt_api.py channel     # shows the channel, or says what is missing
 Agree on niche, audience, format (Shorts 1080x1920 vs landscape 1920x1080), tone and cadence.
 Use the `youtube` skill to study what works in the niche before writing.
 
+### Shorts scripts that keep people watching (user's lesson, 2026-12-18)
+From "Cómo hacerse VIRAL en YouTube Shorts en 2027" (Argo YTA, youtu.be/TPDYXvPwMk8; 750 faceless
+Shorts compared): same channel, same animation, 50k vs 1M+ views; the difference is WHEN the
+answer is given. (Only the title, description and chapters were readable from here; if the user
+pastes the transcript, refine these rules.) Apply to every Short:
+1. **First sentence decides swipe or stay.** It opens a question the viewer needs answered, in
+   under ~2.5 s and ~12 words, no intro, no channel name, no "hoy te voy a contar".
+   e.g. "¿Qué pasaría si metieras Saturno en una bañera?", not "Saturno flotaría en el agua".
+2. **Write it backwards: save the answer for the end.** Decide the payoff (the most surprising
+   fact) first, then build the path to it. The payoff lands in the last ~15-20% of the Short;
+   the title scene, kicker and chips must NOT give it away (thumbnail and title may tease it,
+   as a question or with the key part hidden).
+3. **Fill the middle with escalation, not explanation.** Every 5-8 s, a new smaller fact or
+   twist that raises the stakes and points forward ("pero eso no es lo más raro…", "y aquí se
+   pone peor…"), each one a scene change (new visual, host pose, camera event).
+4. **End on the payoff, then stop.** One short line after it at most (a follow ask can be
+   spoken over the last visual); no long outro, so the loop back to the start feels natural.
+Quick tests before rendering: (a) read only the first sentence — would you stay? (b) find the
+second where the main answer is said — is it in the last fifth? (c) is there a "why keep
+watching" every ~7 s in the middle? If any fails, rewrite before making the storyboard.
+Check retention in analytics after 2-3 days and note what worked in the video's metadata.md.
+
 ## 2. Make a video
 1. Write the script, then a storyboard JSON (format in `make_video.py` docstring; example in the
    repo's `examples/demo.json`). Keep one idea per scene; Shorts under 60 s; hook in the first 2 s.
