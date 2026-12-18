@@ -26,7 +26,9 @@ python3 $S/yt_api.py channel     # shows the channel, or says what is missing
 Agree on niche, audience, format (Shorts 1080x1920 vs landscape 1920x1080), tone and cadence.
 Use the `youtube` skill to study what works in the niche before writing.
 
-### Shorts scripts that keep people watching (user's lesson, 2026-12-18)
+#**House default (user request):** every new video uses the 2D-characters-in-a-3D-world look: put `"world": {"preset": "studio"}` (or `moon`) on every scene of a `look: studio` storyboard. Stories and curious facts use `anim: {type: "emojis"}` panels inside that world. Hooks state the strange act and withhold the why ("Un niño ensució a un puerco…"); the why lands at the end.
+
+## Shorts scripts that keep people watching (user's lesson, 2026-12-18)
 From "Cómo hacerse VIRAL en YouTube Shorts en 2027" (Argo YTA, youtu.be/TPDYXvPwMk8; 750 faceless
 Shorts compared): same channel, same animation, 50k vs 1M+ views; the difference is WHEN the
 answer is given. (Only the title, description and chapters were readable from here; if the user

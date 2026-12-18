@@ -10,7 +10,7 @@ import motion as mo, studio, globe3d
 
 W, H = 1280, 720
 
-def make(out, lines, key, planet, pose="shock", emoji=None, bg="stage"):
+def make(out, lines, key, planet, pose="shock", emoji=None, bg="stage", hero=None):
     img = studio.background(bg, W, H).convert("RGBA")
     # planet, big, on the right with a soft dark vignette behind the text side
     if planet and planet != "none":   # "none" keeps the answer secret (guess-style Shorts)
@@ -18,7 +18,7 @@ def make(out, lines, key, planet, pose="shock", emoji=None, bg="stage"):
         pl = g.render(size, spin=0.8, t=0.4, light=(-0.7, 0.4, 0.6))
         img.alpha_composite(pl, (int(W * 0.74 - pl.width / 2), int(H * 0.42 - pl.height / 2)))
     else:
-        q = mo.emoji_img("❓", 330).rotate(8, Image.BICUBIC, expand=True)
+        q = mo.emoji_img(hero or "❓", 330).rotate(8, Image.BICUBIC, expand=True)
         img.alpha_composite(q, (int(W * 0.74 - q.width / 2), int(H * 0.36 - q.height / 2)))
     vig = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(vig).rectangle([0, 0, W * 0.5, H], fill=(20, 10, 20, 120))
     img.alpha_composite(vig.filter(ImageFilter.GaussianBlur(120)))
@@ -48,6 +48,6 @@ def make(out, lines, key, planet, pose="shock", emoji=None, bg="stage"):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("out"); p.add_argument("--lines", nargs="+", required=True); p.add_argument("--key", nargs="*", default=[])
-    p.add_argument("--planet", default="earth"); p.add_argument("--pose", default="shock"); p.add_argument("--emoji"); p.add_argument("--bg", default="stage")
+    p.add_argument("--planet", default="earth"); p.add_argument("--pose", default="shock"); p.add_argument("--emoji"); p.add_argument("--bg", default="stage"); p.add_argument("--hero", help="big emoji instead of a planet (with --planet none)")
     a = p.parse_args()
-    make(a.out, a.lines, a.key, a.planet, a.pose, a.emoji, a.bg)
+    make(a.out, a.lines, a.key, a.planet, a.pose, a.emoji, a.bg, a.hero)

@@ -19,6 +19,8 @@ inside a rounded panel, animated over the scene.
   "anim": {"type": "astronaut", "emoji": "🧑‍🚀"}   floating astronaut above a turning Earth
   "anim": {"type": "telescope", "target": "🪐"}  person stargazing; a telescope view pops in
   "anim": {"type": "calendar", "count": "66 millones de años"}  pages flying off, clock spinning
+  "anim": {"type": "emojis", "items": ["📎", {"e": "🏠", "label": "Una casa"}], "bg": "day|night|sea|city|room|prison|desert|snow|lab",
+           "arrows": true, "caption": "14 cambios", "grow": true}   real-life stories: emoji actors on a backdrop, popping in turn
 3D bodies (shaded spheres from globe3d.py; planets: earth moon sun mars venus mercury jupiter saturn uranus neptune):
   "anim": {"type": "planet3d", "planet": "earth", "label": "La Tierra"}   one big turning planet, light sweeps day/night
   "anim": {"type": "orbit3d", "planet": "earth", "moon": "moon"}          a moon orbiting in front of and behind it
@@ -482,6 +484,8 @@ class Illustration:
         if k == "planet3d": return [{"t": S + 0.6, "zoom": 0.1, "focus": P(0.5, 0.52), "dur": self.dur * 0.7}]
         if k == "compare3d":
             t = T(0.3) + 0.8; return [{"t": t, "shake": 14, "dur": 0.5}, {"t": t, "burst": P(0.5, 0.85), "n": 16}]
+        if k == "emojis" and len(self.p.get("items", [])) == 1:
+            return [{"t": S + 0.3, "zoom": 0.08, "focus": P(0.5, 0.55), "dur": self.dur * 0.7}]
         if k == "black_hole": return [{"t": S + 0.5, "zoom": 0.15, "focus": P(0.5, 0.5), "dur": self.dur * 0.8}]
         return []
 
@@ -767,4 +771,85 @@ class Illustration:
             q = clamp((k - 0.6) / 0.4)
             self._label(d, min(bx, w * 0.75), h * 0.1, self.p.get("b_label", "Júpiter"), 7)
             if self.p.get("text"): self._label(d, w * 0.5, h * 0.9, self.p["text"], 8 * (0.6 + 0.4 * mo.ease_out_back(q)), (255, 212, 0))
+        return img
+
+    # ------------------------------------------------------------ emojis (stories from real life)
+    def _backdrop(self, kind):
+        w, h, u = self.w, self.h, self.u
+        if kind == "night": img = starry(w, h, seed=41); d = ImageDraw.Draw(img, "RGBA"); d.rectangle([0, h * 0.78, w, h], fill=(30, 40, 50)); return img
+        img = Image.new("RGB", (w, h)); d = ImageDraw.Draw(img, "RGBA")
+        sky = {"day": ((110, 180, 250), (190, 225, 255)), "sea": ((90, 170, 240), (180, 220, 255)), "city": ((255, 170, 110), (255, 215, 160)),
+               "desert": ((250, 190, 110), (255, 230, 170)), "room": ((235, 205, 160), (225, 190, 145)), "prison": ((120, 125, 135), (150, 155, 165)),
+               "snow": ((170, 200, 230), (225, 238, 250)), "lab": ((210, 230, 240), (235, 245, 250))}.get(kind, ((110, 180, 250), (190, 225, 255)))
+        for y in range(h):
+            d.line([0, y, w, y], fill=mix(sky[0], sky[1], y / h))
+        g = h * 0.78
+        if kind == "sea":
+            d.rectangle([0, h * 0.62, w, h], fill=(30, 100, 180))
+            for i in range(14): d.arc([i * w / 7 - w / 14, h * 0.6, i * w / 7 + w / 14, h * 0.66], 0, 180, fill=(220, 240, 255), width=int(u))
+        elif kind == "city":
+            r = random.Random(3); x = 0
+            while x < w:
+                bw, bh = r.uniform(w * 0.08, w * 0.16), r.uniform(h * 0.25, h * 0.6)
+                d.rectangle([x, g - bh, x + bw, g], fill=(70, 60, 90))
+                for wy in range(int(g - bh + u * 4), int(g - u * 3), int(u * 6)):
+                    for wx in range(int(x + u * 2), int(x + bw - u * 3), int(u * 5)):
+                        if r.random() < 0.6: d.rectangle([wx, wy, wx + u * 2.4, wy + u * 3], fill=(255, 220, 120))
+                x += bw + r.uniform(2, u * 3)
+            d.rectangle([0, g, w, h], fill=(60, 60, 70))
+        elif kind == "room":
+            for i in range(0, w, int(u * 9)): d.line([i, 0, i, g], fill=(222, 186, 140), width=int(u * 1.2))
+            d.rectangle([0, g, w, h], fill=(150, 98, 64))
+        elif kind == "prison":
+            for i in range(0, h, int(u * 7)): d.line([0, i, w, i], fill=(105, 110, 120), width=2)
+            d.rectangle([0, g, w, h], fill=(80, 82, 90))
+            for i in range(int(w * 0.06), w, int(w * 0.11)):
+                d.rectangle([i, 0, i + u * 2.2, g], fill=(55, 58, 66))
+        elif kind == "desert":
+            d.ellipse([w * 0.7, h * 0.1, w * 0.85, h * 0.1 + w * 0.15], fill=(255, 245, 200))
+            d.polygon([(0, g), (w * 0.3, g - h * 0.1), (w * 0.6, g), (w, g - h * 0.06), (w, h), (0, h)], fill=(230, 180, 100))
+        elif kind == "snow":
+            d.polygon([(0, g), (w * 0.25, h * 0.35), (w * 0.5, g), (w * 0.7, h * 0.45), (w, g)], fill=(240, 245, 255))
+            d.rectangle([0, g, w, h], fill=(245, 248, 255))
+        elif kind == "lab":
+            d.rectangle([0, g, w, h], fill=(180, 195, 205))
+            d.rectangle([0, g - u * 3, w, g], fill=(120, 140, 160))
+        else:
+            d.rectangle([0, g, w, h], fill=(90, 170, 80))
+            for i in range(5): d.ellipse([w * (0.05 + i * 0.22), h * 0.1, w * (0.05 + i * 0.22) + u * 16, h * 0.1 + u * 7], fill=(255, 255, 255, 200))
+        return img
+
+    def setup_emojis(self):
+        self.bgimg = self._backdrop(self.p.get("bg", "day"))
+
+    def draw_emojis(self, lt):
+        """Items pop in one by one (with arrows between if "arrows"), bobbing; optional caption on top.
+        items: ["📎", "🖊️"] or [{"e": "📎", "label": "Un clip"}, ...]"""
+        w, h, u = self.w, self.h, self.u; img = self.bgimg.copy(); d = ImageDraw.Draw(img, "RGBA")
+        items = [it if isinstance(it, dict) else {"e": it} for it in self.p.get("items", ["❓"])]
+        n = len(items); span = self.dur * self.p.get("spread", 0.6)
+        big = n == 1
+        size = u * (48 if big else max(16, 34 - n * 3.5))
+        gy = h * (0.55 if big else 0.6)
+        for i, it in enumerate(items):
+            t0 = 0.25 + (span * i / max(1, n - 1) if n > 1 else 0)
+            k = clamp((lt - t0) / 0.45)
+            if k <= 0: continue
+            x = w * (0.5 if big else (i + 0.5) / n)
+            s = size * mo.ease_out_back(k)
+            if self.p.get("grow") and big: s *= 1 + 0.25 * clamp((lt - t0) / max(1, self.dur - t0))
+            bob = math.sin(lt * 2.2 + i) * u * 1.2
+            if self.p.get("arrows") and i > 0:
+                xa = w * i / n; ka = clamp((lt - t0 + 0.2) / 0.3)
+                al = int(255 * ka); L_ = u * 4.5
+                pts = [(xa - L_, gy - u * 1.3), (xa + L_ * 0.2, gy - u * 1.3), (xa + L_ * 0.2, gy - u * 3), (xa + L_, gy), (xa + L_ * 0.2, gy + u * 3), (xa + L_ * 0.2, gy + u * 1.3), (xa - L_, gy + u * 1.3)]
+                d.polygon(pts, fill=(255, 255, 255, al), outline=(30, 30, 40, al), width=max(2, int(u * 0.5)))
+            sh = u * 2.2 * min(1, k)
+            d.ellipse([x - s * 0.35, h * 0.8 - sh, x + s * 0.35, h * 0.8 + sh], fill=(0, 0, 0, 50))
+            paste_c(img, emoji(it["e"], s), x, gy + bob)
+            if it.get("label") and k > 0.5:
+                d = ImageDraw.Draw(img, "RGBA")
+                self._label(d, x, min(h * 0.93, gy + s * 0.62 + u * 5), it["label"], 5.5 if n > 2 else 6.5)
+        if self.p.get("caption"):
+            self._label(d, w * 0.5, h * 0.1, self.p["caption"], 7, (255, 230, 90))
         return img
