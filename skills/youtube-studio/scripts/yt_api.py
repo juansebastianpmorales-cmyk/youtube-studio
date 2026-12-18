@@ -158,7 +158,9 @@ def cmd_upload(a):
                 print(f"uploaded {pos * 100 // size}%", file=sys.stderr); continue
             die(f"upload failed {r.status_code}: {r.text[:400]}")
     v = r.json(); print(f"uploaded: https://youtu.be/{v['id']}", file=sys.stderr)
-    if a.thumbnail: set_thumbnail(v["id"], a.thumbnail)
+    if a.thumbnail:
+        try: set_thumbnail(v["id"], a.thumbnail)
+        except SystemExit: print("thumbnail not set (verify the channel at youtube.com/verify); continuing", file=sys.stderr)
     if a.captions: upload_captions(v["id"], a.captions, a.language or "es")
     if a.playlist: call("POST", f"{API}/playlistItems", {"part": "snippet"}, {"snippet": {"playlistId": a.playlist, "resourceId": {"kind": "youtube#video", "videoId": v["id"]}}})
     out({"id": v["id"], "url": f"https://youtu.be/{v['id']}", "privacy": v["status"]["privacyStatus"],

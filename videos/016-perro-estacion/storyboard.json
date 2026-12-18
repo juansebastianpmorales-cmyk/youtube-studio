@@ -1,0 +1,147 @@
+{
+ "format": "short",
+ "look": "studio",
+ "voice": "auto",
+ "piper": {
+  "pitch": 1.26,
+  "tempo": 1.07,
+  "noise_scale": 0.6,
+  "noise_w": 0.7
+ },
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "title": true,
+   "text": "Fue a la misma estación casi 10 años",
+   "icons": [
+    "🐕"
+   ],
+   "host": {
+    "pose": "shock",
+    "pos": "center"
+   },
+   "narration": "Un perro fue a la misma estación de tren, todos los días, durante casi diez años.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Tokio, 1924",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "🐕",
+      "label": "Hachikō"
+     }
+    ],
+    "bg": "city",
+    "grow": true
+   },
+   "host": "point",
+   "narration": "Se llamaba Hachikō. Cada tarde iba a la estación de Shibuya, siempre a la misma hora.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Su rutina",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     "🏠",
+     "🚉",
+     "🧑‍🏫"
+    ],
+    "arrows": true,
+    "bg": "city"
+   },
+   "host": "think",
+   "narration": "Esperaba ahí a su dueño, un profesor que regresaba de trabajar en tren.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Mayo de 1925",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "🚉",
+      "label": "Nadie bajó"
+     }
+    ],
+    "bg": "night",
+    "grow": true
+   },
+   "host": "shock",
+   "narration": "Pero un día de 1925, el profesor no bajó del tren. Había muerto de repente en su trabajo.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Y aun así",
+   "anim": {
+    "type": "calendar",
+    "count": "casi 10 años"
+   },
+   "host": "think",
+   "narration": "Y aun así, Hachikō siguió yendo. Cada tarde. Año tras año.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "La gente lo notó",
+   "text": "Le llevaban comida y lo esperaban con él",
+   "icons": [
+    "🍙",
+    "❤️"
+   ],
+   "host": "point",
+   "narration": "La gente lo empezó a notar, y le llevaba comida mientras esperaba.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Hasta 1935",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "🗿",
+      "label": "Su estatua en Shibuya"
+     }
+    ],
+    "bg": "city",
+    "grow": true
+   },
+   "host": "shrug",
+   "narration": "Esperó hasta su último día, en 1935. Hoy tiene una estatua justo afuera de esa estación.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "title": true,
+   "text": "¿Tu perro haría lo mismo?",
+   "icons": [
+    "🐕"
+   ],
+   "host": {
+    "pose": "wave",
+    "pos": "center"
+   },
+   "narration": "¿Tu perro haría lo mismo? Dímelo en los comentarios.",
+   "world": {
+    "preset": "studio"
+   }
+  }
+ ]
+}

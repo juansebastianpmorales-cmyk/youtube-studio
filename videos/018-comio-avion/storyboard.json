@@ -1,0 +1,165 @@
+{
+ "format": "short",
+ "look": "studio",
+ "voice": "auto",
+ "piper": {
+  "pitch": 1.26,
+  "tempo": 1.07,
+  "noise_scale": 0.6,
+  "noise_w": 0.7
+ },
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "title": true,
+   "text": "Se comió un avión entero",
+   "icons": [
+    "✈️"
+   ],
+   "host": {
+    "pose": "shock",
+    "pos": "center"
+   },
+   "narration": "Un hombre se comió un avión. Completo. Y no fue en una sola comida.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Francia",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "🧔",
+      "label": "Michel Lotito"
+     }
+    ],
+    "bg": "city",
+    "grow": true
+   },
+   "host": "point",
+   "narration": "Se llamaba Michel Lotito, y en Francia lo conocían como Monsieur Mangetout: el señor que se come todo.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Su menú",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     "🚲",
+     "📺",
+     "🛒",
+     "🛏️"
+    ],
+    "bg": "room"
+   },
+   "host": "shock",
+   "narration": "Comió bicicletas, televisores, carritos del súper y hasta camas.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "¿Cómo?",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     "🔨",
+     "🧩",
+     "💧"
+    ],
+    "arrows": true,
+    "bg": "room",
+    "caption": "Pedacitos + mucha agua"
+   },
+   "host": "think",
+   "narration": "El truco: cortaba todo en pedacitos y se los tragaba con mucha agua, como si fueran pastillas.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "El gran reto",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "🛩️",
+      "label": "Cessna 150"
+     }
+    ],
+    "bg": "day",
+    "grow": true
+   },
+   "host": "point",
+   "narration": "Y su reto más grande fue una avioneta Cessna ciento cincuenta.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "¿Cuánto tardó?",
+   "stat": {
+    "value": "2 años",
+    "label": "para terminarse la avioneta"
+   },
+   "icons": [
+    "🛩️",
+    "🍽️"
+   ],
+   "host": "shock",
+   "narration": "Tardó unos dos años en terminársela, de mil novecientos setenta y ocho a mil novecientos ochenta.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "El secreto",
+   "text": "Las paredes de su estómago eran el doble de gruesas",
+   "icons": [
+    "🧠",
+    "🫃"
+   ],
+   "host": "think",
+   "narration": "Los médicos descubrieron por qué podía hacerlo: las paredes de su estómago eran el doble de gruesas de lo normal.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Lo más irónico",
+   "anim": {
+    "type": "reaction",
+    "emoji": "🍌",
+    "text": "¡Le hacían daño!",
+    "at": 0.3
+   },
+   "host": "shrug",
+   "narration": "Y lo más irónico: decía que los plátanos y los huevos duros le caían mal.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "title": true,
+   "text": "¿Lo sabías?",
+   "icons": [
+    "✈️"
+   ],
+   "host": {
+    "pose": "wave",
+    "pos": "center"
+   },
+   "narration": "No lo intentes en tu casa. ¿Lo sabías? Dímelo en los comentarios.",
+   "world": {
+    "preset": "studio"
+   }
+  }
+ ]
+}

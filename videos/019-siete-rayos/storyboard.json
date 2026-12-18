@@ -1,0 +1,153 @@
+{
+ "format": "short",
+ "look": "studio",
+ "voice": "auto",
+ "piper": {
+  "pitch": 1.26,
+  "tempo": 1.07,
+  "noise_scale": 0.6,
+  "noise_w": 0.7
+ },
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "title": true,
+   "text": "Le cayó un rayo 7 veces",
+   "icons": [
+    "⚡"
+   ],
+   "host": {
+    "pose": "shock",
+    "pos": "center"
+   },
+   "narration": "A un hombre le cayó un rayo siete veces. Y sobrevivió a todas.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Estados Unidos",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "👮",
+      "label": "Roy Sullivan"
+     }
+    ],
+    "bg": "day",
+    "grow": true
+   },
+   "host": "point",
+   "narration": "Se llamaba Roy Sullivan, y era guardabosques en un parque nacional de Virginia.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Rayo 1",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "⚡",
+      "label": "1942: perdió una uña"
+     }
+    ],
+    "bg": "night",
+    "grow": true
+   },
+   "host": "shock",
+   "narration": "El primero le cayó en mil novecientos cuarenta y dos, y le quitó la uña de un pie.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Y siguieron",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "🤨",
+      "label": "Las cejas"
+     },
+     {
+      "e": "💇",
+      "label": "El cabello"
+     },
+     {
+      "e": "🎩",
+      "label": "El sombrero"
+     }
+    ],
+    "bg": "night"
+   },
+   "host": "shock",
+   "narration": "Luego otros rayos le quemaron las cejas, le prendieron el cabello en llamas, y le atravesaron el sombrero.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "La probabilidad",
+   "stat": {
+    "value": "7",
+    "label": "rayos entre 1942 y 1977"
+   },
+   "icons": [
+    "⚡",
+    "🍀"
+   ],
+   "host": "think",
+   "narration": "Siete rayos en treinta y cinco años. Tiene el récord Guinness por eso.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Lo raro",
+   "text": "Decía que sentía que los rayos lo buscaban",
+   "icons": [
+    "😨",
+    "☁️"
+   ],
+   "host": "shrug",
+   "narration": "Al final, cuando veía una nube negra, salía corriendo. Decía que sentía que los rayos lo perseguían.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "¿Por qué a él?",
+   "text": "Pasaba casi todo el día al aire libre, en las montañas",
+   "icons": [
+    "⛰️",
+    "🌲"
+   ],
+   "host": "point",
+   "narration": "La explicación más probable: trabajaba todo el día al aire libre, en montañas donde caen muchísimos rayos.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "title": true,
+   "text": "¿Mala suerte o buena suerte?",
+   "icons": [
+    "⚡"
+   ],
+   "host": {
+    "pose": "wave",
+    "pos": "center"
+   },
+   "narration": "¿Tú qué dices: mala suerte, o la mejor suerte del mundo? Dímelo en los comentarios.",
+   "world": {
+    "preset": "studio"
+   }
+  }
+ ]
+}

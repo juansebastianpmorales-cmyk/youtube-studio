@@ -1,0 +1,156 @@
+{
+ "format": "short",
+ "look": "studio",
+ "voice": "auto",
+ "piper": {
+  "pitch": 1.26,
+  "tempo": 1.07,
+  "noise_scale": 0.6,
+  "noise_w": 0.7
+ },
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "title": true,
+   "text": "Vendió la Torre Eiffel",
+   "icons": [
+    "🗼"
+   ],
+   "host": {
+    "pose": "shock",
+    "pos": "center"
+   },
+   "narration": "Un hombre vendió la Torre Eiffel. Y la torre nunca fue suya.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "París, 1925",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "🕵️",
+      "label": "Victor Lustig"
+     }
+    ],
+    "bg": "city",
+    "grow": true
+   },
+   "host": "point",
+   "narration": "Se llamaba Victor Lustig, y era un estafador muy elegante.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "La mentira",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "📰"
+     },
+     {
+      "e": "🗼"
+     },
+     {
+      "e": "🔩"
+     }
+    ],
+    "arrows": true,
+    "bg": "city",
+    "caption": "¿La van a desarmar?"
+   },
+   "host": "think",
+   "narration": "Leyó en el periódico que la torre estaba vieja y costaba mucho repararla. Entonces se hizo pasar por un funcionario del gobierno.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "La reunión secreta",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     "🤵",
+     "🤵",
+     "🤵",
+     "🤵",
+     "🤵"
+    ],
+    "bg": "room"
+   },
+   "host": "point",
+   "narration": "Reunió a cinco empresarios de chatarra en un hotel de lujo, y les dijo en secreto que la torre se iba a vender como metal.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "El comprador",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     "🤝",
+     "💰"
+    ],
+    "arrows": true,
+    "bg": "room"
+   },
+   "host": "shock",
+   "narration": "Uno de ellos le pagó. Y Lustig huyó del país con el dinero.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Lo más loco",
+   "text": "El comprador nunca lo denunció",
+   "icons": [
+    "😳",
+    "🤐"
+   ],
+   "host": "shrug",
+   "narration": "Pero lo más loco es que el comprador nunca lo denunció. Le dio demasiada vergüenza admitir que lo habían engañado.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "¿Y luego?",
+   "stat": {
+    "value": "2",
+    "label": "veces intentó venderla"
+   },
+   "icons": [
+    "🗼",
+    "🔁"
+   ],
+   "host": "shock",
+   "narration": "Así que Lustig regresó a París… e intentó vender la torre otra vez.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "title": true,
+   "text": "¿Tú se la habrías comprado?",
+   "icons": [
+    "🗼"
+   ],
+   "host": {
+    "pose": "wave",
+    "pos": "center"
+   },
+   "narration": "¿Tú se la habrías comprado? Dímelo en los comentarios.",
+   "world": {
+    "preset": "studio"
+   }
+  }
+ ]
+}
