@@ -1,0 +1,390 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "piper": {
+  "pitch": 1.26,
+  "tempo": 1.07,
+  "noise_scale": 0.6,
+  "noise_w": 0.7
+ },
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "prison",
+    "props": [
+     {
+      "m": "bed",
+      "at": [
+       0,
+       0,
+       3
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "who": "prisoner",
+      "on": 0,
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "pose": "lie",
+      "face": "left"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     0.7,
+     3
+    ],
+    "dist": 3.5
+   },
+   "narration": "Una mañana, los guardias encontraron a tres presos dormidos en sus camas. Pero las cabezas no eran de verdad."
+  },
+  {
+   "story": {
+    "set": "sea",
+    "props": [
+     {
+      "m": "island",
+      "at": [
+       0,
+       0,
+       14
+      ],
+      "scale": 2.2
+     },
+     {
+      "m": "castle",
+      "at": [
+       0,
+       0.6,
+       14
+      ],
+      "scale": 0.8
+     }
+    ],
+    "shot": "wide",
+    "look": [
+     0,
+     1.5,
+     14
+    ],
+    "dist": 14,
+    "label": "Alcatraz, 1962"
+   },
+   "narration": "Esto pasó en Alcatraz, una prisión en una isla rodeada de agua helada y corrientes muy fuertes. Decían que era imposible escapar."
+  },
+  {
+   "story": {
+    "set": "prison",
+    "props": [
+     {
+      "m": "bed",
+      "at": [
+       2,
+       0,
+       4
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "who": "prisoner",
+      "at": [
+       0,
+       0,
+       5.8
+      ],
+      "pose": "point",
+      "face": "right"
+     },
+     {
+      "emoji": "🥄",
+      "at": [
+       0.6,
+       1.0,
+       6.0
+      ],
+      "size": 0.3
+     }
+    ],
+    "fx": [
+     {
+      "type": "shake",
+      "at": [
+       0.3,
+       0.5,
+       0.7
+      ],
+      "amount": 3
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0.2,
+     1,
+     5.5
+    ],
+    "dist": 4.5
+   },
+   "narration": "Durante meses, Frank Morris y los hermanos John y Clarence Anglin rascaron la pared de sus celdas, poco a poco, con cucharas afiladas."
+  },
+  {
+   "story": {
+    "set": "prison",
+    "props": [
+     {
+      "m": "table",
+      "at": [
+       0,
+       0,
+       3
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "emoji": "🧼",
+      "at": [
+       -0.6,
+       0.85,
+       3
+      ],
+      "size": 0.35
+     },
+     {
+      "emoji": "🧻",
+      "at": [
+       0,
+       0.85,
+       3
+      ],
+      "size": 0.35
+     },
+     {
+      "emoji": "💇",
+      "at": [
+       0.6,
+       0.85,
+       3
+      ],
+      "size": 0.35
+     },
+     {
+      "who": "prisoner",
+      "at": [
+       0,
+       0,
+       4.2
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     0.9,
+     3.2
+    ],
+    "dist": 4
+   },
+   "narration": "Y fabricaron cabezas falsas con jabón, papel de baño, pintura y pelo de verdad, que sacaron de la peluquería de la prisión."
+  },
+  {
+   "story": {
+    "set": "prison",
+    "props": [
+     {
+      "m": "bed",
+      "at": [
+       0,
+       0,
+       3
+      ]
+     },
+     {
+      "m": "bars",
+      "at": [
+       0,
+       0,
+       0.5
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "who": "prisoner",
+      "on": 0,
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "pose": "lie",
+      "face": "left"
+     },
+     {
+      "who": "guard",
+      "at": [
+       -3,
+       0,
+       -0.5
+      ],
+      "walk": {
+       "to": [
+        2,
+        0,
+        -0.5
+       ],
+       "at": 0.1,
+       "dur": 0.8
+      }
+     }
+    ],
+    "shot": "low",
+    "look": [
+     0,
+     0.8,
+     2
+    ],
+    "dist": 5
+   },
+   "narration": "La noche del escape, dejaron las cabezas en sus camas. Los guardias pasaban, veían a alguien dormido, y seguían de largo."
+  },
+  {
+   "story": {
+    "set": "sea_night",
+    "props": [
+     {
+      "m": "raft",
+      "at": [
+       -1,
+       0,
+       5
+      ],
+      "move": {
+       "to": [
+        2,
+        0,
+        7
+       ],
+       "at": 0,
+       "dur": 1
+      }
+     },
+     {
+      "m": "island",
+      "at": [
+       -6,
+       0,
+       16
+      ],
+      "scale": 2.2
+     }
+    ],
+    "actors": [
+     {
+      "who": "prisoner",
+      "on": 0,
+      "at": [
+       -0.4,
+       0,
+       0
+      ],
+      "pose": "swim"
+     },
+     {
+      "who": "prisoner",
+      "on": 0,
+      "at": [
+       0.4,
+       0,
+       0
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "dolly",
+    "look": [
+     0,
+     0.6,
+     6
+    ],
+    "dist": 6
+   },
+   "narration": "Mientras tanto, ellos salieron por los huecos, subieron al techo, y se lanzaron al agua en una balsa que hicieron con más de cincuenta impermeables."
+  },
+  {
+   "story": {
+    "set": "sea",
+    "props": [
+     {
+      "m": "raft",
+      "at": [
+       0,
+       0,
+       6
+      ],
+      "color": "#e8c040"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     0.3,
+     6
+    ],
+    "dist": 6,
+    "big": {
+     "text": "¿?",
+     "sub": "Nunca los encontraron",
+     "at": 0.3,
+     "y": 0.14
+    }
+   },
+   "narration": "¿Y qué pasó con ellos? Encontraron restos de la balsa, pero a ellos nunca los encontraron. Ni vivos, ni muertos."
+  },
+  {
+   "story": {
+    "set": "sea_night",
+    "props": [
+     {
+      "m": "island",
+      "at": [
+       0,
+       0,
+       14
+      ],
+      "scale": 2.2
+     },
+     {
+      "m": "castle",
+      "at": [
+       0,
+       0.6,
+       14
+      ],
+      "scale": 0.8
+     }
+    ],
+    "shot": "pull",
+    "look": [
+     0,
+     1.5,
+     14
+    ],
+    "dist": 12
+   },
+   "narration": "Hasta hoy, nadie sabe si lo lograron. ¿Tú qué crees? Dímelo en los comentarios."
+  }
+ ]
+}

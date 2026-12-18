@@ -1,0 +1,420 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "piper": {
+  "pitch": 1.26,
+  "tempo": 1.07,
+  "noise_scale": 0.6,
+  "noise_w": 0.7
+ },
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "station",
+    "props": [
+     {
+      "m": "station",
+      "at": [
+       0,
+       0,
+       6
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "emoji": "🐕",
+      "at": [
+       0,
+       0.5,
+       4.5
+      ],
+      "size": 0.7
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     0.8,
+     4.5
+    ],
+    "dist": 5
+   },
+   "narration": "Un perro fue a la misma estación de tren todos los días, durante casi diez años. Y la razón te va a romper el corazón."
+  },
+  {
+   "story": {
+    "set": "city",
+    "props": [
+     {
+      "m": "house",
+      "at": [
+       -4,
+       0,
+       9
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "who": "teacher",
+      "at": [
+       -2,
+       0,
+       3
+      ],
+      "walk": {
+       "to": [
+        1.5,
+        0,
+        3
+       ],
+       "at": 0.05,
+       "dur": 0.8
+      }
+     },
+     {
+      "emoji": "🐕",
+      "at": [
+       -2.8,
+       0,
+       3.3
+      ],
+      "size": 0.6,
+      "walk": {
+       "to": [
+        0.7,
+        0,
+        3.3
+       ],
+       "at": 0.05,
+       "dur": 0.8
+      }
+     }
+    ],
+    "shot": "dolly",
+    "look": [
+     0,
+     0.9,
+     3
+    ],
+    "label": "Tokio, 1924"
+   },
+   "narration": "En mil novecientos veinticuatro, un profesor de Tokio adoptó a un cachorro de raza akita. Le puso Hachikō."
+  },
+  {
+   "story": {
+    "set": "station",
+    "props": [
+     {
+      "m": "station",
+      "at": [
+       0,
+       0,
+       6
+      ]
+     },
+     {
+      "m": "train",
+      "at": [
+       8,
+       0.5,
+       8.2
+      ],
+      "move": {
+       "to": [
+        2,
+        0.5,
+        8.2
+       ],
+       "at": 0.1,
+       "dur": 0.5
+      }
+     }
+    ],
+    "actors": [
+     {
+      "emoji": "🐕",
+      "at": [
+       -1,
+       0.5,
+       4.3
+      ],
+      "size": 0.6,
+      "hop": true
+     },
+     {
+      "who": "teacher",
+      "at": [
+       1.5,
+       0.5,
+       5.2
+      ],
+      "appear": 0.6,
+      "pose": "wave",
+      "face": "left"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1,
+     5
+    ],
+    "dist": 6.5
+   },
+   "narration": "Cada tarde, Hachikō iba a la estación de Shibuya a esperarlo. Y cuando el profesor bajaba del tren, regresaban juntos a casa."
+  },
+  {
+   "story": {
+    "set": "station",
+    "props": [
+     {
+      "m": "station",
+      "at": [
+       0,
+       0,
+       6
+      ]
+     },
+     {
+      "m": "train",
+      "at": [
+       2,
+       0.5,
+       8.2
+      ],
+      "move": {
+       "to": [
+        -12,
+        0.5,
+        8.2
+       ],
+       "at": 0.3,
+       "dur": 0.6
+      }
+     }
+    ],
+    "actors": [
+     {
+      "emoji": "🐕",
+      "at": [
+       0,
+       0.5,
+       4.3
+      ],
+      "size": 0.6
+     }
+    ],
+    "shot": "low",
+    "look": [
+     0,
+     0.7,
+     4.5
+    ],
+    "dist": 4.5,
+    "label": "Mayo de 1925"
+   },
+   "narration": "Pero un día de mayo de mil novecientos veinticinco, el profesor no bajó del tren. Había muerto de repente, en su trabajo."
+  },
+  {
+   "story": {
+    "set": "night",
+    "props": [
+     {
+      "m": "station",
+      "at": [
+       0,
+       0,
+       6
+      ]
+     },
+     {
+      "m": "lamp",
+      "at": [
+       2.5,
+       0,
+       4
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "emoji": "🐕",
+      "at": [
+       0,
+       0.5,
+       4.3
+      ],
+      "size": 0.6
+     }
+    ],
+    "fx": [
+     {
+      "type": "snow"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     0.8,
+     4.5
+    ],
+    "dist": 6
+   },
+   "narration": "Hachikō no entendía. Así que al día siguiente regresó a la estación. Y al siguiente. Y al siguiente."
+  },
+  {
+   "story": {
+    "set": "station",
+    "props": [
+     {
+      "m": "station",
+      "at": [
+       0,
+       0,
+       6
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "emoji": "🐕",
+      "at": [
+       0,
+       0.5,
+       4.3
+      ],
+      "size": 0.6
+     },
+     {
+      "who": "woman",
+      "at": [
+       -2,
+       0.5,
+       3.6
+      ],
+      "walk": {
+       "to": [
+        -0.8,
+        0.5,
+        3.8
+       ],
+       "at": 0.1,
+       "dur": 0.4
+      }
+     },
+     {
+      "emoji": "🍙",
+      "at": [
+       -0.45,
+       0.5,
+       4.0
+      ],
+      "size": 0.25,
+      "appear": 0.55
+     },
+     {
+      "who": "kid",
+      "at": [
+       1.5,
+       0.5,
+       3.8
+      ],
+      "pose": "wave",
+      "face": "left"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     0.9,
+     4
+    ],
+    "dist": 5.5,
+    "big": {
+     "text": "10 años",
+     "sub": "esperando cada tarde",
+     "at": 0.55,
+     "y": 0.14
+    }
+   },
+   "narration": "La gente empezó a notarlo. Le llevaban comida, lo acariciaban, y lo esperaban con él. Así pasaron casi diez años."
+  },
+  {
+   "story": {
+    "set": "city",
+    "props": [
+     {
+      "m": "statue",
+      "at": [
+       0,
+       0,
+       5
+      ],
+      "color": "#8a8f94"
+     }
+    ],
+    "actors": [
+     {
+      "emoji": "🐕",
+      "at": [
+       0,
+       1.4,
+       5
+      ],
+      "size": 1.1
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.6,
+     5
+    ],
+    "dist": 6,
+    "label": "Shibuya, hoy"
+   },
+   "narration": "Hachikō esperó hasta su último día, en mil novecientos treinta y cinco. Hoy tiene una estatua justo afuera de esa estación, y es uno de los lugares de encuentro más famosos de Tokio."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "emoji": "🐕",
+      "at": [
+       0,
+       0,
+       2.5
+      ],
+      "size": 0.7,
+      "hop": true
+     },
+     {
+      "who": "kid",
+      "at": [
+       -1,
+       0,
+       2.5
+      ],
+      "pose": "cheer"
+     }
+    ],
+    "shot": "low",
+    "look": [
+     -0.4,
+     0.6,
+     2.5
+    ],
+    "dist": 4
+   },
+   "narration": "¿Tu perro haría lo mismo por ti? Dímelo en los comentarios."
+  }
+ ]
+}

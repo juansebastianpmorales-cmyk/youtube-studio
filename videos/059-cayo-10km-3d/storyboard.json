@@ -1,0 +1,367 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "piper": {
+  "pitch": 1.26,
+  "tempo": 1.07,
+  "noise_scale": 0.6,
+  "noise_w": 0.7
+ },
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "snow",
+    "props": [
+     {
+      "m": "pine",
+      "at": [
+       -2,
+       0,
+       5
+      ]
+     },
+     {
+      "m": "pine",
+      "at": [
+       2.5,
+       0,
+       6
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "who": "stewardess",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "lie",
+      "face": "left"
+     }
+    ],
+    "fx": [
+     {
+      "type": "snow"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     0.4,
+     3
+    ],
+    "dist": 4
+   },
+   "narration": "Una mujer cayó desde diez kilómetros de altura. Sin paracaídas. Y sobrevivió."
+  },
+  {
+   "story": {
+    "set": "city",
+    "props": [
+     {
+      "m": "plane",
+      "at": [
+       2.5,
+       0,
+       8
+      ],
+      "yaw": -20
+     }
+    ],
+    "actors": [
+     {
+      "who": "stewardess",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "wave"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0.5,
+     1,
+     4
+    ],
+    "label": "Vesna Vulović"
+   },
+   "narration": "Se llamaba Vesna Vulović. Tenía veintidós años y era azafata en una aerolínea de Yugoslavia."
+  },
+  {
+   "story": {
+    "set": "sea",
+    "props": [
+     {
+      "m": "plane",
+      "at": [
+       0,
+       40,
+       12
+      ],
+      "yaw": 90,
+      "move": {
+       "to": [
+        0,
+        40,
+        4
+       ],
+       "at": 0,
+       "dur": 1
+      }
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     40,
+     8
+    ],
+    "dist": 9,
+    "height": 0.5,
+    "label": "26 de enero de 1972"
+   },
+   "narration": "El veintiséis de enero de mil novecientos setenta y dos, su avión volaba sobre Europa, a más de diez mil metros de altura."
+  },
+  {
+   "story": {
+    "set": "sea",
+    "props": [
+     {
+      "m": "plane",
+      "at": [
+       0,
+       40,
+       8
+      ],
+      "yaw": 90
+     }
+    ],
+    "fx": [
+     {
+      "type": "explosion",
+      "at": 0.25,
+      "pos": [
+       0,
+       40,
+       8
+      ],
+      "size": 4
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     40,
+     8
+    ],
+    "dist": 9,
+    "height": 0.5
+   },
+   "narration": "De repente, el avión explotó en el aire, y se partió en pedazos."
+  },
+  {
+   "story": {
+    "set": "snow",
+    "props": [
+     {
+      "m": "crate",
+      "at": [
+       0,
+       30,
+       6
+      ],
+      "move": {
+       "to": [
+        0,
+        1,
+        6
+       ],
+       "at": 0,
+       "dur": 0.9
+      },
+      "color": "#d0d0d8",
+      "scale": 2
+     }
+    ],
+    "actors": [],
+    "shot": "crane",
+    "look": [
+     0,
+     8,
+     6
+    ],
+    "dist": 10,
+    "big": {
+     "text": "10 160 m",
+     "sub": "de caída",
+     "at": 0.3,
+     "y": 0.14
+    }
+   },
+   "narration": "Vesna cayó dentro de un pedazo del avión: más de diez mil metros. Es el récord mundial de la caída más alta sin paracaídas."
+  },
+  {
+   "story": {
+    "set": "snow",
+    "props": [
+     {
+      "m": "crate",
+      "at": [
+       0,
+       0,
+       5
+      ],
+      "scale": 2,
+      "color": "#d0d0d8"
+     },
+     {
+      "m": "pine",
+      "at": [
+       -2,
+       0,
+       6
+      ]
+     },
+     {
+      "m": "pine",
+      "at": [
+       2,
+       0,
+       7
+      ]
+     },
+     {
+      "m": "pine",
+      "at": [
+       -3.5,
+       0,
+       9
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -2,
+       0,
+       3
+      ],
+      "walk": {
+       "to": [
+        -0.6,
+        0,
+        3.6
+       ],
+       "at": 0.3,
+       "dur": 0.5
+      }
+     }
+    ],
+    "fx": [
+     {
+      "type": "snow"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     0.9,
+     4.5
+    ],
+    "dist": 6
+   },
+   "narration": "Se cree que un carrito de comida la dejó atrapada en su lugar, y que ese pedazo cayó en una ladera con árboles y nieve, que amortiguaron el golpe. Un hombre que pasaba la encontró."
+  },
+  {
+   "story": {
+    "set": "room",
+    "props": [
+     {
+      "m": "bed",
+      "at": [
+       0,
+       0,
+       3
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "who": "stewardess",
+      "on": 0,
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "pose": "lie",
+      "face": "left"
+     },
+     {
+      "who": "doctor",
+      "at": [
+       1.6,
+       0,
+       2.6
+      ],
+      "pose": "shock",
+      "face": "left"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0.4,
+     0.8,
+     3
+    ],
+    "dist": 4
+   },
+   "narration": "Pasó días en coma y meses en el hospital. Pero volvió a caminar."
+  },
+  {
+   "story": {
+    "set": "city",
+    "props": [
+     {
+      "m": "plane",
+      "at": [
+       3,
+       0,
+       8
+      ],
+      "yaw": -20
+     }
+    ],
+    "actors": [
+     {
+      "who": "stewardess",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     }
+    ],
+    "shot": "low",
+    "look": [
+     0.5,
+     1,
+     3.5
+    ],
+    "dist": 4.5
+   },
+   "narration": "Y lo más increíble: nunca le tuvo miedo a volar. Decía que no recordaba nada de la caída. ¿Tú te volverías a subir a un avión? Dímelo en los comentarios."
+  }
+ ]
+}

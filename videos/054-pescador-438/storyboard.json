@@ -1,0 +1,365 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "piper": {
+  "pitch": 1.26,
+  "tempo": 1.07,
+  "noise_scale": 0.6,
+  "noise_w": 0.7
+ },
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "sea",
+    "props": [
+     {
+      "m": "boat",
+      "at": [
+       0,
+       0,
+       5
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "who": "fisherman",
+      "on": 0,
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "pose": "wave"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     0.8,
+     5
+    ],
+    "dist": 5
+   },
+   "narration": "Un pescador salió de México a pescar por un día. Y lo encontraron catorce meses después, al otro lado del océano."
+  },
+  {
+   "story": {
+    "set": "beach",
+    "props": [
+     {
+      "m": "boat",
+      "at": [
+       1,
+       0,
+       8
+      ]
+     },
+     {
+      "m": "palm",
+      "at": [
+       -3,
+       0,
+       5
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "who": "fisherman",
+      "at": [
+       -1,
+       0,
+       3
+      ],
+      "walk": {
+       "to": [
+        0.8,
+        0,
+        6
+       ],
+       "at": 0.1,
+       "dur": 0.7
+      }
+     },
+     {
+      "who": "kid",
+      "at": [
+       -2,
+       0,
+       3.2
+      ],
+      "walk": {
+       "to": [
+        0,
+        0,
+        6.3
+       ],
+       "at": 0.15,
+       "dur": 0.7
+      }
+     }
+    ],
+    "shot": "pan",
+    "look": [
+     0,
+     0.9,
+     5
+    ],
+    "label": "Chiapas, 2012"
+   },
+   "narration": "Se llamaba José Salvador Alvarenga. En noviembre de dos mil doce salió en una lancha desde la costa de Chiapas, con un compañero más joven."
+  },
+  {
+   "story": {
+    "set": "storm",
+    "props": [
+     {
+      "m": "boat",
+      "at": [
+       0,
+       0,
+       5
+      ],
+      "rock": 2.5
+     }
+    ],
+    "actors": [
+     {
+      "who": "fisherman",
+      "on": 0,
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "pose": "shock"
+     }
+    ],
+    "fx": [
+     {
+      "type": "rain"
+     },
+     {
+      "type": "lightning",
+      "at": [
+       0.25,
+       0.7
+      ]
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     0.8,
+     5
+    ]
+   },
+   "narration": "Una tormenta los arrastró mar adentro. El motor se descompuso. No tenían radio, ni remos, ni forma de pedir ayuda."
+  },
+  {
+   "story": {
+    "set": "sea",
+    "props": [
+     {
+      "m": "boat",
+      "at": [
+       0,
+       0,
+       5
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "who": "fisherman",
+      "on": 0,
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "pose": "think"
+     },
+     {
+      "emoji": "🐟",
+      "at": [
+       1.5,
+       0.2,
+       4.6
+      ],
+      "size": 0.4,
+      "hop": true
+     },
+     {
+      "emoji": "🐢",
+      "at": [
+       -1.6,
+       0.1,
+       5
+      ],
+      "size": 0.5,
+      "appear": 0.4
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     0.8,
+     5
+    ],
+    "dist": 5.5
+   },
+   "narration": "Para sobrevivir, atrapaba peces y tortugas con las manos. Bebía agua de lluvia, y cuando no llovía, la sangre de las tortugas."
+  },
+  {
+   "story": {
+    "set": "sea_night",
+    "props": [
+     {
+      "m": "boat",
+      "at": [
+       0,
+       0,
+       5
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "who": "fisherman",
+      "on": 0,
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "pose": "sad"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     0.6,
+     5
+    ],
+    "dist": 6,
+    "big": {
+     "text": "438 días",
+     "sub": "a la deriva",
+     "at": 0.35,
+     "y": 0.14
+    }
+   },
+   "narration": "Los días se volvieron meses. Cien días. Doscientos. Cuatrocientos treinta y ocho días a la deriva."
+  },
+  {
+   "story": {
+    "set": "beach",
+    "props": [
+     {
+      "m": "boat",
+      "at": [
+       0.5,
+       0,
+       8.5
+      ]
+     },
+     {
+      "m": "palm",
+      "at": [
+       -2.5,
+       0,
+       5
+      ]
+     },
+     {
+      "m": "palm",
+      "at": [
+       3,
+       0,
+       6
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "who": "fisherman",
+      "at": [
+       0.5,
+       0,
+       6.5
+      ],
+      "walk": {
+       "to": [
+        0,
+        0,
+        3.5
+       ],
+       "at": 0.15,
+       "dur": 0.6
+      },
+      "pose": "walk"
+     },
+     {
+      "who": "man",
+      "at": [
+       -1.5,
+       0,
+       3
+      ],
+      "pose": "shock",
+      "appear": 0.6
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     0.9,
+     4.5
+    ],
+    "label": "Islas Marshall, 2014"
+   },
+   "narration": "Hasta que, en enero de dos mil catorce, la corriente lo llevó a una pequeña isla en las Islas Marshall, a más de diez mil kilómetros de Chiapas."
+  },
+  {
+   "story": {
+    "set": "beach",
+    "props": [
+     {
+      "m": "palm",
+      "at": [
+       -2,
+       0,
+       5
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "who": "fisherman",
+      "at": [
+       0,
+       0,
+       2.5
+      ],
+      "pose": "cheer"
+     }
+    ],
+    "shot": "low",
+    "look": [
+     0,
+     0.9,
+     2.5
+    ],
+    "dist": 4
+   },
+   "narration": "Estaba flaco, con el pelo larguísimo y la barba enorme. Pero estaba vivo. ¿Tú habrías aguantado? Dímelo en los comentarios."
+  }
+ ]
+}

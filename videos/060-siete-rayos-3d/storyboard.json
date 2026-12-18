@@ -1,0 +1,337 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "piper": {
+  "pitch": 1.26,
+  "tempo": 1.07,
+  "noise_scale": 0.6,
+  "noise_w": 0.7
+ },
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "forest_storm",
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "fx": [
+     {
+      "type": "rain"
+     },
+     {
+      "type": "lightning",
+      "at": [
+       0.35,
+       0.75
+      ]
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1,
+     3
+    ],
+    "dist": 4
+   },
+   "narration": "A un hombre le cayó un rayo siete veces. Y sobrevivió a todas."
+  },
+  {
+   "story": {
+    "set": "forest",
+    "props": [
+     {
+      "m": "house",
+      "at": [
+       3,
+       0,
+       9
+      ],
+      "color": "#a07850"
+     },
+     {
+      "m": "sign",
+      "at": [
+       -1.5,
+       0,
+       4
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "wave"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1,
+     3.5
+    ],
+    "label": "Virginia, EE. UU."
+   },
+   "narration": "Se llamaba Roy Sullivan, y era guardabosques en el Parque Nacional Shenandoah, en las montañas de Virginia."
+  },
+  {
+   "story": {
+    "set": "forest_storm",
+    "props": [
+     {
+      "m": "house",
+      "at": [
+       0,
+       0,
+       6
+      ],
+      "color": "#a07850"
+     }
+    ],
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "poses": [
+       [
+        0,
+        "idle"
+       ],
+       [
+        0.4,
+        "shock"
+       ]
+      ]
+     }
+    ],
+    "fx": [
+     {
+      "type": "lightning",
+      "at": 0.4
+     }
+    ],
+    "shot": "low",
+    "look": [
+     0,
+     1,
+     3.5
+    ],
+    "big": {
+     "text": "1942",
+     "sub": "rayo nº 1: perdió una uña",
+     "at": 0.5,
+     "y": 0.13,
+     "scale": 0.8
+    }
+   },
+   "narration": "El primero le cayó en mil novecientos cuarenta y dos, en una torre de vigilancia. Le quemó la pierna y le arrancó la uña de un pie."
+  },
+  {
+   "story": {
+    "set": "forest_storm",
+    "props": [
+     {
+      "m": "car",
+      "at": [
+       1.5,
+       0,
+       4
+      ],
+      "color": "#5a6b3a"
+     }
+    ],
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "poses": [
+       [
+        0,
+        "idle"
+       ],
+       [
+        0.25,
+        "shock"
+       ],
+       [
+        0.6,
+        "fall"
+       ]
+      ]
+     }
+    ],
+    "fx": [
+     {
+      "type": "lightning",
+      "at": [
+       0.25,
+       0.6
+      ]
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0.3,
+     1,
+     3.5
+    ],
+    "dist": 5
+   },
+   "narration": "Después vinieron más. Uno le quemó las cejas. Otro le prendió el cabello. Otro le atravesó el sombrero y le volvió a quemar el pelo."
+  },
+  {
+   "story": {
+    "set": "forest",
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1,
+     3
+    ],
+    "dist": 3.6,
+    "big": {
+     "text": "7",
+     "sub": "rayos entre 1942 y 1977",
+     "at": 0.3,
+     "y": 0.12
+    }
+   },
+   "narration": "Siete rayos en treinta y cinco años. Tiene el récord Guinness: la persona a la que le han caído más rayos."
+  },
+  {
+   "story": {
+    "set": "forest",
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       -2,
+       0,
+       3
+      ],
+      "walk": {
+       "to": [
+        2,
+        0,
+        3
+       ],
+       "at": 0.1,
+       "dur": 0.7
+      },
+      "pose": "walk"
+     }
+    ],
+    "shot": "dolly",
+    "look": [
+     0,
+     1,
+     3
+    ],
+    "dist": 4.5
+   },
+   "narration": "Al final, cuando veía una nube negra, salía corriendo. Decía que sentía que los rayos lo perseguían."
+  },
+  {
+   "story": {
+    "set": "forest_storm",
+    "props": [
+     {
+      "m": "mountain",
+      "at": [
+       0,
+       0,
+       30
+      ],
+      "scale": 1.2
+     }
+    ],
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "fx": [
+     {
+      "type": "lightning",
+      "at": 0.5
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.5,
+     6
+    ],
+    "dist": 5
+   },
+   "narration": "¿Por qué a él? La explicación más probable: trabajaba todo el día al aire libre, en montañas donde caen muchísimos rayos cada año."
+  },
+  {
+   "story": {
+    "set": "forest",
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "low",
+    "look": [
+     0,
+     1,
+     3
+    ],
+    "dist": 3.8
+   },
+   "narration": "¿Tú qué dices: mala suerte, o la mejor suerte del mundo? Dímelo en los comentarios."
+  }
+ ]
+}

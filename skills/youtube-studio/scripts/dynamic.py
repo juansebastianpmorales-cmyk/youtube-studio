@@ -351,8 +351,10 @@ def render(a, sb, base):
     use_caps, use_sfx, use_prog = sb.get("captions", True), sb.get("sfx", True), sb.get("progress", True)
     tmp = tempfile.mkdtemp()
     look = sb.get("look", "motion")
-    studio_look = look == "studio"
+    story_look = look == "story"          # the story acted out in 3D by 2D characters, narrator off-screen (story3d.py)
+    studio_look = look in ("studio", "story")
     if studio_look: look = "motion"; import studio; host_env, prev_host = {}, None
+    if story_look: import story3d
     if look == "motion":
         import motion as mo
         if not st["font"]: st["font"] = next((f for f in mo.INTER if os.path.exists(f)), None)
@@ -375,14 +377,17 @@ def render(a, sb, base):
         voice_pcm += seg[:n * 2] + bytes(max(0, n * 2 - len(seg)))
         if speech:
             subs.append((t + mv.LEAD, t + mv.LEAD + speech_s, sc["narration"]))
-            if use_caps and studio_look:
+            if use_caps and story_look:
+                caps.add(t + mv.LEAD, caption_groups(word_times(speech, sc["narration"])), H * float(sc.get("caption_y", 0.73)))
+            elif use_caps and studio_look:
                 lay = studio.host_layout(sc, W, H)
                 caps.add(t + mv.LEAD, caption_groups(word_times(speech, sc["narration"])), studio.caption_y(lay, W, H))
             elif use_caps: caps.add(t + mv.LEAD, caption_groups(word_times(speech, sc["narration"])))
         # background, a little larger for drift
         mid = None
         bw, bh = int(W * 1.1), int(H * 1.1)
-        if studio_look and not sc.get("image"):
+        if story_look: bg = None
+        elif studio_look and not sc.get("image"):
             kind = sc.get("bg") if sc.get("bg") in ("studio", "stage", "stars", "space") else ("stage" if sc.get("title") else "studio")
             if kind not in bg_cache: bg_cache[kind] = studio.layers(kind, bw, bh)
             bg, mid = bg_cache[kind]
@@ -393,6 +398,19 @@ def render(a, sb, base):
             bg = bg_cache[kind]
         else:
             bg = mv.background(bw, bh, sc.get("bg", st["bg"]), rel(sc.get("image"))).convert("RGB")
+        if look == "motion" and story_look:
+            sp = sc.get("story", {"set": "field"})
+            world = story3d.Story(sp, W, H, t, dur, FPS, seed=i)
+            els = [story3d.Overlay(sp, W, H, t, dur, studio.BLACK_FONT[0] if os.path.exists(studio.BLACK_FONT[0]) else st["font"])]
+            if i > 0: whooshes.append(t)
+            ev = world.events()
+            for e in ev:
+                if e.get("sound"): fx_sounds.append((e["t"], e["sound"]))
+            if sp.get("big"): pops.append(t + dur * float(sp["big"].get("at", 0.25)))
+            trans = sc.get("transition", ["zoom", "whip", "wipe"][i % 3] if i > 0 else "none")
+            scenes.append({"start": t, "frames": frames, "bg": None, "mid": None, "world": world, "els": els, "fx": ev, "focus": None, "trans": trans, "dur": dur})
+            t += dur
+            continue
         if look == "motion":
             hl = None
             if studio_look:
@@ -458,9 +476,9 @@ def render(a, sb, base):
     if look == "motion":
         import fx as FX
         prev_last = None; S = min(W, H)
-        near = studio.NearBokeh(W, H) if studio_look else None
+        near = studio.NearBokeh(W, H) if studio_look and not story_look else None
         for sc in scenes:
-            bg = sc["bg"]; bw, bh = bg.size; ev = sc["fx"]; bursts = FX.Bursts(ev, S); trans = sc["trans"]
+            bg = sc["bg"]; bw, bh = bg.size if bg is not None else (W, H); ev = sc["fx"]; bursts = FX.Bursts(ev, S); trans = sc["trans"]
             for f in range(sc["frames"]):
                 tt = fi / FPS; k = f / max(1, sc["frames"] - 1); lt = tt - sc["start"]
                 z, fx_, fy_ = FX.camera(ev, sc["start"], sc["dur"], W, H, lt, sc["focus"])
@@ -468,12 +486,24 @@ def render(a, sb, base):
                 px = math.sin(tt * 0.42) * 0.7 + math.sin(tt * 1.05 + 1) * 0.3; py = math.cos(tt * 0.33)
                 mx, my = (bw - W) / 2, (bh - H) / 2
                 ox = mx + px * W * 0.012 + (k - 0.5) * W * 0.02; oy = my + py * H * 0.006
+                if story_look:   # 3D story: the camera already moves; overlays straight onto the frame
+                    frame = sc["world"].render(tt)
+                    for el in sc["els"]: el.draw(frame, tt)
+                    dx, dy = FX.shake(ev, tt, fi)
+                    if dx or dy: frame = FX.offset(frame, int(dx), int(dy))
+                    FX.flash(frame, ev, tt)
+                    frame = FX.transition(trans, prev_last, frame, f / (0.32 * FPS)) if trans != "zoom" else frame
+                    if f == sc["frames"] - 1: prev_last = frame.copy()
+                    if use_caps: caps.draw(frame, tt)
+                    if use_prog: ImageDraw.Draw(frame).rectangle([0, H - bar_h, int(W * tt / total), H], fill=accent + (255,))
+                    enc.stdin.write(frame.convert("RGB").tobytes()); fi += 1
+                    continue
                 if sc.get("world") is not None: frame = sc["world"].render(tt)
                 else: frame = bg.crop((int(ox), int(oy), int(ox) + W, int(oy) + H)).convert("RGBA")
                 if sc.get("mid") is not None and sc.get("world") is None:
                     ox2 = min(max(mx + px * W * 0.026 + (k - 0.5) * W * 0.035, 0), bw - W); oy2 = min(max(my + py * H * 0.012, 0), bh - H)
                     frame.alpha_composite(sc["mid"].crop((int(ox2), int(oy2), int(ox2) + W, int(oy2) + H)))
-                particles.draw(frame, tt)
+                if not story_look: particles.draw(frame, tt)
                 # constant micro-movement, so the picture never sits still (even in pauses)
                 z *= 1 + 0.006 * math.sin(tt * 1.3)
                 mdx = int(-px * W * 0.012 + S * 0.0035 * math.sin(tt * 1.7)); mdy = int(-py * H * 0.004 + S * 0.0035 * math.sin(tt * 1.15 + 1))
