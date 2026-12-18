@@ -322,11 +322,5 @@
    },
    "narration": "Lo más probable es que se fue con las cáscaras al abono, y del abono terminó en la tierra del jardín. ¿Qué has perdido tú que te gustaría encontrar así? Dímelo en los comentarios."
   }
- ],
- "piper": {
-  "pitch": 1.26,
-  "tempo": 1.07,
-  "noise_scale": 0.6,
-  "noise_w": 0.7
- }
+ ]
 }

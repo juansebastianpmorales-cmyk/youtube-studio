@@ -367,11 +367,5 @@
    },
    "narration": "Dantzig contó después que, si hubiera sabido que eran imposibles, quizá ni lo habría intentado. ¿Qué intentarías tú si no supieras que es imposible? Dímelo en los comentarios."
   }
- ],
- "piper": {
-  "pitch": 1.26,
-  "tempo": 1.07,
-  "noise_scale": 0.6,
-  "noise_w": 0.7
- }
+ ]
 }

@@ -373,11 +373,5 @@
    },
    "narration": "Salió hasta dos mil seis, cuando se enfermó y lo llevaron al hospital. ¿Tú aguantarías un año viviendo ahí? Dímelo en los comentarios."
   }
- ],
- "piper": {
-  "pitch": 1.26,
-  "tempo": 1.07,
-  "noise_scale": 0.6,
-  "noise_w": 0.7
- }
+ ]
 }

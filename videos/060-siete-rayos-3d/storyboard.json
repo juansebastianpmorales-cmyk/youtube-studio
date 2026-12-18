@@ -327,11 +327,5 @@
    },
    "narration": "¿Tú qué dices: mala suerte, o la mejor suerte del mundo? Dímelo en los comentarios."
   }
- ],
- "piper": {
-  "pitch": 1.26,
-  "tempo": 1.07,
-  "noise_scale": 0.6,
-  "noise_w": 0.7
- }
+ ]
 }

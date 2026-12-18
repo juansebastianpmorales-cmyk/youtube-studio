@@ -387,11 +387,5 @@
    },
    "narration": "Cher Ami recibió una medalla, y hoy está en un museo de Washington. ¿Conocías a esta heroína? Dímelo en los comentarios."
   }
- ],
- "piper": {
-  "pitch": 1.26,
-  "tempo": 1.07,
-  "noise_scale": 0.6,
-  "noise_w": 0.7
- }
+ ]
 }

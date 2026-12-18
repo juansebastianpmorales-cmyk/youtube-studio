@@ -510,11 +510,5 @@
    },
    "narration": "¿Tú te volverías a subir a un barco después de eso? Dímelo en los comentarios."
   }
- ],
- "piper": {
-  "pitch": 1.26,
-  "tempo": 1.07,
-  "noise_scale": 0.6,
-  "noise_w": 0.7
- }
+ ]
 }
