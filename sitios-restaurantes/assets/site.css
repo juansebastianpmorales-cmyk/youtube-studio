@@ -207,3 +207,4 @@ nav.scrolled .nlogo{height:38px}
  .hero.has-photos .scroll-hint{display:none}
  .hero.has-photos h1{font-size:clamp(48px,14vw,80px)}
 }
+@media (max-width:860px){.hero.has-photos .hero-photos{margin-bottom:64px}.sticker{bottom:-14%}}
