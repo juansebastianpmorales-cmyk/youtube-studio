@@ -1,0 +1,138 @@
+{
+ "format": "short",
+ "look": "studio",
+ "voice": "auto",
+ "piper": {
+  "pitch": 1.26,
+  "tempo": 1.07,
+  "noise_scale": 0.6,
+  "noise_w": 0.7
+ },
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "title": true,
+   "bg": "stage",
+   "globe": "saturn",
+   "text": "Saturno flotaría en el agua",
+   "chips": [
+    "🛁 Flota",
+    "💍 Anillos de hielo",
+    "⏳ Se acaban"
+   ],
+   "host": {
+    "pose": "shock",
+    "pos": "center"
+   },
+   "narration": "Saturno, el planeta de los anillos, flotaría en el agua. Sí, escuchaste bien."
+  },
+  {
+   "kicker": "Densidad",
+   "stat": {
+    "value": "0,69",
+    "label": "gramos por centímetro cúbico (el agua tiene 1)"
+   },
+   "icons": [
+    "💧"
+   ],
+   "host": "point",
+   "narration": "Es el planeta menos denso del sistema solar. En promedio, es más ligero que el agua del mismo tamaño."
+  },
+  {
+   "kicker": "Compara",
+   "bars": {
+    "title": "Densidad (agua = 1)",
+    "unit": "",
+    "items": [
+     {
+      "label": "Saturno",
+      "value": 0.69,
+      "highlight": true
+     },
+     {
+      "label": "Agua",
+      "value": 1.0
+     },
+     {
+      "label": "Júpiter",
+      "value": 1.33
+     },
+     {
+      "label": "Tierra",
+      "value": 5.51
+     }
+    ]
+   },
+   "host": "think",
+   "narration": "El agua tiene densidad uno. Júpiter, uno coma tres. La Tierra, cinco y medio. Y Saturno, apenas cero coma siete."
+  },
+  {
+   "kicker": "Pero ojo",
+   "anim": {
+    "type": "reaction",
+    "emoji": "🛁",
+    "text": "¡Bañera GIGANTE!",
+    "at": 0.3
+   },
+   "host": "cheer",
+   "narration": "Claro, necesitarías una bañera más grande que un planeta. Así que mejor no lo intentes en casa."
+  },
+  {
+   "kicker": "Sus anillos",
+   "anim": {
+    "type": "planet3d",
+    "planet": "saturn",
+    "label": "Hielo y roca"
+   },
+   "icons": [
+    "🧊"
+   ],
+   "host": "point",
+   "narration": "Sus anillos están hechos de pedazos de hielo y roca: desde granitos de polvo hasta trozos del tamaño de una casa."
+  },
+  {
+   "kicker": "Enormes y delgados",
+   "stat": {
+    "value": "280.000 km",
+    "label": "miden los anillos de punta a punta"
+   },
+   "icons": [
+    "📏"
+   ],
+   "chips": [
+    "📄 ~10 m de grosor"
+   ],
+   "host": "shock",
+   "narration": "De punta a punta miden unos doscientos ochenta mil kilómetros, pero en muchas partes tienen apenas unos diez metros de grosor."
+  },
+  {
+   "kicker": "Plot twist",
+   "text": "Los anillos se están desvaneciendo",
+   "icons": [
+    "⏳",
+    "💍"
+   ],
+   "chips": [
+    "🌧️ Lluvia de hielo"
+   ],
+   "host": "shrug",
+   "narration": "Y se están desvaneciendo poco a poco: el hielo va cayendo hacia el planeta. En cientos de millones de años, Saturno podría quedarse sin anillos."
+  },
+  {
+   "title": true,
+   "bg": "stage",
+   "text": "Síguenos para más curiosidades",
+   "icons": [
+    "🪐"
+   ],
+   "host": {
+    "pose": "wave",
+    "pos": "center"
+   },
+   "narration": "Síguenos para más curiosidades del espacio."
+  }
+ ]
+}

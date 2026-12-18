@@ -1,0 +1,139 @@
+{
+ "format": "short",
+ "look": "studio",
+ "voice": "auto",
+ "piper": {
+  "pitch": 1.26,
+  "tempo": 1.07,
+  "noise_scale": 0.6,
+  "noise_w": 0.7
+ },
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "title": true,
+   "bg": "stage",
+   "globe": "jupiter",
+   "text": "Júpiter es tan grande que da miedo",
+   "chips": [
+    "🌍 x1.300",
+    "🌪️ Mancha Roja",
+    "⏱️ 10 h"
+   ],
+   "host": {
+    "pose": "shock",
+    "pos": "center"
+   },
+   "narration": "Júpiter es tan grande que, si fuera hueco, le cabrían más de mil Tierras adentro."
+  },
+  {
+   "kicker": "Tamaño",
+   "anim": {
+    "type": "compare3d",
+    "a": "earth",
+    "b": "jupiter",
+    "ratio": 11,
+    "a_label": "Tierra",
+    "b_label": "Júpiter",
+    "text": "¡11 veces más ancho!"
+   },
+   "icons": [
+    "📏"
+   ],
+   "host": "point",
+   "narration": "Su diámetro es unas once veces el de la Tierra. Mira la diferencia."
+  },
+  {
+   "kicker": "Volumen",
+   "stat": {
+    "value": "1.300",
+    "label": "Tierras cabrían dentro de Júpiter"
+   },
+   "icons": [
+    "🌍",
+    "📦"
+   ],
+   "host": "shock",
+   "narration": "Si lo llenaras de Tierras, le cabrían unas mil trescientas."
+  },
+  {
+   "kicker": "Gira rapidísimo",
+   "anim": {
+    "type": "planet3d",
+    "planet": "jupiter",
+    "speed": 1.2,
+    "label": "Un día dura menos de 10 horas"
+   },
+   "icons": [
+    "⏱️"
+   ],
+   "host": "think",
+   "narration": "Y aun así gira rapidísimo: un día en Júpiter dura menos de diez horas. Es el día más corto de todo el sistema solar."
+  },
+  {
+   "kicker": "Compara",
+   "bars": {
+    "title": "Duración de un día",
+    "unit": " h",
+    "items": [
+     {
+      "label": "Júpiter",
+      "value": 9.9,
+      "highlight": true
+     },
+     {
+      "label": "Tierra",
+      "value": 24
+     },
+     {
+      "label": "Marte",
+      "value": 24.6
+     }
+    ]
+   },
+   "host": "point",
+   "narration": "La Tierra tarda veinticuatro horas en dar una vuelta, Marte casi lo mismo, y Júpiter menos de diez."
+  },
+  {
+   "kicker": "La Gran Mancha Roja",
+   "text": "Una tormenta más grande que la Tierra",
+   "icons": [
+    "🌪️",
+    "🔴"
+   ],
+   "chips": [
+    "💨 Vientos enormes",
+    "🔭 Casi 200 años"
+   ],
+   "host": "shock",
+   "narration": "¿Y esa mancha roja? Es una tormenta más grande que toda la Tierra, y los astrónomos la observan desde hace casi doscientos años."
+  },
+  {
+   "kicker": "Plot twist",
+   "anim": {
+    "type": "reaction",
+    "emoji": "🚫",
+    "text": "¡No tiene suelo!",
+    "at": 0.3
+   },
+   "host": "shrug",
+   "narration": "Y lo más loco: no podrías pararte en Júpiter. Es un gigante de gas, no tiene una superficie sólida como la de la Tierra."
+  },
+  {
+   "title": true,
+   "bg": "stage",
+   "text": "Síguenos para más curiosidades",
+   "icons": [
+    "🪐"
+   ],
+   "host": {
+    "pose": "wave",
+    "pos": "center"
+   },
+   "narration": "Síguenos para más curiosidades del espacio."
+  }
+ ]
+}

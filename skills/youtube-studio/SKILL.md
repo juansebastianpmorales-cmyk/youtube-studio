@@ -74,6 +74,9 @@ ffmpeg -v error -ss 3 -i video.mp4 -frames:v 1 -vf scale=400:-1 frame.png   # th
   into far (wall), mid (desk and props), front (content and host) and near (soft bokeh) layers
   panning at different speeds; the front layer always has a tiny breathing/float so nothing is
   ever still, even in pauses of the narration.
+  Thumbnails for this look: `scripts/thumb_studio.py out.jpg --lines L1 L2 L3 --key WORD --planet
+  saturn --emoji 🛁 [--bg stars]` (stage rays, big 3D planet, the host shocked, huge text, key word yellow).
+  Keep thumbnail claims literally true (e.g. "el ATARDECER es azul", not "el cielo es azul").
   Voice for this look: sharvard with `"piper": {"pitch": 1.26, "tempo": 1.07}` (brighter and
   faster, closest to the reference's energetic delivery). Don't clone a real person's voice.
 - 3D bodies (globe3d.py, shaded spheres rendered with numpy, procedural textures; the user asked

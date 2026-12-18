@@ -686,8 +686,8 @@ class Illustration:
         size = min(w, h) * self.p.get("size", 0.42 if g.kind == "saturn" else 0.78) * (1 + 0.08 * k) * (0.6 + 0.4 * mo.ease_out_back(clamp(lt / 0.7), 1.4))
         la = -0.9 + 0.5 * k if self.p.get("sweep", True) else -0.75
         im = g.render(size, spin=lt * self.p.get("speed", 0.35), t=lt, light=(la, 0.35, 0.6))
-        paste_c(img, im, w * 0.5, h * 0.52)
-        if self.p.get("label"): self._label(d, w * 0.5, h * 0.92, self.p["label"])
+        paste_c(img, im, w * 0.5, h * 0.55)
+        if self.p.get("label"): self._label(d, w * 0.5, h * 0.09, self.p["label"])   # top: captions live below the panel
         return img
 
     def draw_orbit3d(self, lt):
