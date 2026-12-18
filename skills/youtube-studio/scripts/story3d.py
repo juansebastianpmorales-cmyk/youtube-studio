@@ -890,7 +890,6 @@ class Story:
                 for x in (-2.6, 2.6):
                     p = {"m": "wallframe", "at": [x + fx * 0.0, 1.9, 6.95], "scale": 1.2, "color": rng.choice(["#d4a017", "#8b5a2b"])}
                     self.props.append((p, model("frame", p, rng)))
-                put("lamp", -5.3, 3.5, r=0.5, scale=0.55)
             elif n == "lab":
                 for x in (-4.5, 4.5):
                     p = {"m": "table", "at": [x, 0, 6.0]}; self.props.append((p, model("table", p, rng)))
