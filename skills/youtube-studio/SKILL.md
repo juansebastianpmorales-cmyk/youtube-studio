@@ -67,6 +67,7 @@ ffmpeg -v error -ss 3 -i video.mp4 -frames:v 1 -vf scale=400:-1 frame.png   # th
   him center stage. Captions are 2-3 UPPERCASE words with the key word in yellow. Planets stay 3D.
   `"host": {"pose": "saber", "color": "#5CFF7A"}`: the host ignites a glowing energy blade in
   his hand (springy ignition, flicker, swing trail, ignition sound); default color blue.
+  The user tried it and asked to remove it (2026-12-18): do NOT use the saber pose unless asked.
   Motion rules (user's request 2026-12-18): every entrance uses the spring easing
   (motion.ease_out_back: overshoot, then a small settling bounce); elements enter staggered
   (panel/card, then kicker and icons, then chips, then the host ~0.3 s later); depth is split

@@ -61,9 +61,7 @@
     "📍"
    ],
    "narration": "Dejó un cráter de unos ciento ochenta kilómetros de ancho. Hoy está enterrado, pero sigue ahí.",
-   "host": {
-    "pose": "saber"
-   }
+   "host": "point"
   },
   {
    "kicker": "Energía",
@@ -130,9 +128,8 @@
    ],
    "narration": "Síguenos para más curiosidades del universo.",
    "host": {
-    "pose": "saber",
-    "pos": "center",
-    "color": "#5CFF7A"
+    "pose": "wave",
+    "pos": "center"
    },
    "globe": "saturn"
   }
