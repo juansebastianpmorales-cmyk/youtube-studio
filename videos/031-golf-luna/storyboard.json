@@ -1,0 +1,123 @@
+{
+ "format": "short",
+ "look": "studio",
+ "voice": "auto",
+ "piper": {
+  "pitch": 1.26,
+  "tempo": 1.07,
+  "noise_scale": 0.6,
+  "noise_w": 0.7
+ },
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "title": true,
+   "globe": "moon",
+   "text": "Hay pelotas de golf en la Luna",
+   "host": {
+    "pose": "shock",
+    "pos": "center"
+   },
+   "narration": "Hay pelotas de golf en la Luna. Y alguien las metió de contrabando.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "1971",
+   "anim": {
+    "type": "rocket"
+   },
+   "host": "point",
+   "narration": "En mil novecientos setenta y uno, el astronauta Alan Shepard viajó a la Luna en el Apolo catorce.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Su secreto",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "⛳",
+      "label": "Pelotas de golf"
+     },
+     {
+      "e": "🧦",
+      "label": "Escondidas"
+     }
+    ],
+    "bg": "room"
+   },
+   "host": "think",
+   "narration": "Escondió dos pelotas de golf en su traje, y la cabeza de un palo de golf.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "En la Luna",
+   "anim": {
+    "type": "planet3d",
+    "planet": "moon",
+    "label": "Apolo 14"
+   },
+   "host": "cheer",
+   "narration": "Al final de su misión, la conectó a una herramienta, y frente a la cámara, golpeó las pelotas.",
+   "world": {
+    "preset": "moon",
+    "footprints": true
+   }
+  },
+  {
+   "kicker": "Lo que dijo",
+   "text": "«¡Recorre millas y millas!»",
+   "icons": [
+    "🏌️",
+    "🎙️"
+   ],
+   "host": "point",
+   "narration": "Y dijo, emocionado, que la pelota había volado millas y millas.",
+   "world": {
+    "preset": "moon",
+    "footprints": true
+   }
+  },
+  {
+   "kicker": "La verdad",
+   "stat": {
+    "value": "≈ 36 m",
+    "label": "voló su mejor tiro, según un análisis de las imágenes"
+   },
+   "icons": [
+    "📏",
+    "😅"
+   ],
+   "host": "shrug",
+   "narration": "Pero años después analizaron el video. Su mejor tiro voló unos treinta y seis metros. El traje no lo dejaba girar bien.",
+   "world": {
+    "preset": "moon",
+    "footprints": true
+   }
+  },
+  {
+   "title": true,
+   "text": "¿Qué jugarías tú en la Luna?",
+   "icons": [
+    "⛳"
+   ],
+   "host": {
+    "pose": "wave",
+    "pos": "center"
+   },
+   "narration": "¿Qué jugarías tú en la Luna? Dímelo en los comentarios.",
+   "world": {
+    "preset": "studio"
+   }
+  }
+ ]
+}

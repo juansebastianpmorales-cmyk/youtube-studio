@@ -115,12 +115,13 @@
     "type": "emojis",
     "items": [
      {
-      "e": "🗿",
+      "e": "🐕",
       "label": "Su estatua en Shibuya"
      }
     ],
     "bg": "city",
-    "grow": true
+    "grow": true,
+    "caption": "Hoy es una estatua de bronce"
    },
    "host": "shrug",
    "narration": "Esperó hasta su último día, en 1935. Hoy tiene una estatua justo afuera de esa estación.",

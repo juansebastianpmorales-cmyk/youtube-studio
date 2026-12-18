@@ -1,0 +1,156 @@
+{
+ "format": "short",
+ "look": "studio",
+ "voice": "auto",
+ "piper": {
+  "pitch": 1.26,
+  "tempo": 1.07,
+  "noise_scale": 0.6,
+  "noise_w": 0.7
+ },
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "title": true,
+   "text": "Dejaron sus cabezas en la cama",
+   "icons": [
+    "🛏️"
+   ],
+   "host": {
+    "pose": "shock",
+    "pos": "center"
+   },
+   "narration": "Tres presos dejaron sus cabezas en la cama. Y a la mañana siguiente, ya no estaban.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Alcatraz, 1962",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "🏝️",
+      "label": "La prisión más segura"
+     }
+    ],
+    "bg": "sea",
+    "grow": true
+   },
+   "host": "point",
+   "narration": "Esto pasó en Alcatraz, una prisión en una isla rodeada de agua helada. Decían que era imposible escapar.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "El plan",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "🥄",
+      "label": "Cucharas"
+     },
+     {
+      "e": "🧱",
+      "label": "La pared"
+     }
+    ],
+    "arrows": true,
+    "bg": "prison"
+   },
+   "host": "think",
+   "narration": "Durante meses, Frank Morris y los hermanos Anglin rascaron la pared de sus celdas con cucharas.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Las cabezas",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "🧼",
+      "label": "Jabón"
+     },
+     {
+      "e": "🧻",
+      "label": "Papel"
+     },
+     {
+      "e": "💇",
+      "label": "Pelo real"
+     }
+    ],
+    "bg": "prison"
+   },
+   "host": "shock",
+   "narration": "Y fabricaron cabezas falsas con jabón, papel de baño y pelo de verdad que sacaron de la peluquería de la prisión.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "La noche del escape",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "👤",
+      "label": "En la cama"
+     },
+     {
+      "e": "🕳️"
+     },
+     {
+      "e": "🛶"
+     }
+    ],
+    "arrows": true,
+    "bg": "night"
+   },
+   "host": "point",
+   "narration": "Así, los guardias veían a alguien durmiendo en cada cama. Mientras tanto, ellos salieron por el hueco, y escaparon en una balsa hecha con impermeables.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "¿Y luego?",
+   "stat": {
+    "value": "0",
+    "label": "veces los encontraron"
+   },
+   "icons": [
+    "🔍",
+    "❓"
+   ],
+   "host": "shrug",
+   "narration": "¿Y qué pasó con ellos? Nunca los encontraron. Ni vivos, ni muertos.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "title": true,
+   "text": "¿Crees que lo lograron?",
+   "icons": [
+    "🛶"
+   ],
+   "host": {
+    "pose": "wave",
+    "pos": "center"
+   },
+   "narration": "¿Tú crees que lo lograron? Dímelo en los comentarios.",
+   "world": {
+    "preset": "studio"
+   }
+  }
+ ]
+}

@@ -1,0 +1,137 @@
+{
+ "format": "short",
+ "look": "studio",
+ "voice": "auto",
+ "piper": {
+  "pitch": 1.26,
+  "tempo": 1.07,
+  "noise_scale": 0.6,
+  "noise_w": 0.7
+ },
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "title": true,
+   "globe": "earth",
+   "text": "El espacio tiene olor",
+   "host": {
+    "pose": "shock",
+    "pos": "center"
+   },
+   "narration": "El espacio tiene olor. Y no es el que te imaginas.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Pero espera",
+   "text": "En el vacío no puedes oler nada",
+   "icons": [
+    "👃",
+    "🚫"
+   ],
+   "host": "think",
+   "narration": "Claro, en el vacío no puedes olerlo directamente. Si te quitas el casco, tienes problemas más grandes.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "El truco",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "🧑‍🚀",
+      "label": "Caminata espacial"
+     },
+     {
+      "e": "🚪"
+     },
+     {
+      "e": "👃"
+     }
+    ],
+    "arrows": true,
+    "bg": "night"
+   },
+   "host": "point",
+   "narration": "Pero cuando los astronautas regresan de una caminata espacial, el olor se queda pegado en sus trajes.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "¿A qué huele?",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "🥩",
+      "label": "Carne asada"
+     },
+     {
+      "e": "🔥",
+      "label": "Metal caliente"
+     }
+    ],
+    "bg": "night"
+   },
+   "host": "shock",
+   "narration": "Y dicen que huele a carne asada, quemadita. O a metal caliente, como cuando sueldan.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "¿Por qué?",
+   "text": "Partículas que se pegan al traje",
+   "icons": [
+    "⚛️",
+    "🧑‍🚀"
+   ],
+   "host": "think",
+   "narration": "Una explicación es que partículas sueltas del espacio se pegan al traje, y al entrar a la nave reaccionan con el aire.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Lo más loco",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "🧪",
+      "label": "Recrearon el olor"
+     }
+    ],
+    "bg": "lab",
+    "grow": true
+   },
+   "host": "cheer",
+   "narration": "Y lo más loco: la NASA le pidió a un químico que recreara ese olor, para que los astronautas lo conocieran antes de ir.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "title": true,
+   "text": "¿Te gustaría olerlo?",
+   "icons": [
+    "👃"
+   ],
+   "host": {
+    "pose": "wave",
+    "pos": "center"
+   },
+   "narration": "¿Te gustaría olerlo? Dímelo en los comentarios.",
+   "world": {
+    "preset": "studio"
+   }
+  }
+ ]
+}

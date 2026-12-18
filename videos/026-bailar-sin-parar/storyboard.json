@@ -1,0 +1,132 @@
+{
+ "format": "short",
+ "look": "studio",
+ "voice": "auto",
+ "piper": {
+  "pitch": 1.26,
+  "tempo": 1.07,
+  "noise_scale": 0.6,
+  "noise_w": 0.7
+ },
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "title": true,
+   "text": "Empezaron a bailar y no podían parar",
+   "icons": [
+    "💃"
+   ],
+   "host": {
+    "pose": "shock",
+    "pos": "center"
+   },
+   "narration": "En una ciudad, la gente empezó a bailar en la calle. Y no podía parar.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Estrasburgo, 1518",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "💃",
+      "label": "Una mujer"
+     }
+    ],
+    "bg": "city",
+    "grow": true
+   },
+   "host": "point",
+   "narration": "Fue en Estrasburgo, en mil quinientos dieciocho. Una mujer salió a la calle y empezó a bailar. Sola. Sin música.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Días después",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     "💃",
+     "🕺",
+     "💃",
+     "🕺",
+     "💃"
+    ],
+    "bg": "city"
+   },
+   "host": "shock",
+   "narration": "Bailó durante días. Y otras personas se le empezaron a unir.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Un mes después",
+   "stat": {
+    "value": "Decenas",
+    "label": "de personas bailando sin control (algunos dicen cientos)"
+   },
+   "icons": [
+    "😵"
+   ],
+   "host": "shock",
+   "narration": "En un mes ya eran decenas. Algunos relatos dicen que cientos.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "La peor idea",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "🎻",
+      "label": "¡Más música!"
+     }
+    ],
+    "bg": "city",
+    "grow": true
+   },
+   "host": "shrug",
+   "narration": "Y las autoridades tuvieron una idea terrible: pensaron que se curarían bailando más, así que contrataron músicos.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "¿Por qué?",
+   "text": "Nadie lo sabe con seguridad",
+   "icons": [
+    "🤔",
+    "📜"
+   ],
+   "host": "think",
+   "narration": "¿Y por qué pasó? Hasta hoy nadie lo sabe con seguridad. Una teoría dice que fue estrés extremo, por el hambre y las enfermedades de esa época.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "title": true,
+   "text": "¿Tú qué crees que fue?",
+   "icons": [
+    "💃"
+   ],
+   "host": {
+    "pose": "wave",
+    "pos": "center"
+   },
+   "narration": "¿Tú qué crees que fue? Dímelo en los comentarios.",
+   "world": {
+    "preset": "studio"
+   }
+  }
+ ]
+}

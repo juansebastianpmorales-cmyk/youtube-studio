@@ -1,0 +1,148 @@
+{
+ "format": "short",
+ "look": "studio",
+ "voice": "auto",
+ "piper": {
+  "pitch": 1.26,
+  "tempo": 1.07,
+  "noise_scale": 0.6,
+  "noise_w": 0.7
+ },
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "title": true,
+   "text": "Vivió 18 años en un aeropuerto",
+   "icons": [
+    "✈️"
+   ],
+   "host": {
+    "pose": "shock",
+    "pos": "center"
+   },
+   "narration": "Un hombre vivió dieciocho años dentro de un aeropuerto. Y no estaba esperando ningún vuelo.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "París, 1988",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "🧔",
+      "label": "Mehran Karimi Nasseri"
+     }
+    ],
+    "bg": "city",
+    "grow": true
+   },
+   "host": "point",
+   "narration": "Se llamaba Mehran Karimi Nasseri, y llegó al aeropuerto Charles de Gaulle de París en mil novecientos ochenta y ocho.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "El problema",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "📄",
+      "label": "Sin papeles"
+     },
+     {
+      "e": "🚫"
+     }
+    ],
+    "bg": "city"
+   },
+   "host": "think",
+   "narration": "Había perdido los papeles que probaban quién era. Sin ellos no podía entrar a Francia… ni irse a ningún otro lado.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Su nueva casa",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     "🪑",
+     "🧳",
+     "📚",
+     "☕"
+    ],
+    "bg": "room"
+   },
+   "host": "shrug",
+   "narration": "Así que se quedó a vivir en una banca de la Terminal uno. Con sus maletas, sus libros y su diario.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "¿Cuánto tiempo?",
+   "anim": {
+    "type": "calendar",
+    "count": "18 años"
+   },
+   "host": "shock",
+   "narration": "Los empleados le regalaban comida. Y pasaron los años: uno, cinco, diez… dieciocho.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Lo más loco",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "🎬",
+      "label": "Inspiró una película"
+     }
+    ],
+    "bg": "city",
+    "grow": true
+   },
+   "host": "cheer",
+   "narration": "Su historia inspiró una película de Hollywood: La Terminal, con Tom Hanks.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "¿Cómo salió?",
+   "text": "En 2006 se enfermó y lo llevaron al hospital",
+   "icons": [
+    "🚑"
+   ],
+   "host": "point",
+   "narration": "Salió hasta dos mil seis, cuando se enfermó y lo llevaron al hospital.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "title": true,
+   "text": "¿Tú aguantarías un año?",
+   "icons": [
+    "✈️"
+   ],
+   "host": {
+    "pose": "wave",
+    "pos": "center"
+   },
+   "narration": "¿Tú aguantarías un año ahí? Dímelo en los comentarios.",
+   "world": {
+    "preset": "studio"
+   }
+  }
+ ]
+}
