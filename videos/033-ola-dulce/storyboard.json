@@ -1,0 +1,151 @@
+{
+ "format": "short",
+ "look": "studio",
+ "voice": "auto",
+ "piper": {
+  "pitch": 1.26,
+  "tempo": 1.07,
+  "noise_scale": 0.6,
+  "noise_w": 0.7
+ },
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "title": true,
+   "text": "Una ola DULCE arrasó una ciudad",
+   "icons": [
+    "🌊"
+   ],
+   "host": {
+    "pose": "shock",
+    "pos": "center"
+   },
+   "narration": "En mil novecientos diecinueve, una ola arrasó las calles de una ciudad. Pero no era de agua.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Boston, 1919",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "🛢️",
+      "label": "Un tanque gigante"
+     }
+    ],
+    "bg": "city",
+    "grow": true
+   },
+   "host": "point",
+   "narration": "En Boston había un tanque gigante, de más de quince metros de alto.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "¿Qué tenía?",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "🍯",
+      "label": "Melaza"
+     }
+    ],
+    "bg": "city",
+    "grow": true
+   },
+   "host": "think",
+   "narration": "Estaba lleno de melaza: un jarabe muy espeso y dulce, como la miel.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "15 de enero",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     "🛢️",
+     "💥",
+     "🌊"
+    ],
+    "arrows": true,
+    "bg": "city"
+   },
+   "host": "shock",
+   "narration": "Y un día de enero, el tanque reventó.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "La ola",
+   "stat": {
+    "value": "≈ 7 m",
+    "label": "de alto medía la ola de melaza"
+   },
+   "icons": [
+    "🌊",
+    "🏃"
+   ],
+   "host": "shock",
+   "narration": "Salió una ola de melaza de unos siete metros de alto, más rápida que una persona corriendo.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Lo peor",
+   "text": "Era tan espesa que la gente no podía escapar",
+   "icons": [
+    "🍯",
+    "😨"
+   ],
+   "host": "shrug",
+   "narration": "Y era tan espesa que quien quedaba atrapado no podía salir. Murieron veintiún personas.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Lo más raro",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "👃",
+      "label": "Olía dulce por años"
+     }
+    ],
+    "bg": "city",
+    "grow": true
+   },
+   "host": "point",
+   "narration": "Y según los vecinos, en los días de calor, el barrio siguió oliendo dulce durante décadas.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "title": true,
+   "text": "¿La conocías?",
+   "icons": [
+    "🍯"
+   ],
+   "host": {
+    "pose": "wave",
+    "pos": "center"
+   },
+   "narration": "¿Conocías esta historia? Dímelo en los comentarios.",
+   "world": {
+    "preset": "studio"
+   }
+  }
+ ]
+}

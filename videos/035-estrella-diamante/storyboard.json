@@ -1,0 +1,133 @@
+{
+ "format": "short",
+ "look": "studio",
+ "voice": "auto",
+ "piper": {
+  "pitch": 1.26,
+  "tempo": 1.07,
+  "noise_scale": 0.6,
+  "noise_w": 0.7
+ },
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "title": true,
+   "globe": "sun",
+   "text": "Hay un diamante más grande que la Luna",
+   "host": {
+    "pose": "shock",
+    "pos": "center"
+   },
+   "narration": "Hay un diamante más grande que la Luna. Y está flotando en el espacio.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Se llama Lucy",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "💎",
+      "label": "BPM 37093"
+     }
+    ],
+    "bg": "night",
+    "grow": true
+   },
+   "host": "point",
+   "narration": "Los astrónomos le dicen Lucy, por la canción de los Beatles: Lucy in the Sky with Diamonds.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "¿Qué es?",
+   "text": "Una estrella muerta: una enana blanca",
+   "icons": [
+    "⭐",
+    "💀"
+   ],
+   "host": "think",
+   "narration": "En realidad es una estrella muerta, lo que queda cuando una estrella como el Sol se apaga.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Lo increíble",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "⚫",
+      "label": "Carbono"
+     },
+     {
+      "e": "🥶",
+      "label": "Se enfría"
+     },
+     {
+      "e": "💎",
+      "label": "Cristal"
+     }
+    ],
+    "arrows": true,
+    "bg": "night"
+   },
+   "host": "shock",
+   "narration": "Está hecha sobre todo de carbono. Y al enfriarse, ese carbono se cristalizó, igual que un diamante.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "¿Cuántos quilates?",
+   "stat": {
+    "value": "10³⁴",
+    "label": "quilates, según una estimación"
+   },
+   "icons": [
+    "💎",
+    "🤯"
+   ],
+   "host": "shock",
+   "narration": "Se calcula que pesaría unos diez mil millones de billones de billones de quilates.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "¿Y el Sol?",
+   "anim": {
+    "type": "planet3d",
+    "planet": "sun",
+    "label": "En miles de millones de años"
+   },
+   "host": "point",
+   "narration": "Y lo más loco: dentro de miles de millones de años, nuestro Sol también podría terminar así.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "title": true,
+   "text": "¿Irías por él?",
+   "icons": [
+    "💎"
+   ],
+   "host": {
+    "pose": "wave",
+    "pos": "center"
+   },
+   "narration": "Está a unos cincuenta años luz. ¿Irías por él? Dímelo en los comentarios.",
+   "world": {
+    "preset": "studio"
+   }
+  }
+ ]
+}

@@ -1,0 +1,155 @@
+{
+ "format": "short",
+ "look": "studio",
+ "voice": "auto",
+ "piper": {
+  "pitch": 1.26,
+  "tempo": 1.07,
+  "noise_scale": 0.6,
+  "noise_w": 0.7
+ },
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "title": true,
+   "text": "Una paloma salvó a 194 soldados",
+   "icons": [
+    "🕊️"
+   ],
+   "host": {
+    "pose": "shock",
+    "pos": "center"
+   },
+   "narration": "Una paloma salvó la vida de ciento noventa y cuatro soldados. Y llegó casi sin poder volar.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Francia, 1918",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "🪖",
+      "label": "Soldados atrapados"
+     },
+     {
+      "e": "🌲"
+     }
+    ],
+    "bg": "day"
+   },
+   "host": "point",
+   "narration": "En la Primera Guerra Mundial, un grupo de soldados estadounidenses quedó atrapado en un bosque, rodeado de enemigos.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Lo peor",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "💣",
+      "label": "¡Su propio ejército!"
+     }
+    ],
+    "bg": "day",
+    "grow": true
+   },
+   "host": "shock",
+   "narration": "Y lo peor: su propio ejército, sin saber que estaban ahí, empezó a disparar cañonazos contra ellos.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "La última esperanza",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "🕊️",
+      "label": "Cher Ami"
+     },
+     {
+      "e": "📜"
+     }
+    ],
+    "bg": "day"
+   },
+   "host": "think",
+   "narration": "No tenían radio. Su última esperanza era una paloma mensajera llamada Cher Ami, con un mensaje atado a la pata.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "El vuelo",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     "🕊️",
+     "💥",
+     "🕊️"
+    ],
+    "arrows": true,
+    "bg": "day"
+   },
+   "host": "shock",
+   "narration": "Apenas despegó, le dispararon. Le dieron en el pecho, perdió un ojo, y su patita quedó colgando.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Y aun así",
+   "stat": {
+    "value": "≈ 40 km",
+    "label": "voló herida hasta su base"
+   },
+   "icons": [
+    "🕊️",
+    "🏁"
+   ],
+   "host": "cheer",
+   "narration": "Y aun así siguió volando unos cuarenta kilómetros, hasta llegar a su base con el mensaje.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "El final",
+   "text": "Pararon los cañones y rescataron a 194 soldados",
+   "icons": [
+    "🎖️",
+    "🕊️"
+   ],
+   "host": "point",
+   "narration": "Pararon los cañonazos, y ciento noventa y cuatro soldados se salvaron. Cher Ami recibió una medalla, y hoy está en un museo.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "title": true,
+   "text": "¿La conocías?",
+   "icons": [
+    "🕊️"
+   ],
+   "host": {
+    "pose": "wave",
+    "pos": "center"
+   },
+   "narration": "¿Conocías a esta heroína? Dímelo en los comentarios.",
+   "world": {
+    "preset": "studio"
+   }
+  }
+ ]
+}

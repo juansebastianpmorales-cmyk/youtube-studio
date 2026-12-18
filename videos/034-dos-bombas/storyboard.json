@@ -1,0 +1,153 @@
+{
+ "format": "short",
+ "look": "studio",
+ "voice": "auto",
+ "piper": {
+  "pitch": 1.26,
+  "tempo": 1.07,
+  "noise_scale": 0.6,
+  "noise_w": 0.7
+ },
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "title": true,
+   "text": "Sobrevivió a dos bombas atómicas",
+   "icons": [
+    "🕊️"
+   ],
+   "host": {
+    "pose": "shock",
+    "pos": "center"
+   },
+   "narration": "Un hombre sobrevivió a una bomba atómica. Y tres días después, le pasó otra vez.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Agosto de 1945",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "👨‍🔧",
+      "label": "Tsutomu Yamaguchi"
+     }
+    ],
+    "bg": "day",
+    "grow": true
+   },
+   "host": "point",
+   "narration": "Se llamaba Tsutomu Yamaguchi, un ingeniero japonés que estaba de viaje de trabajo en Hiroshima.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "6 de agosto",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "💥",
+      "label": "Hiroshima"
+     }
+    ],
+    "bg": "day",
+    "grow": true
+   },
+   "host": "shock",
+   "narration": "El seis de agosto cayó la primera bomba atómica, a unos tres kilómetros de donde él estaba.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Herido",
+   "text": "Quemaduras y los oídos dañados… pero vivo",
+   "icons": [
+    "🩹"
+   ],
+   "host": "think",
+   "narration": "Quedó con quemaduras y los oídos dañados. Pero sobrevivió, y decidió volver a casa.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "¿Y su casa?",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "🚆"
+     },
+     {
+      "e": "🏠",
+      "label": "Nagasaki"
+     }
+    ],
+    "arrows": true,
+    "bg": "day"
+   },
+   "host": "shock",
+   "narration": "Su casa estaba en Nagasaki.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "9 de agosto",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "💥",
+      "label": "Nagasaki"
+     }
+    ],
+    "bg": "day",
+    "grow": true
+   },
+   "host": "shock",
+   "narration": "Tres días después, mientras le contaba a su jefe lo que había vivido, cayó la segunda bomba. Otra vez, a unos tres kilómetros.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Y sobrevivió",
+   "stat": {
+    "value": "93",
+    "label": "años vivió Tsutomu Yamaguchi"
+   },
+   "icons": [
+    "🕊️"
+   ],
+   "host": "point",
+   "narration": "Y sobrevivió de nuevo. Vivió hasta los noventa y tres años, y dedicó su vida a pedir que nunca más se usaran esas armas.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "title": true,
+   "text": "¿Conocías su historia?",
+   "icons": [
+    "🕊️"
+   ],
+   "host": {
+    "pose": "wave",
+    "pos": "center"
+   },
+   "narration": "¿Conocías su historia? Dímelo en los comentarios.",
+   "world": {
+    "preset": "studio"
+   }
+  }
+ ]
+}

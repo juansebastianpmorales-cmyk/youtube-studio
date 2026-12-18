@@ -1,0 +1,152 @@
+{
+ "format": "short",
+ "look": "studio",
+ "voice": "auto",
+ "piper": {
+  "pitch": 1.26,
+  "tempo": 1.07,
+  "noise_scale": 0.6,
+  "noise_w": 0.7
+ },
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "title": true,
+   "text": "Un país le declaró la guerra a unos pájaros… y perdió",
+   "icons": [
+    "🐦"
+   ],
+   "host": {
+    "pose": "shock",
+    "pos": "center"
+   },
+   "narration": "Un país mandó a su ejército a pelear contra unos pájaros. Y perdió.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Australia, 1932",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "🌾",
+      "label": "Granjas de trigo"
+     }
+    ],
+    "bg": "desert",
+    "grow": true
+   },
+   "host": "point",
+   "narration": "En mil novecientos treinta y dos, en Australia, los granjeros tenían un problema enorme.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "El enemigo",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "🐦",
+      "label": "Emús"
+     }
+    ],
+    "bg": "desert",
+    "grow": true
+   },
+   "host": "shock",
+   "narration": "Unos veinte mil emús, unas aves gigantes que no vuelan, estaban destruyendo sus cosechas.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "El plan",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "🪖",
+      "label": "Soldados"
+     },
+     {
+      "e": "🔫",
+      "label": "Ametralladoras"
+     }
+    ],
+    "bg": "desert"
+   },
+   "host": "think",
+   "narration": "Así que el gobierno mandó soldados con ametralladoras. Parecía fácil.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Pero…",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     "🐦",
+     "💨",
+     "🐦",
+     "💨"
+    ],
+    "bg": "desert",
+    "caption": "¡Se dispersaban!"
+   },
+   "host": "shrug",
+   "narration": "Pero los emús eran rapidísimos, se separaban en grupitos, y aguantaban muchos disparos.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "El resultado",
+   "text": "Miles de balas y muy pocos emús",
+   "icons": [
+    "📉",
+    "🐦"
+   ],
+   "host": "shock",
+   "narration": "Gastaron miles de balas y apenas bajaron una parte. Después de semanas, el ejército se retiró.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Lo que dijo el jefe",
+   "text": "«Con soldados así, enfrentaría a cualquier ejército»",
+   "icons": [
+    "🎖️",
+    "🐦"
+   ],
+   "host": "point",
+   "narration": "Y el comandante dijo que si tuviera soldados tan resistentes como los emús, podría enfrentar a cualquier ejército del mundo.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "title": true,
+   "text": "¿Quién crees que ganó?",
+   "icons": [
+    "🐦"
+   ],
+   "host": {
+    "pose": "wave",
+    "pos": "center"
+   },
+   "narration": "¿Tú de qué lado habrías estado? Dímelo en los comentarios.",
+   "world": {
+    "preset": "studio"
+   }
+  }
+ ]
+}

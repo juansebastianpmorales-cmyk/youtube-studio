@@ -1,0 +1,130 @@
+{
+ "format": "short",
+ "look": "studio",
+ "voice": "auto",
+ "piper": {
+  "pitch": 1.26,
+  "tempo": 1.07,
+  "noise_scale": 0.6,
+  "noise_w": 0.7
+ },
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "title": true,
+   "text": "Napoleón huyó de un ejército… de conejos",
+   "icons": [
+    "🐰"
+   ],
+   "host": {
+    "pose": "shock",
+    "pos": "center"
+   },
+   "narration": "Napoleón conquistó media Europa. Pero según cuentan, una vez tuvo que huir de un ejército de conejos.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "1807",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "🎩",
+      "label": "Napoleón"
+     }
+    ],
+    "bg": "day",
+    "grow": true
+   },
+   "host": "point",
+   "narration": "Fue en mil ochocientos siete. Napoleón acababa de firmar un tratado de paz y quería celebrar con una cacería de conejos.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "El encargo",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     "🐰",
+     "🐰",
+     "🐰",
+     "🐰",
+     "🐰"
+    ],
+    "bg": "day"
+   },
+   "host": "think",
+   "narration": "Su jefe de estado mayor se encargó de conseguirlos. Y juntó cientos, quizá miles de conejos.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "El error",
+   "text": "No eran salvajes: eran conejos de granja",
+   "icons": [
+    "🐰",
+    "🥕"
+   ],
+   "host": "shrug",
+   "narration": "Pero cometió un error: no compró conejos salvajes. Compró conejos de granja, acostumbrados a que la gente les diera de comer.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Abren las jaulas",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     "🐰",
+     "🐰",
+     "➡️",
+     "🎩"
+    ],
+    "bg": "day"
+   },
+   "host": "shock",
+   "narration": "Así que cuando abrieron las jaulas, los conejos no huyeron. Corrieron directo hacia Napoleón, pensando que les traía comida.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "La retirada",
+   "anim": {
+    "type": "reaction",
+    "emoji": "🏃",
+    "text": "¡Retirada!",
+    "at": 0.3
+   },
+   "host": "shock",
+   "narration": "Se le subían a las piernas. Lo intentaron espantar, pero eran demasiados. Y el gran emperador terminó escapando en su carruaje.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "title": true,
+   "text": "¿Tú qué habrías hecho?",
+   "icons": [
+    "🐰"
+   ],
+   "host": {
+    "pose": "wave",
+    "pos": "center"
+   },
+   "narration": "¿Tú qué habrías hecho? Dímelo en los comentarios.",
+   "world": {
+    "preset": "studio"
+   }
+  }
+ ]
+}
