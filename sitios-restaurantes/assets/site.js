@@ -79,6 +79,19 @@
   document.readyState === 'complete' ? setTimeout(go, 150) : addEventListener('load', go);
   setTimeout(go, 3500); // por si alguna imagen tarda
 
+  /* ---------- hero photos ---------- */
+  const hps = document.querySelector('.hero-photos');
+  if (hps) {
+    intro.from('.hero-photos .hp, .hero-photos .sticker', { y: 160, rotate: 0, opacity: 0, duration: 1.3, ease: 'expo.out', stagger: .12 }, 2.1);
+    gsap.to('.hero-photos .sticker', { rotate: -4, y: -10, duration: 2.4, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+    gsap.to('.hero-photos .hp.a', { yPercent: -18, rotate: -12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+    gsap.to('.hero-photos .hp.b', { yPercent: -40, rotate: 18, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+    if (matchMedia('(hover:hover)').matches) addEventListener('pointermove', e => {
+      const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+      gsap.to(hps, { rotateY: x * 14, rotateX: -y * 12, duration: .8, transformPerspective: 1000 });
+    });
+  }
+
   /* ---------- hero scroll ---------- */
   gsap.to(scroll3d, { p: 1, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   gsap.to('.hero-inner', { yPercent: 35, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
@@ -258,7 +271,7 @@
     }
 
     const T = C.scene;
-    if (T === 'olla') hero.add(olla()); else if (T === 'copa') hero.add(copa()); else hero.add(cup(T === 'dark'));
+    if (T === 'olla') hero.add(olla()); else if (T === 'copa') hero.add(copa()); else if (T !== 'kawaii') hero.add(cup(T === 'dark'));
     hero.rotation.set(.32, -.5, 0);
 
     // elementos flotantes
@@ -267,15 +280,19 @@
       cinnamon: () => new THREE.Mesh(new THREE.CylinderGeometry(.05, .05, .7, 16), phys(new THREE.Color('#8a4b22'), { roughness: .8 })),
       chile: () => { const m = new THREE.Mesh(new THREE.ConeGeometry(.08, .55, 16), phys(new THREE.Color('#8e1b12'), { roughness: .3 })); return m; },
       lime: () => new THREE.Mesh(new THREE.CylinderGeometry(.18, .18, .04, 32), [new THREE.MeshStandardMaterial({ color: '#4f9a2a' }), new THREE.MeshStandardMaterial({ map: surfaceTex('lime') }), new THREE.MeshStandardMaterial({ map: surfaceTex('lime') })]),
+      boba: () => new THREE.Mesh(new THREE.SphereGeometry(.14, 32, 24), phys(new THREE.Color(col('--obj')), { roughness: .2 })),
+      boba2: () => new THREE.Mesh(new THREE.SphereGeometry(.12, 32, 24), phys(new THREE.Color('#7fdccb'), { roughness: .2 })),
+      star: () => { const s = new THREE.Shape(); for (let i = 0; i < 10; i++) { const r = i % 2 ? .08 : .2, a = i / 10 * Math.PI * 2; s[i ? 'lineTo' : 'moveTo'](Math.sin(a) * r, Math.cos(a) * r); }
+        return new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: .07, bevelEnabled: true, bevelSize: .02, bevelThickness: .02, bevelSegments: 3 }), phys(new THREE.Color('#ffd36e'))); },
       bubble: () => new THREE.Mesh(new THREE.SphereGeometry(.09, 24, 16), new THREE.MeshPhysicalMaterial({ color: 0xffffff, transmission: 1, thickness: .2, roughness: 0, transparent: true })),
       heart: () => { const s = new THREE.Shape(); s.moveTo(0, -.15); s.bezierCurveTo(-.3, .05, -.15, .25, 0, .1); s.bezierCurveTo(.15, .25, .3, .05, 0, -.15);
         return new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: .06, bevelEnabled: true, bevelSize: .03, bevelThickness: .03, bevelSegments: 4 }), phys(ACC)); }
     };
-    const kinds = { cup: ['bean', 'bean', 'heart'], dark: ['bean'], olla: ['cinnamon', 'chile', 'bean'], copa: ['lime', 'bubble', 'bubble'] }[T] || ['bean'];
-    const N = mobile ? 10 : 18;
+    const kinds = { kawaii: ['heart', 'boba', 'star', 'boba2'], cup: ['bean', 'bean', 'heart'], dark: ['bean'], olla: ['cinnamon', 'chile', 'bean'], copa: ['lime', 'bubble', 'bubble'] }[T] || ['bean'];
+    const N = T === 'kawaii' ? (mobile ? 14 : 26) : (mobile ? 10 : 18);
     for (let i = 0; i < N; i++) {
       const m = floatGeo[kinds[i % kinds.length]]();
-      const r = 1.7 + Math.random() * 1.1, a = Math.random() * Math.PI * 2;
+      const r = T === 'kawaii' ? 1.2 + Math.random() * 2.6 : 1.7 + Math.random() * 1.1, a = Math.random() * Math.PI * 2;
       m.userData = { r, a, y: (Math.random() - .5) * 3, sp: (.15 + Math.random() * .25) * (Math.random() < .5 ? -1 : 1), rs: new THREE.Vector3(Math.random(), Math.random(), Math.random()).multiplyScalar(.02) };
       m.rotation.set(Math.random() * 6, Math.random() * 6, Math.random() * 6);
       group.add(m); floaters.push(m);
@@ -287,7 +304,7 @@
     const sc = document.createElement('canvas'); sc.width = sc.height = 64; const sg = sc.getContext('2d');
     const gr = sg.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); sg.fillStyle = gr; sg.fillRect(0, 0, 64, 64);
     const steam = new THREE.Points(pg, new THREE.PointsMaterial({ size: T === 'copa' ? .06 : .35, map: new THREE.CanvasTexture(sc), transparent: true, opacity: T === 'copa' ? .9 : (T === 'olla' ? .1 : .2), depthWrite: false, color: T === 'dark' ? '#ffe7b0' : '#ffffff' }));
-    steam.position.y = .55; hero.add(steam);
+    steam.position.y = .55; if (T !== 'kawaii') hero.add(steam);
 
     const mouse = { x: 0, y: 0 };
     addEventListener('pointermove', e => { mouse.x = e.clientX / innerWidth - .5; mouse.y = e.clientY / innerHeight - .5; });

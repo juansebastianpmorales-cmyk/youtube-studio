@@ -6,9 +6,11 @@ ns = {}; exec(src.split('CSS = """')[0], ns); PLACES = ns['PLACES']
 OUT = "/home/user/youtube-studio/sitios-restaurantes"
 IMGS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'imgs.json')))
 EXTRA = {
- "moshicafe": dict(scene="cup", obj="#f3a6b5", obj2="#fff1f3", glow="#ffd9e1", on="#ffffff",
-   marquee=["Café de especialidad","Matcha","Postres caseros","Hecho por mujeres","Texmelucan"],
-   exp=("Tu rincón dulce","Ven por un café, quédate por el ambiente."), gal=["Café con cariño","Hecho a mano"]),
+ "moshicafe": dict(scene="kawaii", obj="#f4a7bf", obj2="#c9f2ea", glow="#c9f2ea", on="#ffffff",
+   named=["conejo","interior","osito","matcha","torta","galleta"], rec_idx=[0,2,3,4,5], gal_idx=[0,1,2,3,4,5],
+   logo="img/moshicafe-logo.jpg", hero_photos=[0,2], exp_idx=2,
+   marquee=["Frappés","Matcha latte","Galletas de osito","Hecho por mujeres","Texmelucan"],
+   exp=("Tu rincón dulce","Frappés con orejas, postres con carita y mucho cariño."), gal=["Hecho con cariño","Menta y rosa"]),
  "la-asuncion": dict(scene="olla", obj="#c4532c", obj2="#2f6b4f", glow="#f6d3a4", on="#ffffff",
    marquee=["Cocina poblana","Mole de la casa","Café de olla","Desayunos","Comida corrida"],
    exp=("Sabor de casa","Recetas poblanas de toda la vida, en el centro de Texmelucan."), gal=["Sazón poblano","Desde temprano"]),
@@ -22,6 +24,8 @@ EXTRA = {
 WA = '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg>'
 e = html.escape
 def img(slug, i):
+    nm = EXTRA.get(slug, {}).get("named")
+    if nm: return f"img/{slug}-{nm[i % len(nm)]}.jpg"
     loc = f"img/{slug}-{i}.jpg"
     if os.path.exists(os.path.join(OUT, loc)): return loc
     l = IMGS.get(slug, [])
@@ -37,13 +41,23 @@ def build(p):
     embed = f"https://maps.google.com/maps?q={p['lat']},{p['lng']}&z=17&output=embed"
     allitems = {n: pr for items in p["menu"].values() for n, pr in items}
     order = [0, 1, 2] if p['slug'] == 'bahia-43' else [0, 2, 1]
-    recs = "".join(f'''<article class="rcard" data-tilt><div class="im">{pic(s, order[i], n)}<span class="n">0{i+1}</span>{f'<span class="p">{e(allitems[n])}</span>' if n in allitems else ''}</div><h3>{e(n)}</h3><p>{e(d)}</p></article>''' for i, (n, d, _) in enumerate(p["recs"]))
+    recs = "".join(f'''<article class="rcard" data-tilt><div class="im">{pic(s, i, n)}{f'<span class="p">{e(allitems[n])}</span>' if n in allitems else ''}</div><h3>{e(n)}</h3><p>{e(d)}</p></article>''' for i, (n, d, _) in zip(x.get("rec_idx", order), p["recs"]))
     tabs = "".join(f'<button class="{"on" if i==0 else ""}">{e(c)}</button>' for i, c in enumerate(p["menu"]))
     lists = "".join('<div class="mlist">' + "".join(f'<div class="mitem"><span class="nm">{e(n)}</span><span class="ds"></span><span class="pr">{e(pr)}</span></div>' for n, pr in items) + '</div>' for items in p["menu"].values())
     gal = (f'<figure>{pic(s,0,p["name"])}</figure><figure class="txt">{e(x["gal"][0])}</figure>'
            f'<figure>{pic(s,1,p["name"])}</figure><figure>{pic(s,2,p["name"])}</figure>'
            f'<figure class="txt alt">★ {e(p["rating"])}<br>en Google</figure><figure>{pic(s,1,p["name"])}</figure>'
            f'<figure>{pic(s,0,p["name"])}</figure><figure class="txt">{e(x["gal"][1])}</figure>')
+    if x.get("gal_idx"):
+        gi = x["gal_idx"]
+        gal = (f'<figure>{pic(s,gi[0],p["name"])}</figure><figure class="txt">{e(x["gal"][0])}</figure><figure>{pic(s,gi[1],p["name"])}</figure><figure>{pic(s,gi[3],p["name"])}</figure>'
+               f'<figure>{pic(s,gi[4],p["name"])}</figure><figure class="txt alt">★ {e(p["rating"])}<br>en Google</figure><figure>{pic(s,gi[2],p["name"])}</figure><figure>{pic(s,gi[5],p["name"])}</figure>')
+    logo = x.get("logo")
+    hero_ph = ""
+    if x.get("hero_photos"):
+        a, b = x["hero_photos"]
+        hero_ph = (f'<div class="hero-photos"><figure class="hp b">{pic(s,b,p["name"])}</figure><figure class="hp a">{pic(s,a,p["name"])}</figure>'
+                   + (f'<img class="sticker" src="{logo}" alt="Logo de {e(p["name"])}">' if logo else '') + '</div>')
     hours = " · ".join(f"{d} {h}" for d, h in p["hours"])
     mq = "".join(f"<span>{e(w)}</span>" for w in x["marquee"]) * 2
     badges = "".join(f"<span>{e(b)}</span>" for b in p["badges"])
@@ -61,18 +75,18 @@ def build(p):
 <style>:root{{--bg:{t['bg']};--ink:{t['ink']};--accent:{t['accent']};--on-accent:{x['on']};--glow:{x['glow']};--obj:{x['obj']};--obj2:{x['obj2']};--font:{t['font']};--head:{t['head']}}}</style>
 <script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@type":"Restaurant","name":p['full'],"telephone":p['phone'],"address":p['address'],"geo":{"@type":"GeoCoordinates","latitude":p['lat'],"longitude":p['lng']},"aggregateRating":{"@type":"AggregateRating","ratingValue":rating_num,"bestRating":"5"}}, ensure_ascii=False)}</script>
 </head><body>
-<div id="loader"><div class="ln"><span>{e(p['name'])}</span></div><div class="bar"><i></i></div><div class="pct">0%</div></div>
+<div id="loader"><div class="ln"><span>{f'<img class="llogo" src="{logo}" alt="">' if logo else e(p['name'])}</span></div><div class="bar"><i></i></div><div class="pct">0%</div></div>
 <div class="progress"></div><div class="cursor"></div>
-<nav><a class="logo" href="#top"><b>{e(initials)}</b>{e(p['name'])}</a>
+<nav><a class="logo" href="#top">{f'<img class="nlogo" src="{logo}" alt="{e(p["name"])}">' if logo else f'<b>{e(initials)}</b>{e(p["name"])}'}</a>
 <ul><li><a href="#nosotros">Nosotros</a></li><li><a href="#favoritos">Favoritos</a></li><li><a href="#menu">Menú</a></li><li><a href="#visitanos">Visítanos</a></li></ul>
 <a class="btn sm" href="{wa}" target="_blank" rel="noopener"><span>Pedir por WhatsApp</span></a></nav>
 
-<header class="hero" id="top"><canvas id="gl" aria-hidden="true"></canvas>
+<header class="hero{' has-photos' if x.get('hero_photos') else ''}" id="top"><canvas id="gl" aria-hidden="true"></canvas>
 <div class="hero-inner"><div class="eyebrow">{e(p['kind'])} · San Martín Texmelucan</div>
 <h1 data-split>{e(p['name'])}</h1><p class="lead">{e(p['tagline'])}.</p>
 <div class="ctas"><a class="btn" href="#menu"><span>Ver el menú</span></a><a class="btn ghost" href="{maps}" target="_blank" rel="noopener"><span>Cómo llegar</span></a></div>
 <div class="rating"><span class="num">{e(p['rating'])}</span><div><span class="st">★★★★★</span><small>Calificación en Google Maps</small></div></div></div>
-<div class="scroll-hint">Scroll<i></i></div></header>
+{hero_ph}<div class="scroll-hint">Scroll<i></i></div></header>
 
 <div class="marquee"><div class="track">{mq}</div></div>
 
@@ -84,7 +98,7 @@ def build(p):
 <section id="favoritos" class="recs"><div class="pin"><div class="head"><div><span class="kicker">Lo más pedido</span><h2 class="big">Nuestros favoritos</h2></div><p>Lo que más nos piden y el lugar donde lo disfrutas. Desliza para descubrirlo.</p></div>
 <div class="track">{recs}<div class="rcard end"><a href="#menu">Ver el menú<em>completo →</em></a></div></div></div></section>
 
-<section class="exp"><div class="stick"><div class="frame">{pic(s,0,p['name'])}</div><div class="txt"><h2>{e(x['exp'][0])}</h2><p>{e(x['exp'][1])}</p></div></div></section>
+<section class="exp"><div class="stick"><div class="frame">{pic(s,x.get('exp_idx',0),p['name'])}</div><div class="txt"><h2>{e(x['exp'][0])}</h2><p>{e(x['exp'][1])}</p></div></div></section>
 
 <section id="menu"><div class="menu-wrap"><div class="menu-head"><div><span class="kicker" data-r>Carta</span><h2 class="big" data-split>Nuestro menú</h2></div><div class="tabs" data-r>{tabs}</div></div>
 {lists}<p class="note">Precios en pesos mexicanos (MXN), IVA incluido. Sujetos a cambio sin previo aviso. Imágenes ilustrativas.</p></div></section>

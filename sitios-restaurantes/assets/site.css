@@ -184,3 +184,26 @@ footer .row a{text-decoration:underline;text-underline-offset:3px}
 .cookie{position:fixed;left:20px;bottom:40px;z-index:80;max-width:420px;background:var(--bg);color:var(--ink);padding:20px 22px;border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.3);display:flex;flex-direction:column;gap:14px;font-size:14px}
 .cookie[hidden]{display:none}.cookie a{text-decoration:underline}.cookie .btn{align-self:flex-start}
 @media (max-width:860px){.cookie{left:10px;right:10px;bottom:30px;max-width:none}}
+/* logo + hero con fotos */
+.nlogo{height:46px;width:auto;border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+nav.scrolled .nlogo{height:38px}
+.llogo{width:min(320px,70vw);height:auto;border-radius:22px}
+.hero-photos{position:absolute;right:6vw;top:50%;width:min(36vw,460px);aspect-ratio:3/4;transform:translateY(-46%);z-index:1;perspective:1200px}
+.hp{position:absolute;inset:0;border-radius:30px;overflow:hidden;box-shadow:0 30px 70px rgba(74,38,80,.28);border:8px solid #fff;transform-style:preserve-3d;margin:0}
+.hp.a{transform:rotate(-5deg)}
+.hp.b{transform:rotate(9deg) translate(26%,6%) scale(.82);filter:saturate(1.05)}
+.sticker{position:absolute;left:-20%;bottom:-8%;width:58%;height:auto;border-radius:22px;box-shadow:0 18px 40px rgba(74,38,80,.3);transform:rotate(-10deg);border:6px solid #fff;z-index:3}
+.hero.has-photos .hero-inner{max-width:600px}
+@media (max-width:860px){
+ .hero-photos{right:50%;top:96px;width:min(54vw,250px);transform:translateX(50%)}
+ .hero.has-photos .hero-inner{justify-content:flex-end}
+ .sticker{width:62%;left:-34%}
+}
+.hero.has-photos h1{font-size:clamp(56px,7.4vw,118px)}
+@media (max-width:860px){
+ .hero.has-photos{height:auto;min-height:0;display:flex;flex-direction:column;padding-top:96px}
+ .hero.has-photos .hero-photos{position:relative;order:-1;right:auto;top:auto;transform:none;margin:10px auto 34px;width:min(58vw,250px)}
+ .hero.has-photos .hero-inner{height:auto;padding-bottom:70px}
+ .hero.has-photos .scroll-hint{display:none}
+ .hero.has-photos h1{font-size:clamp(48px,14vw,80px)}
+}
