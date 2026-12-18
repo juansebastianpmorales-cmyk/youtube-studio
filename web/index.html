@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Escala Cósmica · El universo, puesto a escala</title>
+  <meta name="description" content="Canal de YouTube de curiosidades del espacio en español. Ponemos el universo a escala para que los números por fin tengan sentido.">
+  <meta name="theme-color" content="#05060a">
+  <link rel="stylesheet" href="vendor/lenis.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <header class="nav">
+    <a class="brand" href="#inicio" aria-label="Escala Cósmica, inicio">
+      <span class="brand-dot" aria-hidden="true"></span>Escala Cósmica
+    </a>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="#escala">A escala</a></li>
+        <li><a href="#datos">Datos</a></li>
+        <li><a href="#sistema">Sistema solar</a></li>
+        <li><a href="#video">Último vídeo</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <!-- 1. Portada -->
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <p class="kicker">Curiosidades del espacio · en español</p>
+      <h1 id="hero-title" class="hero-title" data-split>El universo, puesto&nbsp;a&nbsp;escala.</h1>
+      <p class="hero-sub">Los números del espacio son tan grandes que dejan de significar algo. Aquí los convertimos en cosas que puedes ver.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#video">Ver el último vídeo</a>
+        <a class="btn btn-ghost" href="[URL DEL CANAL]" rel="noopener">Suscríbete en YouTube</a>
+      </div>
+      <p class="scroll-hint" aria-hidden="true"><span></span>Desliza</p>
+    </section>
+
+    <!-- 2. Sección fija: el Sol a escala -->
+    <section class="scale" id="escala" aria-labelledby="escala-title">
+      <div class="scale-sticky">
+        <h2 id="escala-title" class="visually-hidden">El Sol a escala</h2>
+        <ol class="steps">
+          <li class="step is-active">
+            <p class="step-kicker">01 · Tamaño</p>
+            <p class="step-text">Este es el Sol.</p>
+            <p class="step-note">1.392.700 km de diámetro.</p>
+          </li>
+          <li class="step">
+            <p class="step-kicker">02 · Escala real</p>
+            <p class="step-text">Y ese puntito azul es la Tierra.</p>
+            <p class="step-note">Mismos tamaños, a escala. La distancia, no: sería de unos 16 metros a esta escala.</p>
+          </li>
+          <li class="step">
+            <p class="step-kicker">03 · En fila</p>
+            <p class="step-text"><span class="num" data-count="109">109</span> Tierras en fila para cruzarlo.</p>
+          </li>
+          <li class="step">
+            <p class="step-kicker">04 · Por dentro</p>
+            <p class="step-text">Dentro cabrían unos <span class="num">1,3 millones</span>.</p>
+            <p class="step-note">Gira la vista con el scroll: lo estás viendo desde todos los lados.</p>
+          </li>
+        </ol>
+        <div class="progress" aria-hidden="true"><span></span></div>
+      </div>
+    </section>
+
+    <!-- 3. Datos -->
+    <section class="facts" id="datos" aria-labelledby="datos-title">
+      <header class="section-head">
+        <p class="kicker">En números</p>
+        <h2 id="datos-title" data-split>Lo que el Sol hace cada día sin que lo notes.</h2>
+      </header>
+      <ul class="cards">
+        <li class="card"><p class="card-value"><span data-count="150">150</span> millones</p><p class="card-label">de kilómetros nos separan del Sol.</p></li>
+        <li class="card"><p class="card-value"><span data-count="8">8</span> min <span data-count="20">20</span> s</p><p class="card-label">tarda su luz en llegar. Ves el Sol del pasado.</p></li>
+        <li class="card"><p class="card-value"><span data-count="99.86" data-decimals="2">99,86</span> %</p><p class="card-label">de toda la masa del sistema solar es el Sol.</p></li>
+        <li class="card"><p class="card-value"><span data-count="5500" data-group>5.500</span> °C</p><p class="card-label">en la superficie que vemos.</p></li>
+        <li class="card"><p class="card-value"><span data-count="15">15</span> millones °C</p><p class="card-label">en el núcleo, donde ocurre la fusión.</p></li>
+        <li class="card"><p class="card-value"><span data-count="4600" data-group>4.600</span> millones</p><p class="card-label">de años lleva brillando. Le queda otro tanto.</p></li>
+      </ul>
+      <p class="source">Fuentes: NASA (Sun Fact Sheet) y ESA. Cifras redondeadas.</p>
+    </section>
+
+    <!-- 4. Sistema solar en horizontal -->
+    <section class="system" id="sistema" aria-labelledby="sistema-title">
+      <div class="system-pin">
+        <header class="section-head system-head">
+          <p class="kicker">Sistema solar</p>
+          <h2 id="sistema-title">Los planetas, a escala entre ellos.</h2>
+        </header>
+        <div class="track-wrap">
+          <ul class="track" aria-label="Planetas del sistema solar ordenados desde el Sol">
+            <li class="planet" style="--d:.38;--c:#b9b2a8"><span class="ball"></span><span class="name">Mercurio</span><span class="meta">4.879 km</span></li>
+            <li class="planet" style="--d:.95;--c:#e8c58a"><span class="ball"></span><span class="name">Venus</span><span class="meta">12.104 km</span></li>
+            <li class="planet" style="--d:1;--c:#3fa7ff"><span class="ball"></span><span class="name">Tierra</span><span class="meta">12.742 km</span></li>
+            <li class="planet" style="--d:.53;--c:#d8693d"><span class="ball"></span><span class="name">Marte</span><span class="meta">6.779 km</span></li>
+            <li class="planet" style="--d:11.2;--c:#d9a877"><span class="ball"></span><span class="name">Júpiter</span><span class="meta">139.820 km</span></li>
+            <li class="planet ring" style="--d:9.45;--c:#e6cf98"><span class="ball"></span><span class="name">Saturno</span><span class="meta">116.460 km</span></li>
+            <li class="planet" style="--d:4;--c:#9fe3e8"><span class="ball"></span><span class="name">Urano</span><span class="meta">50.724 km</span></li>
+            <li class="planet" style="--d:3.88;--c:#4f7bff"><span class="ball"></span><span class="name">Neptuno</span><span class="meta">49.244 km</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Último vídeo -->
+    <section class="video" id="video" aria-labelledby="video-title">
+      <header class="section-head">
+        <p class="kicker">Último vídeo</p>
+        <h2 id="video-title">¿Qué tan grande es el Sol en realidad?</h2>
+      </header>
+      <article class="video-card">
+        <a class="video-thumb" href="[URL DEL VÍDEO]" rel="noopener" aria-label="Ver «¿Qué tan grande es el Sol en realidad?» en YouTube">
+          <span class="thumb-sun" aria-hidden="true"></span>
+          <span class="thumb-earth" aria-hidden="true"></span>
+          <span class="thumb-play" aria-hidden="true"></span>
+          <span class="thumb-time">4:06</span>
+        </a>
+        <div class="video-info">
+          <p>Cuántas Tierras caben dentro, cuánto tardarías en llegar en avión, cómo se vería el sistema solar si el Sol midiera un metro y qué tan pequeño es frente a Betelgeuse.</p>
+          <ol class="chapters">
+            <li><span>0:00</span> Introducción</li>
+            <li><span>0:09</span> Tamaño</li>
+            <li><span>0:47</span> Distancia</li>
+            <li><span>1:24</span> El sistema solar a escala</li>
+            <li><span>2:52</span> El Sol frente a otras estrellas</li>
+          </ol>
+          <a class="btn btn-primary" href="[URL DEL VÍDEO]" rel="noopener">Ver en YouTube</a>
+        </div>
+      </article>
+    </section>
+
+    <!-- 6. Cierre -->
+    <section class="outro" aria-labelledby="outro-title">
+      <h2 id="outro-title" data-split>Lo grande se entiende mejor a escala.</h2>
+      <p>Vídeos de curiosidades del espacio con fuentes citadas en cada descripción. Narración con voz sintética y gráficos generados por computadora.</p>
+      <a class="btn btn-primary" href="[URL DEL CANAL]" rel="noopener">Ir al canal</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 [NOMBRE LEGAL DEL TITULAR]. Imágenes y animaciones creadas para este sitio.</p>
+    <nav aria-label="Legal">
+      <ul>
+        <li><a href="privacidad.html">Privacidad</a></li>
+        <li><a href="cookies.html">Cookies</a></li>
+        <li><a href="terminos.html">Términos y aviso legal</a></li>
+      </ul>
+    </nav>
+  </footer>
+
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
+  <script src="vendor/SplitText.min.js"></script>
+  <script src="vendor/lenis.min.js"></script>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
