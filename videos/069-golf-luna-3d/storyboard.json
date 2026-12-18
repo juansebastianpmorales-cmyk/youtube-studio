@@ -1,0 +1,290 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "moon",
+    "props": [
+     {
+      "m": "lander",
+      "at": [
+       3,
+       0,
+       7
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "emoji": "⛳",
+      "at": [
+       0,
+       0,
+       2.6
+      ],
+      "size": 0.4
+     },
+     {
+      "emoji": "⚪",
+      "at": [
+       0.6,
+       0,
+       2.4
+      ],
+      "size": 0.12
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0.2,
+     0.4,
+     2.6
+    ],
+    "dist": 3
+   },
+   "narration": "Hay pelotas de golf en la Luna. Y alguien las metió de contrabando."
+  },
+  {
+   "story": {
+    "set": "space",
+    "props": [
+     {
+      "m": "rocket",
+      "at": [
+       0,
+       0,
+       8
+      ],
+      "move": {
+       "to": [
+        0,
+        6,
+        8
+       ],
+       "at": 0,
+       "dur": 1
+      }
+     }
+    ],
+    "fx": [
+     {
+      "type": "smoke",
+      "pos": [
+       0,
+       0,
+       8
+      ],
+      "drift": 0
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     4,
+     8
+    ],
+    "dist": 9,
+    "label": "Apolo 14 · 1971"
+   },
+   "narration": "En mil novecientos setenta y uno, el astronauta Alan Shepard viajó a la Luna en la misión Apolo catorce."
+  },
+  {
+   "story": {
+    "set": "room",
+    "props": [
+     {
+      "m": "table",
+      "at": [
+       0,
+       0,
+       3
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "who": "astronaut",
+      "at": [
+       0,
+       0,
+       4
+      ],
+      "pose": "think"
+     },
+     {
+      "emoji": "⛳",
+      "at": [
+       -0.3,
+       0.85,
+       3
+      ],
+      "size": 0.3
+     },
+     {
+      "emoji": "⚪",
+      "at": [
+       0.3,
+       0.85,
+       3
+      ],
+      "size": 0.12
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1,
+     3.4
+    ],
+    "dist": 3.4
+   },
+   "narration": "Pero llevaba un secreto: había escondido en su traje dos pelotas de golf y la cabeza de un palo de golf."
+  },
+  {
+   "story": {
+    "set": "moon",
+    "props": [
+     {
+      "m": "lander",
+      "at": [
+       3,
+       0,
+       7
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "who": "astronaut",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "carry"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0.3,
+     0.9,
+     3.5
+    ],
+    "dist": 4.5
+   },
+   "narration": "Al final de su misión, conectó la cabeza del palo a una herramienta para recoger rocas. Y frente a la cámara, que transmitía en vivo a la Tierra, se puso a jugar."
+  },
+  {
+   "story": {
+    "set": "moon",
+    "actors": [
+     {
+      "who": "astronaut",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     },
+     {
+      "emoji": "⚪",
+      "at": [
+       0,
+       0.2,
+       3
+      ],
+      "size": 0.15,
+      "move": {
+       "to": [
+        4,
+        0.2,
+        12
+       ],
+       "at": 0.25,
+       "dur": 0.7
+      }
+     }
+    ],
+    "shot": "low",
+    "look": [
+     0.5,
+     0.8,
+     4
+    ],
+    "dist": 4.5
+   },
+   "narration": "Golpeó las pelotas, y gritó emocionado que habían volado millas y millas y millas."
+  },
+  {
+   "story": {
+    "set": "moon",
+    "actors": [
+     {
+      "emoji": "⚪",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "size": 0.2
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     0.3,
+     3
+    ],
+    "dist": 2.5,
+    "big": {
+     "text": "≈ 36 m",
+     "sub": "voló su mejor tiro",
+     "at": 0.3,
+     "y": 0.13
+    }
+   },
+   "narration": "Pero años después, unos expertos analizaron las imágenes. Su mejor tiro voló unos treinta y seis metros. El traje espacial no lo dejaba girar bien."
+  },
+  {
+   "story": {
+    "set": "moon",
+    "props": [
+     {
+      "m": "lander",
+      "at": [
+       2.5,
+       0,
+       6
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "who": "astronaut",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "pull",
+    "look": [
+     0.3,
+     0.9,
+     3.5
+    ],
+    "dist": 4
+   },
+   "narration": "Las pelotas siguen allá. ¿Qué jugarías tú en la Luna? Dímelo en los comentarios."
+  }
+ ]
+}

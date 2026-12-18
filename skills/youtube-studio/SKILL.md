@@ -26,7 +26,7 @@ python3 $S/yt_api.py channel     # shows the channel, or says what is missing
 Agree on niche, audience, format (Shorts 1080x1920 vs landscape 1920x1080), tone and cadence.
 Use the `youtube` skill to study what works in the niche before writing.
 
-#**House default (user request):** every new video uses the 2D-characters-in-a-3D-world look: put `"world": {"preset": "studio"}` (or `moon`) on every scene of a `look: studio` storyboard. Stories and curious facts use `anim: {type: "emojis"}` panels inside that world. Hooks state the strange act and withhold the why ("Un niño ensució a un puerco…"); the why lands at the end.
+**House default (user request):** every new video uses `look: "story"` (scripts/story3d.py): the story itself is staged in a 3D world (ships, cities, sea, rooms…) with 2D people as actors, and there is NO on-screen host — the narrator is voice only. Each scene has a `"story"` block (set, props, actors, shot, fx, label, big; see story3d.py docstring). Tell complete stories (~45–75 s). Voice: plain `"voice": "auto"` with NO `"piper"` pitch/tempo override (the user asked for the original voice back). Thumbnails: scripts/thumb_story.py. Hooks state the strange act and withhold the why ("Un niño ensució a un puerco…"); the why lands at the end.
 
 ## Shorts scripts that keep people watching (user's lesson, 2026-12-18)
 From "Cómo hacerse VIRAL en YouTube Shorts en 2027" (Argo YTA, youtu.be/TPDYXvPwMk8; 750 faceless

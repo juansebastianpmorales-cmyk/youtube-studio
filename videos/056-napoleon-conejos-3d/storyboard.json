@@ -2,12 +2,6 @@
  "format": "short",
  "look": "story",
  "voice": "auto",
- "piper": {
-  "pitch": 1.26,
-  "tempo": 1.07,
-  "noise_scale": 0.6,
-  "noise_w": 0.7
- },
  "style": {
   "fg": "#FFFFFF",
   "accent": "#FFB000"
@@ -369,13 +363,12 @@
     "set": "field",
     "props": [
      {
-      "m": "car",
+      "m": "carriage",
       "at": [
        3,
        0,
        5
-      ],
-      "color": "#2a3550"
+      ]
      }
     ],
     "actors": [

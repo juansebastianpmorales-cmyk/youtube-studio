@@ -1,0 +1,403 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "city_night",
+    "props": [
+     {
+      "m": "building",
+      "at": [
+       0,
+       0,
+       9
+      ],
+      "lit": true
+     }
+    ],
+    "actors": [
+     {
+      "who": "businessman",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     },
+     {
+      "emoji": "🎟️",
+      "at": [
+       -0.8,
+       1.8,
+       3
+      ],
+      "size": 0.4,
+      "float": true
+     },
+     {
+      "emoji": "💰",
+      "at": [
+       0.9,
+       1.8,
+       3
+      ],
+      "size": 0.4,
+      "float": true
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.2,
+     3.5
+    ],
+    "dist": 4.5
+   },
+   "narration": "Un hombre ganó la lotería catorce veces. Y no fue suerte."
+  },
+  {
+   "story": {
+    "set": "room",
+    "props": [
+     {
+      "m": "desk",
+      "at": [
+       0,
+       0,
+       3.2
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "who": "businessman",
+      "at": [
+       0,
+       0,
+       4.1
+      ],
+      "pose": "think",
+      "glasses": true
+     },
+     {
+      "emoji": "🧮",
+      "at": [
+       0,
+       0.95,
+       3.1
+      ],
+      "size": 0.3
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.1,
+     3.6
+    ],
+    "dist": 3.6,
+    "label": "Stefan Mandel · Rumania"
+   },
+   "narration": "Se llamaba Stefan Mandel, un economista de Rumania. Y un día se hizo una pregunta muy simple."
+  },
+  {
+   "story": {
+    "set": "room",
+    "props": [
+     {
+      "m": "desk",
+      "at": [
+       0,
+       0,
+       3.2
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "who": "businessman",
+      "at": [
+       0,
+       0,
+       4.1
+      ],
+      "pose": "point"
+     },
+     {
+      "emoji": "🎟️",
+      "at": [
+       -0.5,
+       0.95,
+       3.1
+      ],
+      "size": 0.25
+     },
+     {
+      "emoji": "🎟️",
+      "at": [
+       0,
+       0.95,
+       3.1
+      ],
+      "size": 0.25
+     },
+     {
+      "emoji": "🎟️",
+      "at": [
+       0.5,
+       0.95,
+       3.1
+      ],
+      "size": 0.25
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.1,
+     3.6
+    ],
+    "dist": 4,
+    "big": {
+     "text": "¿TODAS?",
+     "sub": "las combinaciones",
+     "at": 0.35,
+     "y": 0.13,
+     "scale": 0.7
+    }
+   },
+   "narration": "¿Qué pasaría si compro todas las combinaciones posibles de números? Si el premio es más grande que lo que cuestan todos los boletos juntos… gano seguro."
+  },
+  {
+   "story": {
+    "set": "room",
+    "props": [
+     {
+      "m": "table",
+      "at": [
+       -1.2,
+       0,
+       3
+      ]
+     },
+     {
+      "m": "table",
+      "at": [
+       1.2,
+       0,
+       3
+      ]
+     },
+     {
+      "m": "crate",
+      "at": [
+       0,
+       0,
+       4.5
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -1.2,
+       0,
+       3.8
+      ],
+      "pose": "carry"
+     },
+     {
+      "who": "woman",
+      "at": [
+       1.2,
+       0,
+       3.8
+      ],
+      "pose": "carry"
+     },
+     {
+      "emoji": "🖨️",
+      "at": [
+       -1.2,
+       0.85,
+       3
+      ],
+      "size": 0.35
+     },
+     {
+      "emoji": "🎟️",
+      "at": [
+       1.2,
+       0.85,
+       3
+      ],
+      "size": 0.3
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1,
+     3.4
+    ],
+    "dist": 5
+   },
+   "narration": "Así que juntó a muchos inversionistas, rentó oficinas, y armó un equipo que llenaba boletos sin parar, con computadoras e impresoras."
+  },
+  {
+   "story": {
+    "set": "city",
+    "props": [
+     {
+      "m": "crate",
+      "at": [
+       -1,
+       0,
+       4
+      ]
+     },
+     {
+      "m": "crate",
+      "at": [
+       0,
+       0,
+       4.3
+      ]
+     },
+     {
+      "m": "crate",
+      "at": [
+       1,
+       0,
+       4
+      ]
+     },
+     {
+      "m": "car",
+      "at": [
+       2.5,
+       0,
+       6
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "who": "businessman",
+      "at": [
+       -2,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "dolly",
+    "look": [
+     0,
+     1,
+     4
+    ],
+    "dist": 5,
+    "label": "Virginia, EE. UU. · 1992"
+   },
+   "narration": "Su golpe más grande fue en Estados Unidos, en mil novecientos noventa y dos. Compraron millones de boletos, en cajas y cajas."
+  },
+  {
+   "story": {
+    "set": "city_night",
+    "props": [
+     {
+      "m": "building",
+      "at": [
+       0,
+       0,
+       9
+      ],
+      "lit": true
+     }
+    ],
+    "actors": [
+     {
+      "who": "businessman",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     }
+    ],
+    "fx": [
+     {
+      "type": "burst",
+      "at": 0.3,
+      "pos": [
+       0,
+       2.5,
+       3.5
+      ]
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.2,
+     3.5
+    ],
+    "dist": 4,
+    "big": {
+     "text": "27 millones",
+     "sub": "de dólares",
+     "at": 0.3,
+     "y": 0.13,
+     "scale": 0.6
+    }
+   },
+   "narration": "Y ganaron el premio mayor: veintisiete millones de dólares."
+  },
+  {
+   "story": {
+    "set": "city",
+    "props": [
+     {
+      "m": "sign",
+      "at": [
+       0,
+       0,
+       4
+      ],
+      "color": "#c0392b"
+     }
+    ],
+    "actors": [
+     {
+      "who": "officer",
+      "at": [
+       -1,
+       0,
+       3.2
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.2,
+     3.8
+    ],
+    "dist": 4
+   },
+   "narration": "Después de eso, muchas loterías cambiaron sus reglas para que nadie lo pudiera volver a hacer. ¿Tú lo habrías intentado? Dímelo en los comentarios."
+  }
+ ]
+}

@@ -35,7 +35,7 @@ stewardess, nurse, doctor, scientist, astronaut, fisherman, prisoner, guard, nob
 student, teacher, diver, ranger, businessman, chef. Poses: idle, walk, wave, point, cheer, shock,
 think, shrug, sit, lie, swim, fall. Extra keys: "shirt", "hair", "skin" ("#rrggbb"), "scale".
 Models ("m"): ship, liner, tug, boat, lifeboat, raft, warship, house, building, tower, palace, castle,
-tank, plane, smallplane, rocket, lander, train, car, tree, palm, pine, rock, iceberg, island, mountain,
+tank, plane, smallplane, rocket, lander, train, car, carriage, tree, palm, pine, rock, iceberg, island, mountain,
 table, bed, chair, desk, bench, crate, barrel, cannon, statue, bars, lamp, sign, station, wall, globe.
 """
 import math, random, colorsys
@@ -89,7 +89,7 @@ SETS = {
     "desert":     dict(sky=((90, 165, 240), (250, 225, 185)), ground="sand", gcol=(226, 186, 120), sun=(-0.3, 0.7, 0.6), amb=0.6),
     "snow":       dict(sky=((120, 165, 220), (225, 236, 248)), ground="snow", gcol=(236, 242, 250), sun=(-0.4, 0.45, 0.8), amb=0.65),
     "night":      dict(sky=((6, 8, 28), (40, 40, 80)), ground="grass", gcol=(30, 55, 45), sun=(0.4, 0.6, 0.6), amb=0.38, stars=True, moon=True, tint=(0.6, 0.66, 0.92)),
-    "station":    dict(sky=((250, 175, 110), (255, 220, 170)), ground="street", gcol=(120, 115, 110), sun=(-0.6, 0.35, 0.7), amb=0.55, tint=(1.0, 0.9, 0.82)),
+    "station":    dict(sky=((250, 175, 110), (255, 220, 170)), ground="plaza", gcol=(120, 115, 110), sun=(-0.6, 0.35, 0.7), amb=0.55, tint=(1.0, 0.9, 0.82)),
     "underwater": dict(sky=((10, 50, 90), (30, 110, 150)), ground="seabed", gcol=(150, 140, 110), sun=(0.0, 1.0, 0.2), amb=0.5, fog=14, tint=(0.6, 0.85, 1.0), under=True),
     "space":      dict(sky=((2, 3, 10), (8, 10, 24)), ground=None, gcol=(0, 0, 0), sun=(-0.6, 0.4, 0.6), amb=0.35, stars=True),
     "moon":       dict(sky=((2, 3, 10), (6, 8, 18)), ground="moon", gcol=(140, 140, 145), sun=(-0.6, 0.45, 0.5), amb=0.4, stars=True, earth=True),
@@ -233,7 +233,7 @@ def model(name, opt, rng):
             if name == "boat": F += cbox((-0.9, 0.35, 0), (0.4, 0.35, 0.6), BLK)
     elif name == "island":
         F += blob((0, -0.6, 0), 3.0, (232, 205, 150), n=10, m=4, seed=3, squash=0.35, jag=0.1)
-        F += model("palm", {}, rng)
+        if opt.get("palm", True): F += model("palm", {}, rng)
     elif name == "iceberg":
         F += blob((0, -0.5, 0), 2.2, (235, 245, 252), n=7, m=4, seed=11, squash=1.0, jag=0.6)
     elif name in ("house", "home"):
@@ -302,6 +302,13 @@ def model(name, opt, rng):
             F += cbox((x, 0.4, 0), (3.1, 1.9, 1.5), c if k else (60, 60, 70))
             F += [([(x - 1.2 + j * 0.8, 1.3, -0.76), (x - 0.8 + j * 0.8, 1.3, -0.76), (x - 0.8 + j * 0.8, 1.9, -0.76), (x - 1.2 + j * 0.8, 1.9, -0.76)], (230, 230, 180)) for j in range(3)]
         F += cyl((0.9, 2.3, 0), 0.22, 0.8, BLK)
+    elif name == "carriage":
+        c = col or (120, 30, 40)
+        F += cbox((0, 0.6, 0), (2.2, 1.5, 1.4), c) + cbox((0, 2.1, 0), (2.4, 0.12, 1.5), (60, 40, 30))
+        F += [([(-0.5, 1.2, -0.71), (0.5, 1.2, -0.71), (0.5, 1.8, -0.71), (-0.5, 1.8, -0.71)], (230, 210, 150))]
+        for x in (-0.8, 0.8):
+            for z in (-0.75, 0.75): F += cyl((x, 0.55, z), 0.55, 0.12 * (1 if z > 0 else -1), (70, 45, 30), n=10, axis="z")
+        F += cbox((1.9, 0.9, 0), (1.6, 0.08, 0.1), (90, 60, 40))
     elif name == "car":
         c = col or rng.choice([(200, 60, 60), (60, 120, 200), (240, 200, 60)])
         F += cbox((0, 0.3, 0), (3.4, 0.7, 1.6), c) + cbox((-0.2, 1.0, 0), (1.8, 0.6, 1.4), (180, 210, 235))
@@ -478,7 +485,7 @@ class Person:
         elif h == "beanie": d.chord([hx - r * 0.95, hy - r * 1.25, hx + r * 0.95, hy + r * 0.1], 180, 360, fill=(200, 60, 50), outline=INK, width=ow)
         elif h == "straw": d.ellipse([hx - r * 1.5, hy - r * 0.95, hx + r * 1.5, hy - r * 0.55], fill=(235, 200, 110), outline=INK, width=ow); d.chord([hx - r * 0.75, hy - r * 1.5, hx + r * 0.75, hy - r * 0.4], 180, 360, fill=(235, 200, 110), outline=INK, width=ow)
         elif h == "ranger": d.ellipse([hx - r * 1.5, hy - r * 0.95, hx + r * 1.5, hy - r * 0.55], fill=(140, 110, 70), outline=INK, width=ow); d.rounded_rectangle([hx - r * 0.7, hy - r * 1.6, hx + r * 0.7, hy - r * 0.7], r * 0.3, fill=(140, 110, 70), outline=INK, width=ow)
-        elif h == "bicorne": d.chord([hx - r * 1.6, hy - r * 1.8, hx + r * 1.6, hy - r * 0.2], 180, 360, fill=(25, 25, 30), outline=INK, width=ow)
+        elif h == "bicorne": d.chord([hx - r * 1.7, hy - r * 1.55, hx + r * 1.7, hy - r * 0.25], 180, 360, fill=(25, 25, 30), outline=INK, width=ow); d.ellipse([hx - r * 0.18, hy - r * 1.3, hx + r * 0.18, hy - r * 0.95], fill=(220, 40, 50))
         elif h == "pillbox": d.rounded_rectangle([hx - r * 0.5, hy - r * 1.25, hx + r * 0.5, hy - r * 0.8], r * 0.1, fill=top_c, outline=INK, width=ow)
         elif h == "nurse": d.rounded_rectangle([hx - r * 0.6, hy - r * 1.3, hx + r * 0.6, hy - r * 0.8], r * 0.1, fill=(255, 255, 255), outline=INK, width=ow); d.line([hx, hy - r * 1.22, hx, hy - r * 0.88], fill=(220, 40, 40), width=max(1, int(r * 0.1))); d.line([hx - r * 0.17, hy - r * 1.05, hx + r * 0.17, hy - r * 1.05], fill=(220, 40, 40), width=max(1, int(r * 0.1)))
         if o.get("helmet"):
@@ -619,19 +626,19 @@ class Story:
                 foam = np.clip((np.sin(gx * 1.3 + t * 1.6) + np.sin(gz * 2.3 + gx * 0.4 + t * 2.3) - 1.55) * 2.5, 0, 1) * 0.25 * min(1.5, A)
                 gc = gc + foam[..., None]
             else:
-                N = _noise(256, {"grass": 4, "sand": 5, "snow": 6, "street": 7, "moon": 8, "seabed": 9, "beach": 5}.get(G, 4), 20, 4)
+                N = _noise(256, {"plaza": 7, "grass": 4, "sand": 5, "snow": 6, "street": 7, "moon": 8, "seabed": 9, "beach": 5}.get(G, 4), 20, 4)
                 u_ = (gx * 18).astype(np.int64) % 256; v_ = (gz * 18).astype(np.int64) % 256
                 n_ = N[v_, u_]
-                var = {"grass": 0.35, "sand": 0.2, "snow": 0.08, "street": 0.12, "moon": 0.4, "seabed": 0.25, "beach": 0.18}.get(G, 0.2)
+                var = {"plaza": 0.1, "grass": 0.35, "sand": 0.2, "snow": 0.08, "street": 0.12, "moon": 0.4, "seabed": 0.25, "beach": 0.18}.get(G, 0.2)
                 gc = col * (1 - var / 2 + var * n_[..., None])
                 if G == "street":
-                    lane = (np.abs(gx) < 0.08) & ((gz % 3.0) < 1.6)
+                    lane = (np.abs(gx) < 0.08) & ((gz % 3.0) < 1.6) & (tt < 40)
                     side = np.abs(gx) > 4.2
                     gc = np.where(side[..., None], np.array([0.62, 0.6, 0.58]), gc)
                     gc = np.where(lane[..., None], np.array([0.95, 0.85, 0.3]), gc)
                 if G == "beach":
                     wet = np.clip((gz - 7) / 2, 0, 1)[..., None]
-                    sea = np.array([0.2, 0.5, 0.75]) * (0.85 + 0.15 * np.sin(gx * 1.5 + t * 1.5)[..., None])
+                    sea = np.array([0.2, 0.5, 0.75]) * (0.88 + 0.12 * (np.sin(gx * 1.5 + t * 1.5) * np.exp(-tt / 12))[..., None])
                     gc = gc * (1 - wet) + sea * wet
                 if G == "moon":
                     N2 = _noise(256, 21, 40, 3); c2 = N2[(gz * 6).astype(np.int64) % 256, (gx * 6).astype(np.int64) % 256]
