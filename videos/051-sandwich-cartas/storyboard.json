@@ -1,0 +1,141 @@
+{
+ "format": "short",
+ "look": "studio",
+ "voice": "auto",
+ "piper": {
+  "pitch": 1.26,
+  "tempo": 1.07,
+  "noise_scale": 0.6,
+  "noise_w": 0.7
+ },
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "title": true,
+   "text": "El sándwich nació en una mesa de juego",
+   "icons": [
+    "🥪"
+   ],
+   "host": {
+    "pose": "shock",
+    "pos": "center"
+   },
+   "narration": "El sándwich lleva el nombre de un hombre que no quería levantarse de la mesa. Y no estaba comiendo.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Inglaterra, siglo 18",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "🎩",
+      "label": "El conde de Sandwich"
+     }
+    ],
+    "bg": "room",
+    "grow": true
+   },
+   "host": "point",
+   "narration": "Era John Montagu, el cuarto conde de Sandwich, un noble inglés del siglo dieciocho.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Su pasatiempo",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     "🃏",
+     "🎲",
+     "⏰"
+    ],
+    "bg": "room"
+   },
+   "host": "think",
+   "narration": "Según cuentan, le encantaba jugar cartas. Y podía pasar horas y horas sin levantarse.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "El problema",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "🍖"
+     },
+     {
+      "e": "🃏",
+      "label": "¡Cartas grasosas!"
+     }
+    ],
+    "bg": "room"
+   },
+   "host": "shrug",
+   "narration": "Pero si comía con las manos, se ensuciaban las cartas. Y no quería parar el juego.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Su pedido",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "🍞"
+     },
+     {
+      "e": "🥩"
+     },
+     {
+      "e": "🍞"
+     }
+    ],
+    "arrows": true,
+    "bg": "room"
+   },
+   "host": "cheer",
+   "narration": "Así que pidió carne entre dos rebanadas de pan. Podía comer con una mano y jugar con la otra.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Y se puso de moda",
+   "text": "«Lo mismo que Sandwich»",
+   "icons": [
+    "🥪",
+    "👥"
+   ],
+   "host": "point",
+   "narration": "Sus amigos empezaron a pedir lo mismo que Sandwich. Y el nombre se quedó para siempre.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "title": true,
+   "text": "¿Cuál es tu sándwich favorito?",
+   "icons": [
+    "🥪"
+   ],
+   "host": {
+    "pose": "wave",
+    "pos": "center"
+   },
+   "narration": "¿Cuál es tu sándwich favorito? Dímelo en los comentarios.",
+   "world": {
+    "preset": "studio"
+   }
+  }
+ ]
+}

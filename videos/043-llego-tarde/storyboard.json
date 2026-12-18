@@ -1,0 +1,149 @@
+{
+ "format": "short",
+ "look": "studio",
+ "voice": "auto",
+ "piper": {
+  "pitch": 1.26,
+  "tempo": 1.07,
+  "noise_scale": 0.6,
+  "noise_w": 0.7
+ },
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "title": true,
+   "text": "Llegó tarde a clase… y resolvió lo imposible",
+   "icons": [
+    "📝"
+   ],
+   "host": {
+    "pose": "shock",
+    "pos": "center"
+   },
+   "narration": "Un estudiante llegó tarde a clase. Y por eso resolvió dos problemas que nadie había podido resolver.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "1939",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "🧑‍🎓",
+      "label": "George Dantzig"
+     }
+    ],
+    "bg": "room",
+    "grow": true
+   },
+   "host": "point",
+   "narration": "Se llamaba George Dantzig, y estudiaba en la Universidad de Berkeley, en California.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Ese día",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "🏃",
+      "label": "Llega tarde"
+     },
+     {
+      "e": "🧑‍🏫",
+      "label": "El pizarrón"
+     }
+    ],
+    "arrows": true,
+    "bg": "room"
+   },
+   "host": "think",
+   "narration": "Un día llegó tarde a clase. En el pizarrón había dos problemas escritos, y pensó que era la tarea.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "La tarea",
+   "anim": {
+    "type": "reaction",
+    "emoji": "😓",
+    "text": "Está difícil…",
+    "at": 0.3
+   },
+   "host": "shrug",
+   "narration": "Los copió. Y le parecieron un poco más difíciles de lo normal.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Días después",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "📄",
+      "label": "La entrega tarde"
+     },
+     {
+      "e": "🙏"
+     }
+    ],
+    "bg": "room"
+   },
+   "host": "point",
+   "narration": "Tardó varios días en resolverlos, y los entregó pidiendo disculpas por el retraso.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "La sorpresa",
+   "text": "No era tarea: eran problemas sin resolver",
+   "icons": [
+    "🤯",
+    "📐"
+   ],
+   "host": "shock",
+   "narration": "Semanas después, su profesor llegó a su casa emocionado. Esos problemas no eran tarea: eran problemas de estadística que nadie había resuelto.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "La lección",
+   "text": "No sabía que era imposible",
+   "icons": [
+    "💡"
+   ],
+   "host": "cheer",
+   "narration": "Dantzig dijo que, si hubiera sabido que eran imposibles, quizá ni lo habría intentado.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "title": true,
+   "text": "¿Qué harías tú si no supieras que es imposible?",
+   "icons": [
+    "💡"
+   ],
+   "host": {
+    "pose": "wave",
+    "pos": "center"
+   },
+   "narration": "¿Qué intentarías tú, si no supieras que es imposible? Dímelo en los comentarios.",
+   "world": {
+    "preset": "studio"
+   }
+  }
+ ]
+}

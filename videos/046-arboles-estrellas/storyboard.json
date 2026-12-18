@@ -1,0 +1,122 @@
+{
+ "format": "short",
+ "look": "studio",
+ "voice": "auto",
+ "piper": {
+  "pitch": 1.26,
+  "tempo": 1.07,
+  "noise_scale": 0.6,
+  "noise_w": 0.7
+ },
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "title": true,
+   "globe": "earth",
+   "text": "Hay algo que gana a las estrellas de la galaxia",
+   "host": {
+    "pose": "shock",
+    "pos": "center"
+   },
+   "narration": "Hay algo en la Tierra que es más numeroso que todas las estrellas de nuestra galaxia. Y lo ves todos los días.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "La Vía Láctea",
+   "stat": {
+    "value": "100–400 mil mill.",
+    "label": "de estrellas, según los cálculos"
+   },
+   "icons": [
+    "🌌",
+    "⭐"
+   ],
+   "host": "point",
+   "narration": "Nuestra galaxia, la Vía Láctea, tiene entre cien mil y cuatrocientos mil millones de estrellas.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Pista",
+   "text": "Te da sombra y oxígeno",
+   "icons": [
+    "😎",
+    "🫁"
+   ],
+   "host": "think",
+   "narration": "Una pista: te da sombra, y el oxígeno que respiras.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "La respuesta",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "🌳",
+      "label": "¡Los árboles!"
+     }
+    ],
+    "bg": "day",
+    "grow": true
+   },
+   "host": "cheer",
+   "narration": "¡Los árboles!",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "¿Cuántos?",
+   "stat": {
+    "value": "≈ 3 billones",
+    "label": "de árboles en la Tierra (estudio de 2015)"
+   },
+   "icons": [
+    "🌳",
+    "🌍"
+   ],
+   "host": "shock",
+   "narration": "Un estudio de dos mil quince calculó que hay unos tres billones de árboles en la Tierra. Muchísimos más que estrellas en la galaxia.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Pero ojo",
+   "text": "Antes de los humanos había casi el doble",
+   "icons": [
+    "🪓",
+    "📉"
+   ],
+   "host": "shrug",
+   "narration": "Pero el mismo estudio calculó que, antes de que existiéramos los humanos, había casi el doble.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "title": true,
+   "text": "¿Cuántos árboles has plantado?",
+   "icons": [
+    "🌳"
+   ],
+   "host": {
+    "pose": "wave",
+    "pos": "center"
+   },
+   "narration": "¿Tú cuántos árboles has plantado? Dímelo en los comentarios.",
+   "world": {
+    "preset": "studio"
+   }
+  }
+ ]
+}

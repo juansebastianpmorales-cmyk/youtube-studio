@@ -1,0 +1,152 @@
+{
+ "format": "short",
+ "look": "studio",
+ "voice": "auto",
+ "piper": {
+  "pitch": 1.26,
+  "tempo": 1.07,
+  "noise_scale": 0.6,
+  "noise_w": 0.7
+ },
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "title": true,
+   "text": "Estuvo 11 días sin dormir",
+   "icons": [
+    "😳"
+   ],
+   "host": {
+    "pose": "shock",
+    "pos": "center"
+   },
+   "narration": "Un chico de diecisiete años estuvo once días sin dormir. Y todo fue por una feria de ciencias.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "California, 1963",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "🧑",
+      "label": "Randy Gardner, 17 años"
+     }
+    ],
+    "bg": "room",
+    "grow": true
+   },
+   "host": "point",
+   "narration": "Se llamaba Randy Gardner. Quería romper el récord de tiempo sin dormir para su proyecto escolar.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Día 2",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "👀",
+      "label": "Le cuesta enfocar"
+     }
+    ],
+    "bg": "room",
+    "grow": true
+   },
+   "host": "think",
+   "narration": "Al segundo día, ya le costaba enfocar la vista.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Día 4",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "🏈",
+      "label": "Se creía jugador famoso"
+     }
+    ],
+    "bg": "room",
+    "grow": true
+   },
+   "host": "shock",
+   "narration": "Al cuarto día empezó a imaginar cosas. Creyó que era un famoso jugador de fútbol americano.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Día 11",
+   "stat": {
+    "value": "264 h",
+    "label": "sin dormir"
+   },
+   "icons": [
+    "⏰",
+    "😵"
+   ],
+   "host": "shock",
+   "narration": "Y al día once, después de doscientas sesenta y cuatro horas, ya no recordaba lo que estaba diciendo a mitad de una frase.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "¿Y luego?",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "😴",
+      "label": "Unas 14 horas"
+     }
+    ],
+    "bg": "night",
+    "grow": true
+   },
+   "host": "cheer",
+   "narration": "Al terminar, durmió unas catorce horas seguidas.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Ojo",
+   "text": "No lo intentes: después, prohibieron este tipo de récords",
+   "icons": [
+    "🚫",
+    "⚠️"
+   ],
+   "host": "point",
+   "narration": "No lo intentes. Es tan peligroso que después dejaron de aceptar este tipo de récords.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "title": true,
+   "text": "¿Cuánto has aguantado tú?",
+   "icons": [
+    "😴"
+   ],
+   "host": {
+    "pose": "wave",
+    "pos": "center"
+   },
+   "narration": "¿Cuánto es lo más que has aguantado sin dormir? Dímelo en los comentarios.",
+   "world": {
+    "preset": "studio"
+   }
+  }
+ ]
+}
