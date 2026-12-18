@@ -5,7 +5,7 @@
 - **Regenerar:** `python3 ~/.claude/skills/youtube-studio/scripts/make_video.py render storyboard-studio.json -o asteroide-studio.mp4`
 
 ## Publicación
-- https://youtu.be/eyYOeVLM-j8 · programado: 2026-12-19 12:00 (hora de México) · playlist PLAhngMqxNbt0
+- https://youtu.be/eyYOeVLM-j8 · publicado el 2026-12-18 (se canceló la programación del 2026-12-19 12:00, a pedido del usuario) · playlist PLAhngMqxNbt0
 - Categoría 27 (Educación) · Idioma es · Hecho para niños: no
 - Miniatura pendiente: YouTube responde 403 hasta que el canal se verifique por teléfono (youtube.com/verify). Después:
   `python3 ~/.claude/skills/youtube-studio/scripts/yt_api.py thumbnail eyYOeVLM-j8 videos/005-asteroide-mexico/miniatura-studio.jpg`

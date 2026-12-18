@@ -129,7 +129,9 @@ def video_body(a, existing=None):
     for k, v in (("title", a.title), ("description", a.description), ("categoryId", a.category), ("defaultLanguage", a.language)):
         if v is not None: sn[k] = v
     if a.tags is not None: sn["tags"] = [t.strip() for t in a.tags.split(",") if t.strip()]
-    if a.privacy: st["privacyStatus"] = a.privacy
+    if a.privacy:
+        st["privacyStatus"] = a.privacy
+        if a.privacy != "private": st.pop("publishAt", None)   # publishing now cancels the schedule
     if a.publish_at: st["privacyStatus"], st["publishAt"] = "private", a.publish_at
     if a.kids is not None: st["selfDeclaredMadeForKids"] = a.kids
     if a.ai is not None: st["containsSyntheticMedia"] = a.ai
