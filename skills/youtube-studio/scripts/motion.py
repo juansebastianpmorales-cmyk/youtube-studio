@@ -30,7 +30,12 @@ def ff(path, size, fallback=INTER):
     return ImageFont.load_default(int(size))
 
 def ease_out_back(t, s=1.6):
-    t = min(1.0, max(0.0, t)) - 1; return t * t * ((s + 1) * t + s) + 1
+    """Spring: fast start, overshoot, then a small settling bounce before it rests at 1.
+    `s` sets how springy (1.6 = ~18% overshoot, then ~3% back, then ~0.5% over)."""
+    t = min(1.0, max(0.0, t))
+    if t >= 1: return 1.0
+    decay = 8.8 / max(0.5, s)
+    return 1 - math.exp(-decay * t) * math.cos(t * math.pi * 3.2)
 
 def ease_out_cubic(t):
     t = min(1.0, max(0.0, t)); return 1 - (1 - t) ** 3

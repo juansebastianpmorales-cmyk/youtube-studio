@@ -20,8 +20,12 @@ INK = (28, 26, 46)
 
 # ------------------------------------------------------------------ backgrounds
 def background(kind, w, h, seed=2):
-    if kind == "stage": return _stage(w, h)
-    if kind in ("stars", "space"): return mo.smoke_background(w, h, "stars", (58, 63, 85), (255, 154, 60))
+    return layers(kind, w, h, seed)[0]
+
+def layers(kind, w, h, seed=2):
+    """(far, mid): far is the RGB back wall/sky, mid an RGBA layer (desk, props) that moves faster."""
+    if kind == "stage": return _stage(w, h), None
+    if kind in ("stars", "space"): return mo.smoke_background(w, h, "stars", (58, 63, 85), (255, 154, 60)), None
     return _studio(w, h, seed)
 
 def _grad(w, h, top, bot):
@@ -48,7 +52,8 @@ def _studio(w, h, seed):
     # warm light from the upper left
     glow = Image.new("RGBA", (w, h), (0, 0, 0, 0)); ImageDraw.Draw(glow).ellipse([-w * 0.3, -h * 0.25, w * 0.7, h * 0.45], fill=(255, 170, 90, 70))
     img.paste(glow.filter(ImageFilter.GaussianBlur(S * 0.12)), (0, 0), glow.filter(ImageFilter.GaussianBlur(S * 0.12)))
-    d = ImageDraw.Draw(img, "RGBA")
+    far = img.filter(ImageFilter.GaussianBlur(S / 200))      # far layer: a bit softer (depth of field)
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(img, "RGBA")
     # desk
     top = wall_bottom
     d.rectangle([0, top, w, h], fill=(96, 56, 36))
@@ -64,14 +69,14 @@ def _studio(w, h, seed):
     d.line([lx + S * 0.05, ly - S * 0.2, lx + S * 0.12, ly - S * 0.26], fill=(40, 40, 60), width=int(S * 0.012))
     d.polygon([(lx + S * 0.08, ly - S * 0.32), (lx + S * 0.2, ly - S * 0.24), (lx + S * 0.15, ly - S * 0.17), (lx + S * 0.05, ly - S * 0.25)], fill=(255, 200, 90))
     lg = Image.new("RGBA", (w, h), (0, 0, 0, 0)); ImageDraw.Draw(lg).ellipse([lx - S * 0.05, ly - S * 0.4, lx + S * 0.35, ly - S * 0.05], fill=(255, 210, 120, 90))
-    lg = lg.filter(ImageFilter.GaussianBlur(S * 0.06)); img.paste(lg, (0, 0), lg); d = ImageDraw.Draw(img, "RGBA")
+    lg = lg.filter(ImageFilter.GaussianBlur(S * 0.06)); img.alpha_composite(lg); d = ImageDraw.Draw(img, "RGBA")
     px = w * 0.9
     d.polygon([(px - S * 0.06, ly), (px + S * 0.06, ly), (px + S * 0.075, ly - S * 0.1), (px - S * 0.075, ly - S * 0.1)], fill=(210, 90, 60))
     for a in (-60, -30, 0, 25, 55):
         ra = math.radians(a - 90); ex, ey = px + math.cos(ra) * S * 0.16, ly - S * 0.1 + math.sin(ra) * S * 0.16
         d.line([px, ly - S * 0.1, ex, ey], fill=(40, 120, 70), width=int(S * 0.012))
         d.ellipse([ex - S * 0.035, ey - S * 0.022, ex + S * 0.035, ey + S * 0.022], fill=(60, 160, 90))
-    return img.filter(ImageFilter.GaussianBlur(S / 260))
+    return far, img.filter(ImageFilter.GaussianBlur(S / 500))
 
 def _stage(w, h):
     S = min(w, h); cx, cy = w * 0.5, h * 0.3
@@ -104,7 +109,9 @@ POSES = {   # (shoulder angle, forearm angle) per arm: 0 = hanging down, 90 = si
     "think": ((14, 8), (60, -150)),
     "shrug": ((48, 115), (48, 115)),
     "shock": ((28, 172), (28, 172)),
+    "saber": ((30, 95), (60, 165)),
 }
+SABER = (80, 190, 255)
 
 def host_layout(sc, W, H):
     """Where the host stands this scene: (pos, pose) or None."""
@@ -114,7 +121,8 @@ def host_layout(sc, W, H):
     content = sc.get("anim") or sc.get("stat") or sc.get("bars") or (sc.get("text") and not sc.get("title")) or sc.get("circles")
     pos = spec.get("pos", "right" if content else "center")
     pose = spec.get("pose", "talk" if content else ("wave" if sc.get("title") else "talk"))
-    return pos, pose
+    col = spec.get("color")
+    return pos, pose, (tuple(int(col.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)) if col else None)
 
 def caption_y(layout, W, H):
     if W > H: return H * 0.88
@@ -129,7 +137,10 @@ class Host:
         elif pos == "left": self.s = min(W, H) * 0.115; self.cx, self.cy = W * (0.2 if tall else 0.1), H * (0.83 if tall else 0.66)
         else: self.s = min(W, H) * 0.115; self.cx, self.cy = W * (0.8 if tall else 0.9), H * (0.83 if tall else 0.66)
         self.pose, self.start, self.env, self.enter, self.fps = pose, start, env, enter, fps
-        self.flip = pos == "left" and pose == "point"    # the pointing arm always aims at the content
+        # the busy arm always faces the content: pointing uses the left arm, the blade the right one
+        self.flip = (pos == "left" and pose == "point") or (pos == "right" and pose == "saber")
+        self.bust = pos != "center"
+        self.saber_col = SABER; self._hand = None
 
     def amp(self, t):
         a = self.env.get("a")
@@ -147,7 +158,53 @@ class Host:
         if k != 1: im = im.resize((max(1, int(im.width * k)), max(1, int(im.height * k))), Image.BILINEAR)
         s = self.s; bob = math.sin(t * 2.4) * s * 0.03
         # canvas origin: head centre sits at (2.5s, 1.5s) of the 5s x 6.6s canvas
-        frame.alpha_composite(im, (int(self.cx - 2.5 * s * k), int(self.cy - 1.5 * s * k + bob + (1 - min(1, k)) * s)))
+        ox, oy = self.cx - 2.5 * s * k, self.cy - 1.5 * s * k + bob + (1 - min(1, k)) * s
+        frame.alpha_composite(im, (int(ox), int(oy)))
+        if self.pose == "saber" and self._hand: self.draw_blade(frame, t, lt, ox, oy, k, im.width)
+
+    IGNITE = 0.45
+    def saber_angles(self, lt):
+        """Right arm while holding the blade: slow guard sway plus a big swing every ~2.6 s."""
+        sw = math.sin(lt * 1.9); swing = max(0.0, math.sin(lt * 2.4 - 1.2)) ** 6
+        lift = 45 if getattr(self, "bust", False) else 0      # only the upper body shows: hold it higher
+        return 50 + lift + 16 * sw + 40 * swing, 150 + 25 * math.sin(lt * 1.9 + 0.7) - 95 * swing * (0.5 if lift else 1)
+
+    def events(self):
+        if self.pose != "saber": return []
+        t = self.start + self.IGNITE
+        return [{"t": t, "sound": "saber"}, {"t": t, "shake": 7, "dur": 0.3}]
+
+    def draw_blade(self, frame, t, lt, ox, oy, k, imw):
+        """Glowing energy blade from the host's hand: ignites with a springy extension, flickers, leaves a trail."""
+        ign = mo.ease_out_back((lt - self.IGNITE) / 0.35, 1.4)
+        if ign <= 0.01: return
+        s = self.s * k; hx, hy = self._hand
+        if self.flip: hx = imw / k - hx
+        hx, hy = ox + hx * k, oy + hy * k
+        L = 2.8 * s * ign; flick = 1 + 0.06 * math.sin(t * 47) + 0.04 * math.sin(t * 23)
+        def tip(a):
+            dx, dy = math.sin(a), math.cos(a)
+            if self.flip: dx = -dx
+            return (hx + dx * s * 0.36, hy + dy * s * 0.36), (hx + dx * (s * 0.36 + L), hy + dy * (s * 0.36 + L))
+        trail = [(self.saber_angles(lt - dt)[1], al) for dt, al in ((0.1, 0.18), (0.05, 0.35))] + [(self.saber_angles(lt)[1], 1.0)]
+        pad = int(s * 0.6); pts = []
+        for a, _ in trail: pts += list(tip(math.radians(a)))
+        x0 = int(min(p[0] for p in pts)) - pad; y0 = int(min(p[1] for p in pts)) - pad
+        x1 = int(max(p[0] for p in pts)) + pad; y1 = int(max(p[1] for p in pts)) + pad
+        glow = Image.new("RGBA", (x1 - x0, y1 - y0), (0, 0, 0, 0)); g = ImageDraw.Draw(glow)
+        core = Image.new("RGBA", glow.size, (0, 0, 0, 0)); c = ImageDraw.Draw(core)
+        col = self.saber_col
+        for a, al in trail:
+            (bx, by), (ex, ey) = tip(math.radians(a))
+            seg = [bx - x0, by - y0, ex - x0, ey - y0]
+            g.line(seg, fill=col + (int(170 * al),), width=max(4, int(s * 0.55 * flick)))
+            if al == 1.0:
+                c.line(seg, fill=tuple(min(255, v + 90) for v in col) + (255,), width=max(3, int(s * 0.2 * flick)))
+                c.line(seg, fill=(255, 255, 255, 255), width=max(2, int(s * 0.08)))
+                r_ = s * 0.04
+                c.ellipse([seg[2] - r_, seg[3] - r_, seg[2] + r_, seg[3] + r_], fill=(255, 255, 255, 255))
+        glow = glow.filter(ImageFilter.GaussianBlur(s * 0.16)); glow.alpha_composite(core)
+        frame.alpha_composite(glow, (x0, y0))
 
     def render(self, t, lt):
         s0 = self.s; Q = 2; s = s0 * Q
@@ -175,6 +232,7 @@ class Host:
             if self.pose == "cheer": sa += 8 * math.sin(lt * 7 + side); fa += 10 * math.sin(lt * 7 + side)
             if self.pose == "point" and side == -1: sa += 3 * math.sin(lt * 4); fa += 4 * math.sin(lt * 4)
             if self.pose == "shrug": sa += 6 * math.sin(lt * 2.5)
+            if self.pose == "saber" and side == 1: sa, fa = self.saber_angles(lt)
             arms.append((side, sa, fa))
         # body (hoodie)
         top, bot = hy + s * 1.0, hy + s * 3.45
@@ -235,6 +293,12 @@ class Host:
             for wdt, col in ((int(s * 0.3) + ow * 2, INK), (int(s * 0.3), hood)):
                 d.line([shx, shy, ex_, ey_, hx_, hy_], fill=col, width=wdt, joint="curve")
             hr = s * 0.19
+            if self.pose == "saber" and side == 1:   # the hilt, gripped in this hand
+                dx_, dy_ = side * math.sin(a2), math.cos(a2)
+                hb = [hx_ - dx_ * s * 0.2, hy_ - dy_ * s * 0.2, hx_ + dx_ * s * 0.36, hy_ + dy_ * s * 0.36]
+                d.line(hb, fill=INK, width=int(s * 0.2) + ow * 2); d.line(hb, fill=(185, 190, 200), width=int(s * 0.2))
+                d.line([hb[0] + dx_ * s * 0.1, hb[1] + dy_ * s * 0.1, hb[0] + dx_ * s * 0.2, hb[1] + dy_ * s * 0.2], fill=(40, 40, 50), width=int(s * 0.2))
+                self._hand = (hx_ / Q, hy_ / Q)
             d.ellipse([hx_ - hr, hy_ - hr, hx_ + hr, hy_ + hr], fill=skin, outline=INK, width=ow)
             if self.pose == "point" and side == -1:   # index finger
                 fx_, fy_ = hx_ + side * math.sin(a2) * s * 0.3, hy_ + math.cos(a2) * s * 0.3
@@ -294,3 +358,19 @@ class ChunkCaptions:
                     sc = 0.7 + 0.3 * mo.ease_out_back(k, 2.2); im = im.resize((max(1, int(im.width * sc)), max(1, int(im.height * sc))), Image.BILINEAR)
                 frame.alpha_composite(im, (int(self.W / 2 - im.width / 2), int(y - im.height / 2)))
                 return
+
+class NearBokeh:
+    """Front layer: big soft out-of-focus dots drifting faster than everything else (parallax)."""
+    def __init__(self, W, H, n=7, seed=8, color=(255, 205, 150)):
+        rng = random.Random(seed); S = min(W, H); self.W, self.H = W, H; self.items = []
+        for i in range(n):
+            r = int(S * rng.uniform(0.03, 0.08)); im = Image.new("RGBA", (r * 4, r * 4), (0, 0, 0, 0))
+            ImageDraw.Draw(im).ellipse([r, r, r * 3, r * 3], fill=color + (rng.randint(28, 60),))
+            self.items.append((im.filter(ImageFilter.GaussianBlur(r * 0.45)), rng.uniform(0, W), rng.uniform(0, H), rng.uniform(8, 22) * S / 1000, i))
+
+    def draw(self, frame, t, px=0.0):
+        for im, x0, y0, sp, i in self.items:
+            w = self.W + im.width
+            x = (x0 + t * sp * 10 + px * self.W * 0.07) % w - im.width / 2
+            y = y0 + math.sin(t * 0.5 + i) * self.H * 0.015
+            frame.alpha_composite(im, (int(x - im.width / 2), int(y - im.height / 2)))

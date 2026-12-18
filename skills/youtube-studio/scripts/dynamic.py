@@ -251,9 +251,11 @@ def motion_elements(mo, sc, W, H, st, glow, card_accent, at, pops, dur=5.0, host
         import studio
         lay, env, prev = host
         if lay:
-            pos, pose = lay
-            els.append(studio.Host(W, H, pos, pose, at, env, enter=(prev is None or prev[0] != pos)))
-            if prev is None or prev[0] != pos: pops.append(at)
+            pos, pose, col = lay; enter = prev is None or prev[0] != pos
+            h_ = studio.Host(W, H, pos, pose, at + (0.3 if enter else 0), env, enter=enter)   # host enters after the content
+            if col: h_.saber_col = col
+            els.append(h_)
+            if enter: pops.append(at + 0.3)
     return els, top
 
 def _motion_elements(mo, sc, W, H, st, glow, card_accent, at, pops, dur=5.0, host=None):
@@ -377,11 +379,12 @@ def render(a, sb, base):
                 caps.add(t + mv.LEAD, caption_groups(word_times(speech, sc["narration"])), studio.caption_y(lay, W, H))
             elif use_caps: caps.add(t + mv.LEAD, caption_groups(word_times(speech, sc["narration"])))
         # background, a little larger for drift
+        mid = None
         bw, bh = int(W * 1.1), int(H * 1.1)
         if studio_look and not sc.get("image"):
             kind = sc.get("bg") if sc.get("bg") in ("studio", "stage", "stars", "space") else ("stage" if sc.get("title") else "studio")
-            if kind not in bg_cache: bg_cache[kind] = studio.background(kind, bw, bh)
-            bg = bg_cache[kind]
+            if kind not in bg_cache: bg_cache[kind] = studio.layers(kind, bw, bh)
+            bg, mid = bg_cache[kind]
         elif look == "motion" and not sc.get("image"):
             kind = "stars" if sc.get("bg", st["bg"]) == "stars" else "smoke"
             if kind not in bg_cache:
@@ -409,7 +412,7 @@ def render(a, sb, base):
                 snd = e.get("sound", "boom" if e.get("shake", 0) >= 12 else ("sparkle" if "burst" in e else None))
                 if snd: fx_sounds.append((e["t"], snd))
             trans = sc.get("transition", ["zoom", "whip", "wipe"][i % 3] if i > 0 else "none")
-            scenes.append({"start": t, "frames": frames, "bg": bg, "els": els, "fx": ev, "focus": focus, "trans": trans, "dur": dur})
+            scenes.append({"start": t, "frames": frames, "bg": bg, "mid": mid, "els": els, "fx": ev, "focus": focus, "trans": trans, "dur": dur})
             t += dur
             continue
         # elements, staggered
@@ -450,21 +453,31 @@ def render(a, sb, base):
     if look == "motion":
         import fx as FX
         prev_last = None; S = min(W, H)
+        near = studio.NearBokeh(W, H) if studio_look else None
         for sc in scenes:
             bg = sc["bg"]; bw, bh = bg.size; ev = sc["fx"]; bursts = FX.Bursts(ev, S); trans = sc["trans"]
             for f in range(sc["frames"]):
                 tt = fi / FPS; k = f / max(1, sc["frames"] - 1); lt = tt - sc["start"]
                 z, fx_, fy_ = FX.camera(ev, sc["start"], sc["dur"], W, H, lt, sc["focus"])
-                ox = (bw - W) * (0.2 + 0.6 * k); oy = (bh - H) * (0.5 + 0.3 * math.sin(k * math.pi) - 0.15)
+                # parallax: one slow continuous pan; far moves least, mid more, front most, near bokeh fastest
+                px = math.sin(tt * 0.42) * 0.7 + math.sin(tt * 1.05 + 1) * 0.3; py = math.cos(tt * 0.33)
+                mx, my = (bw - W) / 2, (bh - H) / 2
+                ox = mx + px * W * 0.012 + (k - 0.5) * W * 0.02; oy = my + py * H * 0.006
                 frame = bg.crop((int(ox), int(oy), int(ox) + W, int(oy) + H)).convert("RGBA")
-                # the background only drifts; the camera zooms the foreground layer: depth for free
+                if sc.get("mid") is not None:
+                    ox2 = min(max(mx + px * W * 0.026 + (k - 0.5) * W * 0.035, 0), bw - W); oy2 = min(max(my + py * H * 0.012, 0), bh - H)
+                    frame.alpha_composite(sc["mid"].crop((int(ox2), int(oy2), int(ox2) + W, int(oy2) + H)))
                 particles.draw(frame, tt)
+                # constant micro-movement, so the picture never sits still (even in pauses)
+                z *= 1 + 0.006 * math.sin(tt * 1.3)
+                mdx = int(-px * W * 0.012 + S * 0.0035 * math.sin(tt * 1.7)); mdy = int(-py * H * 0.004 + S * 0.0035 * math.sin(tt * 1.15 + 1))
                 layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
                 for el in sc["els"]: el.draw(layer, tt)
                 bursts.draw(layer, tt)
                 layer = FX.zoom(layer, z, fx_, fy_)
                 dx, dy = FX.shake(ev, tt, fi)
-                frame.alpha_composite(FX.offset(layer, dx, dy))
+                frame.alpha_composite(FX.offset(layer, int(dx + mdx), int(dy + mdy)))
+                if near is not None: near.draw(frame, tt, -px)
                 FX.flash(frame, ev, tt)
                 if trans == "zoom":
                     pk = f / (0.28 * FPS)
@@ -515,7 +528,7 @@ def render(a, sb, base):
             i0 = int(s * SR); fx[i0:i0 + pp.size] += pp[:max(0, n - i0)]
         if fx_sounds:
             import fx as FX
-            bank = {"boom": FX.boom(SR), "sparkle": FX.sparkle(SR)}
+            bank = {"boom": FX.boom(SR), "sparkle": FX.sparkle(SR), "saber": FX.saber(SR)}
             for s, name in fx_sounds:
                 snd = bank.get(name)
                 if snd is None: continue

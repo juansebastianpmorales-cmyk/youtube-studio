@@ -124,3 +124,15 @@ def sparkle(SR, dur=0.35):
         s = t - i * 0.04; m = s >= 0
         x[m] += np.sin(2 * np.pi * fr * s[m]) * np.exp(-s[m] * 14)
     return (x / (np.abs(x).max() + 1e-9) * 0.18).astype(np.float32)
+
+def saber(SR, dur=0.9):
+    """Energy-blade ignition: a rising buzzy hum with a crackle, settling into a hum."""
+    t = np.arange(int(SR * dur)) / SR
+    f0 = 70 + 55 * (1 - np.exp(-t * 18)) + 3 * np.sin(2 * np.pi * 5 * t)
+    ph = 2 * np.pi * np.cumsum(f0) / SR
+    x = np.sin(ph) * 0.6 + np.sin(2 * ph) * 0.35 + np.sign(np.sin(ph)) * 0.12 + np.sin(3.01 * ph) * 0.15
+    rng = np.random.default_rng(9); crack = rng.standard_normal(t.size) * np.exp(-t * 25)
+    sweep = np.sin(2 * np.pi * np.cumsum(600 + 1800 * np.exp(-t * 12)) / SR) * np.exp(-t * 10) * 0.4
+    env = np.minimum(1, t / 0.03) * (0.55 + 0.45 * np.exp(-t * 6)) * np.minimum(1, (dur - t) / 0.25)
+    y = (x + crack * 0.5 + sweep) * env
+    return (y / (np.abs(y).max() + 1e-9) * 0.4).astype(np.float32)

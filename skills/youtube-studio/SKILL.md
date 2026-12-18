@@ -65,6 +65,14 @@ ffmpeg -v error -ss 3 -i video.mp4 -frames:v 1 -vf scale=400:-1 frame.png   # th
   `"host": "talk"|"wave"|"point"|"cheer"|"think"|"shrug"|"shock"` or `{"pose","pos":"center"|"right"|"left"}`
   or `false`. Content scenes put the host bottom-right pointing at the panel; title scenes put
   him center stage. Captions are 2-3 UPPERCASE words with the key word in yellow. Planets stay 3D.
+  `"host": {"pose": "saber", "color": "#5CFF7A"}`: the host ignites a glowing energy blade in
+  his hand (springy ignition, flicker, swing trail, ignition sound); default color blue.
+  Motion rules (user's request 2026-12-18): every entrance uses the spring easing
+  (motion.ease_out_back: overshoot, then a small settling bounce); elements enter staggered
+  (panel/card, then kicker and icons, then chips, then the host ~0.3 s later); depth is split
+  into far (wall), mid (desk and props), front (content and host) and near (soft bokeh) layers
+  panning at different speeds; the front layer always has a tiny breathing/float so nothing is
+  ever still, even in pauses of the narration.
   Voice for this look: sharvard with `"piper": {"pitch": 1.26, "tempo": 1.07}` (brighter and
   faster, closest to the reference's energetic delivery). Don't clone a real person's voice.
 - 3D bodies (globe3d.py, shaded spheres rendered with numpy, procedural textures; the user asked
