@@ -857,6 +857,7 @@ class Story:
         for a in spec.get("actors", []):
             key = a["emoji"].replace("\ufe0f", "") if a.get("emoji") else ""
             m3 = (EMOJI3D.get(key) or ANIMAL3D.get(key)) if key and not a.get("keep_emoji") else None
+            if a.get("animal") or a.get("object"): m3 = a.get("animal") or a.get("object"); a = dict(a, emoji=a.get("emoji", "x"))
             if m3:   # objects are real 3D models, not flat emoji
                 p = self._emoji_prop(a, m3); self.props.append((p, model(m3, p, rng))); continue
             self.people.append((a, Person(a) if not a.get("emoji") else None))
@@ -935,7 +936,7 @@ class Story:
 
     def _emoji_prop(self, a, m3):
         size = float(a.get("size", 0.6)) * float(a.get("scale", 1.0))
-        animal = m3 in ANIMAL3D.values()
+        animal = m3 in set(ANIMAL3D.values()) | {"emu"}
         sc = size * 0.12 if m3 == "house" else (max(0.3, size * 1.15) if animal else max(0.32, size * 1.6))
         dy = -size * 0.5 if a.get("center") else 0.0
         at = list(a.get("at", [0, 0, 0])); at[1] += dy

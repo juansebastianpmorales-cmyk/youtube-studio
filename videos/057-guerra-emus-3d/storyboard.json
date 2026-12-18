@@ -19,7 +19,8 @@
        3
       ],
       "size": 1.3,
-      "hop": true
+      "hop": true,
+      "animal": "emu"
      },
      {
       "who": "soldier",
@@ -88,7 +89,8 @@
        4
       ],
       "size": 1.2,
-      "hop": true
+      "hop": true,
+      "animal": "emu"
      },
      {
       "emoji": "🐦",
@@ -98,7 +100,8 @@
        5
       ],
       "size": 1.2,
-      "hop": true
+      "hop": true,
+      "animal": "emu"
      },
      {
       "emoji": "🐦",
@@ -108,7 +111,8 @@
        4.5
       ],
       "size": 1.2,
-      "hop": true
+      "hop": true,
+      "animal": "emu"
      },
      {
       "emoji": "🐦",
@@ -118,7 +122,8 @@
        7
       ],
       "size": 1.2,
-      "hop": true
+      "hop": true,
+      "animal": "emu"
      },
      {
       "emoji": "🐦",
@@ -128,7 +133,8 @@
        7.5
       ],
       "size": 1.2,
-      "hop": true
+      "hop": true,
+      "animal": "emu"
      },
      {
       "emoji": "🌾",
@@ -228,7 +234,8 @@
        ],
        "at": 0.2,
        "dur": 0.6
-      }
+      },
+      "animal": "emu"
      },
      {
       "emoji": "🐦",
@@ -246,7 +253,8 @@
        ],
        "at": 0.25,
        "dur": 0.6
-      }
+      },
+      "animal": "emu"
      },
      {
       "emoji": "🐦",
@@ -264,7 +272,8 @@
        ],
        "at": 0.3,
        "dur": 0.6
-      }
+      },
+      "animal": "emu"
      }
     ],
     "fx": [
@@ -320,7 +329,8 @@
        3
       ],
       "size": 1.3,
-      "hop": true
+      "hop": true,
+      "animal": "emu"
      }
     ],
     "shot": "low",
@@ -369,7 +379,8 @@
        3
       ],
       "size": 1.5,
-      "hop": true
+      "hop": true,
+      "animal": "emu"
      }
     ],
     "shot": "orbit",
