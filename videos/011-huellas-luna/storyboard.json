@@ -1,0 +1,153 @@
+{
+ "format": "short",
+ "look": "studio",
+ "voice": "auto",
+ "piper": {
+  "pitch": 1.26,
+  "tempo": 1.07,
+  "noise_scale": 0.6,
+  "noise_w": 0.7
+ },
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "title": true,
+   "world": {
+    "preset": "studio"
+   },
+   "text": "Aquí tus huellas durarían millones de años",
+   "icons": [
+    "👣"
+   ],
+   "host": {
+    "pose": "shock",
+    "pos": "center"
+   },
+   "narration": "Hay un lugar donde tus huellas durarían millones de años. ¿Adivinas dónde?"
+  },
+  {
+   "world": {
+    "preset": "studio"
+   },
+   "kicker": "Pista 1",
+   "text": "Nunca hay viento ni lluvia",
+   "icons": [
+    "🌬️",
+    "☔"
+   ],
+   "host": "think",
+   "narration": "Primera pista: ahí nunca sopla el viento y jamás llueve."
+  },
+  {
+   "world": {
+    "preset": "studio"
+   },
+   "kicker": "Pista 2",
+   "text": "El cielo es negro, incluso de día",
+   "icons": [
+    "🌑"
+   ],
+   "host": "point",
+   "narration": "Segunda: el cielo es negro, incluso a mediodía."
+  },
+  {
+   "world": {
+    "preset": "studio"
+   },
+   "kicker": "Pista 3",
+   "bars": {
+    "title": "Temperatura del suelo",
+    "unit": " °C",
+    "items": [
+     {
+      "label": "De día",
+      "value": 120,
+      "highlight": true
+     },
+     {
+      "label": "De noche",
+      "value": -130
+     }
+    ]
+   },
+   "host": "shock",
+   "narration": "Tercera: de día el suelo llega a unos ciento veinte grados, y de noche baja a menos de ciento treinta bajo cero."
+  },
+  {
+   "world": {
+    "preset": "studio"
+   },
+   "kicker": "Pista 4",
+   "stat": {
+    "value": "29,5 días",
+    "label": "dura un día completo, de amanecer a amanecer"
+   },
+   "icons": [
+    "🌅"
+   ],
+   "host": "think",
+   "narration": "Cuarta: de un amanecer al siguiente pasan casi treinta días."
+  },
+  {
+   "world": {
+    "preset": "studio"
+   },
+   "kicker": "Última pista",
+   "stat": {
+    "value": "12",
+    "label": "personas han caminado ahí"
+   },
+   "icons": [
+    "🧑‍🚀"
+   ],
+   "host": "point",
+   "narration": "Y la última: hasta hoy, solo doce personas han caminado ahí."
+  },
+  {
+   "title": true,
+   "world": {
+    "preset": "moon",
+    "footprints": true
+   },
+   "text": "¡La Luna!",
+   "host": {
+    "pose": "cheer",
+    "pos": "center"
+   },
+   "narration": "¡Es la Luna! Sin viento ni lluvia que las borren, las huellas de los astronautas del Apolo siguen ahí."
+  },
+  {
+   "world": {
+    "preset": "moon",
+    "footprints": true
+   },
+   "kicker": "¿Hasta cuándo?",
+   "text": "Podrían durar millones de años",
+   "icons": [
+    "👣",
+    "⏳"
+   ],
+   "chips": [
+    "☄️ Solo las borran micrometeoritos"
+   ],
+   "host": "point",
+   "narration": "Solo los diminutos meteoritos que caen poco a poco las irán borrando, así que podrían durar millones de años."
+  },
+  {
+   "title": true,
+   "world": {
+    "preset": "moon",
+    "footprints": true
+   },
+   "text": "¿Lo adivinaste?",
+   "host": {
+    "pose": "wave",
+    "pos": "center"
+   },
+   "narration": "¿Lo adivinaste? Dímelo en los comentarios."
+  }
+ ]
+}

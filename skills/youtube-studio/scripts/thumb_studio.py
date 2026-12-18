@@ -13,9 +13,13 @@ W, H = 1280, 720
 def make(out, lines, key, planet, pose="shock", emoji=None, bg="stage"):
     img = studio.background(bg, W, H).convert("RGBA")
     # planet, big, on the right with a soft dark vignette behind the text side
-    g = globe3d.Globe(planet); size = 470 if globe3d.kind_of(planet) != "saturn" else 350
-    pl = g.render(size, spin=0.8, t=0.4, light=(-0.7, 0.4, 0.6))
-    img.alpha_composite(pl, (int(W * 0.74 - pl.width / 2), int(H * 0.42 - pl.height / 2)))
+    if planet and planet != "none":   # "none" keeps the answer secret (guess-style Shorts)
+        g = globe3d.Globe(planet); size = 470 if globe3d.kind_of(planet) != "saturn" else 350
+        pl = g.render(size, spin=0.8, t=0.4, light=(-0.7, 0.4, 0.6))
+        img.alpha_composite(pl, (int(W * 0.74 - pl.width / 2), int(H * 0.42 - pl.height / 2)))
+    else:
+        q = mo.emoji_img("❓", 330).rotate(8, Image.BICUBIC, expand=True)
+        img.alpha_composite(q, (int(W * 0.74 - q.width / 2), int(H * 0.36 - q.height / 2)))
     vig = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(vig).rectangle([0, 0, W * 0.5, H], fill=(20, 10, 20, 120))
     img.alpha_composite(vig.filter(ImageFilter.GaussianBlur(120)))
     # host reacting, bottom right, in front of the planet

@@ -249,8 +249,8 @@ def motion_elements(mo, sc, W, H, st, glow, card_accent, at, pops, dur=5.0, host
     els, top = _motion_elements(mo, sc, W, H, st, glow, card_accent, at, pops, dur, host)
     if host is not None:
         import studio
-        lay, env, prev = host
-        if lay:
+        lay, env, prev = host[:3]
+        if lay and len(host) < 4:   # in a 3D world the host is drawn by the world itself
             pos, pose, col = lay; enter = prev is None or prev[0] != pos
             h_ = studio.Host(W, H, pos, pose, at + (0.3 if enter else 0), env, enter=enter)   # host enters after the content
             if col: h_.saber_col = col
@@ -282,7 +282,8 @@ def _motion_elements(mo, sc, W, H, st, glow, card_accent, at, pops, dur=5.0, hos
         hero_y = H * (0.28 if tall else 0.33); hs = int(min(W, H) * (0.24 if tall else 0.26))
         if studio_look and host[0] and host[0][0] == "center":   # host stands below: lift the title
             hero_y = H * (0.13 if tall else 0.2); hs = int(min(W, H) * (0.18 if tall else 0.2))
-        if sc.get("globe"):  # a spinning 3D planet as the hero (globe3d.py)
+        if sc.get("world") and not sc.get("globe") and not icons: pass   # the 3D world is the hero
+        elif sc.get("globe"):  # a spinning 3D planet as the hero (globe3d.py)
             import globe3d
             els.append(globe3d.GlobeHero(sc["globe"], W / 2, hero_y, hs, glow, at)); pops.append(at + 0.1)
         else:
@@ -396,6 +397,10 @@ def render(a, sb, base):
             hl = None
             if studio_look:
                 lay = studio.host_layout(sc, W, H); hl = (lay, host_env, prev_host); prev_host = lay
+                if sc.get("world"):   # 2D host as a cut-out inside a 3D world (world3d.py)
+                    import world3d
+                    world = world3d.World(sc["world"], W, H, lay, host_env, t + 0.12, dur, FPS); hl = (lay, host_env, prev_host, "world")
+                else: world = None
             els, at = motion_elements(mo, sc, W, H, st, glow, card_accent, t + 0.12, pops, dur, hl)
             if i > 0: whooshes.append(t)
             ev, focus = [], None
@@ -412,7 +417,7 @@ def render(a, sb, base):
                 snd = e.get("sound", "boom" if e.get("shake", 0) >= 12 else ("sparkle" if "burst" in e else None))
                 if snd: fx_sounds.append((e["t"], snd))
             trans = sc.get("transition", ["zoom", "whip", "wipe"][i % 3] if i > 0 else "none")
-            scenes.append({"start": t, "frames": frames, "bg": bg, "mid": mid, "els": els, "fx": ev, "focus": focus, "trans": trans, "dur": dur})
+            scenes.append({"start": t, "frames": frames, "bg": bg, "mid": mid, "world": world if studio_look else None, "els": els, "fx": ev, "focus": focus, "trans": trans, "dur": dur})
             t += dur
             continue
         # elements, staggered
@@ -463,8 +468,9 @@ def render(a, sb, base):
                 px = math.sin(tt * 0.42) * 0.7 + math.sin(tt * 1.05 + 1) * 0.3; py = math.cos(tt * 0.33)
                 mx, my = (bw - W) / 2, (bh - H) / 2
                 ox = mx + px * W * 0.012 + (k - 0.5) * W * 0.02; oy = my + py * H * 0.006
-                frame = bg.crop((int(ox), int(oy), int(ox) + W, int(oy) + H)).convert("RGBA")
-                if sc.get("mid") is not None:
+                if sc.get("world") is not None: frame = sc["world"].render(tt)
+                else: frame = bg.crop((int(ox), int(oy), int(ox) + W, int(oy) + H)).convert("RGBA")
+                if sc.get("mid") is not None and sc.get("world") is None:
                     ox2 = min(max(mx + px * W * 0.026 + (k - 0.5) * W * 0.035, 0), bw - W); oy2 = min(max(my + py * H * 0.012, 0), bh - H)
                     frame.alpha_composite(sc["mid"].crop((int(ox2), int(oy2), int(ox2) + W, int(oy2) + H)))
                 particles.draw(frame, tt)

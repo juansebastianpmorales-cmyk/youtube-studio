@@ -101,6 +101,15 @@ ffmpeg -v error -ss 3 -i video.mp4 -frames:v 1 -vf scale=400:-1 frame.png   # th
   Keep thumbnail claims literally true (e.g. "el ATARDECER es azul", not "el cielo es azul").
   Voice for this look: sharvard with `"piper": {"pitch": 1.26, "tempo": 1.07}` (brighter and
   faster, closest to the reference's energetic delivery). Don't clone a real person's voice.
+- 2D characters in a 3D world (world3d.py, the user's request 2026-12-18): in the studio look, a
+  scene with `"world": {"preset": "studio"}` (the orange studio as a real 3D room: floor, panel
+  wall, desk, crates, a desk globe, a floating Saturn) or `{"preset": "moon", "footprints": true}`
+  (lunar plain to the horizon, black sky, the Earth, rocks, a lander, a footprint trail; the host
+  wears a space helmet). The camera orbits the host (`"orbit"` degrees, default 11) so the
+  world shows real parallax; the host is a flat cut-out with a ground shadow. Cards, panels and
+  captions stay on top as 2D UI. ~0.25 s a frame. For guess-style Shorts don't let the world give
+  the answer away early (use "studio" for the clues, the answer's world for the reveal), and
+  make the thumbnail with `--planet none` so it keeps the secret.
 - 3D bodies (globe3d.py, shaded spheres rendered with numpy, procedural textures; the user asked
   for 3D objects inside the current style): planets earth moon sun mars venus mercury jupiter
   saturn uranus neptune (Spanish names work too). Scene kinds: planet3d (one big turning planet,
