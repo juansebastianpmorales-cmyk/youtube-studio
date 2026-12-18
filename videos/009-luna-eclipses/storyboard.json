@@ -1,0 +1,135 @@
+{
+ "format": "short",
+ "look": "studio",
+ "voice": "auto",
+ "piper": {
+  "pitch": 1.26,
+  "tempo": 1.07,
+  "noise_scale": 0.6,
+  "noise_w": 0.7
+ },
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "title": true,
+   "bg": "stage",
+   "globe": "moon",
+   "text": "La Luna nos está quitando algo",
+   "host": {
+    "pose": "shock",
+    "pos": "center"
+   },
+   "narration": "La Luna nos está quitando algo, y nunca lo vamos a recuperar."
+  },
+  {
+   "kicker": "Pista 1",
+   "anim": {
+    "type": "orbit3d",
+    "planet": "earth",
+    "moon": "moon"
+   },
+   "icons": [
+    "🔍"
+   ],
+   "host": "point",
+   "narration": "Primera pista: la Luna no se queda quieta. Se está alejando de nosotros."
+  },
+  {
+   "kicker": "Cada año",
+   "stat": {
+    "value": "3,8 cm",
+    "label": "se aleja la Luna de la Tierra"
+   },
+   "icons": [
+    "💅",
+    "📏"
+   ],
+   "host": "shock",
+   "narration": "Unos tres coma ocho centímetros cada año, más o menos lo que crecen tus uñas."
+  },
+  {
+   "kicker": "¿Cómo lo sabemos?",
+   "text": "Rebotamos láseres en espejos que dejaron en la Luna",
+   "icons": [
+    "🔦",
+    "🪞"
+   ],
+   "host": "think",
+   "narration": "Y no es un cálculo al aire: lo medimos rebotando láseres en espejos que dejaron los astronautas del Apolo."
+  },
+  {
+   "kicker": "¿Por qué?",
+   "text": "Las mareas frenan a la Tierra y empujan a la Luna",
+   "icons": [
+    "🌊"
+   ],
+   "host": "point",
+   "narration": "La culpa es de las mareas: frenan poquito a poco el giro de la Tierra y empujan a la Luna hacia afuera."
+  },
+  {
+   "kicker": "Y aquí se pone raro",
+   "bars": {
+    "title": "Duración de un día",
+    "unit": " h",
+    "items": [
+     {
+      "label": "Hace 1.400 M de años",
+      "value": 18.7
+     },
+     {
+      "label": "Dinosaurios",
+      "value": 23.5
+     },
+     {
+      "label": "Hoy",
+      "value": 24,
+      "highlight": true
+     }
+    ]
+   },
+   "host": "shrug",
+   "narration": "Pero eso no es lo más raro. Como la Tierra se va frenando, antes los días eran más cortos: en la época de los dinosaurios duraban unas veintitrés horas y media, y hace mil cuatrocientos millones de años, menos de diecinueve."
+  },
+  {
+   "kicker": "Adelanta el reloj",
+   "anim": {
+    "type": "calendar",
+    "count": "600 millones de años"
+   },
+   "icons": [
+    "⏩"
+   ],
+   "host": "think",
+   "narration": "Ahora adelanta el reloj unos seiscientos millones de años…"
+  },
+  {
+   "kicker": "Lo que perderemos",
+   "text": "Los eclipses totales de Sol",
+   "icons": [
+    "🌑",
+    "☀️"
+   ],
+   "chips": [
+    "😢 Para siempre"
+   ],
+   "host": "shock",
+   "narration": "La Luna estará tan lejos que se verá demasiado pequeña para tapar todo el Sol. Se acabarán para siempre los eclipses totales."
+  },
+  {
+   "title": true,
+   "bg": "stage",
+   "text": "Si te toca ver uno, no te lo pierdas",
+   "icons": [
+    "🕶️"
+   ],
+   "host": {
+    "pose": "wave",
+    "pos": "center"
+   },
+   "narration": "Así que si te toca ver uno, no te lo pierdas. Síguenos para más."
+  }
+ ]
+}
