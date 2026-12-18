@@ -410,5 +410,11 @@
    },
    "narration": "¿Tu perro haría lo mismo por ti? Dímelo en los comentarios."
   }
- ]
+ ],
+ "piper": {
+  "pitch": 1.26,
+  "tempo": 1.07,
+  "noise_scale": 0.6,
+  "noise_w": 0.7
+ }
 }

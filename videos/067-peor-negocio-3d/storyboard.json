@@ -352,5 +352,11 @@
    },
    "narration": "Cuando le preguntaban por el trato, decía: en la vida, a veces uno hace malos negocios. ¿Tú habrías hecho ese trato? Dímelo en los comentarios."
   }
- ]
+ ],
+ "piper": {
+  "pitch": 1.26,
+  "tempo": 1.07,
+  "noise_scale": 0.6,
+  "noise_w": 0.7
+ }
 }
