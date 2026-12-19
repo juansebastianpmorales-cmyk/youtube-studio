@@ -1,0 +1,316 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "sea",
+    "actors": [
+     {
+      "who": "fisherman",
+      "at": [
+       -1.2,
+       0,
+       3
+      ],
+      "pose": "shock"
+     },
+     {
+      "emoji": "🦦",
+      "at": [
+       0.4,
+       0.2,
+       4
+      ],
+      "size": 0.6,
+      "float": true
+     },
+     {
+      "emoji": "🦦",
+      "at": [
+       1.2,
+       0.2,
+       4.2
+      ],
+      "size": 0.6,
+      "float": true
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "boat",
+      "at": [
+       -1.2,
+       0,
+       3
+      ],
+      "scale": 0.8
+     }
+    ],
+    "label": "Nutrias marinas"
+   },
+   "narration": "Estos animales se toman de la mano para dormir."
+  },
+  {
+   "story": {
+    "set": "sea",
+    "actors": [
+     {
+      "emoji": "🦦",
+      "at": [
+       -0.4,
+       0.2,
+       3.6
+      ],
+      "size": 0.7,
+      "float": true
+     },
+     {
+      "emoji": "🦦",
+      "at": [
+       0.5,
+       0.2,
+       3.7
+      ],
+      "size": 0.7,
+      "float": true
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     0.6,
+     3.6
+    ],
+    "dist": 4
+   },
+   "narration": "Son las nutrias marinas. Duermen flotando boca arriba en el mar… y ahí está el problema: mientras duermen, las corrientes las pueden separar."
+  },
+  {
+   "story": {
+    "set": "sea",
+    "actors": [
+     {
+      "emoji": "🦦",
+      "at": [
+       -0.3,
+       0.2,
+       3.6
+      ],
+      "size": 0.7,
+      "float": true
+     },
+     {
+      "emoji": "🦦",
+      "at": [
+       0.4,
+       0.2,
+       3.7
+      ],
+      "size": 0.7,
+      "float": true
+     },
+     {
+      "emoji": "🦦",
+      "at": [
+       1.2,
+       0.2,
+       4.2
+      ],
+      "size": 0.6,
+      "float": true
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     0.6,
+     3.8
+    ],
+    "dist": 4.2,
+    "big": {
+     "text": "de la mano",
+     "sub": "para no separarse",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.5
+    }
+   },
+   "narration": "Por eso a veces se agarran de las patas con otra nutria, o se enrollan en algas para no irse a la deriva."
+  },
+  {
+   "story": {
+    "set": "sea",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -1.2,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "emoji": "🦦",
+      "at": [
+       0.5,
+       0.2,
+       4
+      ],
+      "size": 0.6,
+      "float": true
+     },
+     {
+      "emoji": "🦦",
+      "at": [
+       1.3,
+       0.2,
+       4.2
+      ],
+      "size": 0.6,
+      "float": true
+     },
+     {
+      "emoji": "🦦",
+      "at": [
+       0.9,
+       0.2,
+       5.2
+      ],
+      "size": 0.6,
+      "float": true
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "boat",
+      "at": [
+       -1.2,
+       0,
+       3
+      ],
+      "scale": 0.8
+     }
+    ]
+   },
+   "narration": "A los grupos de nutrias que descansan juntas en el agua se les llama balsas. Algunas reúnen a decenas de nutrias."
+  },
+  {
+   "story": {
+    "set": "sea",
+    "actors": [
+     {
+      "who": "fisherman",
+      "at": [
+       -1.2,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     },
+     {
+      "emoji": "🦦",
+      "at": [
+       0.6,
+       0.2,
+       4
+      ],
+      "size": 0.6,
+      "float": true
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "boat",
+      "at": [
+       -1.2,
+       0,
+       3
+      ],
+      "scale": 0.8
+     }
+    ],
+    "big": {
+     "text": "150 000",
+     "sub": "pelos por cm²",
+     "at": 0.45,
+     "y": 0.13,
+     "scale": 0.5
+    }
+   },
+   "narration": "Y tienen el pelaje más denso del reino animal: hasta unos ciento cincuenta mil pelos por centímetro cuadrado. Así no pasan frío."
+  },
+  {
+   "story": {
+    "set": "sea",
+    "actors": [
+     {
+      "who": "girl",
+      "at": [
+       -1.2,
+       0,
+       3
+      ],
+      "pose": "wave"
+     },
+     {
+      "emoji": "🦦",
+      "at": [
+       0.6,
+       0.2,
+       4
+      ],
+      "size": 0.6,
+      "float": true
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "boat",
+      "at": [
+       -1.2,
+       0,
+       3
+      ],
+      "scale": 0.8
+     }
+    ]
+   },
+   "narration": "¿Cuál es tu animal favorito? Dímelo en los comentarios."
+  }
+ ]
+}
