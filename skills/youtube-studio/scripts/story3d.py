@@ -560,6 +560,61 @@ def obj_model(name, opt):
     elif name == "wallframe": F += [(pts, cc) for pts, cc in obj_model("frame", opt)]
     elif name == "hydrant": F += cyl((0, 0, 0), 0.15, 0.6, (210, 50, 40), n=8) + sphere((0, 0.6, 0), 0.15, (210, 50, 40), n=8, m=3) + cyl((-0.25, 0.4, 0), 0.06, 0.5, (210, 50, 40), n=6, axis="x")
     elif name == "flask": F += cyl((0, 0, 0), 0.25, 0.3, (190, 225, 240), n=8, r2=0.08) + cyl((0, 0.3, 0), 0.07, 0.25, (190, 225, 240), n=6) + cyl((0, 0.01, 0), 0.2, 0.15, col or (90, 220, 120), n=8, r2=0.14)
+    elif name in ("apple", "greenapple", "peach", "orange", "lemon", "pear", "onion", "coconut", "kiwi"):
+        C = {"apple": (215, 40, 45), "greenapple": (140, 200, 70), "peach": (250, 170, 120), "orange": (250, 150, 30), "lemon": (250, 225, 60),
+             "pear": (190, 210, 80), "onion": (200, 140, 90), "coconut": (120, 80, 50), "kiwi": (140, 105, 60)}[name]
+        sq = {"lemon": 0.8, "pear": 1.25, "onion": 0.95}.get(name, 0.92)
+        F += sphere((0, 0.45, 0), 0.45, col or C, n=12, m=7, squash=sq)
+        if name == "pear": F += sphere((0, 0.85, 0), 0.26, col or C, n=10, m=5)
+        if name in ("apple", "greenapple", "pear", "peach"):
+            F += cyl((0, 0.8 + (0.25 if name == "pear" else 0), 0), 0.03, 0.18, (100, 70, 40), n=5)
+            F += _rotz(blob((0.12, 0.95 + (0.25 if name == "pear" else 0), 0), 0.12, (70, 160, 60), n=6, m=3, squash=0.4, jag=0.0), 0.4, (0, 0.95, 0))
+        if name == "onion": F += cone((0, 0.82, 0), 0.08, 0.25, (170, 120, 70), n=5)
+        if name == "orange": F += sphere((0, 0.88, 0), 0.05, (80, 140, 50), n=5, m=3)
+    elif name == "strawberry":
+        F += cyl((0, 0.0, 0), 0.03, 0.7, col or (225, 40, 55), n=10, r2=0.36)
+        F += sphere((0, 0.68, 0), 0.36, col or (225, 40, 55), n=10, m=5, squash=0.5)
+        for k in range(10): F += sphere((0.3 * math.cos(k * 0.63), 0.3 + 0.25 * (k % 3) / 2, -0.25 + 0.0 * k), 0.025, (250, 230, 120), n=4, m=2)
+        for k in range(5): F += _rotz(cone((0, 0.82, 0), 0.06, 0.22, (60, 150, 60), n=4), (k - 2) * 0.5, (0, 0.82, 0))
+    elif name == "cherry":
+        for x in (-0.2, 0.2):
+            F += sphere((x, 0.22, 0), 0.22, col or (190, 20, 40), n=10, m=5)
+            F += _rotz(cyl((x, 0.4, 0), 0.02, 0.55, (90, 120, 40), n=4), -x * 1.5, (x, 0.4, 0))
+    elif name == "grapes":
+        for r, row in enumerate([4, 3, 3, 2, 1]):
+            for k in range(row): F += sphere((-0.12 * (row - 1) + 0.24 * k, 0.9 - r * 0.18, (k % 2) * 0.08), 0.13, col or (130, 60, 160), n=7, m=4)
+        F += cyl((0, 0.95, 0), 0.025, 0.15, (100, 70, 40), n=4)
+    elif name == "watermelon":
+        F += sphere((0, 0.45, 0), 0.5, col or (60, 150, 60), n=12, m=7, squash=0.85)
+        for k in range(5): F += _rotz(cbox((0, 0.02, -0.0), (0.04, 0.86, 0.9), (40, 110, 40)), (k - 2) * 0.35, (0, 0.45, 0)) if False else []
+    elif name == "pineapple":
+        F += blob((0, 0.42, 0), 0.32, col or (220, 170, 50), n=10, m=6, squash=1.3, jag=0.08, seed=3)
+        for k in range(7): F += _rotz(cone((0, 0.8, 0.03 * (k % 2)), 0.07, 0.45, (60, 150, 60), n=4), (k - 3) * 0.3, (0, 0.8, 0))
+    elif name == "avocado":
+        F += sphere((0, 0.45, 0), 0.38, col or (70, 110, 40), n=10, m=6, squash=1.3)
+        F += [([(x, y, -0.33) for x, y, _ in pts], (200, 220, 120)) for pts, _ in _disc((0, 0.42, 0), 0.26, (0, 0, 0), n=12)]
+        F += [([(x, y, -0.36) for x, y, _ in pts], (140, 90, 50)) for pts, _ in _disc((0, 0.38, 0), 0.12, (0, 0, 0), n=10)]
+    elif name == "broccoli":
+        F += cyl((0, 0, 0), 0.12, 0.5, (150, 200, 100), n=7, r2=0.18)
+        for k in range(6): F += sphere((0.22 * math.cos(k * 1.05), 0.65 + 0.06 * (k % 2), 0.22 * math.sin(k * 1.05)), 0.2, col or (50, 130, 50), n=7, m=4)
+        F += sphere((0, 0.78, 0), 0.22, col or (60, 140, 55), n=7, m=4)
+    elif name == "corn":
+        F += cyl((0, 0.0, 0), 0.14, 0.9, col or (250, 210, 60), n=8, r2=0.1) + cone((0, 0.9, 0), 0.1, 0.1, (250, 210, 60), n=8)
+        for s_ in (-1, 1): F += _rotz(cbox((s_ * 0.12, 0.0, 0), (0.12, 0.75, 0.2), (110, 170, 70)), s_ * 0.25, (s_ * 0.12, 0, 0))
+    elif name == "pepper":
+        F += _rotz(cyl((0, 0.15, 0), 0.02, 0.75, col or (220, 30, 30), n=8, r2=0.13), -0.3, (0, 0.15, 0)) + _rotz(cyl((0, 0.9, 0), 0.03, 0.15, (70, 140, 50), n=5), -0.3, (0, 0.15, 0))
+    elif name == "eggplant":
+        F += _rotz(blob((0, 0.45, 0), 0.3, col or (100, 50, 130), n=10, m=6, squash=1.6, jag=0.0), -0.25, (0, 0.45, 0))
+        F += _rotz(cone((0, 0.88, 0), 0.14, 0.15, (70, 140, 50), n=5), -0.25, (0, 0.45, 0))
+    elif name == "cucumber":
+        F += _rotz(blob((0, 0.45, 0), 0.16, col or (60, 140, 60), n=8, m=5, squash=2.8, jag=0.0), -0.5, (0, 0.45, 0))
+    elif name == "garlic":
+        F += blob((0, 0.32, 0), 0.32, col or (245, 240, 225), n=10, m=6, squash=0.9, jag=0.15, seed=2) + cone((0, 0.6, 0), 0.08, 0.25, (240, 235, 220), n=5)
+    elif name == "mushroom":
+        F += cyl((0, 0, 0), 0.12, 0.5, (245, 240, 225), n=8) + blob((0, 0.55, 0), 0.4, col or (220, 50, 40), n=10, m=5, squash=0.55, jag=0.0)
+        for k in range(5): F += sphere((0.25 * math.cos(k * 1.3), 0.68, 0.25 * math.sin(k * 1.3) - 0.05), 0.05, (255, 255, 255), n=5, m=3)
+    elif name == "lettuce":
+        for k in range(7): F += blob((0.15 * math.cos(k * 0.9), 0.35, 0.15 * math.sin(k * 0.9)), 0.32, col or (110, 190, 80), n=7, m=4, squash=0.9, jag=0.35, seed=k)
     elif name == "goo":   # a flood / wave of thick liquid: slab with a lumpy crest
         w, h, d = float(opt.get("w", 10)), float(opt.get("h", 1.0)), float(opt.get("d", 3)); c = col or (90, 50, 20)
         F += cbox((0, 0, 0), (w, h, d), c)
@@ -575,7 +630,9 @@ EMOJI3D = {"🖼": "frame", "🎟": "ticket", "📄": "paper", "📃": "paper", 
            "📚": "books", "🥐": "croissant", "🎬": "clapper", "🍷": "wine", "🥔": "potato", "🗑": "trash", "⏰": "clock", "🎂": "cake",
            "🍟": "fries", "🚲": "bike", "📺": "tv", "🛒": "cart", "🔩": "bolt", "🥛": "milk", "🍌": "banana", "🥚": "egg", "🍙": "onigiri",
            "🛰": "satellite", "💰": "moneybag", "🧮": "abacus", "🖨": "printer", "🥁": "drum", "🎺": "trumpet", "🍯": "honey", "🧊": "ice",
-           "💡": "bulb", "🥄": "spoon", "🍴": "fork", "✂": "scissors", "🧼": "soap", "🧻": "toilet", "🌾": "wheat", "🏠": "house", "🏡": "house"}
+           "💡": "bulb", "🥄": "spoon", "🍴": "fork", "✂": "scissors", "🧼": "soap", "🧻": "toilet", "🌾": "wheat", "🍎": "apple", "🍏": "greenapple", "🍑": "peach", "🍊": "orange", "🍋": "lemon", "🍐": "pear", "🧅": "onion", "🥥": "coconut",
+           "🥝": "kiwi", "🍓": "strawberry", "🍒": "cherry", "🍇": "grapes", "🍉": "watermelon", "🍍": "pineapple", "🥑": "avocado", "🥦": "broccoli",
+           "🌽": "corn", "🌶": "pepper", "🫑": "pepper", "🍆": "eggplant", "🥒": "cucumber", "🧄": "garlic", "🍄": "mushroom", "🥬": "lettuce", "🏠": "house", "🏡": "house"}
 
 # ================================================================== animals (low-poly, facing +x, ~1 unit tall)
 def _eyes(x, y, zr, r=0.045):
@@ -1332,7 +1389,7 @@ class Story:
                 lam = amb + (1 - amb) * max(0.0, float(np.dot(n, sun))) * 1.15
                 if p.get("glow"): lam = 0.85 + 0.35 * max(0.0, float(np.dot(n, sun)))
                 cc = tuple(int(min(255, v * lam * tt)) for v, tt in zip(col, tint))
-                items.append((float(np.linalg.norm(c - cam.p)) - (0.35 if p.get("small") else 0.0), "poly", ([(q[0], q[1]) for q in P2], cc, 0.88 if p.get("small") else 0.55)))
+                items.append((float(np.linalg.norm(c - cam.p)) - (2.0 if p.get("small") else 0.0), "poly", ([(q[0], q[1]) for q in P2], cc, 0.88 if p.get("small") else 0.55)))
         # actors
         for a, person in self.people:
             spr = self._actor_sprite(a, person, cam, lt, t)

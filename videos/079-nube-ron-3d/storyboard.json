@@ -131,8 +131,7 @@
        3
       ],
       "size": 0.3,
-      "float": true,
-      "keep_emoji": true
+      "float": true
      },
      {
       "emoji": "🥃",
@@ -187,8 +186,7 @@
        0.95,
        3
       ],
-      "size": 0.3,
-      "keep_emoji": true
+      "size": 0.3
      },
      {
       "emoji": "🍷",
@@ -265,8 +263,7 @@
        3
       ],
       "size": 0.35,
-      "float": true,
-      "keep_emoji": true
+      "float": true
      }
     ],
     "shot": "orbit",
