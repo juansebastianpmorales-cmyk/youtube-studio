@@ -974,6 +974,10 @@ class Story:
             for k in range(10): put("pine", rng.uniform(-14, 14), rng.uniform(fz + 3, fz + 24), scale=rng.uniform(1.0, 1.8), r=2)
             for k in range(5): put("house", rng.choice([-1, 1]) * rng.uniform(4.5, 12), rng.uniform(fz + 5, fz + 20), {"color": rng.choice(hc)}, yaw=rng.uniform(-30, 30), r=3)
             for k in range(5): put("rock", rng.uniform(-10, 10), rng.uniform(fz + 2, fz + 14), {"color": "#e6edf5"}, scale=rng.uniform(0.4, 0.8), r=1)
+        elif G == "moon":
+            for k in range(12): put("rock", rng.uniform(-14, 14), rng.uniform(fz + 1, fz + 22), {"color": "#8f8f94"}, scale=rng.uniform(0.3, 1.1), r=1)
+            put("mountain", rng.choice([-1, 1]) * rng.uniform(10, 18), fz + rng.uniform(30, 45), {"color": "#77777c"}, scale=rng.uniform(1.0, 1.6), r=5)
+            put("flag", rng.choice([-1, 1]) * rng.uniform(3, 6), fz + rng.uniform(4, 8), {"color": "#c0392b"}, scale=1.8, r=1)
         elif G == "water" and n in ("sea", "beach"):
             for k in range(2): put("island", rng.choice([-1, 1]) * rng.uniform(14, 25), rng.uniform(fz + 25, fz + 45), scale=rng.uniform(0.8, 1.4), r=6)
             put("boat", rng.choice([-1, 1]) * rng.uniform(6, 10), fz + rng.uniform(8, 14), yaw=rng.uniform(0, 180), r=3)

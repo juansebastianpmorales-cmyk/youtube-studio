@@ -286,7 +286,7 @@
   },
   {
    "story": {
-    "set": "city_night",
+    "set": "city",
     "props": [
      {
       "m": "building",
