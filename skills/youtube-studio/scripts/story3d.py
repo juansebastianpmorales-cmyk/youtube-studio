@@ -852,8 +852,9 @@ class Story:
             for k in range(12):
                 side = -1 if k % 2 else 1; x = side * rng.uniform(6, 9); z = 4 + (k // 2) * 4.2 + rng.uniform(-0.5, 0.5)
                 self.props.append(({"m": "building", "at": [x, 0, z], "yaw": 0}, model("building", {"lit": self.set.get("lit"), "h": rng.uniform(5, 13)}, rng)))
+        self._extras = []
         if spec.get("dress", True): self._dress(spec, rng)
-        self.people = []
+        self.people = [(a, Person(a)) for a in self._extras]
         for a in spec.get("actors", []):
             key = a["emoji"].replace("\ufe0f", "") if a.get("emoji") else ""
             m3 = (EMOJI3D.get(key) or ANIMAL3D.get(key)) if key and not a.get("keep_emoji") else None
@@ -883,6 +884,42 @@ class Story:
             o = dict(opt or {}); p = {"m": m, "at": [x, 0, z], **kw}; p.update(o)
             self.props.append((p, model(m, p, rng))); used.append([x, 0, z])
         G = self.set.get("ground"); n = self.setname
+        self._extras = []
+        def extra(x, z, walk=None, pose=None, who=None, face=None, y=0.0, r=0.9):
+            if not free(x, z, r) or (walk and not free(walk, z, r)): return
+            a = {"who": who or rng.choice(["man", "woman", "kid", "girl", "oldman", "oldwoman", "businessman", "student", "man", "woman"]),
+                 "at": [x, y, z], "extra": True, "shirt": "#%02x%02x%02x" % rng.choice([(200, 70, 70), (70, 120, 200), (80, 160, 90), (230, 170, 50), (150, 90, 190), (60, 60, 70), (240, 240, 240)])}
+            if walk is not None:
+                a["walk"] = {"to": [walk, 0, z], "at": rng.uniform(-0.3, 0.1), "dur": rng.uniform(1.1, 1.8)}
+            else:
+                a["pose"] = pose or rng.choice(["idle", "wave", "think", "point", "idle"])
+                a["face"] = face or rng.choice(["left", "right"])
+            self._extras.append(a)
+        def crowd(nw, ns, zr, xr, bench_at=None):
+            for k in range(nw):
+                z = rng.uniform(*zr); x0 = rng.choice([-1, 1]) * xr
+                extra(x0, z, walk=-x0 + rng.uniform(-1, 1))
+            for k in range(ns):
+                x = rng.choice([-1, 1]) * rng.uniform(1.6, xr + 1); z = rng.uniform(*zr)
+                extra(x, z); 
+                if rng.random() < 0.5: extra(x + 0.7, z + 0.1, face="left")
+            if bench_at:
+                bx, bz = bench_at
+                if free(bx, bz, 1.2):
+                    p = {"m": "bench", "at": [bx, 0, bz]}; self.props.append((p, model("bench", p, rng))); used.append([bx, 0, bz])
+                    self._extras.append({"who": rng.choice(["oldman", "oldwoman", "woman", "man"]), "at": [bx - 0.35, 0.2, bz - 0.05], "pose": "sit", "extra": True})
+                    if rng.random() < 0.6: self._extras.append({"who": rng.choice(["girl", "kid", "woman"]), "at": [bx + 0.4, 0.2, bz - 0.05], "pose": "sit", "extra": True, "face": "left"})
+        if spec.get("extras", True) and not self.set.get("room"):
+            if G == "street" or n == "station":
+                crowd(4, 2, (fz + 5, fz + 12), 3.2, bench_at=(rng.choice([-1, 1]) * 5.0, fz + 4.5))
+            elif n in ("field", "night", "wheat"):
+                crowd(2, 1, (fz + 5, fz + 11), 6.0)
+            elif G == "beach":
+                crowd(1, 2, (fz + 5, fz + 9), 6.0)
+                x = rng.choice([-1, 1]) * rng.uniform(3, 6)
+                if free(x, fz + 4): self._extras.append({"who": rng.choice(["man", "woman", "girl"]), "at": [x, 0.0, fz + 4], "pose": "lie", "extra": True})
+            elif G == "snow":
+                crowd(2, 1, (fz + 5, fz + 11), 6.0)
         pal = [(230, 80, 110), (250, 200, 50), (150, 90, 220), (255, 255, 255), (250, 130, 50), (90, 150, 240)]
         hc = ["#c0392b", "#e8d4a8", "#7fa7c9", "#d98c5f", "#9bc48a", "#f2c14e", "#b5838d"]
         if self.set.get("room"):
@@ -909,6 +946,13 @@ class Story:
                 for k in range(6): put("tree", rng.uniform(-14, 14), rng.uniform(fz + 5, fz + 25), scale=rng.uniform(1.0, 1.6), r=2)
                 put("fence", fx + rng.choice([-1, 1]) * 4.5, fz + 3.5, yaw=rng.uniform(-20, 20), r=1)
         elif G == "street" or n == "station":
+            if n == "station":
+                for k in range(9):
+                    x = -14 + k * 3.5 + rng.uniform(-0.6, 0.6)
+                    m = "building" if k % 3 else "house"
+                    put(m, x, fz + rng.uniform(13, 18), {"color": rng.choice(hc), "lit": False, "h": rng.uniform(4, 9)}, r=1.5)
+                for side in (-1, 1):
+                    for k in range(3): put("house", side * rng.uniform(7, 10), fz + 4 + k * 4, {"color": rng.choice(hc)}, yaw=90 * side, r=2.5)
             for side in (-1, 1):
                 for k in range(5):
                     z = fz + 1 + k * 3.2
