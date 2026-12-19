@@ -1,0 +1,315 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "street",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     },
+     {
+      "emoji": "🐕",
+      "at": [
+       0.8,
+       0,
+       3.4
+      ],
+      "size": 0.9
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "cars": false,
+    "label": "EE. UU., 1923"
+   },
+   "narration": "Un perro se perdió… y caminó miles de kilómetros para volver a casa."
+  },
+  {
+   "story": {
+    "set": "street",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "wave"
+     },
+     {
+      "who": "woman",
+      "at": [
+       0.4,
+       0,
+       3.2
+      ],
+      "pose": "idle"
+     },
+     {
+      "emoji": "🐕",
+      "at": [
+       1.4,
+       0,
+       3.6
+      ],
+      "size": 0.9
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "car",
+      "at": [
+       -2,
+       0,
+       5.5
+      ]
+     }
+    ],
+    "cars": false,
+    "icons": [
+     "🚗",
+     "🗺️",
+     "🐕"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Se llamaba Bobbie. Su familia vivía en Oregón y se fue de viaje en auto hasta Indiana, al otro lado del país."
+  },
+  {
+   "story": {
+    "set": "station",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "sad"
+     },
+     {
+      "who": "woman",
+      "at": [
+       0.8,
+       0,
+       3.2
+      ],
+      "pose": "sad",
+      "face": "left"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "cars": false
+   },
+   "narration": "Allá, Bobbie se perdió. Lo buscaron por días… pero tuvieron que volver a casa sin él."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "emoji": "🐕",
+      "at": [
+       -1.8,
+       0,
+       3.8
+      ],
+      "size": 0.9,
+      "move": {
+       "to": [
+        1.8,
+        0,
+        3.8
+       ],
+       "at": 0.05,
+       "dur": 0.9
+      }
+     }
+    ],
+    "shot": "pan",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "mountain",
+      "at": [
+       0,
+       0,
+       18
+      ],
+      "scale": 0.8
+     }
+    ],
+    "big": {
+     "text": "4 000 km",
+     "sub": "",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "Pasaron meses. Ríos, montañas, nieve…"
+  },
+  {
+   "story": {
+    "set": "street",
+    "actors": [
+     {
+      "who": "girl",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "shock"
+     },
+     {
+      "emoji": "🐕",
+      "at": [
+       0.8,
+       0,
+       3.4
+      ],
+      "size": 0.9
+     }
+    ],
+    "shot": "low",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "cars": false,
+    "fx": [
+     {
+      "type": "shake",
+      "at": 0.3,
+      "amount": 6
+     }
+    ]
+   },
+   "narration": "Seis meses después, la familia lo vio llegar a su puerta. Flaco, cansado y con las patas lastimadas… pero era Bobbie."
+  },
+  {
+   "story": {
+    "set": "street",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     },
+     {
+      "who": "kid",
+      "at": [
+       0.4,
+       0,
+       3.1
+      ],
+      "pose": "cheer"
+     },
+     {
+      "emoji": "🐕",
+      "at": [
+       1.4,
+       0,
+       3.6
+      ],
+      "size": 0.9
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "cars": false,
+    "icons": [
+     "🍖",
+     "🏠",
+     "❤️"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Según los relatos, gente de varios pueblos lo reconoció y contó que lo había alimentado en el camino."
+  },
+  {
+   "story": {
+    "set": "street",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     },
+     {
+      "emoji": "🐕",
+      "at": [
+       0.8,
+       0,
+       3.4
+      ],
+      "size": 0.9
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "cars": false
+   },
+   "narration": "Lo llamaron Bobbie, el perro maravilla. ¿Tu mascota haría lo mismo? Dímelo en los comentarios."
+  }
+ ]
+}

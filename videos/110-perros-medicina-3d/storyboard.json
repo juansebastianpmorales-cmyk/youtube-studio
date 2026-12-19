@@ -1,0 +1,405 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "snow",
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "emoji": "🐕",
+      "at": [
+       0.8,
+       0,
+       3.4
+      ],
+      "size": 0.9
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "Alaska, 1925",
+    "fx": [
+     {
+      "type": "snow",
+      "at": 0
+     }
+    ]
+   },
+   "narration": "Unos perros salvaron a un pueblo entero… corriendo más de mil kilómetros en la nieve."
+  },
+  {
+   "story": {
+    "set": "snow",
+    "actors": [
+     {
+      "who": "doctor",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "shock"
+     },
+     {
+      "who": "kid",
+      "at": [
+       0.8,
+       0,
+       3.2
+      ],
+      "pose": "sad",
+      "face": "left"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "🏥",
+     "💉",
+     "❄️"
+    ],
+    "icons_at": 0.4,
+    "fx": [
+     {
+      "type": "snow",
+      "at": 0
+     }
+    ]
+   },
+   "narration": "En el pueblo de Nome empezó una enfermedad muy peligrosa para los niños: la difteria. Había medicina… pero estaba a más de mil kilómetros."
+  },
+  {
+   "story": {
+    "set": "snow",
+    "actors": [
+     {
+      "who": "pilot",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "plane",
+      "at": [
+       1.5,
+       0,
+       9
+      ],
+      "scale": 0.8
+     }
+    ],
+    "fx": [
+     {
+      "type": "snow",
+      "at": 0
+     }
+    ]
+   },
+   "narration": "Era invierno, con tormentas de nieve. Los aviones no podían volar y el mar estaba congelado."
+  },
+  {
+   "story": {
+    "set": "snow",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.8,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "emoji": "🐕",
+      "at": [
+       0.4,
+       0,
+       3.4
+      ],
+      "size": 0.8
+     },
+     {
+      "emoji": "🐕",
+      "at": [
+       1.2,
+       0,
+       3.8
+      ],
+      "size": 0.8
+     },
+     {
+      "emoji": "🐕",
+      "at": [
+       2,
+       0,
+       4.2
+      ],
+      "size": 0.8
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "big": {
+     "text": "1 085 km",
+     "sub": "en relevos",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.5
+    },
+    "fx": [
+     {
+      "type": "snow",
+      "at": 0
+     }
+    ]
+   },
+   "narration": "Así que organizaron un relevo de trineos con perros. Unos veinte conductores y unos ciento cincuenta perros."
+  },
+  {
+   "story": {
+    "set": "snow",
+    "actors": [
+     {
+      "emoji": "🐕",
+      "at": [
+       -1.8,
+       0,
+       4
+      ],
+      "size": 0.9,
+      "move": {
+       "to": [
+        1.8,
+        0,
+        4
+       ],
+       "at": 0.05,
+       "dur": 0.9
+      }
+     },
+     {
+      "emoji": "🐕",
+      "at": [
+       -2.6,
+       0,
+       4.3
+      ],
+      "size": 0.9,
+      "move": {
+       "to": [
+        1,
+        0,
+        4.3
+       ],
+       "at": 0.05,
+       "dur": 0.9
+      }
+     }
+    ],
+    "shot": "pan",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "pine",
+      "at": [
+       -2,
+       0,
+       7
+      ]
+     },
+     {
+      "m": "pine",
+      "at": [
+       2.5,
+       0,
+       8
+      ]
+     }
+    ],
+    "icons": [
+     "🥶",
+     "🌙",
+     "🐾"
+    ],
+    "icons_at": 0.4,
+    "fx": [
+     {
+      "type": "snow",
+      "at": 0
+     }
+    ]
+   },
+   "narration": "Corrieron de día y de noche, con temperaturas de hasta cuarenta grados bajo cero."
+  },
+  {
+   "story": {
+    "set": "snow",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     },
+     {
+      "emoji": "🐕",
+      "at": [
+       0.8,
+       0,
+       3.4
+      ],
+      "size": 1.0
+     }
+    ],
+    "shot": "low",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "fx": [
+     {
+      "type": "snow",
+      "at": 0
+     }
+    ]
+   },
+   "narration": "Togo corrió el tramo más largo y peligroso. Y Balto guió al último equipo hasta llegar a Nome."
+  },
+  {
+   "story": {
+    "set": "snow",
+    "actors": [
+     {
+      "who": "doctor",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     },
+     {
+      "who": "kid",
+      "at": [
+       0.8,
+       0,
+       3.2
+      ],
+      "pose": "cheer",
+      "face": "left"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "fx": [
+     {
+      "type": "snow",
+      "at": 0
+     }
+    ]
+   },
+   "narration": "La medicina llegó en solo cinco días y medio."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "emoji": "🐕",
+      "at": [
+       0.9,
+       0,
+       3.6
+      ],
+      "size": 1.0
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "statue",
+      "at": [
+       1.8,
+       0,
+       6
+      ]
+     }
+    ]
+   },
+   "narration": "Hoy Balto tiene una estatua en Nueva York. ¿Conocías esta historia? Dímelo en los comentarios."
+  }
+ ]
+}
