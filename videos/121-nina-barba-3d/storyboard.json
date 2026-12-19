@@ -1,0 +1,256 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "girl",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "EE. UU., 1860"
+   },
+   "narration": "Una niña de once años le dijo a un presidente que se dejara la barba… y él le hizo caso."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "girl",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "think"
+     },
+     {
+      "emoji": "📝",
+      "at": [
+       0.8,
+       1.2,
+       3.2
+      ],
+      "size": 0.45
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "table",
+      "at": [
+       0.8,
+       0,
+       3.2
+      ]
+     }
+    ],
+    "icons": [
+     "🖼️",
+     "🤔",
+     "✉️"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Se llamaba Grace Bedell. Vio una foto de Abraham Lincoln, que quería ser presidente… y pensó que su cara se veía muy delgada."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "girl",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "paper",
+      "at": [
+       0.8,
+       0,
+       3.2
+      ],
+      "scale": 0.4
+     }
+    ]
+   },
+   "narration": "Así que le escribió una carta: «Si se deja crecer la barba, se verá mucho mejor. A las señoras les gustan las barbas»."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "noble",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "low",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "paper",
+      "at": [
+       0.8,
+       0,
+       3.2
+      ],
+      "scale": 0.4
+     }
+    ]
+   },
+   "narration": "Y Lincoln le contestó. Le preguntó si no sería una tontería empezar a dejársela ahora."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "noble",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "wave",
+      "beard": true
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "🧔",
+     "🗳️",
+     "🏆"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Pero semanas después… empezó a dejarse la barba. Y ganó las elecciones."
+  },
+  {
+   "story": {
+    "set": "station",
+    "actors": [
+     {
+      "who": "noble",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     },
+     {
+      "who": "girl",
+      "at": [
+       0.8,
+       0,
+       3
+      ],
+      "pose": "shock",
+      "face": "left"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "train",
+      "at": [
+       3,
+       0,
+       9
+      ],
+      "scale": 0.8
+     }
+    ],
+    "cars": false
+   },
+   "narration": "Camino a su nueva casa, el tren de Lincoln paró en el pueblo de Grace. Él pidió conocerla… y le enseñó su barba."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Así nació una de las barbas más famosas de la historia. ¿Lo sabías? Dímelo en los comentarios."
+  }
+ ]
+}

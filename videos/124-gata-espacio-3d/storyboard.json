@@ -1,0 +1,274 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "space",
+    "actors": [
+     {
+      "emoji": "🐈",
+      "at": [
+       0,
+       1.2,
+       3
+      ],
+      "size": 0.9,
+      "float": true
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "Francia, 1963"
+   },
+   "narration": "Una gata viajó al espacio… y volvió."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "emoji": "🐈",
+      "at": [
+       0.8,
+       0,
+       3.4
+      ],
+      "size": 0.8
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "🐈",
+     "🔬",
+     "🚀"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Se llamaba Félicette. Era una gata callejera de París que fue elegida por científicos franceses."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "think"
+     },
+     {
+      "emoji": "🐈",
+      "at": [
+       0.8,
+       0,
+       3.4
+      ],
+      "size": 0.8
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "La entrenaron durante semanas para soportar ruidos fuertes y estar quieta."
+  },
+  {
+   "story": {
+    "set": "desert",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -1.2,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "low",
+    "look": [
+     0,
+     2,
+     5
+    ],
+    "dist": 6,
+    "props": [
+     {
+      "m": "rocket",
+      "at": [
+       1,
+       0,
+       6
+      ],
+      "scale": 1.2
+     }
+    ],
+    "fx": [
+     {
+      "type": "smoke",
+      "at": 0.3,
+      "pos": [
+       1,
+       0,
+       6
+      ]
+     },
+     {
+      "type": "shake",
+      "at": 0.3,
+      "amount": 12
+     }
+    ]
+   },
+   "narration": "El dieciocho de octubre de mil novecientos sesenta y tres, despegó en un cohete desde el desierto del Sahara."
+  },
+  {
+   "story": {
+    "set": "space",
+    "actors": [
+     {
+      "emoji": "🐈",
+      "at": [
+       0,
+       1.2,
+       3
+      ],
+      "size": 0.9,
+      "float": true
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "big": {
+     "text": "157 km",
+     "sub": "de altura",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "Subió a unos ciento cincuenta y siete kilómetros de altura y flotó unos minutos sin gravedad."
+  },
+  {
+   "story": {
+    "set": "desert",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     },
+     {
+      "emoji": "🐈",
+      "at": [
+       0.8,
+       0,
+       3.4
+      ],
+      "size": 0.8
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "🪂",
+     "✅",
+     "🏅"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Bajó en paracaídas y la encontraron sana. Fue la primera gata en ir al espacio y volver."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     },
+     {
+      "emoji": "🐈",
+      "at": [
+       0.8,
+       0,
+       3.4
+      ],
+      "size": 0.8
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "statue",
+      "at": [
+       2,
+       0,
+       6
+      ]
+     }
+    ]
+   },
+   "narration": "En dos mil diecinueve le hicieron una estatua. ¿La conocías? Dímelo en los comentarios."
+  }
+ ]
+}

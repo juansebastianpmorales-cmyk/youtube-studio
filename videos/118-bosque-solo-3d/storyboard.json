@@ -1,0 +1,279 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "desert",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "sad"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "India, 1979",
+    "dress": false
+   },
+   "narration": "Este hombre plantó un bosque entero… él solo."
+  },
+  {
+   "story": {
+    "set": "beach",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "sad"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "🏝️",
+     "🐍",
+     "☀️"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Se llamaba Jadav Payeng. De joven vio una isla de arena en un río de la India, sin árboles… y llena de serpientes muertas por el calor."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "farmer",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "carry"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "pine",
+      "at": [
+       1,
+       0,
+       3.5
+      ],
+      "scale": 0.3
+     }
+    ]
+   },
+   "narration": "Así que empezó a plantar. Primero bambú. Un árbol tras otro, todos los días."
+  },
+  {
+   "story": {
+    "set": "forest",
+    "actors": [
+     {
+      "who": "farmer",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "carry"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "pine",
+      "at": [
+       1.5,
+       0,
+       5
+      ]
+     },
+     {
+      "m": "palm",
+      "at": [
+       -2,
+       0,
+       6
+      ]
+     }
+    ],
+    "big": {
+     "text": "40 años",
+     "sub": "plantando",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.5
+    }
+   },
+   "narration": "Lo hizo durante décadas. Sin ayuda de nadie."
+  },
+  {
+   "story": {
+    "set": "forest",
+    "actors": [
+     {
+      "who": "farmer",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     }
+    ],
+    "shot": "low",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "pine",
+      "at": [
+       1.5,
+       0,
+       5
+      ],
+      "scale": 1.4
+     },
+     {
+      "m": "pine",
+      "at": [
+       -2,
+       0,
+       6
+      ],
+      "scale": 1.5
+     },
+     {
+      "m": "palm",
+      "at": [
+       2.4,
+       0,
+       7
+      ]
+     }
+    ]
+   },
+   "narration": "Hoy ese lugar es un bosque más grande que muchas ciudades: unas quinientas cincuenta hectáreas."
+  },
+  {
+   "story": {
+    "set": "forest",
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "pine",
+      "at": [
+       2,
+       0,
+       6
+      ],
+      "scale": 1.4
+     }
+    ],
+    "icons": [
+     "🐘",
+     "🐅",
+     "🦜"
+    ],
+    "icons_at": 0.35
+   },
+   "narration": "Y volvieron los animales: aves, ciervos, rinocerontes… y hasta elefantes y tigres."
+  },
+  {
+   "story": {
+    "set": "forest",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "pine",
+      "at": [
+       1.6,
+       0,
+       5
+      ],
+      "scale": 1.3
+     }
+    ]
+   },
+   "narration": "Lo llaman «el hombre bosque de la India». ¿Tú plantarías un árbol hoy? Dímelo en los comentarios."
+  }
+ ]
+}

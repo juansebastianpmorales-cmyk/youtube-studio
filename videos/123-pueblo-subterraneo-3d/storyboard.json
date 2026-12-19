@@ -1,0 +1,254 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "desert",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "Australia"
+   },
+   "narration": "En este pueblo, la mayoría de la gente vive bajo tierra."
+  },
+  {
+   "story": {
+    "set": "desert",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "carry"
+     },
+     {
+      "who": "woman",
+      "at": [
+       0.8,
+       0,
+       3.2
+      ],
+      "pose": "idle",
+      "face": "left"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "💎",
+     "⛏️",
+     "🏜️"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Se llama Coober Pedy, en el desierto de Australia. Es famoso por sus minas de ópalo, una piedra preciosa."
+  },
+  {
+   "story": {
+    "set": "desert",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "low",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "big": {
+     "text": "+45 °C",
+     "sub": "",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.55
+    },
+    "fx": [
+     {
+      "type": "shake",
+      "at": 0.4,
+      "amount": 5
+     }
+    ]
+   },
+   "narration": "En verano, afuera puede pasar de cuarenta y cinco grados."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     },
+     {
+      "who": "woman",
+      "at": [
+       0.8,
+       0,
+       3.2
+      ],
+      "pose": "cheer",
+      "face": "left"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "table",
+      "at": [
+       0,
+       0,
+       4
+      ]
+     }
+    ],
+    "icons": [
+     "🏠",
+     "❄️",
+     "😌"
+    ],
+    "icons_at": 0.45
+   },
+   "narration": "Así que los mineros empezaron a vivir en cuevas excavadas en la roca. Adentro la temperatura se mantiene fresca todo el año."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "bed",
+      "at": [
+       1.3,
+       0,
+       4
+      ]
+     },
+     {
+      "m": "shelf",
+      "at": [
+       -1.6,
+       0,
+       4.5
+      ]
+     }
+    ]
+   },
+   "narration": "Hoy tienen casas, iglesias, hoteles y hasta tiendas bajo tierra."
+  },
+  {
+   "story": {
+    "set": "desert",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Y por si fuera poco, sus paisajes se han usado para películas de ciencia ficción."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "¿Te gustaría vivir bajo tierra? Dímelo en los comentarios."
+  }
+ ]
+}

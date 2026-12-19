@@ -1,0 +1,276 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "girl",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     },
+     {
+      "emoji": "🐇",
+      "at": [
+       -1,
+       0,
+       3.6
+      ],
+      "size": 0.6
+     },
+     {
+      "emoji": "🐇",
+      "at": [
+       1,
+       0,
+       3.8
+      ],
+      "size": 0.6
+     },
+     {
+      "emoji": "🐇",
+      "at": [
+       0.2,
+       0,
+       4.4
+      ],
+      "size": 0.6
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "Japón"
+   },
+   "narration": "Existe una isla llena de conejos."
+  },
+  {
+   "story": {
+    "set": "beach",
+    "actors": [
+     {
+      "who": "girl",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "emoji": "🐇",
+      "at": [
+       0.8,
+       0,
+       3.4
+      ],
+      "size": 0.6
+     },
+     {
+      "emoji": "🐇",
+      "at": [
+       1.6,
+       0,
+       4
+      ],
+      "size": 0.6
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "🐇",
+     "🥕",
+     "❤️"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Se llama Ōkunoshima. Hay cientos de conejos sueltos que se acercan a la gente sin miedo."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "carry"
+     },
+     {
+      "emoji": "🐇",
+      "at": [
+       0.6,
+       0,
+       3.3
+      ],
+      "size": 0.6
+     },
+     {
+      "emoji": "🐇",
+      "at": [
+       1.3,
+       0,
+       3.6
+      ],
+      "size": 0.6
+     },
+     {
+      "emoji": "🐇",
+      "at": [
+       0,
+       0,
+       4
+      ],
+      "size": 0.6
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "carrot",
+      "at": [
+       0.6,
+       0,
+       3.1
+      ],
+      "scale": 0.3
+     }
+    ],
+    "big": {
+     "text": "cientos",
+     "sub": "de conejos",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.5
+    }
+   },
+   "narration": "Los turistas llegan en barco solo para darles de comer."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "sad"
+     }
+    ],
+    "shot": "low",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "🏭",
+     "☠️",
+     "🤫"
+    ],
+    "icons_at": 0.45
+   },
+   "narration": "Pero la isla tiene un pasado oscuro: durante la Segunda Guerra Mundial, ahí había una fábrica secreta de gas venenoso."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "think"
+     },
+     {
+      "emoji": "🐇",
+      "at": [
+       0.9,
+       0,
+       3.6
+      ],
+      "size": 0.6
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Nadie sabe con certeza de dónde salieron los conejos. Una de las versiones es que unos niños soltaron algunos en los años setenta… y se multiplicaron."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "girl",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     },
+     {
+      "emoji": "🐇",
+      "at": [
+       0.8,
+       0,
+       3.6
+      ],
+      "size": 0.6
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Hoy hay un museo sobre su historia… rodeado de conejos. ¿Irías a esta isla? Dímelo en los comentarios."
+  }
+ ]
+}

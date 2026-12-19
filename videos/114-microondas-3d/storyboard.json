@@ -95,11 +95,11 @@
     ],
     "dist": 4.6,
     "big": {
-     "text": "🍫",
+     "text": "CHOCOLATE",
      "sub": "derretido",
      "at": 0.45,
      "y": 0.13,
-     "scale": 0.6
+     "scale": 0.5
     }
    },
    "narration": "Un día, parado junto a una de esas máquinas, notó algo raro: la barra de chocolate de su bolsillo se había derretido."
@@ -140,17 +140,6 @@
       "at": [
        0.8,
        0,
-       3.2
-      ]
-     }
-    ],
-    "fx": [
-     {
-      "type": "burst",
-      "at": 0.55,
-      "pos": [
-       0.8,
-       1.3,
        3.2
       ]
      }
@@ -221,13 +210,13 @@
     "dist": 4.6,
     "props": [
      {
-      "m": "shelf",
+      "m": "printer",
       "at": [
        0.3,
        0,
        4.5
       ],
-      "scale": 1.6
+      "scale": 2.0
      }
     ],
     "big": {

@@ -1,0 +1,263 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "sea_night",
+    "actors": [
+     {
+      "who": "sailor",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "Escocia, 1900"
+   },
+   "narration": "Tres hombres desaparecieron de un faro… y nadie sabe qué pasó."
+  },
+  {
+   "story": {
+    "set": "sea",
+    "actors": [
+     {
+      "who": "sailor",
+      "at": [
+       -0.8,
+       0,
+       3
+      ],
+      "pose": "idle"
+     },
+     {
+      "who": "sailor",
+      "at": [
+       0.2,
+       0,
+       3.2
+      ],
+      "pose": "idle",
+      "shirt": "#4a6"
+     },
+     {
+      "who": "sailor",
+      "at": [
+       1.2,
+       0,
+       3.4
+      ],
+      "pose": "idle",
+      "shirt": "#a64"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "🏝️",
+     "💡",
+     "🚢"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "En una pequeña isla escocesa trabajaban tres guardianes de faro. Su trabajo: mantener la luz encendida para los barcos."
+  },
+  {
+   "story": {
+    "set": "sea_night",
+    "actors": [
+     {
+      "who": "captain",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "boat",
+      "at": [
+       1.5,
+       0,
+       7
+      ]
+     }
+    ]
+   },
+   "narration": "Una noche de diciembre, un barco que pasaba notó algo raro: el faro estaba apagado."
+  },
+  {
+   "story": {
+    "set": "sea",
+    "actors": [
+     {
+      "who": "sailor",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "low",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "boat",
+      "at": [
+       1.6,
+       0,
+       6
+      ]
+     }
+    ],
+    "fx": [
+     {
+      "type": "shake",
+      "at": 0.6,
+      "amount": 6
+     }
+    ]
+   },
+   "narration": "Días después llegó el barco de relevo. Nadie salió a recibirlo."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "sailor",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "bed",
+      "at": [
+       1.2,
+       0,
+       4
+      ]
+     },
+     {
+      "m": "clock",
+      "at": [
+       -1.6,
+       0,
+       4.5
+      ]
+     }
+    ],
+    "icons": [
+     "🛏️",
+     "🧥",
+     "❓"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Dentro, todo estaba en orden. Las camas hechas… y un abrigo todavía colgado. Pero los tres hombres no estaban."
+  },
+  {
+   "story": {
+    "set": "storm",
+    "actors": [
+     {
+      "who": "sailor",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "fx": [
+     {
+      "type": "rain",
+      "at": 0
+     }
+    ]
+   },
+   "narration": "La teoría más aceptada es que una ola gigante los arrastró al mar durante una tormenta."
+  },
+  {
+   "story": {
+    "set": "sea",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Pero nunca encontraron sus cuerpos. ¿Tú qué crees que pasó? Dímelo en los comentarios."
+  }
+ ]
+}
