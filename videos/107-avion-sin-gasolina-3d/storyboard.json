@@ -1,0 +1,333 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "station",
+    "actors": [
+     {
+      "who": "pilot",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.8,
+     5
+    ],
+    "dist": 5.5,
+    "props": [
+     {
+      "m": "plane",
+      "at": [
+       0,
+       0,
+       13
+      ],
+      "scale": 1.2
+     }
+    ],
+    "cars": false,
+    "label": "Canadá, 1983"
+   },
+   "narration": "Un avión se quedó sin combustible en pleno vuelo… por un error de matemáticas."
+  },
+  {
+   "story": {
+    "set": "station",
+    "actors": [
+     {
+      "who": "pilot",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "think"
+     },
+     {
+      "who": "man",
+      "at": [
+       0.9,
+       0,
+       3.3
+      ],
+      "pose": "point",
+      "face": "left"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "cars": false,
+    "icons": [
+     "⛽",
+     "⚖️",
+     "❌"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Ese año Canadá estaba cambiando al sistema métrico. Al cargar el combustible, alguien calculó en libras en vez de kilos."
+  },
+  {
+   "story": {
+    "set": "station",
+    "actors": [
+     {
+      "who": "pilot",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "idle"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "cars": false,
+    "big": {
+     "text": "½",
+     "sub": "del combustible",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.6
+    }
+   },
+   "narration": "El avión despegó con menos de la mitad del combustible que necesitaba."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "pilot",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "low",
+    "look": [
+     0,
+     2.5,
+     6
+    ],
+    "dist": 6,
+    "props": [
+     {
+      "m": "plane",
+      "at": [
+       0,
+       0,
+       12
+      ],
+      "scale": 1.2
+     }
+    ],
+    "fx": [
+     {
+      "type": "shake",
+      "at": 0.3,
+      "amount": 10
+     }
+    ]
+   },
+   "narration": "A doce mil metros de altura, los dos motores se apagaron. Iban sesenta y nueve personas a bordo."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "pilot",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "think"
+     },
+     {
+      "who": "pilot",
+      "at": [
+       0.8,
+       0,
+       3.3
+      ],
+      "pose": "point",
+      "face": "left"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "🪂",
+     "🗺️",
+     "🛬"
+    ],
+    "icons_at": 0.45
+   },
+   "narration": "Por suerte, el capitán también era piloto de planeadores. Y el copiloto recordó una vieja base aérea cerca: Gimli."
+  },
+  {
+   "story": {
+    "set": "street",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "shock"
+     },
+     {
+      "who": "man",
+      "at": [
+       0.8,
+       0,
+       3.3
+      ],
+      "pose": "shock",
+      "face": "left"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "car",
+      "at": [
+       -1.5,
+       0,
+       6
+      ]
+     },
+     {
+      "m": "car",
+      "at": [
+       1.8,
+       0,
+       7
+      ]
+     }
+    ],
+    "cars": false
+   },
+   "narration": "Lo que no sabían es que esa pista ahora era de carreras de autos… y ese día había gente."
+  },
+  {
+   "story": {
+    "set": "street",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "plane",
+      "at": [
+       0,
+       0,
+       9
+      ],
+      "scale": 1.0
+     }
+    ],
+    "cars": false,
+    "fx": [
+     {
+      "type": "shake",
+      "at": 0.25,
+      "amount": 12
+     },
+     {
+      "type": "smoke",
+      "at": 0.25,
+      "pos": [
+       0,
+       0.4,
+       9
+      ]
+     }
+    ]
+   },
+   "narration": "El avión planeó, aterrizó y se detuvo antes de llegar a la gente. Todos sobrevivieron."
+  },
+  {
+   "story": {
+    "set": "street",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "cars": false
+   },
+   "narration": "Desde entonces le dicen al avión «el planeador de Gimli». ¿Lo conocías? Dímelo en los comentarios."
+  }
+ ]
+}

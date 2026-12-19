@@ -1,0 +1,375 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "beach",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.8,
+       0,
+       3
+      ],
+      "pose": "shock"
+     },
+     {
+      "who": "woman",
+      "at": [
+       0.8,
+       0,
+       3.2
+      ],
+      "pose": "shock",
+      "face": "left"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "rock",
+      "at": [
+       0.3,
+       0,
+       7
+      ],
+      "scale": 2.2,
+      "color": "#5d6b78"
+     }
+    ],
+    "label": "Oregón, 1970"
+   },
+   "narration": "Una ciudad intentó quitar una ballena muerta… con dinamita."
+  },
+  {
+   "story": {
+    "set": "beach",
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "rock",
+      "at": [
+       0.6,
+       0,
+       6
+      ],
+      "scale": 2.2,
+      "color": "#5d6b78"
+     }
+    ],
+    "big": {
+     "text": "8 t",
+     "sub": "de ballena",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "Una ballena de unas ocho toneladas apareció en una playa. Olía horrible y nadie sabía cómo moverla."
+  },
+  {
+   "story": {
+    "set": "beach",
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "who": "officer",
+      "at": [
+       0.9,
+       0,
+       3.3
+      ],
+      "pose": "idle",
+      "face": "left"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "crate",
+      "at": [
+       1.6,
+       0,
+       4.5
+      ]
+     },
+     {
+      "m": "crate",
+      "at": [
+       2.2,
+       0,
+       5
+      ]
+     }
+    ],
+    "icons": [
+     "🧨",
+     "💥",
+     "🐦"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "La idea fue volarla con media tonelada de dinamita, para que los pedazos fueran tan pequeños que se los comieran las gaviotas."
+  },
+  {
+   "story": {
+    "set": "beach",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     },
+     {
+      "who": "kid",
+      "at": [
+       0.7,
+       0,
+       3.2
+      ],
+      "pose": "idle"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "tv",
+      "at": [
+       -2.2,
+       0,
+       5
+      ]
+     },
+     {
+      "m": "rock",
+      "at": [
+       0.6,
+       0,
+       9
+      ],
+      "scale": 2,
+      "color": "#5d6b78"
+     }
+    ]
+   },
+   "narration": "Llegó gente y hasta cámaras de televisión para verlo."
+  },
+  {
+   "story": {
+    "set": "beach",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "shock"
+     },
+     {
+      "who": "kid",
+      "at": [
+       0.7,
+       0,
+       3.2
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "low",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "rock",
+      "at": [
+       0.6,
+       0,
+       9
+      ],
+      "scale": 2,
+      "color": "#5d6b78"
+     }
+    ],
+    "fx": [
+     {
+      "type": "explosion",
+      "at": 0.2,
+      "pos": [
+       0.6,
+       1,
+       9
+      ]
+     },
+     {
+      "type": "shake",
+      "at": 0.2,
+      "amount": 14
+     }
+    ]
+   },
+   "narration": "Y explotó. Pero en vez de pedacitos, salieron volando enormes trozos de grasa de ballena."
+  },
+  {
+   "story": {
+    "set": "street",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "car",
+      "at": [
+       1.2,
+       0,
+       5
+      ]
+     }
+    ],
+    "cars": false,
+    "fx": [
+     {
+      "type": "shake",
+      "at": 0.55,
+      "amount": 10
+     }
+    ]
+   },
+   "narration": "Los trozos cayeron sobre la gente que miraba. Uno aplastó el techo de un auto estacionado lejos de ahí."
+  },
+  {
+   "story": {
+    "set": "beach",
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "sad"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "rock",
+      "at": [
+       0.6,
+       0,
+       7
+      ],
+      "scale": 1.2,
+      "color": "#5d6b78"
+     }
+    ]
+   },
+   "narration": "Por suerte, nadie salió herido. Y las gaviotas… ni se acercaron."
+  },
+  {
+   "story": {
+    "set": "beach",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Al final tuvieron que enterrar lo que quedó en la arena. ¿Conocías esta historia? Dímelo en los comentarios."
+  }
+ ]
+}

@@ -1,0 +1,374 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "farmer",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "shock"
+     },
+     {
+      "emoji": "🐖",
+      "at": [
+       0.9,
+       0,
+       3.6
+      ],
+      "size": 0.9
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "fence",
+      "at": [
+       0,
+       0,
+       5
+      ]
+     }
+    ],
+    "label": "Isla San Juan, 1859"
+   },
+   "narration": "Dos países casi entran en guerra… por un cerdo."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "farmer",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "who": "man",
+      "at": [
+       0.9,
+       0,
+       3.3
+      ],
+      "pose": "shrug",
+      "face": "left"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "🇺🇸",
+     "🇬🇧",
+     "🏝️"
+    ],
+    "icons_at": 0.45
+   },
+   "narration": "En una isla entre Estados Unidos y Canadá, que entonces era británica, vivían colonos de los dos países. Y nadie sabía bien de quién era la isla."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "farmer",
+      "at": [
+       -0.8,
+       0,
+       3
+      ],
+      "pose": "shock"
+     },
+     {
+      "emoji": "🐖",
+      "at": [
+       0.6,
+       0,
+       3.5
+      ],
+      "size": 0.9,
+      "move": {
+       "to": [
+        1.8,
+        0,
+        4.2
+       ],
+       "at": 0.1,
+       "dur": 0.6
+      }
+     }
+    ],
+    "shot": "low",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "potato",
+      "at": [
+       0.5,
+       0,
+       3.2
+      ],
+      "scale": 0.5
+     },
+     {
+      "m": "fence",
+      "at": [
+       0,
+       0,
+       5
+      ]
+     }
+    ]
+   },
+   "narration": "Un día, un granjero estadounidense encontró un cerdo comiéndose sus papas. Era el cerdo de un vecino británico."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "farmer",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "sad"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "big": {
+     "text": "$10",
+     "sub": "vs. $100",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "El granjero le disparó al cerdo. Ofreció pagar diez dólares… pero el dueño pedía cien."
+  },
+  {
+   "story": {
+    "set": "sea",
+    "actors": [
+     {
+      "who": "soldier",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "who": "captain",
+      "at": [
+       0.9,
+       0,
+       3.3
+      ],
+      "pose": "shock",
+      "face": "left"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.6,
+     5
+    ],
+    "dist": 6,
+    "props": [
+     {
+      "m": "warship",
+      "at": [
+       2,
+       0,
+       14
+      ],
+      "scale": 1.2
+     },
+     {
+      "m": "warship",
+      "at": [
+       -3,
+       0,
+       18
+      ]
+     }
+    ],
+    "fx": [
+     {
+      "type": "shake",
+      "at": 0.5,
+      "amount": 8
+     }
+    ]
+   },
+   "narration": "La pelea creció tanto que llegaron cientos de soldados estadounidenses… y barcos de guerra británicos."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "soldier",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     },
+     {
+      "who": "soldier",
+      "at": [
+       0.8,
+       0,
+       3.3
+      ],
+      "pose": "shrug",
+      "face": "left",
+      "shirt": "#b22222"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "flag",
+      "at": [
+       -2,
+       0,
+       5
+      ]
+     },
+     {
+      "m": "flag",
+      "at": [
+       2.2,
+       0,
+       5.5
+      ]
+     }
+    ],
+    "icons": [
+     "🤝",
+     "🏕️",
+     "☮️"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Pero nadie disparó un solo tiro. Durante años, los dos ejércitos vivieron en la isla… en paz."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "noble",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "1872"
+   },
+   "narration": "Al final, el káiser de Alemania decidió de quién era la isla: de Estados Unidos."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     },
+     {
+      "emoji": "🐖",
+      "at": [
+       0.9,
+       0,
+       3.6
+      ],
+      "size": 0.8
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "fence",
+      "at": [
+       0,
+       0,
+       5
+      ]
+     }
+    ]
+   },
+   "narration": "La única víctima de esta guerra… fue el cerdo. ¿La conocías? Dímelo en los comentarios."
+  }
+ ]
+}

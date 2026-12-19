@@ -1,0 +1,292 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "officer",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "URSS, 1983",
+    "fx": [
+     {
+      "type": "shake",
+      "at": 0.5,
+      "amount": 6
+     }
+    ]
+   },
+   "narration": "Este hombre evitó una guerra nuclear… desobedeciendo a una máquina."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "officer",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "think"
+     },
+     {
+      "who": "soldier",
+      "at": [
+       0.9,
+       0,
+       3.3
+      ],
+      "pose": "idle",
+      "face": "left"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "tv",
+      "at": [
+       1.6,
+       0,
+       4
+      ],
+      "scale": 1.3
+     }
+    ],
+    "icons": [
+     "🛰️",
+     "🚀",
+     "🚨"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Se llamaba Stanislav Petrov. Esa noche estaba a cargo del sistema que vigilaba si Estados Unidos lanzaba misiles."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "officer",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "low",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "tv",
+      "at": [
+       0,
+       0,
+       4.5
+      ],
+      "scale": 1.6,
+      "glow": true
+     }
+    ],
+    "fx": [
+     {
+      "type": "shake",
+      "at": 0.3,
+      "amount": 12
+     }
+    ],
+    "big": {
+     "text": "5",
+     "sub": "misiles",
+     "at": 0.45,
+     "y": 0.13,
+     "scale": 0.6
+    }
+   },
+   "narration": "De repente, sonó la alarma: la computadora decía que venía un misil. Luego dijo que venían cinco."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "officer",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Su deber era avisar a sus jefes. Y eso podía significar responder con un ataque nuclear."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "officer",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "think"
+     },
+     {
+      "who": "soldier",
+      "at": [
+       0.9,
+       0,
+       3.3
+      ],
+      "pose": "shock",
+      "face": "left"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "🤔",
+     "❌",
+     "✅"
+    ],
+    "icons_at": 0.45
+   },
+   "narration": "Pero algo no le cuadraba: si Estados Unidos atacara de verdad, mandaría cientos de misiles, no cinco. Así que decidió que era una falsa alarma."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "officer",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "idle"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "Minutos después"
+   },
+   "narration": "Pasaron los minutos… y no cayó nada. Tenía razón."
+  },
+  {
+   "story": {
+    "set": "space",
+    "actors": [
+     {
+      "who": "astronaut",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "point",
+      "float": true
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "satellite",
+      "at": [
+       1.2,
+       0,
+       5
+      ]
+     }
+    ]
+   },
+   "narration": "Después se supo que los satélites habían confundido el reflejo del sol en las nubes con misiles."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Su decisión quizá salvó al mundo. ¿Conocías a Stanislav Petrov? Dímelo en los comentarios."
+  }
+ ]
+}
