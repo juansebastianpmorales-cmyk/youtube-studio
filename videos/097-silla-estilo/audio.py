@@ -56,7 +56,7 @@ vin = rng.standard_normal(N) * 0.004; mus_L += vin; mus_R += vin   # vinyl hiss
 fade = np.minimum(1, np.arange(N) / SR / 0.25) * np.minimum(1, (DUR - np.arange(N) / SR) / 0.45)
 # duck the music under big hits (sidechain feel)
 duck = np.ones(N)
-for fr in (34, 76, 122):
+for fr in (34, 74, 122):
     i = int(F(fr) * SR); n = int(0.35 * SR); duck[i:i + n] = np.minimum(duck[i:i + n], 1 - 0.55 * np.exp(-np.arange(min(n, N - i)) / SR / 0.12))
 L += mus_L * fade * duck; R += mus_R * fade * duck
 # ------------------------------------------------ SFX
@@ -95,7 +95,7 @@ put(whoosh(0.3, 400, 2800, 0.32), F(24))                                # jump u
 put(thump(85, 1.0), F(34)); put(squeak(700, 520, 0.3, 0.12), F(35))      # land on seat + chair squeak
 put(squeak(900, 1100, 0.18, 0.07), F(38))                               # swivel starts
 for fr, pan in ((44, 0.6), (53, -0.6), (63, 0.5)): put(whoosh(0.28, 600, 2400, 0.3), F(fr), pan=pan)   # spin passes
-put(riser(0.4, 0.25), F(64)); put(bell(523.25, 0.12, 1.5), F(76)); put(bell(784, 0.08, 1.5), F(76)); put(thump(60, 0.35), F(76))  # rays burst
+put(riser(0.33, 0.25), F(63)); put(bell(523.25, 0.12, 1.5), F(74)); put(bell(784, 0.08, 1.5), F(74)); put(thump(60, 0.35), F(74))  # rays burst
 for fr, f0 in ((80, 880), (88, 1046.5), (96, 1318.5)): put(pop(f0, 0.4), F(fr)); put(bell(f0, 0.05, 0.4), F(fr))   # icon pops (rising)
 put(rumble(0.62, 0.06), F(104))                                          # wheels rolling
 put(thump(110, 0.8), F(122)); put(bell(2093, 0.06, 0.5), F(126), pan=0.5)   # bump + mug clink

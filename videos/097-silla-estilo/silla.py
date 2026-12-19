@@ -119,14 +119,13 @@ SKIN = (255, 206, 160); HOOD = (46, 178, 142); HOOD2 = (32, 146, 116); HAIR = (2
 def character(s, pose, ph, sx=1.0, sy=1.0, back=False, arms="down", blink=False):
     """s = head radius px (canvas 8s x 9s, anchor = hips at (4s, 6s))."""
     Wc, Hc = int(8 * s), int(9 * s); im = Image.new("RGBA", (Wc, Hc), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    ow = max(2, int(s * 0.09)); cx, hip = 4 * s, 6 * s
-    bw, bh = 1.05 * s * sx, 2.0 * s * sy      # bean body
+    ow = max(3, int(s * 0.11)); cx, hip = 4 * s, 6 * s
+    bw, bh = 0.95 * s * sx, 2.15 * s * sy      # bean body
     top = hip - bh
-    def limb(p0, p1, p2, w, col):
-        d.line([p0, p1, p2], fill=INK, width=int(w + 2 * ow), joint="curve")
-        for p in (p0, p1, p2): d.ellipse([p[0] - (w / 2 + ow), p[1] - (w / 2 + ow), p[0] + w / 2 + ow, p[1] + w / 2 + ow], fill=INK)
-        d.line([p0, p1, p2], fill=col, width=int(w), joint="curve")
-        for p in (p0, p1, p2): d.ellipse([p[0] - w / 2, p[1] - w / 2, p[0] + w / 2, p[1] + w / 2], fill=col)
+    def limb(p0, p1, p2, w, col):   # stick limbs (reference style): thin ink lines
+        w = max(3, s * 0.13)
+        d.line([p0, p1, p2], fill=INK, width=int(w), joint="curve")
+        for p in (p0, p1, p2): d.ellipse([p[0] - w / 2, p[1] - w / 2, p[0] + w / 2, p[1] + w / 2], fill=INK)
     lw = s * 0.28
     # legs
     for sg in (-1, 1):
@@ -143,7 +142,7 @@ def character(s, pose, ph, sx=1.0, sy=1.0, back=False, arms="down", blink=False)
         else:
             k1 = (hx, hip + s * 0.75); f1 = (hx, hip + s * 1.5)
         limb((hx, hip - s * 0.1), k1, f1, lw, PANTS)
-        d.rounded_rectangle([f1[0] - s * 0.3, f1[1] - s * 0.12, f1[0] + s * 0.3, f1[1] + s * 0.2], s * 0.14, fill=(245, 245, 250), outline=INK, width=ow)
+        d.ellipse([f1[0] - s * 0.16, f1[1] - s * 0.06, f1[0] + s * 0.16, f1[1] + s * 0.1], fill=INK)
     # arms (behind body when down)
     def arm(sg):
         sh = (cx + sg * bw * 0.8, top + bh * 0.3)
@@ -154,7 +153,7 @@ def character(s, pose, ph, sx=1.0, sy=1.0, back=False, arms="down", blink=False)
         elif arms == "back": el = (sh[0] + sg * s * 0.55, sh[1] + s * 0.4); hd = (sh[0] + sg * s * 1.0, sh[1] + s * 0.95)
         else: el = (sh[0] + sg * s * 0.25, sh[1] + s * 0.65); hd = (sh[0] + sg * s * 0.3, sh[1] + s * 1.3)
         limb(sh, el, hd, s * 0.24, HOOD2)
-        d.ellipse([hd[0] - s * 0.17, hd[1] - s * 0.17, hd[0] + s * 0.17, hd[1] + s * 0.17], fill=SKIN, outline=INK, width=ow)
+        d.ellipse([hd[0] - s * 0.11, hd[1] - s * 0.11, hd[0] + s * 0.11, hd[1] + s * 0.11], fill=INK)
     for sg in (-1, 1): arm(sg)
     # body
     d.rounded_rectangle([cx - bw, top, cx + bw, hip + s * 0.15], radius=bw * 0.95, fill=HOOD, outline=INK, width=ow)
@@ -164,7 +163,7 @@ def character(s, pose, ph, sx=1.0, sy=1.0, back=False, arms="down", blink=False)
     else:
         d.arc([cx - bw * 0.8, top - s * 0.1, cx + bw * 0.8, top + bh * 0.45], 20, 160, fill=HOOD2, width=int(s * 0.12))
     # head
-    hr = s * 1.0; hy = top - hr * 0.62
+    hr = s * 1.15; hy = top - hr * 0.6
     d.ellipse([cx - hr, hy - hr, cx + hr, hy + hr], fill=SKIN, outline=INK, width=ow)
     # hair: spiky orange tuft
     pts = []; n = 9
@@ -183,6 +182,7 @@ def character(s, pose, ph, sx=1.0, sy=1.0, back=False, arms="down", blink=False)
             else:
                 d.ellipse([ex - hr * 0.12, ey - hr * 0.16, ex + hr * 0.12, ey + hr * 0.16], fill=INK)
                 d.ellipse([ex - hr * 0.02, ey - hr * 0.11, ex + hr * 0.06, ey - hr * 0.03], fill=(255, 255, 255))
+            d.line([ex - hr * 0.15, ey - hr * 0.3 + (hr * 0.04 if sg < 0 else 0), ex + hr * 0.15, ey - hr * 0.3 - (0 if sg < 0 else hr * 0.04)], fill=INK, width=int(hr * 0.1))
             d.ellipse([ex + sg * hr * 0.1 - hr * 0.13, ey + hr * 0.25, ex + sg * hr * 0.1 + hr * 0.13, ey + hr * 0.37], fill=(255, 150, 140))
         d.chord([cx - hr * 0.3, ey + hr * 0.12, cx + hr * 0.3, ey + hr * 0.58], 0, 180, fill=(120, 40, 50), outline=INK, width=ow)
         d.chord([cx - hr * 0.16, ey + hr * 0.38, cx + hr * 0.16, ey + hr * 0.58], 0, 180, fill=(240, 110, 110))
@@ -248,6 +248,10 @@ def state(f):
     st["squish"] = max(0, damp(f, 34, 0.06, 0.6, 0.25)) + max(0, damp(f, 122, 0.03, 0.6, 0.3))
     st["jolt"] = max(0, damp(f, 122, 0.012, 0.9, 0.3)); st["mug"] = max(0, 0.05 * math.sin(seg(f, 122, 130) * math.pi))
     st["lamp"] = seg(f, 126, 128); st["screen"] = smooth(seg(f, 126, 132))
+    if 42 <= f < 74:   # cut: low-angle close-up of the spin, slow push
+        k = seg(f, 42, 74)
+        st["cam"] = (lerp(0.75, 0.55, k), 0.32, st["chair_z"] - lerp(1.75, 1.5, k)); st["look"] = (0.0, 0.95, st["chair_z"])
+        st["punch"] = 1.0 + 0.04 * (1 - eout(seg(f, 42, 47)))
     st["rays"] = ease_out_back(seg(f, 74, 84)) * (1 - 0.6 * seg(f, 104, 120))
     return st
 
@@ -303,15 +307,15 @@ def render(f):
         x0 = i * 0.32
         q = [cam.proj((x0, 0, -6)), cam.proj((x0 + 0.32, 0, -6)), cam.proj((x0 + 0.32, 0, WALL_Z)), cam.proj((x0, 0, WALL_Z))]
         if any(p is None for p in q): continue
-        d.polygon([(p[0], p[1]) for p in q], fill=FLOOR if i % 2 else FLOOR2, outline=(160, 100, 60))
+        d.polygon([(p[0], p[1]) for p in q], fill=FLOOR if i % 2 else FLOOR2, outline=(120, 70, 45), width=3)
     # rug
     rug = [cam.proj((math.cos(a) * 1.1, 0.001, -0.15 + math.sin(a) * 0.75)) for a in np.linspace(0, 2 * math.pi, 40)]
-    if all(rug): d.polygon([(p[0], p[1]) for p in rug], fill=(60, 150, 150), outline=(40, 120, 120))
+    if all(rug): d.polygon([(p[0], p[1]) for p in rug], fill=(60, 150, 150), outline=INK, width=6)
     rug2 = [cam.proj((math.cos(a) * 0.85, 0.002, -0.15 + math.sin(a) * 0.55)) for a in np.linspace(0, 2 * math.pi, 40)]
     if all(rug2): d.line([(p[0], p[1]) for p in rug2] + [(rug2[0][0], rug2[0][1])], fill=(245, 230, 200), width=int(10 * SS))
     far = []; faces_to_items(room_far(), far)
     wall = Image.new("RGBA", (W2, H2), (0, 0, 0, 0)); dw = ImageDraw.Draw(wall)
-    for _, _, (pts, cc) in sorted(far, key=lambda q: -q[0]): dw.polygon(pts, fill=cc, outline=tuple(int(v * 0.8) for v in cc))
+    for _, _, (pts, cc) in sorted(far, key=lambda q: -q[0]): dw.polygon(pts, fill=cc, outline=INK, width=4)
     # rays burst behind the chair (on the wall)
     if st["rays"] > 0.01:
         rl = Image.new("RGBA", (W2, H2), (0, 0, 0, 0)); dr = ImageDraw.Draw(rl)
@@ -358,7 +362,7 @@ def render(f):
         items.append((depth, "s", (spr, P[0] - 4 * s, P[1] - 6 * s)))
     for dist, kind, data in sorted(items, key=lambda q: -q[0]):
         if kind == "p":
-            pts, cc = data; d.polygon(pts, fill=cc, outline=tuple(int(v * 0.72) for v in cc))
+            pts, cc = data; d.polygon(pts, fill=cc, outline=INK, width=5)
         else:
             spr, x, y = data; bg.alpha_composite(spr, (int(x), int(y))); d = ImageDraw.Draw(bg)
     # lamp glow
@@ -381,11 +385,11 @@ def render(f):
     d = ImageDraw.Draw(img, "RGBA")
     # speed arcs while spinning
     if 42 <= f < 72:
-        P = cam.proj((0, 0.85, st["chair_z"])); cx_, cy_ = P[0] / SS, P[1] / SS
+        P = cam.proj((0, 0.5, st["chair_z"])); cx_, cy_ = P[0] / SS, P[1] / SS
         k = math.sin(seg(f, 42, 72) * math.pi)
         for i in range(3):
-            r = 230 + i * 40; a = (f * 40 + i * 120) % 360
-            d.arc([cx_ - r, cy_ - r * 0.45, cx_ + r, cy_ + r * 0.45], a, a + 70, fill=(255, 255, 255, int(200 * k)), width=10)
+            r = 330 + i * 50; a = (f * 40 + i * 120) % 360
+            d.arc([cx_ - r, cy_ - r * 0.3, cx_ + r, cy_ + r * 0.3], a, a + 60, fill=(255, 255, 255, int(210 * k)), width=9)
     # icon tiles (staggered pops, row above the head)
     if cs:
         P = cam.proj((0, 1.45, st["chair_z"])); hx_, hy_ = P[0] / SS, P[1] / SS - 120
