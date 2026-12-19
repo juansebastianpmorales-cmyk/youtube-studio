@@ -693,6 +693,7 @@ def animal_model(name, opt):
     if name == "dog": return _quadruped(0.9, 0.42, 0.32, 0.25, col or (200, 140, 80), ears="dog", ecol=(140, 90, 50), tail=0.3, snout=(220, 170, 120))
     if name == "cat": return _quadruped(0.8, 0.36, 0.28, 0.22, col or (240, 160, 70), ears="cat", tail=0.45, belly=(250, 230, 200))
     if name == "rabbit": return _quadruped(0.6, 0.42, 0.12, 0.2, col or (235, 235, 240), ears="rabbit", tail=0.1, snout=(250, 220, 225))
+    if name == "brownbear": return _quadruped(1.2, 0.7, 0.4, 0.32, col or (125, 82, 50), ears="bear", tail=0.1, snout=(196, 150, 105))
     if name == "bear": return _quadruped(1.2, 0.7, 0.4, 0.32, col or (245, 245, 250), ears="bear", tail=0.1, snout=(250, 250, 250))
     if name == "pig": return _quadruped(0.95, 0.55, 0.22, 0.26, col or (245, 175, 185), ears="cat", tail=0.12, snout=(240, 150, 165))
     if name == "cow": return _quadruped(1.3, 0.6, 0.5, 0.28, col or (250, 250, 250), ears="cow", ecol=(60, 50, 50), tail=0.5, snout=(240, 190, 190), belly=(60, 50, 50))
@@ -714,7 +715,7 @@ def animal_model(name, opt):
         return F + _eyes(0.58, 0.3, 0.09, 0.03)
     return None
 
-ANIMAL3D = {"🐕": "dog", "🐶": "dog", "🦮": "dog", "🐈": "cat", "🐱": "cat", "🐰": "rabbit", "🐇": "rabbit", "🐻‍❄": "bear", "🐻": "bear",
+ANIMAL3D = {"🐕": "dog", "🐶": "dog", "🦮": "dog", "🐈": "cat", "🐱": "cat", "🐰": "rabbit", "🐇": "rabbit", "🐻‍❄": "bear", "🐻": "brownbear",
             "🐖": "pig", "🐷": "pig", "🐄": "cow", "🐮": "cow", "🐑": "sheep", "🐎": "horse", "🐴": "horse", "🐁": "mouse", "🐭": "mouse",
             "🐦": "bird", "🕊": "dove", "🐔": "chicken", "🐓": "chicken", "🐧": "penguin", "🐟": "fish", "🐠": "fish", "🐢": "turtle"}
 
