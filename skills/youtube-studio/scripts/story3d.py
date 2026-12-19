@@ -974,6 +974,18 @@ class Story:
             for k in range(10): put("pine", rng.uniform(-14, 14), rng.uniform(fz + 3, fz + 24), scale=rng.uniform(1.0, 1.8), r=2)
             for k in range(5): put("house", rng.choice([-1, 1]) * rng.uniform(4.5, 12), rng.uniform(fz + 5, fz + 20), {"color": rng.choice(hc)}, yaw=rng.uniform(-30, 30), r=3)
             for k in range(5): put("rock", rng.uniform(-10, 10), rng.uniform(fz + 2, fz + 14), {"color": "#e6edf5"}, scale=rng.uniform(0.4, 0.8), r=1)
+        elif n == "space":
+            def add(m, at, **kw):
+                p = {"m": m, "at": at, **kw}; self.props.append((p, model(m, p, rng)))
+            pc = rng.choice(["#d98c5f", "#7fa7c9", "#c9a0dc", "#e8c170"])
+            add("ball", [rng.choice([-1, 1]) * rng.uniform(9, 14), rng.uniform(3, 7), fz + rng.uniform(25, 35)], scale=rng.uniform(5, 8), color=pc, spin=4, glow=True)
+            neb = spec.get("nebula") or rng.choice(["#b45cc8", "#d96ba0", "#5c7fd9"])
+            for k in range(7 if spec.get("nebula") else 3):
+                add("bush", [rng.uniform(-14, 14), rng.uniform(4, 12), fz + rng.uniform(40, 55)], scale=rng.uniform(5, 9), color=neb, seed=k, spin=2, glow=True)
+            for k in range(8):
+                x, y, z = rng.uniform(-7, 7), rng.uniform(-1, 4), fz + rng.uniform(3, 16)
+                if abs(x - fx) < 2 and z < fz + 3: continue
+                add("rock", [x, y, z], scale=rng.uniform(0.15, 0.5), color="#a89a8c", glow=True, spin=rng.uniform(-30, 30), float=True)
         elif G == "moon":
             for k in range(12): put("rock", rng.uniform(-14, 14), rng.uniform(fz + 1, fz + 22), {"color": "#8f8f94"}, scale=rng.uniform(0.3, 1.1), r=1)
             put("mountain", rng.choice([-1, 1]) * rng.uniform(10, 18), fz + rng.uniform(30, 45), {"color": "#77777c"}, scale=rng.uniform(1.0, 1.6), r=5)
@@ -1318,6 +1330,7 @@ class Story:
                 P2 = [cam.proj(q) for q in pts]
                 if any(q is None for q in P2): continue
                 lam = amb + (1 - amb) * max(0.0, float(np.dot(n, sun))) * 1.15
+                if p.get("glow"): lam = 0.85 + 0.35 * max(0.0, float(np.dot(n, sun)))
                 cc = tuple(int(min(255, v * lam * tt)) for v, tt in zip(col, tint))
                 items.append((float(np.linalg.norm(c - cam.p)) - (0.35 if p.get("small") else 0.0), "poly", ([(q[0], q[1]) for q in P2], cc, 0.88 if p.get("small") else 0.55)))
         # actors

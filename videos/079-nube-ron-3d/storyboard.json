@@ -40,7 +40,8 @@
      1.4,
      3.5
     ],
-    "dist": 3.8
+    "dist": 3.8,
+    "nebula": "#d96ba0"
    },
    "narration": "En el espacio hay una nube gigante que huele a ron… y sabe a frambuesa."
   },
@@ -237,7 +238,8 @@
      1.4,
      3.5
     ],
-    "dist": 3.4
+    "dist": 3.4,
+    "nebula": "#d96ba0"
    },
    "narration": "Pero no vayas a querer probarla: esa nube también tiene otras sustancias muy tóxicas, y está tan fría que no se podría ni respirar ahí."
   },
@@ -273,7 +275,8 @@
      1.4,
      3.5
     ],
-    "dist": 3.8
+    "dist": 3.8,
+    "nebula": "#d96ba0"
    },
    "narration": "Así que, en cierto modo, el centro de la galaxia huele a postre. ¿A qué crees tú que huele el espacio? Dímelo en los comentarios."
   }
