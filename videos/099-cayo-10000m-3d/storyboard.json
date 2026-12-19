@@ -76,24 +76,14 @@
   {
    "story": {
     "set": "snow",
-    "actors": [
-     {
-      "who": "stewardess",
-      "at": [
-       0,
-       0,
-       3
-      ],
-      "pose": "shock"
-     }
-    ],
+    "actors": [],
     "shot": "low",
     "look": [
      0,
-     3,
-     8
+     4,
+     12
     ],
-    "dist": 7,
+    "dist": 9,
     "props": [
      {
       "m": "plane",
@@ -284,18 +274,7 @@
      4
     ],
     "dist": 4.6,
-    "cars": false,
-    "fx": [
-     {
-      "type": "burst",
-      "at": 0.4,
-      "pos": [
-       0,
-       2.5,
-       3
-      ]
-     }
-    ]
+    "cars": false
    },
    "narration": "Pero lo hizo. Se recuperó, volvió a caminar y hasta regresó a trabajar en la aerolínea."
   },
