@@ -1,0 +1,257 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "desert",
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       -1,
+       0,
+       3
+      ],
+      "pose": "shock"
+     },
+     {
+      "emoji": "🐦",
+      "at": [
+       0.9,
+       0,
+       3.4
+      ],
+      "size": 0.9,
+      "animal": "emu"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "El avestruz"
+   },
+   "narration": "Este animal tiene los ojos más grandes que su cerebro."
+  },
+  {
+   "story": {
+    "set": "desert",
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       -1.2,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "emoji": "🐦",
+      "at": [
+       0.8,
+       0,
+       3.6
+      ],
+      "size": 1.0,
+      "animal": "emu",
+      "walk": {
+       "to": [
+        1.6,
+        0,
+        4.5
+       ],
+       "at": 0.2,
+       "dur": 0.7
+      }
+     }
+    ],
+    "shot": "pan",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "big": {
+     "text": "70 km/h",
+     "sub": "corriendo",
+     "at": 0.45,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "Es el avestruz, el ave más grande del mundo. Puede medir más de dos metros y correr a unos setenta kilómetros por hora."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.8,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "emoji": "🎱",
+      "at": [
+       0.9,
+       1.25,
+       3.2
+      ],
+      "size": 0.45
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "table",
+      "at": [
+       0.9,
+       0,
+       3.2
+      ]
+     }
+    ],
+    "big": {
+     "text": "5 cm",
+     "sub": "cada ojo",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "Cada uno de sus ojos mide unos cinco centímetros: más o menos como una pelota de billar. Son los ojos más grandes de cualquier animal terrestre."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.8,
+       0,
+       3
+      ],
+      "pose": "think"
+     },
+     {
+      "emoji": "🥜",
+      "at": [
+       0.9,
+       1.2,
+       3.2
+      ],
+      "size": 0.35
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "table",
+      "at": [
+       0.9,
+       0,
+       3.2
+      ]
+     }
+    ]
+   },
+   "narration": "Y su cerebro… es más pequeño que uno solo de esos ojos."
+  },
+  {
+   "story": {
+    "set": "desert",
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       -1,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     },
+     {
+      "emoji": "🐦",
+      "at": [
+       1,
+       0,
+       4
+      ],
+      "size": 1.0,
+      "animal": "emu"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Pero esos ojos enormes le sirven para ver a un depredador desde muy lejos… y salir corriendo antes de que llegue."
+  },
+  {
+   "story": {
+    "set": "desert",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.8,
+       0,
+       3
+      ],
+      "pose": "wave"
+     },
+     {
+      "emoji": "🐦",
+      "at": [
+       1,
+       0,
+       3.8
+      ],
+      "size": 0.9,
+      "animal": "emu"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "¿Qué animal te sorprende más? Dímelo en los comentarios."
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "forest_storm",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "fx": [
+     {
+      "type": "rain"
+     },
+     {
+      "type": "lightning",
+      "at": 0.3
+     }
+    ]
+   },
+   "narration": "Esto que ves es unas cinco veces más caliente que la superficie del Sol."
+  },
+  {
+   "story": {
+    "set": "forest_storm",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "who": "woman",
+      "at": [
+       0.8,
+       0,
+       3.3
+      ],
+      "pose": "shock",
+      "face": "left"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "fx": [
+     {
+      "type": "rain"
+     },
+     {
+      "type": "lightning",
+      "at": 0.4
+     }
+    ],
+    "big": {
+     "text": "30 000 °C",
+     "sub": "un rayo",
+     "at": 0.45,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "Es un rayo. En una fracción de segundo, calienta el aire por donde pasa hasta unos treinta mil grados."
+  },
+  {
+   "story": {
+    "set": "space",
+    "actors": [
+     {
+      "who": "astronaut",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "big": {
+     "text": "5 500 °C",
+     "sub": "superficie del Sol",
+     "at": 0.35,
+     "y": 0.13,
+     "scale": 0.5
+    }
+   },
+   "narration": "La superficie del Sol está a unos cinco mil quinientos grados. El rayo la supera por mucho… aunque solo dura un instante."
+  },
+  {
+   "story": {
+    "set": "forest_storm",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "fx": [
+     {
+      "type": "rain"
+     },
+     {
+      "type": "lightning",
+      "at": 0.2
+     },
+     {
+      "type": "lightning",
+      "at": 0.7
+     }
+    ]
+   },
+   "narration": "Ese calor hace que el aire se expanda de golpe, tan rápido que produce una onda de choque. Eso es el trueno."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "girl",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "who": "kid",
+      "at": [
+       0.8,
+       0,
+       3.2
+      ],
+      "pose": "think",
+      "face": "left"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Por eso, en una tormenta, lo más seguro es estar dentro de una casa o de un coche cerrado, y lejos de árboles solos."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "wave"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "¿A ti te dan miedo las tormentas? Dímelo en los comentarios."
+  }
+ ]
+}
