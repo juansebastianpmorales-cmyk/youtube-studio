@@ -28,7 +28,8 @@
      1.4,
      3
     ],
-    "dist": 3.5
+    "dist": 3.5,
+    "cars": false
    },
    "narration": "Una paloma salvó la vida de ciento noventa y cuatro soldados. Y llegó volando casi sin poder volar."
   },
@@ -89,7 +90,8 @@
      0.9,
      3.5
     ],
-    "label": "Francia, 1918"
+    "label": "Francia, 1918",
+    "cars": false
    },
    "narration": "En la Primera Guerra Mundial, más de quinientos soldados estadounidenses quedaron atrapados en un bosque de Francia, rodeados de enemigos."
   },
@@ -145,7 +147,8 @@
      0.9,
      4
     ],
-    "dist": 5
+    "dist": 5,
+    "cars": false
    },
    "narration": "Y lo peor: su propio ejército, sin saber que estaban ahí, empezó a lanzarles cañonazos."
   },
@@ -187,7 +190,8 @@
      1,
      3
     ],
-    "dist": 3.2
+    "dist": 3.2,
+    "cars": false
    },
    "narration": "No tenían radio. Su última esperanza era una paloma mensajera llamada Cher Ami. Le ataron un mensaje en la pata: Estamos aquí. Por favor, deténganse."
   },
@@ -236,7 +240,8 @@
      2.5,
      6
     ],
-    "dist": 6
+    "dist": 6,
+    "cars": false
    },
    "narration": "Apenas despegó, los enemigos le dispararon. Una bala le dio en el pecho, perdió un ojo, y su patita quedó colgando."
   },
@@ -296,7 +301,8 @@
      "sub": "volando herida",
      "at": 0.25,
      "y": 0.14
-    }
+    },
+    "cars": false
    },
    "narration": "Y aun así, siguió volando. Unos cuarenta kilómetros, hasta llegar a su base, con el mensaje todavía en la pata."
   },
@@ -339,7 +345,8 @@
      1,
      3.4
     ],
-    "dist": 5
+    "dist": 5,
+    "cars": false
    },
    "narration": "Los cañonazos se detuvieron, y ciento noventa y cuatro soldados lograron salvarse."
   },
@@ -383,7 +390,8 @@
      1.5,
      3
     ],
-    "dist": 3.5
+    "dist": 3.5,
+    "cars": false
    },
    "narration": "Cher Ami recibió una medalla, y hoy está en un museo de Washington. ¿Conocías a esta heroína? Dímelo en los comentarios."
   }

@@ -12,13 +12,14 @@
     "set": "space",
     "props": [
      {
-      "m": "rocket",
+      "m": "satellite",
       "at": [
-       0,
-       0.5,
-       4
+       1.6,
+       1.0,
+       7
       ],
-      "spin": 0.05
+      "scale": 2.0,
+      "spin": 12
      }
     ],
     "actors": [
@@ -26,10 +27,10 @@
       "emoji": "💿",
       "at": [
        0,
-       1.6,
-       3
+       1.4,
+       3.2
       ],
-      "size": 0.6,
+      "size": 0.9,
       "spin": 0.4,
       "center": true
      }
@@ -40,7 +41,7 @@
      1.4,
      3.5
     ],
-    "dist": 3.5
+    "dist": 3.4
    },
    "narration": "Hay un disco de oro viajando por el espacio. Y está hecho para que lo encuentren extraterrestres."
   },

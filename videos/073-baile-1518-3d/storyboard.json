@@ -48,7 +48,8 @@
      1.1,
      3.5
     ],
-    "dist": 4
+    "dist": 4,
+    "cars": false
    },
    "narration": "Una mujer empezó a bailar en la calle… y no pudo parar durante días."
   },
@@ -111,7 +112,8 @@
      5
     ],
     "dist": 5.5,
-    "label": "Estrasburgo · 1518"
+    "label": "Estrasburgo · 1518",
+    "cars": false
    },
    "narration": "Pasó en Estrasburgo, en el verano de mil quinientos dieciocho. Se llamaba Frau Troffea, y bailaba sola, sin música, en medio de la calle."
   },
@@ -193,7 +195,8 @@
      "at": 0.4,
      "y": 0.13,
      "scale": 0.7
-    }
+    },
+    "cars": false
    },
    "narration": "Y lo raro: en pocos días, más y más personas se le unieron. Según los registros de la época, llegaron a ser decenas."
   },
@@ -237,7 +240,8 @@
      1.2,
      3.8
     ],
-    "dist": 4
+    "dist": 4,
+    "cars": false
    },
    "narration": "Las autoridades pidieron ayuda a los médicos. ¿Y su conclusión? Que era una enfermedad de la sangre caliente… y que la cura era… bailar más."
   },
@@ -311,7 +315,8 @@
      1.1,
      3.5
     ],
-    "dist": 5
+    "dist": 5,
+    "cars": false
    },
    "narration": "Así que les pusieron un escenario y hasta contrataron músicos para que siguieran bailando."
   },
@@ -344,7 +349,8 @@
      0.6,
      3.2
     ],
-    "dist": 4
+    "dist": 4,
+    "cars": false
    },
    "narration": "Fue peor. Bailaban hasta el agotamiento, y algunos relatos dicen que hubo quienes se desmayaron y hasta murieron, aunque eso no está del todo confirmado."
   },
@@ -395,7 +401,8 @@
      "at": 0.3,
      "y": 0.13,
      "scale": 0.7
-    }
+    },
+    "cars": false
    },
    "narration": "Hasta hoy nadie sabe por qué pasó. Unos creen que fue estrés extremo por el hambre y las enfermedades. ¿Tú qué crees que fue? Dímelo en los comentarios."
   }

@@ -58,7 +58,8 @@
      0.9,
      3
     ],
-    "dist": 4.5
+    "dist": 4.5,
+    "cars": false
    },
    "narration": "Napoleón conquistó media Europa. Pero, según cuentan, una vez tuvo que huir de un ejército… de conejos."
   },
@@ -111,7 +112,8 @@
      1,
      4
     ],
-    "label": "1807"
+    "label": "1807",
+    "cars": false
    },
    "narration": "Fue en mil ochocientos siete. Napoleón acababa de firmar un tratado de paz, y quiso celebrarlo con una cacería de conejos."
   },
@@ -186,7 +188,8 @@
      0,
      0.8,
      3.8
-    ]
+    ],
+    "cars": false
    },
    "narration": "Su jefe de estado mayor se encargó de todo. Consiguió cientos de conejos, quizá miles, y los metió en jaulas alrededor del campo."
   },
@@ -239,7 +242,8 @@
      0.8,
      3
     ],
-    "dist": 4
+    "dist": 4,
+    "cars": false
    },
    "narration": "Pero cometió un error: no eran conejos salvajes. Eran conejos de granja, acostumbrados a que la gente les diera de comer."
   },
@@ -354,7 +358,8 @@
      0.7,
      3
     ],
-    "dist": 5
+    "dist": 5,
+    "cars": false
    },
    "narration": "Cuando abrieron las jaulas, los conejos no huyeron. Corrieron directo hacia Napoleón y sus hombres, pensando que les traían comida."
   },
@@ -427,7 +432,8 @@
      0.8,
      3.5
     ],
-    "dist": 5.5
+    "dist": 5.5,
+    "cars": false
    },
    "narration": "Se le subían a las piernas. Sus hombres los espantaban con látigos y palos, pero eran demasiados. Y el gran emperador terminó escapando a su carruaje."
   },
@@ -459,7 +465,8 @@
      "at": 0.15,
      "y": 0.15,
      "scale": 0.8
-    }
+    },
+    "cars": false
    },
    "narration": "¿Tú qué habrías hecho frente a ese ejército? Dímelo en los comentarios."
   }

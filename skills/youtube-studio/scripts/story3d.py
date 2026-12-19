@@ -957,7 +957,7 @@ class Story:
                 for k in range(5):
                     z = fz + 1 + k * 3.2
                     put("lamp", side * 4.6, z, r=0.6) if k % 2 == 0 else put("tree", side * 5.2, z, scale=0.8, r=1.0)
-            for k in range(3 if n != "station" else 0): put("car", rng.choice([-1, 1]) * 2.4, fz + 5 + k * 4, {"color": rng.choice(hc)}, yaw=90, r=1.5)
+            for k in range(3 if n != "station" and spec.get("cars", True) else 0): put("car", rng.choice([-1, 1]) * 2.4, fz + 5 + k * 4, {"color": rng.choice(hc)}, yaw=90, r=1.5)
             put("bench", rng.choice([-1, 1]) * 5.0, fz + 2.6, yaw=90, r=0.8); put("hydrant", -4.5, fz + 1.5, r=0.4, scale=1.0)
             if n == "street":
                 for side in (-1, 1):
