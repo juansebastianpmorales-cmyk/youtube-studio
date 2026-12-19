@@ -771,7 +771,7 @@ class Person:
         o = self.o; Q = 2; s0 = s; s = s * Q; kid = o.get("kid")
         Wc, Hc = int(6 * s), int(7.2 * s)
         im = Image.new("RGBA", (max(2, Wc), max(2, Hc)), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-        ow = max(1, int(s * 0.07)); hx = 3 * s
+        ow = max(2, int(s * 0.1)); hx = 3 * s
         body_len = 2.1 if kid else 2.45; leg = 1.25 if kid else 1.6
         feet = 6.6 * s; hip = feet - leg * s; top = hip - body_len * s; hy = top - 0.95 * s
         bob = abs(math.sin(t * 7)) * s * 0.08 if moving else math.sin(t * 2.2 + self.seed) * s * 0.02
@@ -784,9 +784,8 @@ class Person:
             lx = hx + sg * s * 0.33
             fx, fy = lx + math.sin(sw) * leg * s * face, hip + math.cos(sw) * leg * s
             if pose == "sit": fx, fy = lx + face * leg * s * 0.9, hip + s * 0.1
-            d.line([lx, hip, fx, fy], fill=INK, width=int(s * 0.34) + ow * 2)
-            d.line([lx, hip, fx, fy], fill=bot if not o.get("stripes_b") else (240, 240, 240), width=int(s * 0.34))
-            d.rounded_rectangle([fx - s * 0.25 + face * s * 0.1, fy - s * 0.12, fx + s * 0.25 + face * s * 0.1, fy + s * 0.16], s * 0.1, fill=(50, 45, 50), outline=INK, width=ow)
+            d.line([lx, hip, fx, fy], fill=INK, width=max(2, int(s * 0.13)))          # stick legs (cel style)
+            d.ellipse([fx - s * 0.2 + face * s * 0.08, fy - s * 0.07, fx + s * 0.2 + face * s * 0.08, fy + s * 0.11], fill=INK)
         # body
         if o.get("dress"):
             d.polygon([(hx - s * 0.62, top + s * 0.05), (hx + s * 0.62, top + s * 0.05), (hx + s * 0.95, hip + s * 0.35), (hx - s * 0.95, hip + s * 0.35)], fill=top_c, outline=INK)
@@ -816,11 +815,10 @@ class Person:
             r1, r2 = math.radians(a1), math.radians(a2)
             ex, ey = shx + sd * math.sin(r1) * s * 0.85, shy + math.cos(r1) * s * 0.85
             px, py = ex + sd * math.sin(r2) * s * 0.75, ey + math.cos(r2) * s * 0.75
-            d.line([shx, shy, ex, ey, px, py], fill=INK, width=int(s * 0.26) + ow * 2, joint="curve")
-            d.line([shx, shy, ex, ey, px, py], fill=top_c, width=int(s * 0.26), joint="curve")
-            d.ellipse([px - s * 0.17, py - s * 0.17, px + s * 0.17, py + s * 0.17], fill=skin if not o.get("helmet") else (240, 240, 245), outline=INK, width=ow)
+            d.line([shx, shy, ex, ey, px, py], fill=INK, width=max(2, int(s * 0.12)), joint="curve")   # stick arms
+            d.ellipse([px - s * 0.1, py - s * 0.1, px + s * 0.1, py + s * 0.1], fill=INK)
         # head
-        r = s * (1.05 if kid else 1.0)
+        r = s * (1.2 if kid else 1.15)
         hair = o["hair"]; st = o.get("style")
         if st == "long": d.rounded_rectangle([hx - r * 0.98, hy - r * 0.6, hx + r * 0.98, hy + r * 1.25], r * 0.5, fill=hair, outline=INK, width=ow)
         if st == "ponytail": d.ellipse([hx - face * r * 1.4 - r * 0.4, hy - r * 0.2, hx - face * r * 1.4 + r * 0.4, hy + r * 0.9], fill=hair, outline=INK, width=ow)
@@ -842,6 +840,8 @@ class Person:
             if pose == "shock" and not blink: d.ellipse([ex - r * 0.13, ey - r * 0.17, ex + r * 0.13, ey + r * 0.17], fill=(255, 255, 255), outline=INK, width=ow); d.ellipse([ex - r * 0.06, ey - r * 0.06, ex + r * 0.06, ey + r * 0.06], fill=INK)
             elif blink or pose == "lie": d.line([ex - r * 0.1, ey, ex + r * 0.1, ey], fill=INK, width=max(1, int(r * 0.07)))
             else: d.ellipse([ex - r * 0.08, ey - r * 0.11, ex + r * 0.08, ey + r * 0.11], fill=INK)
+            bt = 0.05 if pose in ("sad", "think") else (-0.04 if pose in ("shock", "cheer") else 0.0)
+            d.line([ex - r * 0.15, ey - r * (0.3 - sg * bt), ex + r * 0.15, ey - r * (0.3 + sg * bt)], fill=INK, width=max(2, int(r * 0.09)))
             if o.get("glasses"): d.ellipse([ex - r * 0.22, ey - r * 0.22, ex + r * 0.22, ey + r * 0.22], outline=INK, width=max(1, int(r * 0.06)))
         for sg in (-1, 1): d.ellipse([ex0 + sg * r * 0.55 - r * 0.13, hy + r * 0.35 - r * 0.07, ex0 + sg * r * 0.55 + r * 0.13, hy + r * 0.35 + r * 0.07], fill=(240, 140, 130, 140))
         my = hy + r * 0.48
@@ -1397,7 +1397,7 @@ class Story:
         for dist, kind, data in sorted(items, key=lambda q: -q[0]):
             if kind == "poly":
                 pts, cc, ol = data
-                d.polygon(pts, fill=cc, outline=tuple(int(v * ol) for v in cc))
+                d.polygon(pts, fill=cc, outline=INK, width=max(2, int(W / 400)))   # cel ink outlines
             else:
                 z, im, x, y, shw, P = data
                 if not self.set.get("under") and not self.set.get("ground") is None:
@@ -1504,6 +1504,21 @@ def _clip_y(pts, y0):
     return out
 
 # ================================================================== overlays (label chip, big pop text)
+_tile_cache = {}
+def _icon_tile(ch, size):
+    key = (ch, size)
+    if key in _tile_cache: return _tile_cache[key]
+    if len(_tile_cache) > 200: _tile_cache.clear()
+    im = Image.new("RGBA", (int(size * 1.3), int(size * 1.3)), (0, 0, 0, 0)); o = size * 0.1; r = size * 0.24
+    sh = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    ImageDraw.Draw(sh).rounded_rectangle([o + size * 0.04, o + size * 0.1, o + size * 1.04, o + size * 1.1], r, fill=(30, 20, 40, 110))
+    im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(max(1, size * 0.05))))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([o, o, o + size, o + size], r, fill=(255, 250, 242), outline=INK, width=max(2, int(size * 0.045)))
+    e = emoji(ch, size * 0.62)
+    im.alpha_composite(e, (int(o + size / 2 - e.width / 2), int(o + size / 2 - e.height / 2)))
+    _tile_cache[key] = im; return im
+
 class Overlay:
     def __init__(self, spec, W, H, start, dur, font):
         self.sp, self.W, self.H, self.start, self.dur, self.font = spec, W, H, start, dur, font
@@ -1524,6 +1539,20 @@ class Overlay:
                 x = W / 2 - w / 2; y = H * 0.085 - (1 - k) * H * 0.04
                 d.rounded_rectangle([x - pad * 1.6, y - pad, x + w + pad * 1.6, y + f.size + pad * 1.2], pad, fill=(255, 196, 0, int(240 * min(1, k))))
                 d.text((x, y - f.size * 0.04), txt, font=f, fill=(20, 20, 24, int(255 * min(1, k))))
+        icons = self.sp.get("icons")
+        if icons:   # row of white tiles popping in one by one (overshoot), gentle bob
+            t0 = float(self.sp.get("icons_at", 0.2)) * self.dur; step = float(self.sp.get("icons_step", 0.3))
+            n = len(icons); size = S * (0.16 if n <= 3 else 0.13); gap = size * 1.3
+            for k, ch in enumerate(icons):
+                kk = (lt - t0 - k * step) / 0.25
+                if kk <= 0: continue
+                sc = mo.ease_out_back(min(1.0, kk)); sz = size * sc
+                if sz < 6: continue
+                tl = _icon_tile(ch, int(sz))
+                x = W / 2 + (k - (n - 1) / 2) * gap - tl.width / 2
+                y = H * float(self.sp.get("icons_y", 0.17)) - tl.height / 2 + math.sin(lt * 3 + k) * S * 0.006
+                frame.alpha_composite(tl, (int(x), int(y)))
+            d = ImageDraw.Draw(frame, "RGBA")
         big = self.sp.get("big")
         if big:
             at = float(big.get("at", 0.25)) * self.dur

@@ -407,6 +407,7 @@ def render(a, sb, base):
             for e in ev:
                 if e.get("sound"): fx_sounds.append((e["t"], e["sound"]))
             if sp.get("big"): pops.append(t + dur * float(sp["big"].get("at", 0.25)))
+            for k in range(len(sp.get("icons", []))): pops.append(t + dur * float(sp.get("icons_at", 0.2)) + k * float(sp.get("icons_step", 0.3)))
             trans = sc.get("transition", ["zoom", "whip", "wipe"][i % 3] if i > 0 else "none")
             scenes.append({"start": t, "frames": frames, "bg": None, "mid": None, "world": world, "els": els, "fx": ev, "focus": None, "trans": trans, "dur": dur})
             t += dur

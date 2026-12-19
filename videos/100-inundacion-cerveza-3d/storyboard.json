@@ -1,0 +1,348 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "street",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "barrel",
+      "at": [
+       1.4,
+       0,
+       4.5
+      ]
+     },
+     {
+      "m": "barrel",
+      "at": [
+       -1.6,
+       0,
+       5
+      ]
+     }
+    ],
+    "label": "Londres, 1814",
+    "cars": false
+   },
+   "narration": "En Londres hubo una inundación… de cerveza."
+  },
+  {
+   "story": {
+    "set": "street",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "who": "woman",
+      "at": [
+       0.8,
+       0,
+       3.2
+      ],
+      "pose": "idle",
+      "face": "left"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     2,
+     5
+    ],
+    "dist": 6,
+    "props": [
+     {
+      "m": "barrel",
+      "at": [
+       0.3,
+       0,
+       7
+      ],
+      "scale": 3.0
+     }
+    ],
+    "cars": false
+   },
+   "narration": "Era el diecisiete de octubre de mil ochocientos catorce. En la cervecería Meux había un tanque gigante de madera, lleno de cerveza."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "think"
+     },
+     {
+      "emoji": "🛢️",
+      "at": [
+       0.9,
+       1.25,
+       3.2
+      ],
+      "size": 0.45
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "table",
+      "at": [
+       0.9,
+       0,
+       3.2
+      ]
+     }
+    ],
+    "icons": [
+     "🛢️",
+     "⛓️",
+     "💥"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "El tanque estaba sujeto con aros de hierro. Esa tarde, uno de los aros se rompió."
+  },
+  {
+   "story": {
+    "set": "street",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "fall"
+     }
+    ],
+    "shot": "low",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "barrel",
+      "at": [
+       0.3,
+       0,
+       7
+      ],
+      "scale": 3.0
+     }
+    ],
+    "cars": false,
+    "fx": [
+     {
+      "type": "explosion",
+      "at": 0.3,
+      "pos": [
+       0.3,
+       2,
+       7
+      ]
+     }
+    ]
+   },
+   "narration": "Una hora después, el tanque reventó. Y la explosión rompió otros tanques en cadena."
+  },
+  {
+   "story": {
+    "set": "street",
+    "actors": [
+     {
+      "who": "woman",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "shock"
+     },
+     {
+      "who": "kid",
+      "at": [
+       0.8,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "goo",
+      "at": [
+       0,
+       0,
+       6
+      ],
+      "w": 10,
+      "h": 1.2,
+      "d": 6
+     }
+    ],
+    "cars": false,
+    "big": {
+     "text": "1 millón",
+     "sub": "de litros",
+     "at": 0.35,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "Más de un millón de litros de cerveza salieron como una ola por las calles del barrio de St Giles."
+  },
+  {
+   "story": {
+    "set": "street",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "sad"
+     },
+     {
+      "who": "woman",
+      "at": [
+       0.8,
+       0,
+       3
+      ],
+      "pose": "sad"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "goo",
+      "at": [
+       0,
+       0,
+       6
+      ],
+      "w": 10,
+      "h": 0.6,
+      "d": 6
+     }
+    ],
+    "cars": false
+   },
+   "narration": "La ola derribó muros y entró a casas pobres. Murieron ocho personas."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "officer",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "Juicio"
+   },
+   "narration": "Después hubo un juicio. El jurado decidió que había sido un accidente… y nadie fue culpado."
+  },
+  {
+   "story": {
+    "set": "street",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "cars": false
+   },
+   "narration": "Desde entonces, las cervecerías dejaron de usar esos tanques gigantes de madera. ¿Conocías esta historia? Dímelo en los comentarios."
+  }
+ ]
+}

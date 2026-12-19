@@ -1,0 +1,320 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "point",
+      "shirt": "#f0f0f0"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "wallframe",
+      "at": [
+       0,
+       1.9,
+       6.9
+      ],
+      "scale": 2.2
+     }
+    ],
+    "label": "París, 1911"
+   },
+   "narration": "Un hombre robó la Mona Lisa… escondiéndola debajo de su ropa."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "think",
+      "shirt": "#f0f0f0"
+     },
+     {
+      "who": "guard",
+      "at": [
+       0.9,
+       0,
+       3.2
+      ],
+      "pose": "idle",
+      "face": "left"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "🖼️",
+     "🔑",
+     "🕵️"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Se llamaba Vincenzo Peruggia y había trabajado en el museo del Louvre. Conocía sus pasillos… y sus horarios."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shock",
+      "shirt": "#f0f0f0"
+     }
+    ],
+    "shot": "low",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "21 de agosto de 1911"
+   },
+   "narration": "Un domingo de agosto se escondió en un armario del museo. A la mañana siguiente, el Louvre estaba cerrado."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "walk",
+      "shirt": "#f0f0f0",
+      "walk": {
+       "to": [
+        1.2,
+        0,
+        3.4
+       ],
+       "at": 0.2,
+       "dur": 0.6
+      }
+     }
+    ],
+    "shot": "pan",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Vestido con la bata blanca de los trabajadores, descolgó el cuadro, le quitó el marco… y salió caminando con la pintura bajo la bata."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "guard",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "shock"
+     },
+     {
+      "who": "officer",
+      "at": [
+       0.8,
+       0,
+       3.2
+      ],
+      "pose": "think",
+      "face": "left"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "wallframe",
+      "at": [
+       0,
+       1.9,
+       6.9
+      ],
+      "scale": 2.2
+     }
+    ],
+    "big": {
+     "text": "2 años",
+     "sub": "desaparecida",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.55
+    },
+    "fx": [
+     {
+      "type": "shake",
+      "at": 0.15,
+      "amount": 10
+     }
+    ]
+   },
+   "narration": "Nadie notó que faltaba hasta el día siguiente. Durante más de dos años, la Mona Lisa simplemente desapareció."
+  },
+  {
+   "story": {
+    "set": "street",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "who": "woman",
+      "at": [
+       0.8,
+       0,
+       3.2
+      ],
+      "pose": "shock",
+      "face": "left"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "cars": false,
+    "icons": [
+     "📰",
+     "👀",
+     "🌍"
+    ],
+    "icons_at": 0.35
+   },
+   "narration": "El robo salió en periódicos de todo el mundo. Miles de personas iban al Louvre solo para ver el espacio vacío en la pared."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "cheer",
+      "shirt": "#f0f0f0"
+     },
+     {
+      "who": "businessman",
+      "at": [
+       0.8,
+       0,
+       3.2
+      ],
+      "pose": "think",
+      "face": "left"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "Florencia, 1913"
+   },
+   "narration": "En mil novecientos trece, Peruggia intentó vender el cuadro a un comerciante de arte en Florencia. El comerciante llamó a la policía."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "wallframe",
+      "at": [
+       0,
+       1.9,
+       6.9
+      ],
+      "scale": 2.2
+     }
+    ]
+   },
+   "narration": "Antes del robo, la Mona Lisa era famosa entre expertos. Después, se volvió el cuadro más famoso del mundo. ¿Lo has visto en persona? Dímelo en los comentarios."
+  }
+ ]
+}
