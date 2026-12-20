@@ -9,7 +9,7 @@
  "scenes": [
   {
    "story": {
-    "set": "sea_night",
+    "set": "night",
     "actors": [
      {
       "who": "sailor",
@@ -34,7 +34,7 @@
   },
   {
    "story": {
-    "set": "sea",
+    "set": "beach",
     "actors": [
      {
       "who": "sailor",
@@ -84,7 +84,7 @@
   },
   {
    "story": {
-    "set": "sea_night",
+    "set": "night",
     "actors": [
      {
       "who": "captain",
@@ -118,7 +118,7 @@
   },
   {
    "story": {
-    "set": "sea",
+    "set": "beach",
     "actors": [
      {
       "who": "sailor",
@@ -237,7 +237,7 @@
   },
   {
    "story": {
-    "set": "sea",
+    "set": "beach",
     "actors": [
      {
       "who": "kid",
