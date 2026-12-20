@@ -1,0 +1,290 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "farmer",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "emoji": "🐑",
+      "at": [
+       0.8,
+       0,
+       3.6
+      ],
+      "size": 0.8
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "fence",
+      "at": [
+       0,
+       0,
+       5
+      ]
+     }
+    ]
+   },
+   "narration": "Las ovejas pueden reconocer caras… incluso de famosos."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "think"
+     },
+     {
+      "emoji": "🐑",
+      "at": [
+       0.8,
+       0,
+       3.6
+      ],
+      "size": 0.8
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "tv",
+      "at": [
+       1.8,
+       0,
+       4.8
+      ],
+      "scale": 1.2
+     }
+    ],
+    "icons": [
+     "🐑",
+     "🖥️",
+     "🔬"
+    ],
+    "icons_at": 0.4,
+    "label": "Inglaterra, 2017"
+   },
+   "narration": "Científicos de la Universidad de Cambridge entrenaron ovejas con fotos en una pantalla."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "emoji": "🐑",
+      "at": [
+       0.8,
+       0,
+       3.6
+      ],
+      "size": 0.8
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "tv",
+      "at": [
+       1.8,
+       0,
+       4.8
+      ],
+      "scale": 1.2
+     }
+    ]
+   },
+   "narration": "Les mostraban dos caras. Si tocaban con la nariz la cara correcta… recibían comida."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "shock"
+     },
+     {
+      "emoji": "🐑",
+      "at": [
+       0.8,
+       0,
+       3.6
+      ],
+      "size": 0.8
+     }
+    ],
+    "shot": "low",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "🎬",
+     "📸",
+     "✅"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Aprendieron a reconocer a actores famosos. Y luego los reconocían incluso en fotos tomadas desde otro ángulo."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "farmer",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     },
+     {
+      "emoji": "🐑",
+      "at": [
+       0.6,
+       0,
+       3.5
+      ],
+      "size": 0.8
+     },
+     {
+      "emoji": "🐑",
+      "at": [
+       1.5,
+       0,
+       4.1
+      ],
+      "size": 0.8
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "fence",
+      "at": [
+       0,
+       0,
+       5.5
+      ]
+     }
+    ],
+    "big": {
+     "text": "50",
+     "sub": "caras",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "Otros estudios dicen que pueden recordar decenas de caras de otras ovejas… durante años."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     },
+     {
+      "emoji": "🐑",
+      "at": [
+       0.8,
+       0,
+       3.6
+      ],
+      "size": 0.8
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "fence",
+      "at": [
+       0,
+       0,
+       5
+      ]
+     }
+    ]
+   },
+   "narration": "Así que si saludas a una oveja… quizá se acuerde de ti. ¿Lo sabías? Dímelo en los comentarios."
+  }
+ ]
+}

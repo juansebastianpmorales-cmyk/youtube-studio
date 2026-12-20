@@ -1,0 +1,247 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "street",
+    "actors": [
+     {
+      "who": "oldwoman",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "Francia",
+    "cars": false
+   },
+   "narration": "Esta mujer vivió ciento veintidós años."
+  },
+  {
+   "story": {
+    "set": "street",
+    "actors": [
+     {
+      "who": "girl",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "wave"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "cars": false,
+    "icons": [
+     "🗼",
+     "🚲",
+     "🕯️"
+    ],
+    "icons_at": 0.45,
+    "label": "1875"
+   },
+   "narration": "Se llamaba Jeanne Calment. Nació en mil ochocientos setenta y cinco, en Arlés, Francia… antes de que existiera la Torre Eiffel."
+  },
+  {
+   "story": {
+    "set": "street",
+    "actors": [
+     {
+      "who": "girl",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "shock"
+     },
+     {
+      "who": "man",
+      "at": [
+       0.8,
+       0,
+       3.2
+      ],
+      "pose": "idle",
+      "face": "left",
+      "hair": "#c25a2a",
+      "beard": true
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "wallframe",
+      "at": [
+       0,
+       0,
+       8
+      ],
+      "scale": 1.6
+     }
+    ],
+    "cars": false
+   },
+   "narration": "De niña, dijo haber conocido al pintor Vincent van Gogh, que compró lienzos en la tienda de su familia."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "oldwoman",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "🤺",
+     "🚲",
+     "💯"
+    ],
+    "icons_at": 0.4,
+    "props": [
+     {
+      "m": "bike",
+      "at": [
+       1,
+       0,
+       3.6
+      ]
+     }
+    ]
+   },
+   "narration": "Era muy activa: hizo esgrima a los ochenta y cinco años… y siguió andando en bicicleta hasta los cien."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "oldwoman",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "table",
+      "at": [
+       1,
+       0,
+       3.6
+      ]
+     }
+    ]
+   },
+   "narration": "Le gustaba el chocolate y decía que el secreto era tomarse la vida con calma… y con humor."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "oldwoman",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     }
+    ],
+    "shot": "low",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "big": {
+     "text": "122 años",
+     "sub": "y 164 días",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.5
+    }
+   },
+   "narration": "Murió en mil novecientos noventa y siete. Es la persona más longeva con edad confirmada."
+  },
+  {
+   "story": {
+    "set": "street",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "cars": false
+   },
+   "narration": "¿Hasta qué edad te gustaría vivir? Dímelo en los comentarios."
+  }
+ ]
+}
