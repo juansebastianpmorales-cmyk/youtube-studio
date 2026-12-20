@@ -53,7 +53,7 @@
        3.2
       ],
       "pose": "idle",
-      "shirt": "#4a6"
+      "shirt": "#44aa66"
      },
      {
       "who": "sailor",
@@ -63,7 +63,7 @@
        3.4
       ],
       "pose": "idle",
-      "shirt": "#a64"
+      "shirt": "#aa6644"
      }
     ],
     "shot": "orbit",

@@ -49,7 +49,7 @@ INK = (28, 26, 46)
 def _hex(c, dflt):
     if not c: return dflt
     if isinstance(c, (list, tuple)): return tuple(c)
-    c = c.lstrip("#"); return tuple(int(c[i:i + 2], 16) for i in (0, 2, 4))
+    c = c.lstrip("#"); c = "".join(ch * 2 for ch in c) if len(c) == 3 else c; return tuple(int(c[i:i + 2], 16) for i in (0, 2, 4))
 
 def _norm(v):
     v = np.asarray(v, np.float64); n = np.linalg.norm(v); return v / n if n > 1e-9 else v
@@ -765,6 +765,8 @@ class Person:
         o = dict(OUTFITS.get(spec.get("who", "man"), OUTFITS["man"]))
         for k in ("skin", "hair", "top", "bottom"):
             if spec.get(k if k != "top" else "shirt") or spec.get(k): o[k] = _hex(spec.get(k if k != "top" else "shirt") or spec.get(k), o[k])
+        for k in ("beard", "hat", "style", "glasses", "tie"):
+            if k in spec: o[k] = spec[k]
         self.o = o; self.seed = hash(spec.get("who", "")) % 7
 
     def render(self, s, pose, t, moving=False, face=1, wet=False):

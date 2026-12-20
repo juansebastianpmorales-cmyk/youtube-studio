@@ -121,13 +121,14 @@
     "set": "room",
     "actors": [
      {
-      "who": "noble",
+      "who": "businessman",
       "at": [
        0,
        0,
        3
       ],
-      "pose": "think"
+      "pose": "think",
+      "hair": "#2a2018"
      }
     ],
     "shot": "low",
@@ -156,14 +157,15 @@
     "set": "city",
     "actors": [
      {
-      "who": "noble",
+      "who": "businessman",
       "at": [
        -0.4,
        0,
        3
       ],
       "pose": "wave",
-      "beard": true
+      "beard": true,
+      "hair": "#2a2018"
      }
     ],
     "shot": "crane",
@@ -187,13 +189,15 @@
     "set": "station",
     "actors": [
      {
-      "who": "noble",
+      "who": "businessman",
       "at": [
        -0.6,
        0,
        3
       ],
-      "pose": "cheer"
+      "pose": "cheer",
+      "hair": "#2a2018",
+      "beard": true
      },
      {
       "who": "girl",
