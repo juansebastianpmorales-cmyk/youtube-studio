@@ -168,11 +168,11 @@
      }
     ],
     "big": {
-     "text": "🔴 ⚪ 🟢",
-     "sub": "",
+     "text": "ROJO · BLANCO · VERDE",
+     "sub": "como la bandera",
      "at": 0.4,
      "y": 0.13,
-     "scale": 0.5
+     "scale": 0.4
     }
    },
    "narration": "Usó tomate, queso mozzarella y albahaca: rojo, blanco y verde… los colores de la bandera italiana."
