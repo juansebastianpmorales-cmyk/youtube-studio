@@ -95,6 +95,7 @@ SETS = {
     "space":      dict(sky=((2, 3, 10), (8, 10, 24)), ground=None, gcol=(0, 0, 0), sun=(-0.6, 0.4, 0.6), amb=0.35, stars=True),
     "moon":       dict(sky=((2, 3, 10), (6, 8, 18)), ground="moon", gcol=(140, 140, 145), sun=(-0.6, 0.45, 0.5), amb=0.4, stars=True, earth=True),
     "room":       dict(sky=None, ground="floor", gcol=(150, 98, 60), sun=(-0.4, 0.7, 0.5), amb=0.6, room=((236, 214, 176), (214, 190, 150))),
+    "minimal":    dict(sky=None, ground="plain", gcol=(226, 208, 184), sun=(-0.4, 0.7, -0.5), amb=0.72, room=((246, 230, 208), (238, 220, 196)), minimal=True),
     "prison":     dict(sky=None, ground="concrete", gcol=(120, 120, 124), sun=(-0.3, 0.8, 0.4), amb=0.5, room=((132, 136, 142), (112, 116, 122)), tint=(0.85, 0.9, 1.0)),
     "lab":        dict(sky=None, ground="tiles", gcol=(220, 225, 230), sun=(-0.3, 0.8, 0.4), amb=0.7, room=((225, 236, 242), (200, 214, 224))),
 }
@@ -693,8 +694,34 @@ def _leaf(x, y, L, ang, line, put_line):
         for a, b in zip(path, path[1:]): out += put_line(a, b, line)
     return out
 
+def _part(faces, k):
+    """Smooth part: no ink between its faces, one ink contour around it (parts are told apart by k)."""
+    return [(pts, tuple(c[:3]) + (0.0, k)) for pts, c in faces]
+
 def scent_model(name, opt, col):
     F = []
+    if name == "pedestal":
+        c = col or (250, 243, 232); return _part(cyl((0, 0, 0), 0.62, 0.8, c, n=32, cap=False), 1) + _part([([(0.62 * math.cos(a), 0.8, 0.62 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 33)[:-1]], (255, 253, 248))], 2)
+    if name == "mangopalm":         # a palm loaded with mangoes
+        F += cyl((0, 0, 0), 0.17, 3.0, (166, 120, 76), n=8, r2=0.11)
+        for k in range(8):
+            leaf = [([(0, 3.0, -0.12), (0, 3.0, 0.12), (0.9, 3.3, 0.34), (0.9, 3.3, -0.34)], (92, 190, 82)), ([(0.9, 3.3, -0.34), (0.9, 3.3, 0.34), (1.9, 2.55, 0.0)], (72, 168, 74))]
+            F += _xform(leaf, (0, 0, 0), k * 45 + 12, 1)
+        fruit = scent_model("mango", {}, None)
+        for k, (x, y, z) in enumerate(((-0.32, 2.3, -0.25), (0.3, 2.25, -0.28), (0.0, 2.05, -0.36), (-0.55, 2.55, -0.1), (0.55, 2.55, -0.1))):
+            F += _part([([(a * 0.42 + x, b * 0.42 + y, c * 0.42 + z) for a, b, c in pts], q) for pts, q in fruit], k + 1)
+        return F
+    if name in ("lemonfruit", "lemontree"):
+        def lemon(x, y, z, sc, k):
+            L = sphere((0, 0, 0), 0.4, (255, 226, 55), n=14, m=9, squash=0.86) + _rotz(cone((0, 0.33, 0), 0.13, 0.16, (250, 214, 45), n=8), -1.57)
+            L += _rotz(cone((0, 0.33, 0), 0.11, 0.12, (240, 210, 50), n=8), 1.57)
+            return _part([([(a * sc + x, b * sc + y, c * sc + z) for a, b, c in pts], q) for pts, q in _rotz(L, 0.35)], k)
+        if name == "lemonfruit":
+            return lemon(0, 0.42, 0, 1.0, 1) + _rotz(blob((-0.32, 0.86, -0.05), 0.2, (90, 175, 70), n=8, m=3, squash=0.25, jag=0.0), -0.35, (-0.32, 0.86, 0))
+        F += cyl((0, 0, 0), 0.17, 1.5, (130, 92, 60), n=8, r2=0.12)
+        for k, (x, y, z, rr) in enumerate(((0, 2.2, 0, 0.8), (-0.6, 1.9, 0.1, 0.55), (0.6, 1.95, 0, 0.58), (0.05, 2.7, 0.1, 0.55))): F += blob((x, y, z), rr, (92, 178 + 6 * k, 78), n=9, m=6, squash=0.85, jag=0.15, seed=k + 3)
+        for k, (x, y, z) in enumerate(((-0.6, 1.6, -0.6), (0.0, 1.75, -0.85), (0.6, 1.65, -0.6), (-0.3, 2.3, -0.8), (0.4, 2.45, -0.75), (0.0, 2.95, -0.55))): F += lemon(x, y, z, 0.42, k + 1)
+        return F
     if name == "mangoperfume":      # Armaf Odyssey Go Mango: mug-shaped bottle in a mango-leaf sleeve
         CAP, SHO, ORG, LIME, CREAM, GOLDT = (250, 208, 70), (240, 192, 62), (240, 150, 25), (176, 204, 40), (255, 224, 170), (255, 236, 170)
         r = 0.295
@@ -744,25 +771,27 @@ def scent_model(name, opt, col):
     elif name == "ginger":
         c = col or (222, 178, 112)
         for x, y, rr, q in ((0, 0.4, 0.26, 1), (-0.32, 0.46, 0.2, 0.9), (0.32, 0.38, 0.2, 0.9), (0.12, 0.66, 0.16, 1.2), (-0.36, 0.7, 0.13, 1.2), (0.5, 0.52, 0.13, 1.1), (-0.12, 0.2, 0.15, 1)):
-            F += blob((x, y, 0), rr, c, n=9, m=5, squash=q, jag=0.12, seed=int(abs(x) * 50) + 1)
+            F += _part(blob((x, y, 0), rr, c, n=12, m=8, squash=q, jag=0.08, seed=int(abs(x) * 50) + 1), int(x * 100) + 200)
         F += cyl((0.56, 0.5, -0.02), 0.09, 0.05, (250, 225, 130), n=9, axis="x")
     elif name == "pinkpepper":
         for x, y, z in ((0, 0.2, 0), (-0.28, 0.16, 0.05), (0.28, 0.17, 0), (-0.14, 0.45, 0), (0.15, 0.46, 0.03), (0, 0.7, 0)):
-            F += sphere((x, y, z), 0.16, col or (232, 90, 120), n=9, m=5) + sphere((x, y + 0.14, z - 0.05), 0.03, (120, 50, 50), n=5, m=3)
+            F += _part(sphere((x, y, z), 0.16, col or (240, 105, 135), n=12, m=8), int(x * 100 + y * 1000) + 200) + sphere((x, y + 0.14, z - 0.05), 0.03, (120, 50, 50), n=5, m=3)
     elif name == "vanilla":
         for k in range(3): F += _rotz(cyl((0.05 * k, 0.0, 0.05), 0.03, 0.95, (70, 42, 26), n=6, r2=0.018), 0.25 - 0.25 * k, (0, 0, 0))
-        for k in range(6):
-            a = k * math.pi / 3; F += [([(0, 0.42, -0.1), (0.13 * math.cos(a - 0.45), 0.42 + 0.13 * math.sin(a - 0.45), -0.14), (0.33 * math.cos(a), 0.42 + 0.33 * math.sin(a), -0.1), (0.13 * math.cos(a + 0.45), 0.42 + 0.13 * math.sin(a + 0.45), -0.14)], (255, 246, 214))]
-        F += sphere((0, 0.42, -0.15), 0.08, (250, 200, 60), n=8, m=4)
+        for k in range(6):      # broad petals, three behind and three in front
+            a = k * math.pi / 3 + 0.5; z = -0.08 - 0.05 * (k % 2); L = 0.46 if k % 2 else 0.5; w = 0.15 if k % 2 else 0.11
+            pt = lambda u, v: (u * math.cos(a) - v * math.sin(a), 0.5 + u * math.sin(a) + v * math.cos(a), z - 0.05 * u)
+            F += _part([([pt(0, 0)] + [pt(L * q, w * math.sin(math.pi * q ** 0.8)) for q in (0.2, 0.4, 0.6, 0.8, 1.0)] + [pt(L * q, -w * math.sin(math.pi * q ** 0.8)) for q in (0.8, 0.6, 0.4, 0.2)], (255, 250, 222) if k % 2 else (246, 236, 190))], k + 1)
+        F += _part(cone((0, 0.5, -0.16), 0.13, 0.02, (255, 214, 90), n=12), 8) + _part(sphere((0, 0.5, -0.2), 0.1, (250, 196, 60), n=12, m=7), 9)
     elif name == "tonka":
-        for x, y, a in ((-0.16, 0.3, 0.5), (0.18, 0.34, -0.4)): F += _rotz(blob((x, y, 0), 0.15, col or (74, 46, 34), n=9, m=6, squash=2.1, jag=0.14, seed=4), a, (x, y, 0))
+        for x, y, a in ((-0.16, 0.3, 0.5), (0.18, 0.34, -0.4)): F += _part(_rotz(blob((x, y, 0), 0.15, col or (112, 70, 50), n=12, m=8, squash=2.1, jag=0.12, seed=4), a, (x, y, 0)), int(x * 100) + 200)
     elif name == "logs":
         for x, y in ((-0.27, 0.22), (0.27, 0.22), (0, 0.65)):
             F += cyl((x, y, -0.35), 0.24, 0.8, (134, 88, 54), n=11, axis="z") + _disc((x, y, 0), 0.19, (222, 178, 120), z=-0.36) + _disc((x, y, 0), 0.09, (190, 140, 86), z=-0.37)
     elif name == "amber":
         F += blob((0, 0.42, 0), 0.4, col or (240, 150, 30), n=8, m=5, jag=0.3, seed=6) + quad(-0.2, 0.5, -0.05, 0.62, -0.42, (255, 220, 130))
     elif name == "hazelnut":
-        for x, y in ((-0.22, 0.24), (0.22, 0.24), (0, 0.58)): F += sphere((x, y, 0), 0.22, col or (170, 105, 55), n=10, m=6) + sphere((x, y + 0.12, 0), 0.17, (222, 184, 135), n=9, m=4, squash=0.75)
+        for x, y in ((-0.22, 0.24), (0.22, 0.24), (0, 0.58)): F += _part(sphere((x, y, 0), 0.22, col or (186, 116, 62), n=14, m=8), int(x * 100 + y * 1000) + 900) + _part([(q, c) for q, c in sphere((x, y + 0.13, -0.03), 0.165, (226, 188, 138), n=12, m=6, squash=0.7)], int(x * 100 + y * 1000) + 3000)
     elif name == "mangotree":
         F += cyl((0, 0, 0), 0.2, 1.7, (120, 82, 52), n=8, r2=0.13)
         for k, (x, y, z, rr) in enumerate(((0, 2.5, 0, 0.85), (-0.7, 2.15, 0.1, 0.6), (0.7, 2.2, 0, 0.62), (0.1, 3.0, 0.2, 0.6))): F += blob((x, y, z), rr, (62, 140 + 8 * k, 58), n=9, m=6, squash=0.8, jag=0.22, seed=k + 3)
@@ -770,7 +799,7 @@ def scent_model(name, opt, col):
         for x, y, z in ((-0.75, 1.35, -0.45), (-0.25, 1.6, -0.75), (0.4, 1.45, -0.6), (0.9, 1.5, -0.4), (-0.5, 2.1, -0.65), (0.45, 2.3, -0.85)):
             F += [([(a * 0.36 + x, b * 0.36 + y, c * 0.36 + z) for a, b, c in pts], q) for pts, q in fruit]
     return F
-SCENT = ("mangoperfume", "mangobox", "mango", "ginger", "pinkpepper", "vanilla", "tonka", "logs", "amber", "hazelnut", "mangotree")
+SCENT = ("mangoperfume", "mangobox", "mango", "ginger", "pinkpepper", "vanilla", "tonka", "logs", "amber", "hazelnut", "mangotree", "pedestal", "mangopalm", "lemonfruit", "lemontree")
 SILHOUETTE = ("mangoperfume", "mango")     # one ink contour around the whole object
 
 EMOJI3D = {"🥭": "mango", "🖼": "frame", "🎟": "ticket", "📄": "paper", "📃": "paper", "📝": "note", "📜": "scroll", "🗺": "map", "⚪": "ball", "🥕": "carrot",
@@ -1037,6 +1066,9 @@ def emoji(ch, px):
     return _emoji_cache[key]
 
 # ================================================================== the scene
+def p_small(pts):   # thick contour only on faces that are big on screen (far fruit gets a thin one)
+    return max(q[0] for q in pts) - min(q[0] for q in pts) > 9 or max(q[1] for q in pts) - min(q[1] for q in pts) > 9
+
 def _ease(k): return mo.ease_out_cubic(min(1.0, max(0.0, k)))
 def _smooth(k): k = min(1.0, max(0.0, k)); return k * k * (3 - 2 * k)
 
@@ -1044,6 +1076,8 @@ class Story:
     def __init__(self, spec, W, H, start, dur, fps=30, title=None, seed=0):
         self.sp, self.W, self.H, self.start, self.dur, self.fps = spec, W, H, start, dur, fps
         self.set = SETS.get(spec.get("set", "field"), SETS["field"]); self.setname = spec.get("set", "field")
+        if self.set.get("minimal") and spec.get("wall"):      # one plain colour for the whole minimalist room
+            w = _hex(spec["wall"], None); self.set = dict(self.set, room=(w, _mix(w, (0, 0, 0), 0.05)), gcol=_mix(w, (90, 60, 40), 0.16))
         self.f = H * 0.62 if H > W else W * 0.62
         rng = random.Random(seed + 17)
         self.props = []
@@ -1365,6 +1399,7 @@ class Story:
         if G == "floor":
             plank = ((hx * 1.6).astype(np.int64) % 2).astype(np.float32)
             fl = gcol * (0.88 + 0.12 * plank)[..., None] * (0.92 + 0.08 * np.sin(hz * 9)[..., None])
+        elif G == "plain": fl = np.broadcast_to(gcol, dx.shape + (3,))
         elif G == "tiles":
             chk = (((np.floor(hx) + np.floor(hz)) % 2) == 0).astype(np.float32)
             fl = gcol * (0.9 + 0.1 * chk)[..., None]
@@ -1376,8 +1411,9 @@ class Story:
         side = (idx == 4) | (idx == 5)
         out = np.where(side[..., None], wall2, out)
         # skirting + a window on the back wall
-        out = np.where(((idx >= 2) & (hy < 0.15))[..., None], np.array([0.3, 0.2, 0.15]), out)
-        if self.setname == "prison":
+        if not S.get("minimal"): out = np.where(((idx >= 2) & (hy < 0.15))[..., None], np.array([0.3, 0.2, 0.15]), out)
+        if S.get("minimal"): pass
+        elif self.setname == "prison":
             bricks = (((hy * 3).astype(np.int64) + ((hx + hz) * 1.5 + (hy * 3).astype(np.int64) * 0.5).astype(np.int64)) % 2).astype(np.float32)
             out = np.where((idx >= 2)[..., None], out * (0.93 + 0.07 * bricks)[..., None], out)
             win = (idx == 2) & (np.abs(hx - 1.5) < 0.7) & (np.abs(hy - 3.0) < 0.45)
@@ -1389,9 +1425,10 @@ class Story:
             out = np.where(win[..., None], sky, out); out = np.where(frame[..., None], np.array([0.95, 0.95, 0.95]), out)
         # soft light pool from above + falloff
         light = np.exp(-((hx) ** 2 + (hz - 1) ** 2) / 30)[..., None]
-        out = out * (0.68 + 0.42 * light)
+        out = out * ((0.94 + 0.1 * light) if S.get("minimal") else (0.68 + 0.42 * light))
         corner = np.minimum(np.minimum(Xw - np.abs(hx), np.abs(hz - Zb)), np.abs(hy))
-        out = out * (0.8 + 0.2 * np.clip(corner * 1.5, 0, 1))[..., None]
+        lo = 0.9 if S.get("minimal") else 0.8
+        out = out * (lo + (1 - lo) * np.clip(corner * (4 if S.get("minimal") else 1.5), 0, 1))[..., None]
         out = out * tint
         return Image.fromarray((np.clip(out, 0, 1) * 255).astype(np.uint8), "RGB")
 
@@ -1531,7 +1568,7 @@ class Story:
         for p, faces in self.props:
             if p.get("leave") is not None and lt > float(p["leave"]) * self.dur: continue
             model_ = p.get("model") or p.get("m"); glow = p.get("glow") or (model_ in SCENT and model_ not in ("mangotree", "logs"))
-            contour = [] if model_ in SILHOUETTE else None
+            contour = {}
             for pts, col in self._prop_faces(p, faces, lt, t):
                 if clip_water or True: pts = _clip_y(pts, 0.0 if clip_water else -50)
                 if len(pts) < 3: continue
@@ -1548,17 +1585,18 @@ class Story:
                 if glow: lam = 0.85 + 0.35 * max(0.0, float(np.dot(n, sun)))
                 cc = tuple(int(min(255, v * lam * tt)) for v, tt in zip(col, tint))
                 items.append((float(np.linalg.norm(c - cam.p)) - (2.0 if p.get("small") else 0.0) - (col[3] * float(p.get("scale", 1)) if len(col) > 3 else 0.0), "poly", ([(q[0], q[1]) for q in P2], cc, 0.88 if p.get("small") else 0.55, len(col) < 4)))
-                if contour is not None: contour.append((items[-1][0], [(q[0], q[1]) for q in P2]))
-            if contour:
-                far = max(c_[0] for c_ in contour) + 0.02
-                items += [(far, "ink", pp) for _, pp in contour]
+                part = col[4] if len(col) > 4 else (0 if model_ in SILHOUETTE else None)
+                if part is not None: contour.setdefault(part, []).append((items[-1][0], [(q[0], q[1]) for q in P2]))
+            for grp in contour.values():
+                far = max(c_[0] for c_ in grp) + 0.02
+                items += [(far, "ink", pp) for _, pp in grp]
         # actors
         for a, person in self.people:
             spr = self._actor_sprite(a, person, cam, lt, t)
             if spr: items.append((spr[0] * 1.0 - 0.05, "spr", spr))
         for dist, kind, data in sorted(items, key=lambda q: -q[0]):
             if kind == "ink":
-                d.line(data + data[:1], fill=INK, width=max(5, int(W / 110)), joint="curve")
+                d.line(data + data[:1], fill=INK, width=max(5, int(W / (110 if p_small(data) else 220))), joint="curve")
             elif kind == "poly":
                 pts, cc, ol, ink = data
                 if ink: d.polygon(pts, fill=cc, outline=INK, width=max(2, int(W / 400)))   # cel ink outlines

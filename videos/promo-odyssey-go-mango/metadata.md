@@ -1,9 +1,9 @@
 # Promo: Armaf Odyssey Go Mango
 
-**Título:** Este termo de mango NO se bebe 🥭 #shorts
+**Título:** Si quieres oler a MANGO tropical, mira esto 🥭🌴 #shorts
 
 **Descripción:**
-Parece un termo, pero es perfume: Odyssey Go Mango, de Armaf (eau de parfum, 100 ml).
+¿Quieres oler a mango tropical? Parece un termo, pero es perfume: Odyssey Go Mango, de Armaf (eau de parfum, 100 ml).
 🍋 Salida: limón, jengibre, pimienta rosa y flores blancas
 🥭 Corazón: mango, haba tonka y maderas secas
 🍨 Fondo: vainilla, ámbar, almizcle, madera de guayaco y nuez
