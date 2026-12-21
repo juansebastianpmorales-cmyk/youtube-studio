@@ -1,0 +1,195 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "space",
+    "actors": [
+     {
+      "who": "astronaut",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "cheer",
+      "float": true
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "EE. UU., 2012"
+   },
+   "narration": "Este hombre saltó desde casi treinta y nueve kilómetros de altura."
+  },
+  {
+   "story": {
+    "set": "desert",
+    "actors": [
+     {
+      "who": "astronaut",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "wave"
+     },
+     {
+      "who": "scientist",
+      "at": [
+       0.8,
+       0,
+       3.2
+      ],
+      "pose": "think",
+      "face": "left"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "🎈",
+     "🪂",
+     "🌍"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Se llamaba Felix Baumgartner, un paracaidista austriaco. Subió en una cápsula colgada de un globo gigante."
+  },
+  {
+   "story": {
+    "set": "space",
+    "actors": [
+     {
+      "who": "astronaut",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "idle",
+      "float": true
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "big": {
+     "text": "38,9 km",
+     "sub": "de altura",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "Tardó más de dos horas en llegar arriba. Desde ahí se veía la curva de la Tierra."
+  },
+  {
+   "story": {
+    "set": "space",
+    "actors": [
+     {
+      "who": "astronaut",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "fall",
+      "float": true
+     }
+    ],
+    "shot": "low",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "fx": [
+     {
+      "type": "shake",
+      "at": 0.4,
+      "amount": 12
+     }
+    ],
+    "icons": [
+     "💨",
+     "🔊",
+     "💥"
+    ],
+    "icons_at": 0.45
+   },
+   "narration": "Saltó. En caída libre, llegó a más de mil trescientos kilómetros por hora… más rápido que el sonido."
+  },
+  {
+   "story": {
+    "set": "desert",
+    "actors": [
+     {
+      "who": "astronaut",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Unos minutos después abrió su paracaídas y aterrizó de pie en el desierto de Nuevo México."
+  },
+  {
+   "story": {
+    "set": "desert",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Millones de personas lo vieron en vivo. ¿Tú saltarías? Dímelo en los comentarios."
+  }
+ ]
+}

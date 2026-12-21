@@ -1,0 +1,290 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "farmer",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "emoji": "🐝",
+      "at": [
+       0.8,
+       1.4,
+       3.2
+      ],
+      "size": 0.4,
+      "float": true
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "flower",
+      "at": [
+       1,
+       0,
+       3.6
+      ]
+     },
+     {
+      "m": "flower",
+      "at": [
+       -1.6,
+       0,
+       4
+      ]
+     }
+    ]
+   },
+   "narration": "Las abejas se comunican… bailando."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "think"
+     },
+     {
+      "emoji": "🐝",
+      "at": [
+       0.8,
+       1.4,
+       3.2
+      ],
+      "size": 0.4,
+      "float": true
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "flower",
+      "at": [
+       1.6,
+       0,
+       4
+      ]
+     }
+    ],
+    "icons": [
+     "🐝",
+     "💃",
+     "🔍"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Lo descubrió el científico Karl von Frisch. Observó que, al volver a la colmena, algunas abejas hacían un baile extraño."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "emoji": "🐝",
+      "at": [
+       -0.6,
+       1.4,
+       3.4
+      ],
+      "size": 0.5,
+      "float": true,
+      "move": {
+       "to": [
+        0.6,
+        1.6,
+        3.4
+       ],
+       "at": 0.1,
+       "dur": 0.7
+      }
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "flower",
+      "at": [
+       1.6,
+       0,
+       4
+      ]
+     }
+    ]
+   },
+   "narration": "Se mueven en línea recta, meneando el cuerpo… y luego dan una vuelta y repiten."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "emoji": "🐝",
+      "at": [
+       0.8,
+       1.4,
+       3.2
+      ],
+      "size": 0.4,
+      "float": true
+     }
+    ],
+    "shot": "low",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "flower",
+      "at": [
+       2,
+       0,
+       5
+      ]
+     },
+     {
+      "m": "flower",
+      "at": [
+       -2,
+       0,
+       6
+      ]
+     }
+    ],
+    "icons": [
+     "☀️",
+     "🧭",
+     "🌸"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "La dirección del baile indica hacia dónde están las flores, según la posición del sol. Y cuánto dura… qué tan lejos están."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "big": {
+     "text": "NOBEL",
+     "sub": "1973",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "Por este descubrimiento, ganó el Premio Nobel en mil novecientos setenta y tres."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     },
+     {
+      "emoji": "🐝",
+      "at": [
+       0.8,
+       1.4,
+       3.2
+      ],
+      "size": 0.4,
+      "float": true
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "flower",
+      "at": [
+       1.2,
+       0,
+       3.8
+      ]
+     }
+    ]
+   },
+   "narration": "¿Sabías que las abejas bailaban? Dímelo en los comentarios."
+  }
+ ]
+}

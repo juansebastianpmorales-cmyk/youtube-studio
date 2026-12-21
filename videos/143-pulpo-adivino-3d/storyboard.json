@@ -1,0 +1,262 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "underwater",
+    "actors": [
+     {
+      "emoji": "🐙",
+      "at": [
+       0,
+       1.3,
+       3.6
+      ],
+      "size": 1.0,
+      "float": true
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "Alemania, 2010"
+   },
+   "narration": "Este pulpo «adivinó» los resultados de un Mundial de fútbol."
+  },
+  {
+   "story": {
+    "set": "underwater",
+    "actors": [
+     {
+      "emoji": "🐙",
+      "at": [
+       0,
+       1.3,
+       3.6
+      ],
+      "size": 1.0,
+      "float": true
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "🐙",
+     "📦",
+     "⚽"
+    ],
+    "icons_at": 0.4,
+    "props": [
+     {
+      "m": "crate",
+      "at": [
+       -1,
+       0,
+       3.6
+      ],
+      "scale": 0.5
+     },
+     {
+      "m": "crate",
+      "at": [
+       1,
+       0,
+       3.6
+      ],
+      "scale": 0.5
+     }
+    ]
+   },
+   "narration": "Se llamaba Paul y vivía en un acuario de Alemania. Antes de cada partido, le ponían dos cajas con comida… cada una con la bandera de un equipo."
+  },
+  {
+   "story": {
+    "set": "underwater",
+    "actors": [
+     {
+      "emoji": "🐙",
+      "at": [
+       -0.6,
+       1.3,
+       3.6
+      ],
+      "size": 1.0,
+      "float": true,
+      "move": {
+       "to": [
+        -1,
+        1.0,
+        3.6
+       ],
+       "at": 0.3,
+       "dur": 0.4
+      }
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "crate",
+      "at": [
+       -1,
+       0,
+       3.6
+      ],
+      "scale": 0.5
+     },
+     {
+      "m": "crate",
+      "at": [
+       1,
+       0,
+       3.6
+      ],
+      "scale": 0.5
+     }
+    ]
+   },
+   "narration": "La caja que elegía primero… era el ganador según Paul."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     },
+     {
+      "who": "woman",
+      "at": [
+       0.6,
+       0,
+       3.2
+      ],
+      "pose": "shock",
+      "face": "left"
+     }
+    ],
+    "shot": "low",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "big": {
+     "text": "8 de 8",
+     "sub": "aciertos",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "En el Mundial de dos mil diez acertó los ocho partidos que le pusieron, incluida la final."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "📺",
+     "😡",
+     "🌍"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Se volvió famosísimo. Algunos aficionados de equipos que perdieron hasta se enojaron con él."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Claro, fue pura suerte: un pulpo no sabe de fútbol. Pero la probabilidad de acertar ocho de ocho por azar es menos de uno entre doscientos."
+  },
+  {
+   "story": {
+    "set": "underwater",
+    "actors": [
+     {
+      "emoji": "🐙",
+      "at": [
+       0,
+       1.3,
+       3.6
+      ],
+      "size": 0.9,
+      "float": true
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "¿Tú confiarías en un pulpo adivino? Dímelo en los comentarios."
+  }
+ ]
+}

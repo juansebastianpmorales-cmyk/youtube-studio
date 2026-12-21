@@ -1,0 +1,264 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "Isla de Pascua",
+    "props": [
+     {
+      "m": "statue",
+      "at": [
+       1,
+       0,
+       5
+      ],
+      "scale": 1.6,
+      "color": "#7d7468"
+     }
+    ]
+   },
+   "narration": "Las famosas cabezas de la Isla de Pascua… también tienen cuerpo."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "🗿",
+     "🏝️",
+     "🔨"
+    ],
+    "icons_at": 0.4,
+    "props": [
+     {
+      "m": "statue",
+      "at": [
+       1.2,
+       0,
+       6
+      ],
+      "scale": 1.8,
+      "color": "#7d7468"
+     },
+     {
+      "m": "statue",
+      "at": [
+       -2,
+       0,
+       8
+      ],
+      "scale": 1.6,
+      "color": "#7d7468"
+     }
+    ]
+   },
+   "narration": "Se llaman moáis. Los talló el pueblo rapanui hace cientos de años. Hay casi mil en la isla."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "carry"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "statue",
+      "at": [
+       1.2,
+       0,
+       5
+      ],
+      "scale": 1.6,
+      "color": "#7d7468"
+     }
+    ]
+   },
+   "narration": "Muchos parecen solo cabezas porque con los siglos la tierra los fue enterrando."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "low",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "big": {
+     "text": "¡CUERPO!",
+     "sub": "bajo tierra",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.5
+    },
+    "fx": [
+     {
+      "type": "shake",
+      "at": 0.4,
+      "amount": 8
+     }
+    ],
+    "props": [
+     {
+      "m": "statue",
+      "at": [
+       1,
+       0,
+       5
+      ],
+      "scale": 2.2,
+      "color": "#7d7468"
+     }
+    ]
+   },
+   "narration": "Cuando los arqueólogos excavaron algunos, encontraron torsos enteros bajo tierra… algunos con grabados en la espalda."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "⚖️",
+     "🚶",
+     "❓"
+    ],
+    "icons_at": 0.4,
+    "props": [
+     {
+      "m": "statue",
+      "at": [
+       1.2,
+       0,
+       6
+      ],
+      "scale": 1.8,
+      "color": "#7d7468"
+     }
+    ]
+   },
+   "narration": "Los moáis más grandes pesan decenas de toneladas. Y la leyenda rapanui dice que… caminaban."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "statue",
+      "at": [
+       1.2,
+       0,
+       6
+      ],
+      "scale": 1.6,
+      "color": "#7d7468"
+     }
+    ]
+   },
+   "narration": "¿Cómo crees que los movieron? Dímelo en los comentarios."
+  }
+ ]
+}
