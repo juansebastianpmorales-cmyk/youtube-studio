@@ -1,0 +1,257 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "shock"
+     },
+     {
+      "emoji": "🐔",
+      "at": [
+       0.8,
+       0,
+       3.5
+      ],
+      "size": 0.7
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "fence",
+      "at": [
+       0,
+       0,
+       5
+      ]
+     }
+    ]
+   },
+   "narration": "La gallina es pariente de los dinosaurios."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "🦖",
+     "➡️",
+     "🐔"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Las aves son descendientes de un grupo de dinosaurios. Para muchos científicos… las aves son dinosaurios."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "2007",
+    "big": {
+     "text": "T. REX",
+     "sub": "",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.5
+    }
+   },
+   "narration": "En dos mil siete, unos científicos estudiaron proteínas de un hueso de Tyrannosaurus rex."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "shock"
+     },
+     {
+      "emoji": "🐔",
+      "at": [
+       0.8,
+       1.0,
+       3.2
+      ],
+      "size": 0.6
+     }
+    ],
+    "shot": "low",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "table",
+      "at": [
+       0.8,
+       0,
+       3.2
+      ]
+     }
+    ],
+    "fx": [
+     {
+      "type": "shake",
+      "at": 0.6,
+      "amount": 8
+     }
+    ]
+   },
+   "narration": "Y descubrieron que se parecían más a las de las gallinas que a las de los reptiles actuales."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "farmer",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "think"
+     },
+     {
+      "emoji": "🐔",
+      "at": [
+       0.6,
+       0,
+       3.4
+      ],
+      "size": 0.7
+     },
+     {
+      "emoji": "🐔",
+      "at": [
+       1.4,
+       0,
+       4
+      ],
+      "size": 0.7
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "🦴",
+     "🪶",
+     "🦶"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Las aves tienen huesos huecos, plumas y patas con escamas… igual que muchos dinosaurios."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     },
+     {
+      "emoji": "🐔",
+      "at": [
+       0.8,
+       0,
+       3.5
+      ],
+      "size": 0.7
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "fence",
+      "at": [
+       0,
+       0,
+       5
+      ]
+     }
+    ]
+   },
+   "narration": "Así que la próxima vez que veas una gallina… estás viendo a un pariente del T. rex. ¿Lo sabías? Dímelo en los comentarios."
+  }
+ ]
+}

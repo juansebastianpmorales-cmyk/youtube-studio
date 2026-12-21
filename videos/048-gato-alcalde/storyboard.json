@@ -1,0 +1,132 @@
+{
+ "format": "short",
+ "look": "studio",
+ "voice": "auto",
+ "piper": {
+  "pitch": 1.26,
+  "tempo": 1.07,
+  "noise_scale": 0.6,
+  "noise_w": 0.7
+ },
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "title": true,
+   "text": "Un pueblo tuvo un gato de alcalde… 20 años",
+   "icons": [
+    "🐈"
+   ],
+   "host": {
+    "pose": "shock",
+    "pos": "center"
+   },
+   "narration": "Un pueblo tuvo un gato como alcalde. Durante veinte años.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Alaska, 1997",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "🏘️",
+      "label": "Talkeetna"
+     }
+    ],
+    "bg": "snow",
+    "grow": true
+   },
+   "host": "point",
+   "narration": "Fue en Talkeetna, un pueblito de Alaska con unos cuantos cientos de habitantes.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "El detalle",
+   "text": "El pueblo no tiene alcalde de verdad",
+   "icons": [
+    "🏛️",
+    "🤷"
+   ],
+   "host": "think",
+   "narration": "El detalle es que ese pueblo no tiene un gobierno propio, así que no tiene alcalde oficial.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "El candidato",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "🐈",
+      "label": "Stubbs"
+     }
+    ],
+    "bg": "snow",
+    "grow": true
+   },
+   "host": "cheer",
+   "narration": "Así que los vecinos nombraron alcalde honorario a un gatito que vivía en la tienda del pueblo: se llamaba Stubbs.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Su trabajo",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     "🏪",
+     "🥛",
+     "😺",
+     "📸"
+    ],
+    "bg": "snow"
+   },
+   "host": "point",
+   "narration": "Su trabajo era estar en la tienda, tomar agua con hierbabuena en una copa, y recibir a los turistas.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Su mandato",
+   "stat": {
+    "value": "20 años",
+    "label": "como alcalde honorario"
+   },
+   "icons": [
+    "🐈",
+    "🎖️"
+   ],
+   "host": "shock",
+   "narration": "Y lo hizo durante veinte años, hasta dos mil diecisiete. Llegaban turistas de todo el mundo solo para conocerlo.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "title": true,
+   "text": "¿Votarías por él?",
+   "icons": [
+    "🐈"
+   ],
+   "host": {
+    "pose": "wave",
+    "pos": "center"
+   },
+   "narration": "¿Tú votarías por un gato? Dímelo en los comentarios.",
+   "world": {
+    "preset": "studio"
+   }
+  }
+ ]
+}

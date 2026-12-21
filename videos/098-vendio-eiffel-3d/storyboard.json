@@ -1,0 +1,398 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "businessman",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.7,
+     4.5
+    ],
+    "dist": 5.2,
+    "props": [
+     {
+      "m": "tower",
+      "at": [
+       2,
+       0,
+       13
+      ],
+      "scale": 0.55
+     }
+    ],
+    "label": "París, 1925"
+   },
+   "narration": "Este hombre vendió la Torre Eiffel… y no era suya."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "businessman",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "think"
+     },
+     {
+      "emoji": "📰",
+      "at": [
+       0.9,
+       1.25,
+       3.2
+      ],
+      "size": 0.45
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "table",
+      "at": [
+       0.9,
+       0,
+       3.2
+      ]
+     }
+    ],
+    "icons": [
+     "📰",
+     "💸",
+     "💡"
+    ],
+    "icons_at": 0.35
+   },
+   "narration": "Se llamaba Victor Lustig, un estafador. Un día leyó en el periódico que mantener la torre costaba muchísimo dinero… y se le ocurrió una idea."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "businessman",
+      "at": [
+       -1,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "who": "man",
+      "at": [
+       0.4,
+       0,
+       3.2
+      ],
+      "pose": "idle",
+      "face": "left"
+     },
+     {
+      "who": "man",
+      "at": [
+       1.4,
+       0,
+       3.4
+      ],
+      "pose": "think",
+      "face": "left",
+      "shirt": "#6b8e5a"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "table",
+      "at": [
+       0.4,
+       0,
+       4
+      ]
+     }
+    ],
+    "label": "Hotel de lujo"
+   },
+   "narration": "Se hizo pasar por un funcionario del gobierno y reunió en secreto a comerciantes de chatarra en un hotel elegante."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "businessman",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     },
+     {
+      "who": "man",
+      "at": [
+       0.9,
+       0,
+       3.2
+      ],
+      "pose": "shock",
+      "face": "left"
+     }
+    ],
+    "shot": "low",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "table",
+      "at": [
+       0.3,
+       0,
+       4
+      ]
+     }
+    ],
+    "big": {
+     "text": "7 000 t",
+     "sub": "de hierro",
+     "at": 0.35,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "Les dijo que la torre iba a desmontarse… y que vendería su hierro al mejor postor. Les pidió guardar el secreto."
+  },
+  {
+   "story": {
+    "set": "street",
+    "actors": [
+     {
+      "who": "businessman",
+      "at": [
+       -0.8,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     },
+     {
+      "who": "man",
+      "at": [
+       0.8,
+       0,
+       3.2
+      ],
+      "pose": "point",
+      "face": "left",
+      "shirt": "#6b8e5a"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "cars": false,
+    "icons": [
+     "🗼",
+     "💰",
+     "🤝"
+    ],
+    "icons_at": 0.3
+   },
+   "narration": "Un comerciante, André Poisson, cayó en la trampa. Pagó por la torre… y además le dio un soborno para asegurarse el trato."
+  },
+  {
+   "story": {
+    "set": "station",
+    "actors": [
+     {
+      "who": "businessman",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "wave",
+      "walk": {
+       "to": [
+        1.5,
+        0,
+        4
+       ],
+       "at": 0.3,
+       "dur": 0.6
+      }
+     }
+    ],
+    "shot": "pan",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "cars": false,
+    "fx": [
+     {
+      "type": "shake",
+      "at": 0.2,
+      "amount": 6
+     }
+    ]
+   },
+   "narration": "Lustig tomó el dinero y huyó en tren a Austria."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "sad",
+      "shirt": "#6b8e5a"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "¿Y Poisson? Le dio tanta vergüenza haber sido engañado que nunca lo denunció."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "businessman",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "who": "officer",
+      "at": [
+       1.2,
+       0,
+       3.4
+      ],
+      "pose": "shock",
+      "face": "left"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.7,
+     4.5
+    ],
+    "dist": 5.2,
+    "props": [
+     {
+      "m": "tower",
+      "at": [
+       2,
+       0,
+       13
+      ],
+      "scale": 0.55
+     }
+    ],
+    "fx": [
+     {
+      "type": "shake",
+      "at": 0.6,
+      "amount": 10
+     }
+    ]
+   },
+   "narration": "Así que Lustig volvió a París… e intentó vender la torre otra vez. Pero esta vez el comprador fue a la policía, y Lustig tuvo que escapar."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.7,
+     4.5
+    ],
+    "dist": 5.2,
+    "props": [
+     {
+      "m": "tower",
+      "at": [
+       2,
+       0,
+       13
+      ],
+      "scale": 0.55
+     }
+    ]
+   },
+   "narration": "¿Tú habrías caído en la estafa? Dímelo en los comentarios."
+  }
+ ]
+}

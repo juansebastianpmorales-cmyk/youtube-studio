@@ -1,0 +1,299 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "Londres, 1928"
+   },
+   "narration": "Un científico se fue de vacaciones sin limpiar… y eso salvó millones de vidas."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "disc",
+      "at": [
+       0.8,
+       0,
+       3.2
+      ],
+      "scale": 0.6,
+      "y": 1.0
+     },
+     {
+      "m": "table",
+      "at": [
+       0.8,
+       0,
+       3.2
+      ]
+     }
+    ],
+    "icons": [
+     "🦠",
+     "🧫",
+     "🔬"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Se llamaba Alexander Fleming. Estudiaba bacterias en pequeños platos de vidrio."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "wave",
+      "walk": {
+       "to": [
+        1.6,
+        0,
+        3.8
+       ],
+       "at": 0.3,
+       "dur": 0.6
+      }
+     }
+    ],
+    "shot": "pan",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Antes de irse de vacaciones, dejó varios platos con bacterias sobre su mesa."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "low",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "table",
+      "at": [
+       0.8,
+       0,
+       3.2
+      ]
+     }
+    ],
+    "fx": [
+     {
+      "type": "shake",
+      "at": 0.5,
+      "amount": 6
+     }
+    ]
+   },
+   "narration": "Cuando volvió, uno de los platos tenía moho. Y alrededor del moho… las bacterias habían muerto."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "big": {
+     "text": "PENICILINA",
+     "sub": "",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "Ese moho producía algo que mataba bacterias. Fleming lo llamó penicilina."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "who": "scientist",
+      "at": [
+       0.8,
+       0,
+       3.2
+      ],
+      "pose": "cheer",
+      "face": "left"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "💊",
+     "🏥",
+     "🌍"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Años después, otros científicos lograron fabricarla en grandes cantidades. Fue el primer antibiótico usado en todo el mundo."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "doctor",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     },
+     {
+      "who": "man",
+      "at": [
+       0.8,
+       0,
+       3.2
+      ],
+      "pose": "cheer",
+      "face": "left"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "bed",
+      "at": [
+       0.8,
+       0,
+       3.4
+      ]
+     }
+    ]
+   },
+   "narration": "Infecciones que antes eran mortales empezaron a curarse. Se calcula que ha salvado millones de vidas."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Así que a veces el desorden también ayuda. ¿Sabías esta historia? Dímelo en los comentarios."
+  }
+ ]
+}

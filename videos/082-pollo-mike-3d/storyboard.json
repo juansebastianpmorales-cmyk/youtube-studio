@@ -1,0 +1,349 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "farmer",
+      "at": [
+       -1,
+       0,
+       3
+      ],
+      "pose": "shock"
+     },
+     {
+      "emoji": "🐔",
+      "at": [
+       0.9,
+       0,
+       3.2
+      ],
+      "size": 0.7,
+      "hop": true
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "house",
+      "at": [
+       3,
+       0,
+       8
+      ]
+     }
+    ],
+    "label": "Colorado, 1945"
+   },
+   "narration": "Este pollo vivió dieciocho meses… sin cabeza. Y se volvió famoso."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "farmer",
+      "at": [
+       -1,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "emoji": "🐔",
+      "at": [
+       0.9,
+       0,
+       3.2
+      ],
+      "size": 0.7
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "house",
+      "at": [
+       3,
+       0,
+       8
+      ]
+     },
+     {
+      "m": "barrel",
+      "at": [
+       -2.4,
+       0,
+       4.5
+      ]
+     }
+    ]
+   },
+   "narration": "En mil novecientos cuarenta y cinco, un granjero de Colorado, Lloyd Olsen, iba a preparar pollo para la cena."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "farmer",
+      "at": [
+       -1,
+       0,
+       3
+      ],
+      "pose": "shock"
+     },
+     {
+      "emoji": "🐔",
+      "at": [
+       0.9,
+       0,
+       3.2
+      ],
+      "size": 0.7,
+      "hop": true
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "house",
+      "at": [
+       3,
+       0,
+       8
+      ]
+     }
+    ],
+    "big": {
+     "text": "¡VIVO!",
+     "sub": "al día siguiente",
+     "at": 0.5,
+     "y": 0.13,
+     "scale": 0.6
+    }
+   },
+   "narration": "Pero el corte falló: dejó intacta una parte del tronco cerebral, la que controla la respiración y el corazón. Y el pollo… siguió caminando."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "farmer",
+      "at": [
+       -1,
+       0,
+       3
+      ],
+      "pose": "think"
+     },
+     {
+      "emoji": "🐔",
+      "at": [
+       0.9,
+       1.15,
+       3.2
+      ],
+      "size": 0.6
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "table",
+      "at": [
+       0.9,
+       0,
+       3.2
+      ]
+     }
+    ]
+   },
+   "narration": "Olsen lo alimentaba con un gotero, directo en el cuello, y le limpiaba la garganta para que no se ahogara. Le pusieron Mike."
+  },
+  {
+   "story": {
+    "set": "street",
+    "actors": [
+     {
+      "who": "farmer",
+      "at": [
+       -1.2,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     },
+     {
+      "emoji": "🐔",
+      "at": [
+       0.4,
+       1.2,
+       3.2
+      ],
+      "size": 0.6
+     },
+     {
+      "who": "man",
+      "at": [
+       1.6,
+       0,
+       3.6
+      ],
+      "pose": "shock",
+      "face": "left"
+     },
+     {
+      "who": "woman",
+      "at": [
+       2.4,
+       0,
+       4
+      ],
+      "pose": "shock",
+      "face": "left"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "crate",
+      "at": [
+       0.4,
+       0,
+       3.2
+      ]
+     }
+    ],
+    "label": "Gira por EE. UU."
+   },
+   "narration": "Mike se volvió una atracción: recorrió el país en giras, y la gente pagaba para verlo."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "farmer",
+      "at": [
+       -1,
+       0,
+       3
+      ],
+      "pose": "sad"
+     },
+     {
+      "emoji": "🐔",
+      "at": [
+       0.9,
+       0,
+       3.2
+      ],
+      "size": 0.6
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "house",
+      "at": [
+       3,
+       0,
+       8
+      ]
+     }
+    ],
+    "big": {
+     "text": "18 meses",
+     "sub": "sin cabeza",
+     "at": 0.3,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "Vivió unos dieciocho meses, hasta que una noche se atragantó. Hoy su pueblo, Fruita, le hace un festival cada año."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -1,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     },
+     {
+      "emoji": "🐔",
+      "at": [
+       0.9,
+       0,
+       3.2
+      ],
+      "size": 0.6,
+      "hop": true
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "¿Lo conocías? Dímelo en los comentarios."
+  }
+ ]
+}

@@ -1,0 +1,297 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "underwater",
+    "actors": [
+     {
+      "who": "diver",
+      "at": [
+       -1,
+       0,
+       3
+      ],
+      "pose": "shock"
+     },
+     {
+      "emoji": "🐙",
+      "at": [
+       1,
+       1.2,
+       3.6
+      ],
+      "size": 0.9,
+      "float": true
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Este animal tiene tres corazones… y su sangre no es roja."
+  },
+  {
+   "story": {
+    "set": "underwater",
+    "actors": [
+     {
+      "emoji": "🐙",
+      "at": [
+       0,
+       1.3,
+       3.6
+      ],
+      "size": 1.0,
+      "float": true
+     },
+     {
+      "emoji": "🐟",
+      "at": [
+       -1.5,
+       2,
+       5
+      ],
+      "size": 0.5,
+      "move": {
+       "to": [
+        1.5,
+        2,
+        5
+       ],
+       "at": 0.1,
+       "dur": 0.8
+      }
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "rock",
+      "at": [
+       -2,
+       0,
+       6
+      ],
+      "scale": 1.3
+     },
+     {
+      "m": "rock",
+      "at": [
+       2,
+       0,
+       6.5
+      ]
+     }
+    ]
+   },
+   "narration": "Es el pulpo. Y aunque parezca un invento, es completamente real."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.8,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "emoji": "🐙",
+      "at": [
+       0.9,
+       1.2,
+       3.2
+      ],
+      "size": 0.6
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "table",
+      "at": [
+       0.9,
+       0,
+       3.2
+      ]
+     }
+    ],
+    "label": "Corazones 1 y 2",
+    "big": {
+     "text": "3",
+     "sub": "corazones",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.7
+    }
+   },
+   "narration": "Dos de sus corazones mandan sangre a las branquias, que es donde el pulpo toma el oxígeno del agua."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.8,
+       0,
+       3
+      ],
+      "pose": "think"
+     },
+     {
+      "emoji": "🐙",
+      "at": [
+       0.9,
+       1.2,
+       3.2
+      ],
+      "size": 0.6
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "table",
+      "at": [
+       0.9,
+       0,
+       3.2
+      ]
+     }
+    ]
+   },
+   "narration": "El tercero bombea la sangre al resto del cuerpo. Y aquí viene lo raro: cuando el pulpo nada, ese corazón se detiene. Por eso prefiere arrastrarse."
+  },
+  {
+   "story": {
+    "set": "underwater",
+    "actors": [
+     {
+      "who": "diver",
+      "at": [
+       -1,
+       0,
+       3
+      ],
+      "pose": "shock"
+     },
+     {
+      "emoji": "🐙",
+      "at": [
+       1,
+       1.2,
+       3.6
+      ],
+      "size": 0.9,
+      "float": true
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "fx": [
+     {
+      "type": "burst",
+      "at": 0.5,
+      "pos": [
+       1,
+       1.5,
+       3.6
+      ]
+     }
+    ],
+    "big": {
+     "text": "AZUL",
+     "sub": "por el cobre",
+     "at": 0.45,
+     "y": 0.13,
+     "scale": 0.6
+    }
+   },
+   "narration": "Y su sangre es azul. En vez de hierro, usa cobre para llevar el oxígeno, y el cobre la pinta de azul."
+  },
+  {
+   "story": {
+    "set": "underwater",
+    "actors": [
+     {
+      "who": "diver",
+      "at": [
+       -1.2,
+       0,
+       3
+      ],
+      "pose": "wave"
+     },
+     {
+      "emoji": "🐙",
+      "at": [
+       0.9,
+       1.1,
+       3.4
+      ],
+      "size": 0.8,
+      "float": true
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "rock",
+      "at": [
+       2,
+       0,
+       6
+      ]
+     }
+    ]
+   },
+   "narration": "Tres corazones y sangre azul. ¿Qué animal te parece más raro? Dímelo en los comentarios."
+  }
+ ]
+}

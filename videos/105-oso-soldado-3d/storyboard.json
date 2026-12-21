@@ -1,0 +1,331 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "desert",
+    "actors": [
+     {
+      "who": "soldier",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     },
+     {
+      "emoji": "🐻",
+      "at": [
+       0.8,
+       0,
+       3.4
+      ],
+      "size": 1.1
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "Segunda Guerra Mundial"
+   },
+   "narration": "Un oso fue soldado… de verdad."
+  },
+  {
+   "story": {
+    "set": "desert",
+    "actors": [
+     {
+      "who": "soldier",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "carry"
+     },
+     {
+      "emoji": "🐻",
+      "at": [
+       0.6,
+       0,
+       3.4
+      ],
+      "size": 0.6
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "🐻",
+     "🍼",
+     "❤️"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "En mil novecientos cuarenta y dos, unos soldados polacos encontraron en Irán un osito huérfano. Lo adoptaron y lo llamaron Wojtek."
+  },
+  {
+   "story": {
+    "set": "desert",
+    "actors": [
+     {
+      "who": "soldier",
+      "at": [
+       -0.8,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "emoji": "🐻",
+      "at": [
+       0.7,
+       0,
+       3.4
+      ],
+      "size": 1.0
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "crate",
+      "at": [
+       2,
+       0,
+       5
+      ]
+     }
+    ]
+   },
+   "narration": "Creció con ellos. Dormía con los soldados, jugaba a luchar con ellos… y le encantaba bañarse."
+  },
+  {
+   "story": {
+    "set": "station",
+    "actors": [
+     {
+      "who": "officer",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "think"
+     },
+     {
+      "emoji": "🐻",
+      "at": [
+       0.8,
+       0,
+       3.4
+      ],
+      "size": 1.2
+     }
+    ],
+    "shot": "low",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "cars": false,
+    "big": {
+     "text": "SOLDADO",
+     "sub": "Wojtek",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.5
+    }
+   },
+   "narration": "Para poder llevarlo en el barco, lo registraron oficialmente como soldado. Tenía nombre, rango… y número."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "soldier",
+      "at": [
+       -0.8,
+       0,
+       3
+      ],
+      "pose": "shock"
+     },
+     {
+      "emoji": "🐻",
+      "at": [
+       0.6,
+       0,
+       3.4
+      ],
+      "size": 1.2
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "crate",
+      "at": [
+       0.6,
+       0,
+       3.1
+      ],
+      "scale": 0.6
+     },
+     {
+      "m": "crate",
+      "at": [
+       -2,
+       0,
+       5
+      ]
+     },
+     {
+      "m": "crate",
+      "at": [
+       2,
+       0,
+       5.5
+      ]
+     }
+    ],
+    "fx": [
+     {
+      "type": "smoke",
+      "at": 0.2,
+      "pos": [
+       2.5,
+       0.5,
+       9
+      ]
+     }
+    ],
+    "icons": [
+     "📦",
+     "💪",
+     "🎖️"
+    ],
+    "icons_at": 0.5
+   },
+   "narration": "En la batalla de Monte Cassino, en Italia, se cuenta que ayudó a cargar cajas de municiones."
+  },
+  {
+   "story": {
+    "set": "forest",
+    "actors": [
+     {
+      "who": "soldier",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "wave"
+     },
+     {
+      "emoji": "🐻",
+      "at": [
+       0.8,
+       0,
+       3.4
+      ],
+      "size": 1.2
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "flag",
+      "at": [
+       -1.8,
+       0,
+       5
+      ]
+     }
+    ]
+   },
+   "narration": "Su unidad hasta puso un oso en su escudo."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "wave"
+     },
+     {
+      "emoji": "🐻",
+      "at": [
+       0.8,
+       0,
+       3.6
+      ],
+      "size": 1.2
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "statue",
+      "at": [
+       2,
+       0,
+       6
+      ]
+     }
+    ]
+   },
+   "narration": "Al terminar la guerra, Wojtek vivió en el zoológico de Edimburgo, en Escocia. Hoy tiene estatuas en varias ciudades. ¿Lo conocías? Dímelo en los comentarios."
+  }
+ ]
+}

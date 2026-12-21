@@ -1,0 +1,375 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "forest",
+    "actors": [
+     {
+      "who": "girl",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "palm",
+      "at": [
+       -2,
+       0,
+       6
+      ]
+     },
+     {
+      "m": "palm",
+      "at": [
+       2.2,
+       0,
+       7
+      ]
+     }
+    ],
+    "label": "Perú, 1971"
+   },
+   "narration": "Cayó de un avión sobre la selva… y caminó once días para salvarse."
+  },
+  {
+   "story": {
+    "set": "station",
+    "actors": [
+     {
+      "who": "girl",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "wave"
+     },
+     {
+      "who": "woman",
+      "at": [
+       0.8,
+       0,
+       3.2
+      ],
+      "pose": "idle",
+      "face": "left"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "cars": false,
+    "icons": [
+     "✈️",
+     "🎄",
+     "🌧️"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Se llamaba Juliane Koepcke y tenía diecisiete años. Viajaba con su mamá en avión, el día antes de Navidad."
+  },
+  {
+   "story": {
+    "set": "forest_storm",
+    "actors": [
+     {
+      "who": "girl",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.8,
+     5
+    ],
+    "dist": 5.5,
+    "props": [
+     {
+      "m": "plane",
+      "at": [
+       0,
+       4.5,
+       16
+      ],
+      "scale": 1.2
+     }
+    ],
+    "fx": [
+     {
+      "type": "lightning",
+      "at": 0.3
+     },
+     {
+      "type": "shake",
+      "at": 0.3,
+      "amount": 12
+     }
+    ]
+   },
+   "narration": "En medio de una tormenta, un rayo cayó sobre el avión… y el avión se partió en el aire."
+  },
+  {
+   "story": {
+    "set": "forest",
+    "actors": [
+     {
+      "who": "girl",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "fall"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "palm",
+      "at": [
+       -2,
+       0,
+       6
+      ],
+      "scale": 1.5
+     },
+     {
+      "m": "palm",
+      "at": [
+       2,
+       0,
+       7
+      ],
+      "scale": 1.7
+     },
+     {
+      "m": "chair",
+      "at": [
+       0.7,
+       0,
+       3.5
+      ]
+     }
+    ],
+    "big": {
+     "text": "3 km",
+     "sub": "de caída",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "Juliane cayó unos tres kilómetros, todavía atada a su asiento. Las copas de los árboles frenaron la caída."
+  },
+  {
+   "story": {
+    "set": "forest",
+    "actors": [
+     {
+      "who": "girl",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "palm",
+      "at": [
+       2,
+       0,
+       6
+      ]
+     }
+    ],
+    "icons": [
+     "💧",
+     "➡️",
+     "🏠"
+    ],
+    "icons_at": 0.45
+   },
+   "narration": "Estaba herida y sola. Pero su papá, un biólogo, le había enseñado algo: si te pierdes en la selva, sigue el agua."
+  },
+  {
+   "story": {
+    "set": "forest",
+    "actors": [
+     {
+      "who": "girl",
+      "at": [
+       -1,
+       0,
+       3
+      ],
+      "pose": "walk",
+      "walk": {
+       "to": [
+        1,
+        0,
+        3.4
+       ],
+       "at": 0.1,
+       "dur": 0.8
+      }
+     }
+    ],
+    "shot": "pan",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "palm",
+      "at": [
+       -2.4,
+       0,
+       6
+      ]
+     },
+     {
+      "m": "palm",
+      "at": [
+       2.4,
+       0,
+       7
+      ]
+     },
+     {
+      "m": "bush",
+      "at": [
+       1.5,
+       0,
+       4.5
+      ]
+     }
+    ]
+   },
+   "narration": "Así que siguió un arroyo, río abajo, durante días. Sin comida y con insectos por todas partes."
+  },
+  {
+   "story": {
+    "set": "forest",
+    "actors": [
+     {
+      "who": "girl",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "sad"
+     },
+     {
+      "who": "man",
+      "at": [
+       0.8,
+       0,
+       3.2
+      ],
+      "pose": "shock",
+      "face": "left"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "palm",
+      "at": [
+       2.2,
+       0,
+       6
+      ]
+     },
+     {
+      "m": "bush",
+      "at": [
+       1.4,
+       0,
+       4.6
+      ]
+     }
+    ]
+   },
+   "narration": "Después de once días, encontró una choza. Al día siguiente llegaron unos trabajadores… y la rescataron."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Fue la única sobreviviente. De grande se hizo bióloga, como sus papás. ¿Conocías su historia? Dímelo en los comentarios."
+  }
+ ]
+}

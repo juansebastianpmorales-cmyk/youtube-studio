@@ -1,0 +1,255 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "girl",
+      "at": [
+       -0.8,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.7,
+     4.5
+    ],
+    "dist": 5.2,
+    "props": [
+     {
+      "m": "tower",
+      "at": [
+       1.8,
+       0,
+       13
+      ],
+      "scale": 0.55
+     }
+    ],
+    "label": "París",
+    "cars": false
+   },
+   "narration": "Esta torre crece en verano… y se encoge en invierno."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "girl",
+      "at": [
+       -0.8,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "who": "man",
+      "at": [
+       0.6,
+       0,
+       3.2
+      ],
+      "pose": "think",
+      "face": "left"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.7,
+     4.5
+    ],
+    "dist": 5.2,
+    "props": [
+     {
+      "m": "tower",
+      "at": [
+       1.8,
+       0,
+       13
+      ],
+      "scale": 0.55
+     }
+    ],
+    "cars": false
+   },
+   "narration": "Es la Torre Eiffel. Está hecha de hierro, y el hierro se dilata con el calor: se estira un poquito."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.8,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     },
+     {
+      "emoji": "☀️",
+      "at": [
+       1.6,
+       3.5,
+       6
+      ],
+      "size": 0.7,
+      "float": true
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.7,
+     4.5
+    ],
+    "dist": 5.2,
+    "props": [
+     {
+      "m": "tower",
+      "at": [
+       1.8,
+       0,
+       13
+      ],
+      "scale": 0.55
+     }
+    ],
+    "big": {
+     "text": "+15 cm",
+     "sub": "en verano",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.6
+    },
+    "cars": false
+   },
+   "narration": "En los días más calurosos de verano, la torre puede llegar a medir unos quince centímetros más."
+  },
+  {
+   "story": {
+    "set": "snow",
+    "actors": [
+     {
+      "who": "girl",
+      "at": [
+       -0.8,
+       0,
+       3
+      ],
+      "pose": "sad"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.7,
+     4.5
+    ],
+    "dist": 5.2,
+    "props": [
+     {
+      "m": "tower",
+      "at": [
+       1.8,
+       0,
+       13
+      ],
+      "scale": 0.55
+     }
+    ],
+    "cars": false
+   },
+   "narration": "Y con el frío del invierno, se contrae otra vez. Sube y baja como si respirara, año tras año."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.8,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.7,
+     4.5
+    ],
+    "dist": 5.2,
+    "props": [
+     {
+      "m": "tower",
+      "at": [
+       1.8,
+       0,
+       13
+      ],
+      "scale": 0.55
+     }
+    ],
+    "cars": false
+   },
+   "narration": "Además, cuando el sol le pega de un solo lado, ese lado se estira más, y la punta se inclina unos centímetros hacia el lado contrario."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "wave"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.7,
+     4.5
+    ],
+    "dist": 5.2,
+    "props": [
+     {
+      "m": "tower",
+      "at": [
+       1.8,
+       0,
+       13
+      ],
+      "scale": 0.55
+     }
+    ],
+    "cars": false
+   },
+   "narration": "¿Has visitado la Torre Eiffel o te gustaría ir? Dímelo en los comentarios."
+  }
+ ]
+}

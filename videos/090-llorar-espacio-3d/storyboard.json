@@ -1,0 +1,189 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "space",
+    "actors": [
+     {
+      "who": "astronaut",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "sad"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "nebula": "#6b8bd9"
+   },
+   "narration": "En el espacio no puedes llorar como en la Tierra. Tus lágrimas no caen."
+  },
+  {
+   "story": {
+    "set": "space",
+    "actors": [
+     {
+      "who": "astronaut",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "think"
+     },
+     {
+      "emoji": "🛰️",
+      "at": [
+       1.6,
+       2.6,
+       5
+      ],
+      "size": 0.6,
+      "float": true
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "nebula": "#6b8bd9"
+   },
+   "narration": "Aquí abajo, la gravedad jala las lágrimas y ruedan por tus mejillas. Pero en una estación espacial, todo flota."
+  },
+  {
+   "story": {
+    "set": "space",
+    "actors": [
+     {
+      "who": "astronaut",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "emoji": "💧",
+      "at": [
+       0.6,
+       1.9,
+       3
+      ],
+      "size": 0.35,
+      "float": true
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "nebula": "#6b8bd9",
+    "big": {
+     "text": "bola de agua",
+     "sub": "pegada al ojo",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.5
+    }
+   },
+   "narration": "Así que el agua se queda pegada a tu ojo y forma una bolita que crece y crece."
+  },
+  {
+   "story": {
+    "set": "space",
+    "actors": [
+     {
+      "who": "astronaut",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "nebula": "#6b8bd9",
+    "label": "Estación Espacial, 2013"
+   },
+   "narration": "En dos mil trece, el astronauta canadiense Chris Hadfield lo mostró en un video desde la Estación Espacial: la bolita de agua no se cae, y además arde un poco."
+  },
+  {
+   "story": {
+    "set": "space",
+    "actors": [
+     {
+      "who": "astronaut",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "nebula": "#6b8bd9"
+   },
+   "narration": "La única forma de quitarla es secarla con una toalla. Llorar allá arriba es bastante incómodo."
+  },
+  {
+   "story": {
+    "set": "space",
+    "actors": [
+     {
+      "who": "astronaut",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "wave"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "nebula": "#6b8bd9"
+   },
+   "narration": "¿Te gustaría ir al espacio? Dímelo en los comentarios."
+  }
+ ]
+}

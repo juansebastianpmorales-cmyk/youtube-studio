@@ -129,7 +129,9 @@ def video_body(a, existing=None):
     for k, v in (("title", a.title), ("description", a.description), ("categoryId", a.category), ("defaultLanguage", a.language)):
         if v is not None: sn[k] = v
     if a.tags is not None: sn["tags"] = [t.strip() for t in a.tags.split(",") if t.strip()]
-    if a.privacy: st["privacyStatus"] = a.privacy
+    if a.privacy:
+        st["privacyStatus"] = a.privacy
+        if a.privacy != "private": st.pop("publishAt", None)   # publishing now cancels the schedule
     if a.publish_at: st["privacyStatus"], st["publishAt"] = "private", a.publish_at
     if a.kids is not None: st["selfDeclaredMadeForKids"] = a.kids
     if a.ai is not None: st["containsSyntheticMedia"] = a.ai
@@ -156,7 +158,9 @@ def cmd_upload(a):
                 print(f"uploaded {pos * 100 // size}%", file=sys.stderr); continue
             die(f"upload failed {r.status_code}: {r.text[:400]}")
     v = r.json(); print(f"uploaded: https://youtu.be/{v['id']}", file=sys.stderr)
-    if a.thumbnail: set_thumbnail(v["id"], a.thumbnail)
+    if a.thumbnail:
+        try: set_thumbnail(v["id"], a.thumbnail)
+        except SystemExit: print("thumbnail not set (verify the channel at youtube.com/verify); continuing", file=sys.stderr)
     if a.captions: upload_captions(v["id"], a.captions, a.language or "es")
     if a.playlist: call("POST", f"{API}/playlistItems", {"part": "snippet"}, {"snippet": {"playlistId": a.playlist, "resourceId": {"kind": "youtube#video", "videoId": v["id"]}}})
     out({"id": v["id"], "url": f"https://youtu.be/{v['id']}", "privacy": v["status"]["privacyStatus"],
@@ -247,7 +251,12 @@ def cmd_analytics(a):
          "metrics": "views,estimatedMinutesWatched,averageViewDuration,averageViewPercentage,likes,comments,subscribersGained,subscribersLost"}
     if a.by == "video": p.update(dimensions="video", sort="-views", maxResults=a.n)
     elif a.by == "day": p.update(dimensions="day", sort="day")
-    elif a.by: p.update(dimensions=a.by, sort="-views", maxResults=a.n)
+    elif a.by:  # friendly aliases for the Analytics API dimension names
+        dim = {"trafficSourceType": "insightTrafficSourceType", "traffic": "insightTrafficSourceType",
+               "device": "deviceType"}.get(a.by, a.by)
+        p.update(dimensions=dim, sort="-views")
+        if dim == "country": p.update(maxResults=a.n)  # the other reports reject maxResults
+        else: p["metrics"] = "views,estimatedMinutesWatched"  # all that traffic/device reports accept
     if a.video: p["filters"] = f"video=={a.video}"
     r = call("GET", ANALYTICS, p); cols = [h["name"] for h in r.get("columnHeaders", [])]
     out([dict(zip(cols, row)) for row in r.get("rows", [])])
@@ -286,7 +295,7 @@ sub("playlists", cmd_playlists)
 s = sub("playlist-create", cmd_playlist_create); s.add_argument("title"); s.add_argument("--description"); s.add_argument("--privacy", default="public", choices=["private", "unlisted", "public"])
 s = sub("playlist-add", cmd_playlist_add); s.add_argument("playlist"); s.add_argument("video")
 s = sub("analytics", cmd_analytics, "channel analytics"); s.add_argument("--days", type=int, default=28)
-s.add_argument("--by", help="video | day | country | trafficSourceType | deviceType"); s.add_argument("--video"); s.add_argument("-n", type=int, default=10)
+s.add_argument("--by", help="video | day | country | trafficSourceType (traffic) | deviceType (device)"); s.add_argument("--video"); s.add_argument("-n", type=int, default=10)
 
 if __name__ == "__main__":
     a = P.parse_args(); a.fn(a)

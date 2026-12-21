@@ -1,0 +1,118 @@
+{
+ "format": "short",
+ "look": "studio",
+ "voice": "auto",
+ "piper": {
+  "pitch": 1.26,
+  "tempo": 1.07,
+  "noise_scale": 0.6,
+  "noise_w": 0.7
+ },
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "title": true,
+   "globe": "moon",
+   "text": "Dejaron 96 bolsas en la Luna",
+   "host": {
+    "pose": "shock",
+    "pos": "center"
+   },
+   "narration": "Los astronautas dejaron noventa y seis bolsas en la Luna. Y no quieres saber qué tienen adentro.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "1969–1972",
+   "anim": {
+    "type": "rocket"
+   },
+   "host": "point",
+   "narration": "Entre mil novecientos sesenta y nueve y mil novecientos setenta y dos, seis misiones Apolo llegaron a la Luna.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "El problema",
+   "text": "Había que volver con rocas lunares… y el peso importa",
+   "icons": [
+    "🪨",
+    "⚖️"
+   ],
+   "host": "think",
+   "narration": "Para volver, necesitaban espacio para traer rocas lunares. Cada kilo contaba.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "La solución",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "🗑️",
+      "label": "Dejar lo que no sirve"
+     }
+    ],
+    "bg": "night",
+    "grow": true
+   },
+   "host": "shrug",
+   "narration": "Así que dejaron allá todo lo que ya no necesitaban.",
+   "world": {
+    "preset": "moon",
+    "footprints": true
+   }
+  },
+  {
+   "kicker": "Lo que hay en las bolsas",
+   "anim": {
+    "type": "reaction",
+    "emoji": "💩",
+    "text": "¡Popó!",
+    "at": 0.3
+   },
+   "host": "shock",
+   "narration": "Y eso incluía noventa y seis bolsas de… popó, pipí y vómito de los astronautas.",
+   "world": {
+    "preset": "moon",
+    "footprints": true
+   }
+  },
+  {
+   "kicker": "¿Y siguen ahí?",
+   "anim": {
+    "type": "planet3d",
+    "planet": "moon",
+    "label": "Ahí siguen"
+   },
+   "host": "point",
+   "narration": "Siguen ahí. Y algunos científicos quieren recuperarlas algún día, para ver si algún microbio sobrevivió.",
+   "world": {
+    "preset": "moon",
+    "footprints": true
+   }
+  },
+  {
+   "title": true,
+   "text": "¿Tú irías por ellas?",
+   "icons": [
+    "💩"
+   ],
+   "host": {
+    "pose": "wave",
+    "pos": "center"
+   },
+   "narration": "¿Tú te ofrecerías para ir por ellas? Dímelo en los comentarios.",
+   "world": {
+    "preset": "studio"
+   }
+  }
+ ]
+}

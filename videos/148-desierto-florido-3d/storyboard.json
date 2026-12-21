@@ -1,0 +1,245 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "desert",
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "Chile",
+    "dress": false
+   },
+   "narration": "Uno de los desiertos más secos del mundo… a veces se llena de flores."
+  },
+  {
+   "story": {
+    "set": "desert",
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false,
+    "icons": [
+     "🏜️",
+     "☀️",
+     "💧"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Es el desierto de Atacama, en Chile. Hay lugares donde pueden pasar años sin una sola lluvia."
+  },
+  {
+   "story": {
+    "set": "desert",
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false
+   },
+   "narration": "Bajo la arena esperan semillas dormidas… durante años."
+  },
+  {
+   "story": {
+    "set": "desert",
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "low",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false,
+    "fx": [
+     {
+      "type": "rain",
+      "at": 0
+     }
+    ]
+   },
+   "narration": "Pero cuando un año llueve más de lo normal, despiertan todas a la vez."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "big": {
+     "text": "+200",
+     "sub": "especies de flores",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.45
+    },
+    "icons": [
+     "🌸",
+     "🌼",
+     "🌺"
+    ],
+    "icons_at": 0.55,
+    "props": [
+     {
+      "m": "flower",
+      "at": [
+       0.6,
+       0,
+       3.4
+      ]
+     },
+     {
+      "m": "flower",
+      "at": [
+       1.2,
+       0,
+       3.8
+      ]
+     },
+     {
+      "m": "flower",
+      "at": [
+       -1.4,
+       0,
+       4
+      ]
+     },
+     {
+      "m": "flower",
+      "at": [
+       1.8,
+       0,
+       4.6
+      ]
+     },
+     {
+      "m": "flower",
+      "at": [
+       -0.6,
+       0,
+       4.8
+      ]
+     }
+    ]
+   },
+   "narration": "Y el desierto se cubre de flores moradas, amarillas y rosas. Le llaman «el desierto florido»."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "flower",
+      "at": [
+       0.8,
+       0,
+       3.4
+      ]
+     },
+     {
+      "m": "flower",
+      "at": [
+       1.4,
+       0,
+       4
+      ]
+     }
+    ]
+   },
+   "narration": "Dura solo unas semanas. ¿Te gustaría verlo? Dímelo en los comentarios."
+  }
+ ]
+}

@@ -1,0 +1,146 @@
+{
+ "format": "short",
+ "look": "studio",
+ "voice": "auto",
+ "piper": {
+  "pitch": 1.26,
+  "tempo": 1.07,
+  "noise_scale": 0.6,
+  "noise_w": 0.7
+ },
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "title": true,
+   "text": "El ketchup se vendía en farmacias",
+   "icons": [
+    "🍅"
+   ],
+   "host": {
+    "pose": "shock",
+    "pos": "center"
+   },
+   "narration": "Hubo una época en la que el ketchup se vendía en farmacias. Y no era para las papas.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Estados Unidos, 1834",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "🧑‍⚕️",
+      "label": "Un doctor"
+     },
+     {
+      "e": "🍅"
+     }
+    ],
+    "bg": "city"
+   },
+   "host": "point",
+   "narration": "En mil ochocientos treinta y cuatro, un doctor llamado John Cook Bennett dijo que los tomates tenían poderes curativos.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Según él",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "🤢",
+      "label": "Indigestión"
+     },
+     {
+      "e": "💩",
+      "label": "Diarrea"
+     },
+     {
+      "e": "🤒",
+      "label": "Y más"
+     }
+    ],
+    "bg": "lab"
+   },
+   "host": "think",
+   "narration": "Según él, podían curar la indigestión, la diarrea y otras enfermedades.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "El invento",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "🍅"
+     },
+     {
+      "e": "💊",
+      "label": "Pastillas de ketchup"
+     }
+    ],
+    "arrows": true,
+    "bg": "lab"
+   },
+   "host": "shock",
+   "narration": "Así que publicó recetas de ketchup como medicina. Y pronto aparecieron pastillas de tomate y extracto de ketchup.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "El negocio",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     "💰",
+     "💊",
+     "💰"
+    ],
+    "bg": "city"
+   },
+   "host": "cheer",
+   "narration": "Se volvieron un éxito. Muchos vendedores empezaron a hacer sus propias pastillas… con ingredientes cada vez más raros.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "El final",
+   "text": "Los fraudes las hundieron",
+   "icons": [
+    "🚫",
+    "💊"
+   ],
+   "host": "shrug",
+   "narration": "Hasta que se descubrió que muchas no tenían nada de tomate y no curaban nada. Y el ketchup volvió a lo que hoy conocemos.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "title": true,
+   "text": "¿Te lo tomarías?",
+   "icons": [
+    "🍅"
+   ],
+   "host": {
+    "pose": "wave",
+    "pos": "center"
+   },
+   "narration": "¿Tú te tomarías una pastilla de ketchup? Dímelo en los comentarios.",
+   "world": {
+    "preset": "studio"
+   }
+  }
+ ]
+}

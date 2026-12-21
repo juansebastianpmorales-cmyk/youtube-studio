@@ -1,0 +1,141 @@
+{
+ "format": "short",
+ "look": "studio",
+ "voice": "auto",
+ "piper": {
+  "pitch": 1.26,
+  "tempo": 1.07,
+  "noise_scale": 0.6,
+  "noise_w": 0.7
+ },
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "title": true,
+   "globe": "neptune",
+   "text": "Hay un disco viajando fuera del Sistema Solar",
+   "host": {
+    "pose": "shock",
+    "pos": "center"
+   },
+   "narration": "Hay un disco de oro viajando fuera del Sistema Solar. Y tiene un mensaje para alguien.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "1977",
+   "anim": {
+    "type": "rocket"
+   },
+   "host": "point",
+   "narration": "En mil novecientos setenta y siete, la NASA lanzó dos naves: las Voyager.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "La carga secreta",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "💿",
+      "label": "El Disco de Oro"
+     }
+    ],
+    "bg": "night",
+    "grow": true
+   },
+   "host": "think",
+   "narration": "Y cada una lleva pegado un disco de oro, con instrucciones grabadas para poder reproducirlo.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "¿Qué tiene?",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     "🎵",
+     "🐋",
+     "⛈️",
+     "👶"
+    ],
+    "bg": "night"
+   },
+   "host": "point",
+   "narration": "Tiene música de todo el mundo, cantos de ballenas, el sonido de una tormenta, y hasta el llanto de un bebé.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Y saludos",
+   "stat": {
+    "value": "55",
+    "label": "idiomas distintos dicen hola"
+   },
+   "icons": [
+    "👋",
+    "🌍"
+   ],
+   "host": "cheer",
+   "narration": "Y saludos en cincuenta y cinco idiomas, incluido el español.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "¿Dónde está?",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "🛰️",
+      "label": "Más de 24 000 millones de km"
+     }
+    ],
+    "bg": "night",
+    "grow": true
+   },
+   "host": "think",
+   "narration": "Hoy la Voyager uno está a más de veinticuatro mil millones de kilómetros. Es el objeto hecho por humanos más lejano que existe.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "¿Para quién?",
+   "text": "Para cualquier ser que la encuentre algún día",
+   "icons": [
+    "👽",
+    "💿"
+   ],
+   "host": "shock",
+   "narration": "¿Y para quién es el mensaje? Para cualquier ser de otro mundo que la encuentre algún día.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "title": true,
+   "text": "¿Qué sonido pondrías tú?",
+   "icons": [
+    "💿"
+   ],
+   "host": {
+    "pose": "wave",
+    "pos": "center"
+   },
+   "narration": "¿Qué sonido pondrías tú en el disco? Dímelo en los comentarios.",
+   "world": {
+    "preset": "studio"
+   }
+  }
+ ]
+}

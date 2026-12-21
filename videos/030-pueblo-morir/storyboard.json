@@ -1,0 +1,141 @@
+{
+ "format": "short",
+ "look": "studio",
+ "voice": "auto",
+ "piper": {
+  "pitch": 1.26,
+  "tempo": 1.07,
+  "noise_scale": 0.6,
+  "noise_w": 0.7
+ },
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "title": true,
+   "text": "En este pueblo no te dejan morir",
+   "icons": [
+    "⛔"
+   ],
+   "host": {
+    "pose": "shock",
+    "pos": "center"
+   },
+   "narration": "Hay un pueblo donde, si te vas a morir, no te dejan quedarte.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Noruega",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "🏘️",
+      "label": "Longyearbyen"
+     }
+    ],
+    "bg": "snow",
+    "grow": true
+   },
+   "host": "point",
+   "narration": "Se llama Longyearbyen. Está en una isla helada de Noruega, muy cerca del Polo Norte.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "El frío",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "🧊",
+      "label": "Suelo congelado siempre"
+     }
+    ],
+    "bg": "snow",
+    "grow": true
+   },
+   "host": "think",
+   "narration": "Ahí hace tanto frío que el suelo está congelado todo el año.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "El problema",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     "⚰️",
+     "🧊",
+     "⏳"
+    ],
+    "arrows": true,
+    "bg": "snow"
+   },
+   "host": "shock",
+   "narration": "Y eso causó un problema extraño: los cuerpos enterrados no se descomponían.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Lo que encontraron",
+   "text": "Restos de 1918 con el virus de la gripe todavía dentro",
+   "icons": [
+    "🦠",
+    "🔬"
+   ],
+   "host": "shock",
+   "narration": "Científicos encontraron cuerpos de mil novecientos dieciocho, que todavía guardaban rastros del virus de la gripe de esa época.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "La regla",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "🏥"
+     },
+     {
+      "e": "✈️"
+     },
+     {
+      "e": "🇳🇴",
+      "label": "A otra ciudad"
+     }
+    ],
+    "arrows": true,
+    "bg": "snow"
+   },
+   "host": "point",
+   "narration": "Por eso su pequeño cementerio dejó de recibir entierros hace décadas. Y a quien está muy enfermo, lo envían en avión a otra ciudad de Noruega.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "title": true,
+   "text": "¿Vivirías ahí?",
+   "icons": [
+    "🧊"
+   ],
+   "host": {
+    "pose": "wave",
+    "pos": "center"
+   },
+   "narration": "¿Tú vivirías ahí? Dímelo en los comentarios.",
+   "world": {
+    "preset": "studio"
+   }
+  }
+ ]
+}

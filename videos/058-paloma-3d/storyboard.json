@@ -1,0 +1,399 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "forest",
+    "actors": [
+     {
+      "emoji": "🕊️",
+      "at": [
+       0,
+       1.5,
+       3
+      ],
+      "size": 0.6,
+      "float": true
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     3
+    ],
+    "dist": 3.5,
+    "cars": false
+   },
+   "narration": "Una paloma salvó la vida de ciento noventa y cuatro soldados. Y llegó volando casi sin poder volar."
+  },
+  {
+   "story": {
+    "set": "forest",
+    "props": [
+     {
+      "m": "rock",
+      "at": [
+       1.5,
+       0,
+       4
+      ]
+     },
+     {
+      "m": "crate",
+      "at": [
+       -1.6,
+       0,
+       4
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "who": "soldier",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "shock"
+     },
+     {
+      "who": "soldier",
+      "at": [
+       0.6,
+       0,
+       3.4
+      ],
+      "pose": "think",
+      "face": "left"
+     },
+     {
+      "who": "officer",
+      "at": [
+       0,
+       0,
+       4.2
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     0.9,
+     3.5
+    ],
+    "label": "Francia, 1918",
+    "cars": false
+   },
+   "narration": "En la Primera Guerra Mundial, más de quinientos soldados estadounidenses quedaron atrapados en un bosque de Francia, rodeados de enemigos."
+  },
+  {
+   "story": {
+    "set": "forest",
+    "actors": [
+     {
+      "who": "soldier",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shock"
+     },
+     {
+      "who": "soldier",
+      "at": [
+       1,
+       0,
+       3.5
+      ],
+      "pose": "shock",
+      "face": "left"
+     }
+    ],
+    "fx": [
+     {
+      "type": "explosion",
+      "at": 0.3,
+      "pos": [
+       -3,
+       0.3,
+       8
+      ],
+      "size": 2.5
+     },
+     {
+      "type": "explosion",
+      "at": 0.6,
+      "pos": [
+       3,
+       0.3,
+       9
+      ],
+      "size": 2.5
+     }
+    ],
+    "shot": "low",
+    "look": [
+     0.3,
+     0.9,
+     4
+    ],
+    "dist": 5,
+    "cars": false
+   },
+   "narration": "Y lo peor: su propio ejército, sin saber que estaban ahí, empezó a lanzarles cañonazos."
+  },
+  {
+   "story": {
+    "set": "forest",
+    "actors": [
+     {
+      "who": "officer",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "carry"
+     },
+     {
+      "emoji": "🕊️",
+      "at": [
+       0.25,
+       1.0,
+       2.9
+      ],
+      "size": 0.4
+     },
+     {
+      "emoji": "📜",
+      "at": [
+       0.45,
+       0.85,
+       2.85
+      ],
+      "size": 0.18
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0.1,
+     1,
+     3
+    ],
+    "dist": 3.2,
+    "cars": false
+   },
+   "narration": "No tenían radio. Su última esperanza era una paloma mensajera llamada Cher Ami. Le ataron un mensaje en la pata: Estamos aquí. Por favor, deténganse."
+  },
+  {
+   "story": {
+    "set": "forest",
+    "actors": [
+     {
+      "emoji": "🕊️",
+      "at": [
+       0,
+       1,
+       3
+      ],
+      "size": 0.5,
+      "move": {
+       "to": [
+        2,
+        6,
+        12
+       ],
+       "at": 0.05,
+       "dur": 0.9
+      }
+     }
+    ],
+    "fx": [
+     {
+      "type": "burst",
+      "at": 0.35,
+      "pos": [
+       0.8,
+       3,
+       6
+      ]
+     },
+     {
+      "type": "shake",
+      "at": 0.35,
+      "amount": 6
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0.8,
+     2.5,
+     6
+    ],
+    "dist": 6,
+    "cars": false
+   },
+   "narration": "Apenas despegó, los enemigos le dispararon. Una bala le dio en el pecho, perdió un ojo, y su patita quedó colgando."
+  },
+  {
+   "story": {
+    "set": "field",
+    "props": [
+     {
+      "m": "house",
+      "at": [
+       0,
+       0,
+       8
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "emoji": "🕊️",
+      "at": [
+       -6,
+       5,
+       6
+      ],
+      "size": 0.5,
+      "move": {
+       "to": [
+        -0.3,
+        1.4,
+        5.5
+       ],
+       "at": 0.0,
+       "dur": 0.6
+      }
+     },
+     {
+      "who": "soldier",
+      "at": [
+       0.8,
+       0,
+       5
+      ],
+      "pose": "shock",
+      "appear": 0.6,
+      "face": "left"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.2,
+     5.5
+    ],
+    "dist": 5,
+    "big": {
+     "text": "40 km",
+     "sub": "volando herida",
+     "at": 0.25,
+     "y": 0.14
+    },
+    "cars": false
+   },
+   "narration": "Y aun así, siguió volando. Unos cuarenta kilómetros, hasta llegar a su base, con el mensaje todavía en la pata."
+  },
+  {
+   "story": {
+    "set": "forest",
+    "actors": [
+     {
+      "who": "soldier",
+      "at": [
+       -0.7,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     },
+     {
+      "who": "soldier",
+      "at": [
+       0.7,
+       0,
+       3.3
+      ],
+      "pose": "cheer",
+      "face": "left"
+     },
+     {
+      "who": "officer",
+      "at": [
+       0,
+       0,
+       4
+      ],
+      "pose": "cheer"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1,
+     3.4
+    ],
+    "dist": 5,
+    "cars": false
+   },
+   "narration": "Los cañonazos se detuvieron, y ciento noventa y cuatro soldados lograron salvarse."
+  },
+  {
+   "story": {
+    "set": "room",
+    "props": [
+     {
+      "m": "statue",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "color": "#c9b48a"
+     }
+    ],
+    "actors": [
+     {
+      "emoji": "🕊️",
+      "at": [
+       0,
+       1.4,
+       3
+      ],
+      "size": 0.6
+     },
+     {
+      "emoji": "🎖️",
+      "at": [
+       0.6,
+       1.6,
+       2.9
+      ],
+      "size": 0.25
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.5,
+     3
+    ],
+    "dist": 3.5,
+    "cars": false
+   },
+   "narration": "Cher Ami recibió una medalla, y hoy está en un museo de Washington. ¿Conocías a esta heroína? Dímelo en los comentarios."
+  }
+ ]
+}

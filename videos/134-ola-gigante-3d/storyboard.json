@@ -1,0 +1,350 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "beach",
+    "actors": [
+     {
+      "who": "fisherman",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "mountain",
+      "at": [
+       -3,
+       0,
+       18
+      ],
+      "scale": 1.0
+     },
+     {
+      "m": "mountain",
+      "at": [
+       3,
+       0,
+       20
+      ],
+      "scale": 1.1
+     }
+    ],
+    "label": "Alaska, 1958"
+   },
+   "narration": "La ola más alta registrada en la historia… medía más de quinientos metros."
+  },
+  {
+   "story": {
+    "set": "beach",
+    "actors": [
+     {
+      "who": "fisherman",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "wave"
+     },
+     {
+      "who": "kid",
+      "at": [
+       0.6,
+       0,
+       3.1
+      ],
+      "pose": "idle"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "boat",
+      "at": [
+       1.6,
+       0,
+       7
+      ]
+     },
+     {
+      "m": "mountain",
+      "at": [
+       -3,
+       0,
+       18
+      ]
+     }
+    ],
+    "icons": [
+     "🎣",
+     "⛵",
+     "🌙"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Pasó en la bahía Lituya, en Alaska. Esa noche, un pescador y su hijo estaban anclados en su barco."
+  },
+  {
+   "story": {
+    "set": "forest",
+    "actors": [
+     {
+      "who": "fisherman",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "low",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "mountain",
+      "at": [
+       0,
+       0,
+       16
+      ],
+      "scale": 1.0
+     }
+    ],
+    "fx": [
+     {
+      "type": "shake",
+      "at": 0.2,
+      "amount": 14
+     },
+     {
+      "type": "smoke",
+      "at": 0.4,
+      "pos": [
+       0,
+       3,
+       16
+      ]
+     }
+    ]
+   },
+   "narration": "De repente, un terremoto sacudió la zona. Y una montaña entera de rocas se desprendió… y cayó al agua."
+  },
+  {
+   "story": {
+    "set": "beach",
+    "actors": [
+     {
+      "who": "fisherman",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "mountain",
+      "at": [
+       0,
+       0,
+       18
+      ],
+      "scale": 1.1
+     }
+    ],
+    "big": {
+     "text": "524 m",
+     "sub": "de altura",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.55
+    },
+    "fx": [
+     {
+      "type": "splash",
+      "at": 0.3,
+      "pos": [
+       0,
+       1,
+       10
+      ]
+     }
+    ]
+   },
+   "narration": "El golpe levantó una ola gigantesca, que subió por la ladera de la montaña de enfrente."
+  },
+  {
+   "story": {
+    "set": "beach",
+    "actors": [
+     {
+      "who": "fisherman",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "fall"
+     },
+     {
+      "who": "kid",
+      "at": [
+       0.6,
+       0,
+       3.1
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "boat",
+      "at": [
+       1.6,
+       0,
+       6
+      ]
+     }
+    ],
+    "fx": [
+     {
+      "type": "shake",
+      "at": 0.4,
+      "amount": 12
+     }
+    ]
+   },
+   "narration": "Arrancó millones de árboles. Y luego avanzó por la bahía… hacia los barcos."
+  },
+  {
+   "story": {
+    "set": "beach",
+    "actors": [
+     {
+      "who": "fisherman",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     },
+     {
+      "who": "kid",
+      "at": [
+       0.6,
+       0,
+       3.1
+      ],
+      "pose": "cheer"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "boat",
+      "at": [
+       1.2,
+       0,
+       6
+      ]
+     }
+    ],
+    "icons": [
+     "🌊",
+     "⛵",
+     "🙏"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "El pescador y su hijo subieron sobre la ola con su barco… y sobrevivieron."
+  },
+  {
+   "story": {
+    "set": "forest",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "mountain",
+      "at": [
+       0,
+       0,
+       16
+      ]
+     }
+    ]
+   },
+   "narration": "Todavía hoy se ve en la montaña la marca donde la ola arrancó el bosque. ¿Lo sabías? Dímelo en los comentarios."
+  }
+ ]
+}

@@ -1,0 +1,359 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "street",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "mountain",
+      "at": [
+       0,
+       0,
+       20
+      ],
+      "scale": 1.0
+     }
+    ],
+    "cars": false,
+    "label": "Pompeya, año 79"
+   },
+   "narration": "Una ciudad entera quedó enterrada en un solo día."
+  },
+  {
+   "story": {
+    "set": "street",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "wave"
+     },
+     {
+      "who": "woman",
+      "at": [
+       0.8,
+       0,
+       3.2
+      ],
+      "pose": "idle",
+      "face": "left"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "mountain",
+      "at": [
+       0,
+       0,
+       20
+      ],
+      "scale": 1.0
+     }
+    ],
+    "cars": false,
+    "icons": [
+     "🏛️",
+     "🍷",
+     "🎭"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Pompeya era una ciudad romana con mercados, baños, teatros… y una montaña cerca: el Vesubio."
+  },
+  {
+   "story": {
+    "set": "street",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "low",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "mountain",
+      "at": [
+       0,
+       0,
+       20
+      ],
+      "scale": 1.0
+     }
+    ],
+    "cars": false,
+    "fx": [
+     {
+      "type": "explosion",
+      "at": 0.4,
+      "pos": [
+       0,
+       8,
+       20
+      ]
+     },
+     {
+      "type": "shake",
+      "at": 0.4,
+      "amount": 14
+     },
+     {
+      "type": "smoke",
+      "at": 0.45,
+      "pos": [
+       0,
+       8,
+       20
+      ]
+     }
+    ]
+   },
+   "narration": "Nadie sabía que era un volcán. Y un día, despertó."
+  },
+  {
+   "story": {
+    "set": "street",
+    "actors": [
+     {
+      "who": "woman",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "shock"
+     },
+     {
+      "who": "kid",
+      "at": [
+       0.8,
+       0,
+       3.2
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "cars": false,
+    "fx": [
+     {
+      "type": "snow",
+      "at": 0
+     },
+     {
+      "type": "smoke",
+      "at": 0.1,
+      "pos": [
+       0,
+       6,
+       18
+      ]
+     }
+    ]
+   },
+   "narration": "Una nube gigante tapó el sol. Empezaron a caer cenizas y piedras."
+  },
+  {
+   "story": {
+    "set": "street",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "sad"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "goo",
+      "at": [
+       0,
+       0,
+       6
+      ],
+      "w": 10,
+      "h": 0.5,
+      "d": 6,
+      "color": "#8a8580"
+     }
+    ],
+    "cars": false,
+    "big": {
+     "text": "6 m",
+     "sub": "de ceniza",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "En pocas horas, la ciudad quedó cubierta por varios metros de ceniza."
+  },
+  {
+   "story": {
+    "set": "street",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "who": "man",
+      "at": [
+       0.8,
+       0,
+       3.2
+      ],
+      "pose": "think",
+      "face": "left"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "cars": false,
+    "label": "1748",
+    "icons": [
+     "⛏️",
+     "🏺",
+     "🔍"
+    ],
+    "icons_at": 0.45
+   },
+   "narration": "Pompeya estuvo olvidada más de mil seiscientos años, hasta que empezaron a excavarla."
+  },
+  {
+   "story": {
+    "set": "street",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "cars": false
+   },
+   "narration": "La ceniza conservó casas, pinturas, panes… y hasta la forma de las personas, que los arqueólogos rellenaron con yeso."
+  },
+  {
+   "story": {
+    "set": "street",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "mountain",
+      "at": [
+       0,
+       0,
+       20
+      ],
+      "scale": 1.0
+     }
+    ],
+    "cars": false
+   },
+   "narration": "Hoy puedes caminar por sus calles. ¿Te gustaría visitarla? Dímelo en los comentarios."
+  }
+ ]
+}

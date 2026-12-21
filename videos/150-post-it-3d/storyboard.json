@@ -1,0 +1,249 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "sad"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "Estados Unidos, 1968"
+   },
+   "narration": "Este científico inventó un pegamento… que casi no pegaba."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "flask",
+      "at": [
+       1.6,
+       0,
+       5
+      ]
+     },
+     {
+      "m": "paper",
+      "at": [
+       1,
+       0,
+       3.6
+      ],
+      "scale": 0.6
+     }
+    ],
+    "icons": [
+     "🧪",
+     "📄",
+     "❓"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Se llamaba Spencer Silver. Buscaba un adhesivo súper fuerte, pero le salió uno débil que se despegaba sin dejar marca."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Durante años nadie supo para qué servía. Él lo presentaba en la empresa, pero nadie le encontraba un uso."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "sad"
+     }
+    ],
+    "shot": "pan",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "books",
+      "at": [
+       0.9,
+       0,
+       3.6
+      ],
+      "scale": 0.6
+     }
+    ]
+   },
+   "narration": "Hasta que un compañero, Art Fry, tuvo un problema: los papelitos que marcaban su libro de cantos en el coro siempre se caían."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "📒",
+     "💡",
+     "✅"
+    ],
+    "icons_at": 0.45,
+    "props": [
+     {
+      "m": "note",
+      "at": [
+       0.9,
+       0,
+       3.6
+      ],
+      "scale": 0.7
+     }
+    ]
+   },
+   "narration": "Entonces pensó: ¿y si les pongo ese pegamento débil? Pegaban, se despegaban… y no rompían las hojas."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "woman",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "wave"
+     },
+     {
+      "who": "businessman",
+      "at": [
+       0.7,
+       0,
+       3.2
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "big": {
+     "text": "1980",
+     "sub": "a la venta",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "Así nacieron las notitas adhesivas, que salieron a la venta en mil novecientos ochenta y hoy están en oficinas de todo el mundo."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Un error se volvió un invento famoso. ¿Tú usas notitas adhesivas? Dímelo en los comentarios."
+  }
+ ]
+}

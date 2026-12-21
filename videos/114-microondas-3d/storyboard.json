@@ -1,0 +1,267 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "EE. UU., 1945"
+   },
+   "narration": "El horno de microondas se inventó… por una barra de chocolate derretida."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "tv",
+      "at": [
+       1,
+       0,
+       4
+      ],
+      "scale": 1.4
+     }
+    ],
+    "icons": [
+     "📡",
+     "✈️",
+     "〰️"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Percy Spencer trabajaba con radares, máquinas que usan ondas para detectar aviones."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "low",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "big": {
+     "text": "CHOCOLATE",
+     "sub": "derretido",
+     "at": 0.45,
+     "y": 0.13,
+     "scale": 0.5
+    }
+   },
+   "narration": "Un día, parado junto a una de esas máquinas, notó algo raro: la barra de chocolate de su bolsillo se había derretido."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "think"
+     },
+     {
+      "emoji": "🌽",
+      "at": [
+       0.8,
+       1.2,
+       3.2
+      ],
+      "size": 0.4
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "table",
+      "at": [
+       0.8,
+       0,
+       3.2
+      ]
+     }
+    ]
+   },
+   "narration": "Curioso, puso granos de maíz cerca de la máquina… y empezaron a reventar. Se hicieron palomitas."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "💡",
+     "🍿",
+     "🔥"
+    ],
+    "icons_at": 0.35
+   },
+   "narration": "Así nació la idea de cocinar con microondas."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "shock"
+     },
+     {
+      "who": "woman",
+      "at": [
+       0.8,
+       0,
+       3.2
+      ],
+      "pose": "shock",
+      "face": "left"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "printer",
+      "at": [
+       0.3,
+       0,
+       4.5
+      ],
+      "scale": 2.0
+     }
+    ],
+    "big": {
+     "text": "340 kg",
+     "sub": "",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "El primer horno de microondas medía casi dos metros… y pesaba más de trescientos kilos."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "table",
+      "at": [
+       1.2,
+       0,
+       3.6
+      ]
+     }
+    ]
+   },
+   "narration": "Hoy cabe en cualquier cocina. ¿Sabías esta historia? Dímelo en los comentarios."
+  }
+ ]
+}

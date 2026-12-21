@@ -1,0 +1,293 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "farmer",
+      "at": [
+       -1.2,
+       0,
+       3
+      ],
+      "pose": "shock"
+     },
+     {
+      "emoji": "🐄",
+      "at": [
+       0.3,
+       0,
+       3.6
+      ],
+      "size": 0.9
+     },
+     {
+      "emoji": "🐄",
+      "at": [
+       1.5,
+       0,
+       4
+      ],
+      "size": 0.9
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "house",
+      "at": [
+       3.5,
+       0,
+       9
+      ]
+     }
+    ]
+   },
+   "narration": "Las vacas tienen mejores amigas… y se estresan cuando las separan."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -1.2,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "emoji": "🐄",
+      "at": [
+       0.6,
+       0,
+       3.8
+      ],
+      "size": 0.9
+     },
+     {
+      "emoji": "🐄",
+      "at": [
+       1.8,
+       0,
+       4.2
+      ],
+      "size": 0.9
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "Reino Unido, 2013"
+   },
+   "narration": "En dos mil trece, una investigadora del Reino Unido, Krista McLennan, midió el ritmo cardiaco y el cortisol de vacas lecheras."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -1.2,
+       0,
+       3
+      ],
+      "pose": "think"
+     },
+     {
+      "emoji": "🐄",
+      "at": [
+       1,
+       0,
+       4
+      ],
+      "size": 1.0
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Cuando una vaca estaba sola, o con una desconocida, su corazón latía más rápido: señales de estrés."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -1.4,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     },
+     {
+      "emoji": "🐄",
+      "at": [
+       0.3,
+       0,
+       3.8
+      ],
+      "size": 0.9
+     },
+     {
+      "emoji": "🐄",
+      "at": [
+       1.4,
+       0,
+       4
+      ],
+      "size": 0.9
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "fx": [
+     {
+      "type": "burst",
+      "at": 0.4,
+      "pos": [
+       0.8,
+       1.6,
+       3.9
+      ]
+     }
+    ],
+    "big": {
+     "text": "menos estrés",
+     "sub": "con su mejor amiga",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.5
+    }
+   },
+   "narration": "Pero cuando la juntaban con su compañera favorita, el estrés bajaba. Se tranquilizaban."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "farmer",
+      "at": [
+       -1.2,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "emoji": "🐄",
+      "at": [
+       0.5,
+       0,
+       3.8
+      ],
+      "size": 0.9
+     },
+     {
+      "emoji": "🐄",
+      "at": [
+       1.6,
+       0,
+       4.3
+      ],
+      "size": 0.9
+     },
+     {
+      "emoji": "🐄",
+      "at": [
+       -0.2,
+       0,
+       6
+      ],
+      "size": 0.8
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "house",
+      "at": [
+       3.5,
+       0,
+       9
+      ]
+     }
+    ]
+   },
+   "narration": "Por eso hay quien propone que en las granjas no se separe a las vacas de sus amigas. Son animales muy sociales."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -1,
+       0,
+       3
+      ],
+      "pose": "wave"
+     },
+     {
+      "emoji": "🐄",
+      "at": [
+       1,
+       0,
+       3.8
+      ],
+      "size": 0.9
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "¿Tú tienes un mejor amigo o amiga? Etiquétalo en los comentarios."
+  }
+ ]
+}

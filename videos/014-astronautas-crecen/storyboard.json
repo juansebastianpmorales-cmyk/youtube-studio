@@ -1,0 +1,116 @@
+{
+ "format": "short",
+ "look": "studio",
+ "voice": "auto",
+ "piper": {
+  "pitch": 1.26,
+  "tempo": 1.07,
+  "noise_scale": 0.6,
+  "noise_w": 0.7
+ },
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "title": true,
+   "globe": "earth",
+   "text": "Vuelven del espacio más altos",
+   "host": {
+    "pose": "shock",
+    "pos": "center"
+   },
+   "narration": "Los astronautas regresan del espacio más altos. Pero no te emociones todavía.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Allá arriba",
+   "anim": {
+    "type": "planet3d",
+    "planet": "earth",
+    "label": "Estación Espacial: 400 km"
+   },
+   "icons": [
+    "🛰️"
+   ],
+   "host": "point",
+   "narration": "En la Estación Espacial pasan meses flotando, sin sentir su peso.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Tu columna",
+   "text": "Entre tus huesos hay discos blandos, como cojines",
+   "icons": [
+    "🦴"
+   ],
+   "host": "think",
+   "narration": "Tu columna tiene discos blanditos entre los huesos, como cojines. Aquí en la Tierra, la gravedad los aplasta un poquito todo el día.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Sin gravedad",
+   "stat": {
+    "value": "5 cm",
+    "label": "más alto regresó Scott Kelly tras casi un año allá"
+   },
+   "icons": [
+    "📏",
+    "🧑‍🚀"
+   ],
+   "host": "shock",
+   "narration": "En el espacio se estiran. Scott Kelly pasó casi un año allá arriba y regresó unos cinco centímetros más alto.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Pero ojo",
+   "anim": {
+    "type": "reaction",
+    "emoji": "😣",
+    "text": "¡Duele la espalda!",
+    "at": 0.3
+   },
+   "host": "shrug",
+   "narration": "Pero estirarse así no es tan bonito: muchos astronautas sufren dolor de espalda.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "El truco",
+   "text": "En unos días vuelven a su estatura de siempre",
+   "icons": [
+    "⬇️",
+    "🌍"
+   ],
+   "host": "point",
+   "narration": "Y el truco final: al regresar, la gravedad los vuelve a aplastar, y en pocos días recuperan su estatura de siempre.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "title": true,
+   "text": "¿Te gustaría crecer así?",
+   "icons": [
+    "📏"
+   ],
+   "host": {
+    "pose": "wave",
+    "pos": "center"
+   },
+   "narration": "¿Te gustaría crecer cinco centímetros así? Dímelo en los comentarios.",
+   "world": {
+    "preset": "studio"
+   }
+  }
+ ]
+}

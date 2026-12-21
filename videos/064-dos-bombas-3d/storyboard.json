@@ -1,0 +1,350 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "businessman",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shock",
+      "shirt": "#4a4f5a"
+     }
+    ],
+    "fx": [
+     {
+      "type": "explosion",
+      "at": 0.45,
+      "pos": [
+       0,
+       3,
+       40
+      ],
+      "size": 14
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1,
+     3
+    ],
+    "dist": 4
+   },
+   "narration": "Un hombre sobrevivió a una bomba atómica. Y tres días después, le volvió a pasar."
+  },
+  {
+   "story": {
+    "set": "city",
+    "props": [
+     {
+      "m": "building",
+      "at": [
+       -4,
+       0,
+       10
+      ]
+     },
+     {
+      "m": "building",
+      "at": [
+       4,
+       0,
+       12
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "who": "businessman",
+      "at": [
+       -1.5,
+       0,
+       3
+      ],
+      "walk": {
+       "to": [
+        1,
+        0,
+        3
+       ],
+       "at": 0.05,
+       "dur": 0.8
+      }
+     }
+    ],
+    "shot": "dolly",
+    "look": [
+     0,
+     1,
+     3
+    ],
+    "label": "Agosto de 1945"
+   },
+   "narration": "Se llamaba Tsutomu Yamaguchi, un ingeniero que trabajaba diseñando barcos. Su empresa lo mandó de viaje a la ciudad de Hiroshima."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "businessman",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "poses": [
+       [
+        0,
+        "idle"
+       ],
+       [
+        0.4,
+        "shock"
+       ],
+       [
+        0.55,
+        "lie"
+       ]
+      ]
+     }
+    ],
+    "fx": [
+     {
+      "type": "explosion",
+      "at": 0.4,
+      "pos": [
+       0,
+       4,
+       45
+      ],
+      "size": 18
+     },
+     {
+      "type": "shake",
+      "at": 0.45,
+      "amount": 20,
+      "sound": "boom"
+     }
+    ],
+    "shot": "low",
+    "look": [
+     0,
+     1,
+     3.5
+    ],
+    "dist": 4.5,
+    "label": "6 de agosto · Hiroshima"
+   },
+   "narration": "El seis de agosto, cuando iba camino a su trabajo, cayó la primera bomba atómica de la historia, a unos tres kilómetros de donde estaba."
+  },
+  {
+   "story": {
+    "set": "room",
+    "props": [
+     {
+      "m": "bed",
+      "at": [
+       0,
+       0,
+       3
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "who": "businessman",
+      "on": 0,
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "pose": "lie",
+      "face": "left"
+     },
+     {
+      "who": "nurse",
+      "at": [
+       1.5,
+       0,
+       2.6
+      ],
+      "face": "left"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0.3,
+     0.8,
+     3
+    ],
+    "dist": 4
+   },
+   "narration": "Quedó con quemaduras, sin poder oír bien de un oído. Pero sobrevivió. Y al día siguiente tomó un tren para volver a su casa."
+  },
+  {
+   "story": {
+    "set": "field",
+    "props": [
+     {
+      "m": "train",
+      "at": [
+       -4,
+       0,
+       6
+      ],
+      "move": {
+       "to": [
+        6,
+        0,
+        6
+       ],
+       "at": 0,
+       "dur": 1
+      },
+      "color": "#3a3a46"
+     }
+    ],
+    "shot": "pan",
+    "look": [
+     1,
+     1,
+     6
+    ],
+    "dist": 7
+   },
+   "narration": "Su casa estaba en otra ciudad. Se llamaba Nagasaki."
+  },
+  {
+   "story": {
+    "set": "room",
+    "props": [
+     {
+      "m": "desk",
+      "at": [
+       0,
+       0,
+       3.2
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "who": "businessman",
+      "at": [
+       -0.9,
+       0,
+       2.8
+      ],
+      "pose": "point"
+     },
+     {
+      "who": "officer",
+      "at": [
+       0.9,
+       0,
+       3
+      ],
+      "pose": "shock",
+      "face": "left"
+     }
+    ],
+    "fx": [
+     {
+      "type": "shake",
+      "at": 0.6,
+      "amount": 18,
+      "sound": "boom"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1,
+     3
+    ],
+    "dist": 4,
+    "label": "9 de agosto · Nagasaki"
+   },
+   "narration": "Tres días después, el nueve de agosto, le estaba contando a su jefe lo que había vivido en Hiroshima. Y en ese momento, cayó la segunda bomba. Otra vez, a unos tres kilómetros."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "oldman",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "wave"
+     },
+     {
+      "emoji": "🕊️",
+      "at": [
+       1,
+       2,
+       3.5
+      ],
+      "size": 0.5,
+      "float": true
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0.3,
+     1.2,
+     3
+    ],
+    "dist": 4.5,
+    "big": {
+     "text": "93 años",
+     "sub": "vivió Tsutomu Yamaguchi",
+     "at": 0.35,
+     "y": 0.13
+    }
+   },
+   "narration": "Y sobrevivió de nuevo. Vivió hasta los noventa y tres años, y es la única persona reconocida oficialmente por Japón como sobreviviente de las dos bombas."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "emoji": "🕊️",
+      "at": [
+       0,
+       1.5,
+       3
+      ],
+      "size": 0.6,
+      "float": true
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.6,
+     3
+    ],
+    "dist": 3.6
+   },
+   "narration": "Dedicó el resto de su vida a pedir que nunca más se usaran esas armas. ¿Conocías su historia? Dímelo en los comentarios."
+  }
+ ]
+}

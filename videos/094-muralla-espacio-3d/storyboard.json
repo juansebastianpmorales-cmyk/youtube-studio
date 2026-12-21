@@ -1,0 +1,197 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "space",
+    "actors": [
+     {
+      "who": "astronaut",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "nebula": "#7fb07f"
+   },
+   "narration": "¿Se ve la Gran Muralla China desde el espacio? Casi todos dicen que sí… pero no."
+  },
+  {
+   "story": {
+    "set": "desert",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.8,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "who": "woman",
+      "at": [
+       0.6,
+       0,
+       3.2
+      ],
+      "pose": "think",
+      "face": "left"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "wall",
+      "at": [
+       0,
+       0,
+       6
+      ],
+      "scale": 1.2
+     }
+    ],
+    "dress": false,
+    "big": {
+     "text": "~6 m",
+     "sub": "de ancho",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "La muralla es larguísima: miles de kilómetros. Pero mide solo unos cinco a nueve metros de ancho."
+  },
+  {
+   "story": {
+    "set": "space",
+    "actors": [
+     {
+      "who": "astronaut",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "nebula": "#7fb07f",
+    "big": {
+     "text": "400 km",
+     "sub": "de altura",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "Desde la Estación Espacial, a unos cuatrocientos kilómetros de altura, verla sería como ver un cabello desde varios metros de distancia."
+  },
+  {
+   "story": {
+    "set": "space",
+    "actors": [
+     {
+      "who": "astronaut",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "nebula": "#7fb07f",
+    "label": "2003"
+   },
+   "narration": "En dos mil tres, Yang Liwei, el primer astronauta de China, dijo que no la pudo ver."
+  },
+  {
+   "story": {
+    "set": "space",
+    "actors": [
+     {
+      "who": "astronaut",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "nebula": "#7fb07f"
+   },
+   "narration": "Lo que sí se ve fácil desde allá arriba son las ciudades iluminadas de noche. Y con una cámara de zoom, la muralla sí aparece en fotos."
+  },
+  {
+   "story": {
+    "set": "space",
+    "actors": [
+     {
+      "who": "astronaut",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "wave"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "nebula": "#7fb07f"
+   },
+   "narration": "¿Tú también creías este mito? Dímelo en los comentarios."
+  }
+ ]
+}

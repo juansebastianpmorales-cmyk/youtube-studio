@@ -1,0 +1,338 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     },
+     {
+      "emoji": "🐎",
+      "at": [
+       1.5,
+       0,
+       5.0
+      ],
+      "size": 0.9
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "fence",
+      "at": [
+       0,
+       0,
+       6
+      ]
+     }
+    ],
+    "label": "Nueva York, 1923"
+   },
+   "narration": "Este jinete ganó una carrera de caballos… sin estar vivo."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "wave"
+     },
+     {
+      "emoji": "🐎",
+      "at": [
+       1.4,
+       0,
+       5.0
+      ],
+      "size": 0.9
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "fence",
+      "at": [
+       0,
+       0,
+       6
+      ]
+     }
+    ],
+    "icons": [
+     "🐎",
+     "🏁",
+     "🎽"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Se llamaba Frank Hayes. No era jinete: cuidaba caballos. Pero ese día lo dejaron correr con una yegua llamada Sweet Kiss."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "emoji": "🐎",
+      "at": [
+       -1.5,
+       0,
+       4
+      ],
+      "size": 1.2,
+      "move": {
+       "to": [
+        1.5,
+        0,
+        4
+       ],
+       "at": 0.05,
+       "dur": 0.9
+      }
+     },
+     {
+      "emoji": "🐎",
+      "at": [
+       -2.5,
+       0,
+       5
+      ],
+      "size": 1.1,
+      "move": {
+       "to": [
+        0.5,
+        0,
+        5
+       ],
+       "at": 0.05,
+       "dur": 0.9
+      }
+     }
+    ],
+    "shot": "pan",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "fence",
+      "at": [
+       0,
+       0,
+       6.5
+      ]
+     }
+    ],
+    "fx": [
+     {
+      "type": "shake",
+      "at": 0.6,
+      "amount": 8
+     }
+    ]
+   },
+   "narration": "Empezó la carrera. A mitad del camino, Frank sufrió un ataque al corazón."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "emoji": "🐎",
+      "at": [
+       0.5,
+       0,
+       5.0
+      ],
+      "size": 0.9
+     }
+    ],
+    "shot": "low",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "flag",
+      "at": [
+       1.6,
+       0,
+       4.5
+      ]
+     },
+     {
+      "m": "fence",
+      "at": [
+       0,
+       0,
+       6
+      ]
+     }
+    ],
+    "big": {
+     "text": "1.°",
+     "sub": "lugar",
+     "at": 0.5,
+     "y": 0.13,
+     "scale": 0.6
+    }
+   },
+   "narration": "Pero se quedó sobre la yegua. Y Sweet Kiss siguió corriendo… hasta cruzar la meta en primer lugar."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "shock"
+     },
+     {
+      "who": "woman",
+      "at": [
+       0.8,
+       0,
+       3.2
+      ],
+      "pose": "shock",
+      "face": "left"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "fence",
+      "at": [
+       0,
+       0,
+       6
+      ]
+     }
+    ]
+   },
+   "narration": "Cuando fueron a felicitarlo, se dieron cuenta de que ya había muerto."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "officer",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "🏆",
+     "🐎",
+     "❓"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Aun así, el resultado contó: es el único jinete conocido que ganó una carrera después de morir."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     },
+     {
+      "emoji": "🐎",
+      "at": [
+       1.5,
+       0,
+       5.2
+      ],
+      "size": 0.9
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "fence",
+      "at": [
+       0,
+       0,
+       6
+      ]
+     }
+    ]
+   },
+   "narration": "Y desde entonces a la yegua le pusieron un apodo. ¿Te imaginas cuál? Dímelo en los comentarios."
+  }
+ ]
+}

@@ -1,0 +1,223 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "chef",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "idle"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "Saratoga, 1853",
+    "props": [
+     {
+      "m": "potato",
+      "at": [
+       0.9,
+       0,
+       3.6
+      ],
+      "scale": 0.6
+     }
+    ]
+   },
+   "narration": "Según la historia más contada, las papas fritas en hojuelas nacieron por un cliente enojado."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "chef",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "think"
+     },
+     {
+      "who": "noble",
+      "at": [
+       0.8,
+       0,
+       3.2
+      ],
+      "pose": "point",
+      "face": "left"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "🥔",
+     "😤",
+     "🍽️"
+    ],
+    "icons_at": 0.4,
+    "props": [
+     {
+      "m": "table",
+      "at": [
+       0.4,
+       0,
+       4.4
+      ],
+      "scale": 0.7
+     }
+    ]
+   },
+   "narration": "Se cuenta que en un restaurante de Estados Unidos, un cliente devolvió sus papas porque estaban demasiado gruesas."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "chef",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "sad"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "El cocinero, a quien se suele identificar como George Crum, las cortó más delgadas. Y el cliente las volvió a devolver."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "chef",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "big": {
+     "text": "FINÍSIMAS",
+     "sub": "y crujientes",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.5
+    },
+    "props": [
+     {
+      "m": "potato",
+      "at": [
+       0.9,
+       0,
+       3.6
+      ],
+      "scale": 0.6
+     }
+    ]
+   },
+   "narration": "Molesto, el cocinero las cortó finísimas, casi transparentes, y las frió hasta que quedaron crujientes."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "noble",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "fries",
+      "at": [
+       0.8,
+       0,
+       3.6
+      ],
+      "scale": 0.6
+     }
+    ]
+   },
+   "narration": "Para su sorpresa, al cliente le encantaron. Y pronto otros empezaron a pedirlas."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Los historiadores dudan de algunos detalles, pero la historia es famosa. ¿Cuál es tu sabor favorito? Dímelo en los comentarios."
+  }
+ ]
+}

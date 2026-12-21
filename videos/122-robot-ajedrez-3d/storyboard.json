@@ -1,0 +1,276 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "noble",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "Viena, 1770"
+   },
+   "narration": "Hace más de doscientos años, un «robot» ganaba al ajedrez… a casi todos."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "noble",
+      "at": [
+       -0.8,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "who": "man",
+      "at": [
+       0.6,
+       0,
+       3.3
+      ],
+      "pose": "shock",
+      "face": "left"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "desk",
+      "at": [
+       0.6,
+       0,
+       4.2
+      ]
+     }
+    ],
+    "icons": [
+     "♟️",
+     "🤖",
+     "🎩"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Lo llamaban el Turco: un muñeco vestido con turbante, sentado sobre una caja de madera con un tablero de ajedrez."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "noble",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "desk",
+      "at": [
+       0.8,
+       0,
+       4
+      ]
+     }
+    ]
+   },
+   "narration": "Antes de jugar, el inventor abría las puertas de la caja para mostrar engranajes. Nadie veía nada raro."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "emperor",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "think"
+     },
+     {
+      "who": "noble",
+      "at": [
+       0.8,
+       0,
+       3.2
+      ],
+      "pose": "idle",
+      "face": "left"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "desk",
+      "at": [
+       0.2,
+       0,
+       4.2
+      ]
+     }
+    ],
+    "big": {
+     "text": "84 años",
+     "sub": "de fama",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.5
+    }
+   },
+   "narration": "Viajó por Europa y Estados Unidos durante décadas. Se dice que jugó contra Napoleón y Benjamin Franklin."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "low",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "desk",
+      "at": [
+       0.8,
+       0,
+       4
+      ]
+     }
+    ],
+    "fx": [
+     {
+      "type": "shake",
+      "at": 0.45,
+      "amount": 10
+     }
+    ]
+   },
+   "narration": "Pero había un truco: dentro de la caja se escondía un jugador de ajedrez humano, que movía al muñeco desde adentro."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "think"
+     },
+     {
+      "who": "kid",
+      "at": [
+       0.8,
+       0,
+       3.2
+      ],
+      "pose": "point",
+      "face": "left"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "🕵️",
+     "📦",
+     "♟️"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Durante muchos años, casi nadie pudo probarlo. El secreto se reveló por completo mucho después."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "El Turco se quemó en un incendio en mil ochocientos cincuenta y cuatro. ¿Tú habrías descubierto el truco? Dímelo en los comentarios."
+  }
+ ]
+}

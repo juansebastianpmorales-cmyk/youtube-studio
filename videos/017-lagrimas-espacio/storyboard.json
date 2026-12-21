@@ -1,0 +1,117 @@
+{
+ "format": "short",
+ "look": "studio",
+ "voice": "auto",
+ "piper": {
+  "pitch": 1.26,
+  "tempo": 1.07,
+  "noise_scale": 0.6,
+  "noise_w": 0.7
+ },
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "title": true,
+   "text": "Llorar en el espacio es un problema",
+   "icons": [
+    "😢"
+   ],
+   "host": {
+    "pose": "shock",
+    "pos": "center"
+   },
+   "narration": "Si lloras en el espacio, te espera una sorpresa muy rara.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "En la Tierra",
+   "text": "Las lágrimas caen por la gravedad",
+   "icons": [
+    "😢",
+    "⬇️"
+   ],
+   "host": "point",
+   "narration": "Aquí, tus lágrimas ruedan por tu cara porque la gravedad las jala hacia abajo.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Allá arriba",
+   "anim": {
+    "type": "planet3d",
+    "planet": "earth",
+    "label": "Estación Espacial"
+   },
+   "icons": [
+    "🛰️"
+   ],
+   "host": "think",
+   "narration": "Pero en la Estación Espacial, todo flota. Y las lágrimas no saben hacia dónde ir.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Lo que pasa",
+   "anim": {
+    "type": "reaction",
+    "emoji": "💧",
+    "text": "¡Una bola de agua!",
+    "at": 0.3
+   },
+   "host": "shock",
+   "narration": "Así que se quedan pegadas a tu ojo, y se van juntando hasta formar una bolita de agua.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Y arde",
+   "anim": {
+    "type": "reaction",
+    "emoji": "😣",
+    "text": "¡Me pica!",
+    "at": 0.25
+   },
+   "host": "shrug",
+   "narration": "Y esa bolita arde, porque no se va a ningún lado.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "La prueba",
+   "text": "Un astronauta lo grabó en 2013",
+   "icons": [
+    "🧑‍🚀",
+    "🎥"
+   ],
+   "host": "point",
+   "narration": "El astronauta Chris Hadfield lo mostró en un video: la bola de agua se quedó pegada a su ojo, y la tuvo que quitar con una toalla.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "title": true,
+   "text": "¿Lo sabías?",
+   "icons": [
+    "💧"
+   ],
+   "host": {
+    "pose": "wave",
+    "pos": "center"
+   },
+   "narration": "¿Lo sabías? Dímelo en los comentarios.",
+   "world": {
+    "preset": "studio"
+   }
+  }
+ ]
+}

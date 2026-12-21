@@ -9,12 +9,15 @@ Storyboard (JSON):
   "format": "short" | "landscape",          # 1080x1920 or 1920x1080 (default landscape)
   "edit": "dynamic" | "simple",              # dynamic (default): animated captions, pop-ins, sfx, music;
                                              # see dynamic.py for its extra keys ("icons", "music", ...)
+  "look": "motion" | "classic",              # motion (default): cards, light rays, chips, bars, boxed captions
+                                             # (see motion.py for "chips", "bars", style "card_accent"/"glow")
   "voice": "auto",                           # auto = piper sharvard (male) if installed, else espeak-ng;
                                              # or an espeak-ng voice name, or a path to a piper .onnx model ("#1" = speaker 1),
                                              # or "elevenlabs:<voice name or ID>" (needs an ElevenLabs API key)
   "elevenlabs": {"model": "eleven_v4", "language": "es"},  # optional; narration may use tags like [whispers]
   "speed": 1.0,                              # narration speed factor
   "piper": {"noise_scale": 0.5, "noise_w": 0.6, "sentence_silence": 0.3},  # optional voice tuning
+                                             # also "pitch": 1.26 (higher, brighter) and "tempo": 1.07 (faster)
   "music": "music.mp3", "music_volume": 0.12, # optional background music
   "style": {"bg": "#101820", "fg": "#FFFFFF", "accent": "#FFD400", "font": "/path/font.ttf"},
   "scenes": [
@@ -252,7 +255,15 @@ def tts(text, voice, speed, out_wav):
                             "--length-scale", str(round(1 / speed, 3)),
                             "--noise-scale", str(PIPER["noise_scale"]), "--noise-w-scale", str(PIPER["noise_w"]),
                             "--sentence-silence", str(PIPER["sentence_silence"])], input=text, text=True, capture_output=True)
-        if p.returncode == 0: return
+        if p.returncode == 0:
+            pitch, tempo = float(PIPER.get("pitch", 1.0)), float(PIPER.get("tempo", 1.0))
+            if pitch != 1.0 or tempo != 1.0:   # brighter / faster delivery: shift pitch, keep or set the pace
+                with wave.open(out_wav) as w: sr = w.getframerate()
+                tmp = out_wav + ".shift.wav"
+                run(["ffmpeg", "-y", "-v", "error", "-i", out_wav, "-af", f"asetrate={sr * pitch:.0f},aresample={sr},atempo={tempo / pitch:.4f}",
+                     "-ac", "1", "-c:a", "pcm_s16le", tmp])
+                os.replace(tmp, out_wav)
+            return
         print(f"(piper failed, using espeak-ng) {p.stderr[-300:]}", file=sys.stderr)
         voice = "es-419"
     if not shutil.which("espeak-ng"): sys.exit("no TTS: install espeak-ng (apt-get install espeak-ng) or piper-tts + a voice")

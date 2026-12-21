@@ -1,0 +1,257 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "street",
+    "actors": [
+     {
+      "who": "chef",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "Nápoles, 1889",
+    "cars": false
+   },
+   "narration": "Una de las pizzas más famosas del mundo lleva el nombre de una reina."
+  },
+  {
+   "story": {
+    "set": "street",
+    "actors": [
+     {
+      "who": "noble",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "wave"
+     },
+     {
+      "who": "woman",
+      "at": [
+       0.6,
+       0,
+       3.2
+      ],
+      "pose": "cheer",
+      "face": "left",
+      "shirt": "#f5f5f5"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "cars": false,
+    "icons": [
+     "👑",
+     "🇮🇹",
+     "🍕"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "En mil ochocientos ochenta y nueve, los reyes de Italia visitaron Nápoles. La reina se llamaba Margarita."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "chef",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "think"
+     },
+     {
+      "emoji": "🍅",
+      "at": [
+       0.6,
+       1.1,
+       3.2
+      ],
+      "size": 0.4
+     },
+     {
+      "emoji": "🧀",
+      "at": [
+       1.0,
+       1.1,
+       3.3
+      ],
+      "size": 0.4
+     },
+     {
+      "emoji": "🌿",
+      "at": [
+       1.4,
+       1.1,
+       3.2
+      ],
+      "size": 0.4
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "table",
+      "at": [
+       1,
+       0,
+       3.3
+      ]
+     }
+    ]
+   },
+   "narration": "Según la historia más contada, un pizzero llamado Raffaele Esposito le preparó una pizza especial."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "chef",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "low",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "table",
+      "at": [
+       1,
+       0,
+       3.3
+      ]
+     }
+    ],
+    "big": {
+     "text": "ROJO · BLANCO · VERDE",
+     "sub": "como la bandera",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.4
+    }
+   },
+   "narration": "Usó tomate, queso mozzarella y albahaca: rojo, blanco y verde… los colores de la bandera italiana."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "woman",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "cheer",
+      "shirt": "#f5f5f5"
+     },
+     {
+      "who": "chef",
+      "at": [
+       0.8,
+       0,
+       3.2
+      ],
+      "pose": "cheer",
+      "face": "left"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "table",
+      "at": [
+       0.3,
+       0,
+       4
+      ]
+     }
+    ],
+    "icons": [
+     "😋",
+     "🍕",
+     "✉️"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "A la reina le encantó. Y el pizzero le puso su nombre: pizza Margarita."
+  },
+  {
+   "story": {
+    "set": "street",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "cars": false
+   },
+   "narration": "Algunos historiadores dicen que una pizza así ya existía antes. Pero el nombre se quedó. ¿Cuál es tu pizza favorita? Dímelo en los comentarios."
+  }
+ ]
+}

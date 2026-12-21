@@ -1,0 +1,339 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "desert",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.8,
+       0,
+       3
+      ],
+      "pose": "shock"
+     },
+     {
+      "emoji": "🍯",
+      "at": [
+       0.8,
+       1.2,
+       3.2
+      ],
+      "size": 0.6
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "table",
+      "at": [
+       0.8,
+       0,
+       3.2
+      ]
+     }
+    ],
+    "label": "Egipto"
+   },
+   "narration": "Encontraron esta comida en una tumba de miles de años… y se dice que aún se podía comer."
+  },
+  {
+   "story": {
+    "set": "desert",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -1,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "who": "man",
+      "at": [
+       1.4,
+       0,
+       3.4
+      ],
+      "pose": "think",
+      "face": "left"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "barrel",
+      "at": [
+       0.3,
+       0,
+       4
+      ]
+     }
+    ],
+    "big": {
+     "text": "3000 años",
+     "sub": "de antigüedad",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "Arqueólogos que exploraban tumbas en Egipto han encontrado vasijas con miel… de hace unos tres mil años."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.8,
+       0,
+       3
+      ],
+      "pose": "think"
+     },
+     {
+      "emoji": "🍯",
+      "at": [
+       0.9,
+       1.2,
+       3.2
+      ],
+      "size": 0.6
+     },
+     {
+      "emoji": "🔬",
+      "at": [
+       1.6,
+       1.2,
+       3.3
+      ],
+      "size": 0.5
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "table",
+      "at": [
+       1,
+       0,
+       3.2
+      ]
+     }
+    ]
+   },
+   "narration": "¿Cómo es posible? Primero: la miel tiene muy poca agua, y las bacterias no pueden crecer sin agua."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.8,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "emoji": "🍋",
+      "at": [
+       0.9,
+       1.2,
+       3.2
+      ],
+      "size": 0.5
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "table",
+      "at": [
+       1,
+       0,
+       3.2
+      ]
+     }
+    ]
+   },
+   "narration": "Segundo: es ácida, casi como el jugo de limón diluido. Otro ambiente horrible para los microbios."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "farmer",
+      "at": [
+       -1,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     },
+     {
+      "emoji": "🐝",
+      "at": [
+       0.8,
+       1.8,
+       3.3
+      ],
+      "size": 0.4,
+      "float": true,
+      "keep_emoji": true
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "house",
+      "at": [
+       3,
+       0,
+       8
+      ]
+     }
+    ],
+    "big": {
+     "text": "3 trucos",
+     "sub": "sin agua · ácida · antiséptica",
+     "at": 0.5,
+     "y": 0.13,
+     "scale": 0.5
+    }
+   },
+   "narration": "Y tercero: las abejas le añaden una enzima que produce pequeñas cantidades de agua oxigenada. Un antiséptico natural."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "girl",
+      "at": [
+       -0.8,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     },
+     {
+      "emoji": "🍯",
+      "at": [
+       0.8,
+       1.2,
+       3.2
+      ],
+      "size": 0.6
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "table",
+      "at": [
+       0.8,
+       0,
+       3.2
+      ]
+     }
+    ]
+   },
+   "narration": "Por eso, bien cerrada, la miel puede durar muchísimo. Si se pone dura, no está echada a perder: solo se cristalizó."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "wave"
+     },
+     {
+      "emoji": "🍯",
+      "at": [
+       0.8,
+       1.2,
+       3.2
+      ],
+      "size": 0.5
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "table",
+      "at": [
+       0.8,
+       0,
+       3.2
+      ]
+     }
+    ]
+   },
+   "narration": "¿Tú con qué comes la miel? Dímelo en los comentarios."
+  }
+ ]
+}

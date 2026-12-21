@@ -1,0 +1,215 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Existe un animal tan pequeño que casi no se ve… y sobrevivió al espacio."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "big": {
+     "text": "0.5 mm",
+     "sub": "oso de agua",
+     "at": 0.55,
+     "y": 0.13,
+     "scale": 0.5
+    },
+    "props": [
+     {
+      "m": "tv",
+      "at": [
+       1,
+       0,
+       3.8
+      ],
+      "scale": 0.7
+     }
+    ]
+   },
+   "narration": "Se llama tardígrado, o «oso de agua». Mide menos de un milímetro y vive en el musgo, en el mar y hasta en la nieve."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Cuando le falta agua, se seca y se encoge como una bolita. Así puede aguantar condiciones extremas."
+  },
+  {
+   "story": {
+    "set": "space",
+    "actors": [
+     {
+      "emoji": "🛰️",
+      "at": [
+       0,
+       1.6,
+       4
+      ],
+      "size": 0.8,
+      "float": true
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "satellite",
+      "at": [
+       1.6,
+       0,
+       6
+      ],
+      "scale": 0.6
+     }
+    ]
+   },
+   "narration": "En dos mil siete, unos científicos mandaron tardígrados secos al espacio, afuera de una nave, sin ninguna protección."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "💧",
+     "🐾",
+     "✅"
+    ],
+    "icons_at": 0.45
+   },
+   "narration": "Al regresar a la Tierra y mojarlos, muchos volvieron a moverse. Algunos hasta tuvieron crías."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.3,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "pan",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "También resisten frío extremo, mucho calor por poco tiempo y altas dosis de radiación."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Es uno de los animales más resistentes que conocemos. ¿Lo conocías? Dímelo en los comentarios."
+  }
+ ]
+}

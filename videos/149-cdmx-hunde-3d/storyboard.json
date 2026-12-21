@@ -1,0 +1,214 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "México"
+   },
+   "narration": "La Ciudad de México se está hundiendo… cada año."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "who": "woman",
+      "at": [
+       0.8,
+       0,
+       3.2
+      ],
+      "pose": "idle",
+      "face": "left"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "🏛️",
+     "🌊",
+     "🧱"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "La ciudad se construyó sobre un antiguo lago. Su suelo es de arcilla blanda, llena de agua."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Para darle agua a millones de personas, se saca agua del subsuelo. Y al vaciarse, la arcilla se aplasta… como una esponja."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "low",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "big": {
+     "text": "hasta ~50 cm",
+     "sub": "por año",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.5
+    },
+    "fx": [
+     {
+      "type": "shake",
+      "at": 0.5,
+      "amount": 6
+     }
+    ]
+   },
+   "narration": "En algunas zonas, el suelo baja decenas de centímetros por año."
+  },
+  {
+   "story": {
+    "set": "street",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "who": "kid",
+      "at": [
+       0.8,
+       0,
+       3.2
+      ],
+      "pose": "shock",
+      "face": "left"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "column",
+      "at": [
+       1.6,
+       0,
+       6
+      ],
+      "scale": 1.0
+     }
+    ],
+    "cars": false,
+    "icons": [
+     "🏢",
+     "↘️",
+     "🪜"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Por eso hay edificios inclinados, calles chuecas… y el Ángel de la Independencia ha necesitado escalones extra en su base."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "¿Habías notado algo así en tu ciudad? Dímelo en los comentarios."
+  }
+ ]
+}

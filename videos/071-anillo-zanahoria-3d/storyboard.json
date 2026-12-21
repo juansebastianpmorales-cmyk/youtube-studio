@@ -1,0 +1,326 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "field",
+    "props": [
+     {
+      "m": "house",
+      "at": [
+       2,
+       0,
+       9
+      ],
+      "color": "#c0392b"
+     }
+    ],
+    "actors": [
+     {
+      "who": "woman",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shock"
+     },
+     {
+      "emoji": "🥕",
+      "at": [
+       0.6,
+       1.3,
+       2.9
+      ],
+      "size": 0.45
+     },
+     {
+      "emoji": "💍",
+      "at": [
+       0.6,
+       1.5,
+       2.85
+      ],
+      "size": 0.2
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0.2,
+     1.2,
+     3
+    ],
+    "dist": 3.6
+   },
+   "narration": "Una mujer encontró su anillo perdido… dentro de una zanahoria. Dieciséis años después."
+  },
+  {
+   "story": {
+    "set": "room",
+    "props": [
+     {
+      "m": "table",
+      "at": [
+       0,
+       0,
+       3
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "who": "woman",
+      "at": [
+       0,
+       0,
+       3.9
+      ],
+      "pose": "carry"
+     },
+     {
+      "emoji": "💍",
+      "at": [
+       0.3,
+       0.88,
+       3
+      ],
+      "size": 0.18
+     },
+     {
+      "emoji": "🥔",
+      "at": [
+       -0.4,
+       0.88,
+       3
+      ],
+      "size": 0.25
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1,
+     3.3
+    ],
+    "dist": 3.4,
+    "label": "Suecia, 1995"
+   },
+   "narration": "En mil novecientos noventa y cinco, en Suecia, Lena Påhlsson se quitó su anillo de compromiso para cocinar con sus hijas."
+  },
+  {
+   "story": {
+    "set": "room",
+    "props": [
+     {
+      "m": "table",
+      "at": [
+       0,
+       0,
+       3
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "who": "woman",
+      "at": [
+       0,
+       0,
+       3.9
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1,
+     3.3
+    ],
+    "dist": 4
+   },
+   "narration": "Y cuando lo fue a buscar, ya no estaba. Buscó por toda la cocina, por toda la casa. Nada."
+  },
+  {
+   "story": {
+    "set": "field",
+    "props": [
+     {
+      "m": "house",
+      "at": [
+       2,
+       0,
+       9
+      ],
+      "color": "#c0392b"
+     }
+    ],
+    "actors": [
+     {
+      "who": "woman",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "sad"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1,
+     4
+    ],
+    "dist": 5,
+    "big": {
+     "text": "16 años",
+     "sub": "sin su anillo",
+     "at": 0.35,
+     "y": 0.13
+    }
+   },
+   "narration": "Pasaron los años. Dieciséis, para ser exactos. Y se resignó a que lo había perdido para siempre."
+  },
+  {
+   "story": {
+    "set": "field",
+    "props": [
+     {
+      "m": "house",
+      "at": [
+       2,
+       0,
+       9
+      ],
+      "color": "#c0392b"
+     }
+    ],
+    "actors": [
+     {
+      "who": "woman",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "carry"
+     },
+     {
+      "emoji": "🥕",
+      "at": [
+       0.4,
+       0,
+       2.8
+      ],
+      "size": 0.35,
+      "move": {
+       "to": [
+        0.4,
+        1.2,
+        2.8
+       ],
+       "at": 0.4,
+       "dur": 0.3
+      }
+     }
+    ],
+    "shot": "low",
+    "look": [
+     0.2,
+     0.8,
+     3
+    ],
+    "dist": 3.5,
+    "label": "2011"
+   },
+   "narration": "Hasta que en dos mil once, sacando zanahorias de su jardín, sacó una que se veía muy rara."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "emoji": "🥕",
+      "at": [
+       0,
+       0.8,
+       3
+      ],
+      "size": 0.8,
+      "spin": 0.3,
+      "center": true
+     },
+     {
+      "emoji": "💍",
+      "at": [
+       0,
+       1.05,
+       2.95
+      ],
+      "size": 0.35,
+      "center": true
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1,
+     3
+    ],
+    "dist": 2.5
+   },
+   "narration": "¡La zanahoria había crecido justo por dentro de su anillo!"
+  },
+  {
+   "story": {
+    "set": "field",
+    "props": [
+     {
+      "m": "crate",
+      "at": [
+       1.5,
+       0,
+       4
+      ],
+      "color": "#6b4b2b"
+     }
+    ],
+    "actors": [
+     {
+      "who": "woman",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "emoji": "🗑️",
+      "at": [
+       1.5,
+       1.2,
+       4
+      ],
+      "size": 0.4
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0.4,
+     1,
+     3.5
+    ],
+    "dist": 4.5
+   },
+   "narration": "Lo más probable es que se fue con las cáscaras al abono, y del abono terminó en la tierra del jardín. ¿Qué has perdido tú que te gustaría encontrar así? Dímelo en los comentarios."
+  }
+ ]
+}

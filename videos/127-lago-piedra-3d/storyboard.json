@@ -1,0 +1,278 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "desert",
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "goo",
+      "at": [
+       0,
+       0,
+       8
+      ],
+      "w": 14,
+      "h": 0.15,
+      "d": 8,
+      "color": "#c0392b"
+     }
+    ],
+    "label": "Tanzania"
+   },
+   "narration": "Hay un lago que deja a los animales… como estatuas."
+  },
+  {
+   "story": {
+    "set": "desert",
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "goo",
+      "at": [
+       0,
+       0,
+       8
+      ],
+      "w": 14,
+      "h": 0.15,
+      "d": 8,
+      "color": "#c0392b"
+     }
+    ],
+    "icons": [
+     "🧪",
+     "🔥",
+     "🦠"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Se llama lago Natron, en África. Su agua es tan alcalina que puede quemar la piel… y a veces se ve roja por unos microbios."
+  },
+  {
+   "story": {
+    "set": "desert",
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "think"
+     },
+     {
+      "emoji": "🐦",
+      "at": [
+       0.9,
+       0,
+       3.6
+      ],
+      "size": 0.5
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "goo",
+      "at": [
+       0,
+       0,
+       8
+      ],
+      "w": 14,
+      "h": 0.15,
+      "d": 8,
+      "color": "#c0392b"
+     }
+    ]
+   },
+   "narration": "Cuando algunas aves mueren en él, el agua llena de minerales cubre sus cuerpos y los conserva."
+  },
+  {
+   "story": {
+    "set": "desert",
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "shock"
+     },
+     {
+      "emoji": "🐦",
+      "at": [
+       0.6,
+       0,
+       3.5
+      ],
+      "size": 0.5,
+      "color": "#dddddd"
+     }
+    ],
+    "shot": "low",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "goo",
+      "at": [
+       0,
+       0,
+       8
+      ],
+      "w": 14,
+      "h": 0.15,
+      "d": 8,
+      "color": "#c0392b"
+     }
+    ]
+   },
+   "narration": "Por eso parecen convertidas en piedra. Un fotógrafo las colocó en ramas y sus fotos se hicieron famosas."
+  },
+  {
+   "story": {
+    "set": "beach",
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     },
+     {
+      "emoji": "🐦",
+      "at": [
+       0.6,
+       0,
+       3.6
+      ],
+      "size": 0.6,
+      "color": "#f48fb1"
+     },
+     {
+      "emoji": "🐦",
+      "at": [
+       1.4,
+       0,
+       4.2
+      ],
+      "size": 0.6,
+      "color": "#f48fb1"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "big": {
+     "text": "75 %",
+     "sub": "de los flamencos enanos",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.45
+    }
+   },
+   "narration": "Pero el lago no es solo muerte: es el lugar donde nacen la mayoría de los flamencos enanos del mundo."
+  },
+  {
+   "story": {
+    "set": "desert",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "goo",
+      "at": [
+       0,
+       0,
+       8
+      ],
+      "w": 14,
+      "h": 0.15,
+      "d": 8,
+      "color": "#c0392b"
+     }
+    ]
+   },
+   "narration": "Ningún depredador se atreve a cruzar el agua para comerse sus huevos. ¿Lo sabías? Dímelo en los comentarios."
+  }
+ ]
+}

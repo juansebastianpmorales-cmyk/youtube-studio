@@ -1,0 +1,314 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "snow",
+    "actors": [
+     {
+      "who": "stewardess",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "lie"
+     }
+    ],
+    "shot": "drop",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "Checoslovaquia, 1972"
+   },
+   "narration": "Esta mujer cayó desde más de diez mil metros… sin paracaídas. Y sobrevivió."
+  },
+  {
+   "story": {
+    "set": "station",
+    "actors": [
+     {
+      "who": "stewardess",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "wave"
+     },
+     {
+      "who": "pilot",
+      "at": [
+       0.8,
+       0,
+       3.2
+      ],
+      "pose": "idle",
+      "face": "left"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "cars": false,
+    "icons": [
+     "✈️",
+     "🧳",
+     "📋"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Se llamaba Vesna Vulović, una azafata serbia de veintidós años. Ni siquiera debía estar en ese vuelo: la asignaron por error."
+  },
+  {
+   "story": {
+    "set": "snow",
+    "actors": [],
+    "shot": "low",
+    "look": [
+     0,
+     4,
+     12
+    ],
+    "dist": 9,
+    "props": [
+     {
+      "m": "plane",
+      "at": [
+       0,
+       6,
+       14
+      ],
+      "scale": 1.2
+     }
+    ],
+    "fx": [
+     {
+      "type": "explosion",
+      "at": 0.35,
+      "pos": [
+       0,
+       6,
+       14
+      ]
+     }
+    ]
+   },
+   "narration": "El veintiséis de enero de mil novecientos setenta y dos, una bomba explotó en el avión, a más de diez kilómetros de altura."
+  },
+  {
+   "story": {
+    "set": "snow",
+    "actors": [
+     {
+      "who": "stewardess",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "fall"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "pine",
+      "at": [
+       -2,
+       0,
+       6
+      ],
+      "scale": 1.5
+     },
+     {
+      "m": "pine",
+      "at": [
+       2,
+       0,
+       7
+      ],
+      "scale": 1.7
+     }
+    ],
+    "big": {
+     "text": "10 160 m",
+     "sub": "de caída",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "El avión se partió. Vesna quedó atrapada dentro de un pedazo del fuselaje… que cayó sobre una ladera nevada, llena de árboles."
+  },
+  {
+   "story": {
+    "set": "snow",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.8,
+       0,
+       3
+      ],
+      "pose": "shock"
+     },
+     {
+      "who": "stewardess",
+      "at": [
+       0.8,
+       0,
+       3
+      ],
+      "pose": "lie"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "pine",
+      "at": [
+       2.4,
+       0,
+       7
+      ],
+      "scale": 1.6
+     }
+    ]
+   },
+   "narration": "Un aldeano la encontró con vida. Fue la única sobreviviente."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "doctor",
+      "at": [
+       -0.8,
+       0,
+       3
+      ],
+      "pose": "think"
+     },
+     {
+      "who": "stewardess",
+      "at": [
+       0.7,
+       0,
+       3
+      ],
+      "pose": "lie"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "bed",
+      "at": [
+       0.7,
+       0,
+       3.3
+      ]
+     }
+    ],
+    "icons": [
+     "🏥",
+     "🦴",
+     "💪"
+    ],
+    "icons_at": 0.45
+   },
+   "narration": "Estuvo días en coma, con fracturas en el cráneo, las piernas y la columna. Los médicos dudaban que volviera a caminar."
+  },
+  {
+   "story": {
+    "set": "street",
+    "actors": [
+     {
+      "who": "stewardess",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "cars": false
+   },
+   "narration": "Pero lo hizo. Se recuperó, volvió a caminar y hasta regresó a trabajar en la aerolínea."
+  },
+  {
+   "story": {
+    "set": "street",
+    "actors": [
+     {
+      "who": "stewardess",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "wave"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "cars": false,
+    "big": {
+     "text": "RÉCORD",
+     "sub": "Guinness",
+     "at": 0.2,
+     "y": 0.13,
+     "scale": 0.5
+    }
+   },
+   "narration": "Hoy tiene el récord Guinness de la caída más alta sobrevivida sin paracaídas. ¿Conocías su historia? Dímelo en los comentarios."
+  }
+ ]
+}

@@ -1,0 +1,242 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "street",
+    "actors": [
+     {
+      "who": "oldman",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "emoji": "🐎",
+      "at": [
+       0.9,
+       0,
+       4
+      ],
+      "size": 0.9
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "cars": false,
+    "label": "Berlín, 1904"
+   },
+   "narration": "Un caballo parecía saber matemáticas."
+  },
+  {
+   "story": {
+    "set": "street",
+    "actors": [
+     {
+      "who": "oldman",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     },
+     {
+      "emoji": "🐎",
+      "at": [
+       0.9,
+       0,
+       4
+      ],
+      "size": 0.9
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "cars": false,
+    "icons": [
+     "➕",
+     "🐎",
+     "🔢"
+    ],
+    "icons_at": 0.45
+   },
+   "narration": "Se llamaba Hans. Su dueño, un maestro, le hacía preguntas: ¿cuánto es dos más tres? Y Hans golpeaba el suelo con la pata… cinco veces."
+  },
+  {
+   "story": {
+    "set": "street",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "shock"
+     },
+     {
+      "who": "woman",
+      "at": [
+       0.4,
+       0,
+       3.2
+      ],
+      "pose": "shock"
+     },
+     {
+      "emoji": "🐎",
+      "at": [
+       1.4,
+       0,
+       4.2
+      ],
+      "size": 0.9
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "cars": false,
+    "big": {
+     "text": "2 + 3",
+     "sub": "= 5",
+     "at": 0.45,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "Respondía sumas, restas, la hora… La gente lo llamó «Hans el Listo»."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "think"
+     },
+     {
+      "emoji": "🐎",
+      "at": [
+       0.9,
+       0,
+       4
+      ],
+      "size": 0.9
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Un psicólogo, Oskar Pfungst, decidió investigar. Y notó algo: si el que preguntaba no sabía la respuesta… Hans fallaba."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "emoji": "🐎",
+      "at": [
+       0.9,
+       0,
+       4
+      ],
+      "size": 0.9
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "👀",
+     "🙂",
+     "🛑"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Hans no sabía matemáticas. Observaba pequeños gestos de la cara y el cuerpo de las personas… y paraba de golpear justo cuando ellos se relajaban."
+  },
+  {
+   "story": {
+    "set": "street",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     },
+     {
+      "emoji": "🐎",
+      "at": [
+       0.9,
+       0,
+       4
+      ],
+      "size": 0.9
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "cars": false
+   },
+   "narration": "Aun así, era un caballo muy listo. Desde entonces, los científicos cuidan no dar pistas sin querer. ¿Lo sabías? Dímelo en los comentarios."
+  }
+ ]
+}

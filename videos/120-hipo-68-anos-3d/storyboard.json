@@ -1,0 +1,259 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "farmer",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "EE. UU., 1922",
+    "fx": [
+     {
+      "type": "shake",
+      "at": 0.3,
+      "amount": 5
+     },
+     {
+      "type": "shake",
+      "at": 0.7,
+      "amount": 5
+     }
+    ]
+   },
+   "narration": "Este hombre tuvo hipo… durante sesenta y ocho años."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "farmer",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "carry"
+     },
+     {
+      "emoji": "🐖",
+      "at": [
+       0.9,
+       0,
+       3.6
+      ],
+      "size": 0.9
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "fence",
+      "at": [
+       0,
+       0,
+       5
+      ]
+     }
+    ],
+    "fx": [
+     {
+      "type": "shake",
+      "at": 0.6,
+      "amount": 8
+     }
+    ]
+   },
+   "narration": "Se llamaba Charles Osborne. Un día, mientras levantaba un cerdo enorme, se cayó… y empezó a tener hipo."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "farmer",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "big": {
+     "text": "40",
+     "sub": "por minuto",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "Al principio, unas cuarenta veces por minuto. Luego, unas veinte. Día y noche."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "doctor",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "think"
+     },
+     {
+      "who": "farmer",
+      "at": [
+       0.8,
+       0,
+       3.2
+      ],
+      "pose": "sad",
+      "face": "left"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "💧",
+     "😱",
+     "💊"
+    ],
+    "icons_at": 0.35
+   },
+   "narration": "Probó todo tipo de remedios. Ninguno funcionó."
+  },
+  {
+   "story": {
+    "set": "street",
+    "actors": [
+     {
+      "who": "farmer",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "wave"
+     },
+     {
+      "who": "woman",
+      "at": [
+       0.8,
+       0,
+       3.2
+      ],
+      "pose": "cheer",
+      "face": "left"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "cars": false
+   },
+   "narration": "Aun así, vivió una vida normal: se casó dos veces y tuvo ocho hijos."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "farmer",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     }
+    ],
+    "shot": "low",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "big": {
+     "text": "430 000 000",
+     "sub": "hipos",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.45
+    }
+   },
+   "narration": "Se calcula que hipó unas cuatrocientos treinta millones de veces. Es récord Guinness."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Y un día, en mil novecientos noventa… el hipo se detuvo solo. ¿Cuál es tu truco contra el hipo? Dímelo en los comentarios."
+  }
+ ]
+}

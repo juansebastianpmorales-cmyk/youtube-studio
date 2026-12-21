@@ -1,0 +1,300 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "street",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "cars": false,
+    "fx": [
+     {
+      "type": "smoke",
+      "at": 0.1,
+      "pos": [
+       3.6,
+       0,
+       13
+      ]
+     }
+    ],
+    "label": "Centralia, EE. UU."
+   },
+   "narration": "Hay un pueblo que lleva más de sesenta años en llamas… bajo tierra."
+  },
+  {
+   "story": {
+    "set": "street",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "who": "woman",
+      "at": [
+       0.8,
+       0,
+       3.2
+      ],
+      "pose": "idle",
+      "face": "left"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "cars": false,
+    "icons": [
+     "⛏️",
+     "🪨",
+     "🏘️"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Centralia era un pueblo minero de Pensilvania. Debajo de sus calles había túneles llenos de carbón."
+  },
+  {
+   "story": {
+    "set": "street",
+    "actors": [
+     {
+      "who": "officer",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "trash",
+      "at": [
+       1.2,
+       0,
+       4
+      ]
+     }
+    ],
+    "cars": false,
+    "fx": [
+     {
+      "type": "smoke",
+      "at": 0.4,
+      "pos": [
+       2.6,
+       0,
+       9
+      ]
+     }
+    ],
+    "label": "1962"
+   },
+   "narration": "En mil novecientos sesenta y dos, se quemó basura cerca de la entrada de una mina abandonada. El fuego llegó al carbón."
+  },
+  {
+   "story": {
+    "set": "street",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "cars": false,
+    "fx": [
+     {
+      "type": "smoke",
+      "at": 0.1,
+      "pos": [
+       -3.6,
+       0,
+       13
+      ]
+     },
+     {
+      "type": "smoke",
+      "at": 0.3,
+      "pos": [
+       3.6,
+       0,
+       13
+      ]
+     }
+    ]
+   },
+   "narration": "Y nunca se pudo apagar. El fuego siguió avanzando por los túneles, bajo las casas."
+  },
+  {
+   "story": {
+    "set": "street",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "cars": false,
+    "fx": [
+     {
+      "type": "shake",
+      "at": 0.45,
+      "amount": 12
+     },
+     {
+      "type": "smoke",
+      "at": 0.45,
+      "pos": [
+       2.6,
+       0,
+       9
+      ]
+     }
+    ]
+   },
+   "narration": "Salía humo de las grietas del suelo. Una vez, a un niño casi se lo traga un hoyo que se abrió en su patio."
+  },
+  {
+   "story": {
+    "set": "street",
+    "actors": [
+     {
+      "who": "woman",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "sad"
+     },
+     {
+      "who": "man",
+      "at": [
+       0.8,
+       0,
+       3.2
+      ],
+      "pose": "sad",
+      "face": "left"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "cars": false,
+    "big": {
+     "text": "+1000",
+     "sub": "→ unos pocos",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.5
+    }
+   },
+   "narration": "El gobierno compró las casas y casi todos se fueron. De más de mil habitantes, hoy quedan solo unos pocos."
+  },
+  {
+   "story": {
+    "set": "street",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "cars": false,
+    "fx": [
+     {
+      "type": "smoke",
+      "at": 0.2,
+      "pos": [
+       3.6,
+       0,
+       13
+      ]
+     }
+    ]
+   },
+   "narration": "Y se calcula que el fuego podría seguir ardiendo cientos de años más. ¿Lo conocías? Dímelo en los comentarios."
+  }
+ ]
+}

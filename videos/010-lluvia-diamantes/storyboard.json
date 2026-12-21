@@ -1,0 +1,139 @@
+{
+ "format": "short",
+ "look": "studio",
+ "voice": "auto",
+ "piper": {
+  "pitch": 1.26,
+  "tempo": 1.07,
+  "noise_scale": 0.6,
+  "noise_w": 0.7
+ },
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "title": true,
+   "bg": "stage",
+   "text": "Aquí podrían llover diamantes",
+   "icons": [
+    "💎"
+   ],
+   "host": {
+    "pose": "shock",
+    "pos": "center"
+   },
+   "narration": "Hay un planeta donde podrían llover diamantes. ¿Adivinas cuál es?"
+  },
+  {
+   "kicker": "Pista 1",
+   "stat": {
+    "value": "-200 °C",
+    "label": "en lo alto de sus nubes"
+   },
+   "icons": [
+    "🥶"
+   ],
+   "host": "think",
+   "narration": "Primera pista: hace un frío brutal, unos doscientos grados bajo cero."
+  },
+  {
+   "kicker": "Pista 2",
+   "stat": {
+    "value": "2.000 km/h",
+    "label": "sus vientos: los más rápidos del sistema solar"
+   },
+   "icons": [
+    "💨",
+    "✈️"
+   ],
+   "host": "shock",
+   "narration": "Segunda: tiene los vientos más rápidos del sistema solar, de unos dos mil kilómetros por hora. El doble que un avión."
+  },
+  {
+   "kicker": "Pista 3",
+   "bars": {
+    "title": "Un año dura… (en años de la Tierra)",
+    "unit": "",
+    "items": [
+     {
+      "label": "Tierra",
+      "value": 1
+     },
+     {
+      "label": "Júpiter",
+      "value": 11.9
+     },
+     {
+      "label": "Saturno",
+      "value": 29.5
+     },
+     {
+      "label": "¿?",
+      "value": 165,
+      "highlight": true
+     }
+    ]
+   },
+   "host": "point",
+   "narration": "Tercera: está tan lejos que tarda ciento sesenta y cinco años en darle la vuelta al Sol. Desde que lo descubrieron, apenas ha dado una."
+  },
+  {
+   "kicker": "Pista 4",
+   "text": "Lo encontraron con matemáticas antes de verlo",
+   "icons": [
+    "🧮",
+    "🔭"
+   ],
+   "host": "point",
+   "narration": "Cuarta: primero lo encontraron con matemáticas, y después lo vieron con un telescopio."
+  },
+  {
+   "kicker": "Última pista",
+   "stat": {
+    "value": "4 horas",
+    "label": "tarda en llegarle la luz del Sol"
+   },
+   "icons": [
+    "☀️"
+   ],
+   "host": "think",
+   "narration": "Y la última: la luz del Sol tarda unas cuatro horas en llegar hasta allá."
+  },
+  {
+   "kicker": "La respuesta",
+   "anim": {
+    "type": "planet3d",
+    "planet": "neptune",
+    "label": "¡Neptuno!"
+   },
+   "host": "cheer",
+   "narration": "Es Neptuno, el planeta más lejano del Sol."
+  },
+  {
+   "kicker": "¿Y los diamantes?",
+   "text": "La presión podría convertir el metano en diamantes",
+   "icons": [
+    "💎",
+    "🧪"
+   ],
+   "chips": [
+    "🔬 Recreado con láseres"
+   ],
+   "host": "shock",
+   "narration": "Muy adentro, la presión es tan enorme que podría convertir el metano en diamantes que caen como lluvia. En 2017 lo recrearon en un laboratorio con láseres."
+  },
+  {
+   "title": true,
+   "bg": "stage",
+   "globe": "neptune",
+   "text": "¿Lo adivinaste?",
+   "host": {
+    "pose": "wave",
+    "pos": "center"
+   },
+   "narration": "¿Lo adivinaste? Dímelo en los comentarios."
+  }
+ ]
+}

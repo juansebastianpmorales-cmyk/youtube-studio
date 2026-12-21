@@ -1,0 +1,366 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "field",
+    "props": [
+     {
+      "m": "smallplane",
+      "at": [
+       1.2,
+       0.9,
+       5
+      ],
+      "yaw": -30
+     }
+    ],
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -1,
+       0,
+       3
+      ],
+      "pose": "cheer",
+      "shirt": "#d24b3c"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1,
+     4
+    ],
+    "dist": 4.5
+   },
+   "narration": "Un hombre se comió un avión. Completo. Y no fue en una sola comida."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "wave",
+      "shirt": "#d24b3c"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1,
+     3
+    ],
+    "label": "Michel Lotito · Francia"
+   },
+   "narration": "Se llamaba Michel Lotito, y en Francia lo conocían como Monsieur Mangetout: el señor que se come todo."
+  },
+  {
+   "story": {
+    "set": "room",
+    "props": [
+     {
+      "m": "table",
+      "at": [
+       0,
+       0,
+       3
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       0,
+       0,
+       4.2
+      ],
+      "pose": "point",
+      "shirt": "#d24b3c"
+     },
+     {
+      "emoji": "🚲",
+      "at": [
+       -0.6,
+       0.85,
+       3
+      ],
+      "size": 0.45
+     },
+     {
+      "emoji": "📺",
+      "at": [
+       0.2,
+       0.85,
+       3
+      ],
+      "size": 0.4
+     },
+     {
+      "emoji": "🛒",
+      "at": [
+       0.8,
+       0.85,
+       3
+      ],
+      "size": 0.35
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1,
+     3.4
+    ],
+    "dist": 4.5
+   },
+   "narration": "Desde joven comía cosas que nadie comería: bicicletas, televisores, carritos del súper, y hasta camas."
+  },
+  {
+   "story": {
+    "set": "room",
+    "props": [
+     {
+      "m": "table",
+      "at": [
+       0,
+       0,
+       3
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       0,
+       0,
+       3.9
+      ],
+      "pose": "think",
+      "shirt": "#d24b3c"
+     },
+     {
+      "emoji": "🔩",
+      "at": [
+       -0.4,
+       0.85,
+       2.9
+      ],
+      "size": 0.25
+     },
+     {
+      "emoji": "🥛",
+      "at": [
+       0.4,
+       0.85,
+       2.9
+      ],
+      "size": 0.3
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1,
+     3.3
+    ],
+    "dist": 3.4
+   },
+   "narration": "Su truco: cortaba todo en pedacitos, y se los tragaba con mucha agua y aceite, como si fueran pastillas."
+  },
+  {
+   "story": {
+    "set": "field",
+    "props": [
+     {
+      "m": "smallplane",
+      "at": [
+       0,
+       0.9,
+       6
+      ],
+      "yaw": -40
+     }
+    ],
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -1.8,
+       0,
+       3.5
+      ],
+      "pose": "point",
+      "shirt": "#d24b3c"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1,
+     5
+    ],
+    "dist": 6,
+    "label": "1978"
+   },
+   "narration": "Y en mil novecientos setenta y ocho empezó su reto más grande: una avioneta Cessna ciento cincuenta."
+  },
+  {
+   "story": {
+    "set": "field",
+    "props": [
+     {
+      "m": "smallplane",
+      "at": [
+       0,
+       0.9,
+       6
+      ],
+      "yaw": -40,
+      "pop": 0,
+      "scale": 0.6
+     }
+    ],
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -1.8,
+       0,
+       3.5
+      ],
+      "pose": "cheer",
+      "shirt": "#d24b3c"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1,
+     5
+    ],
+    "dist": 6,
+    "big": {
+     "text": "2 años",
+     "sub": "para terminarla",
+     "at": 0.3,
+     "y": 0.13
+    }
+   },
+   "narration": "Pedacito a pedacito, tardó unos dos años en terminársela."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "props": [
+     {
+      "m": "desk",
+      "at": [
+       1,
+       0,
+       3.5
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "who": "doctor",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "who": "man",
+      "at": [
+       0.8,
+       0,
+       2.8
+      ],
+      "pose": "shock",
+      "shirt": "#d24b3c",
+      "face": "left"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1,
+     3
+    ],
+    "dist": 4
+   },
+   "narration": "Los médicos descubrieron por qué podía hacerlo: las paredes de su estómago eran el doble de gruesas de lo normal."
+  },
+  {
+   "story": {
+    "set": "room",
+    "props": [
+     {
+      "m": "table",
+      "at": [
+       0,
+       0,
+       3
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       0,
+       0,
+       3.9
+      ],
+      "pose": "sad",
+      "shirt": "#d24b3c"
+     },
+     {
+      "emoji": "🍌",
+      "at": [
+       -0.3,
+       0.85,
+       2.9
+      ],
+      "size": 0.3
+     },
+     {
+      "emoji": "🥚",
+      "at": [
+       0.3,
+       0.85,
+       2.9
+      ],
+      "size": 0.25
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1,
+     3.3
+    ],
+    "dist": 3.6
+   },
+   "narration": "Y lo más irónico: decía que los plátanos y los huevos duros le caían mal. No lo intentes nunca. ¿Lo sabías? Dímelo en los comentarios."
+  }
+ ]
+}

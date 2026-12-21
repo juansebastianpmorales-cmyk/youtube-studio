@@ -1,0 +1,138 @@
+{
+ "format": "short",
+ "look": "studio",
+ "voice": "auto",
+ "piper": {
+  "pitch": 1.26,
+  "tempo": 1.07,
+  "noise_scale": 0.6,
+  "noise_w": 0.7
+ },
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "title": true,
+   "bg": "stage",
+   "globe": "mars",
+   "text": "En Marte el atardecer es azul",
+   "chips": [
+    "🌅 Azul",
+    "🌋 22 km",
+    "🏀 Saltos x2,6"
+   ],
+   "host": {
+    "pose": "shock",
+    "pos": "center"
+   },
+   "narration": "En la Tierra, los atardeceres son naranjas. En Marte… son azules."
+  },
+  {
+   "kicker": "El planeta rojo",
+   "anim": {
+    "type": "planet3d",
+    "planet": "mars",
+    "label": "Un planeta oxidado"
+   },
+   "icons": [
+    "🧲"
+   ],
+   "host": "point",
+   "narration": "Marte es rojo porque su suelo está lleno de óxido de hierro. Básicamente, es un planeta oxidado."
+  },
+  {
+   "kicker": "¿Por qué azul?",
+   "text": "Su polvo fino deja pasar mejor la luz azul cerca del Sol",
+   "icons": [
+    "🌅",
+    "🤖"
+   ],
+   "host": "think",
+   "narration": "Su polvo es tan fino que, al atardecer, deja pasar mejor la luz azul alrededor del Sol. Los robots de la NASA lo han fotografiado."
+  },
+  {
+   "kicker": "Monte Olimpo",
+   "stat": {
+    "value": "22 km",
+    "label": "de alto: el volcán más grande del sistema solar"
+   },
+   "icons": [
+    "🌋"
+   ],
+   "host": "shock",
+   "narration": "También tiene el volcán más grande del sistema solar: el Monte Olimpo, de unos veintidós kilómetros de alto."
+  },
+  {
+   "kicker": "Compara",
+   "bars": {
+    "title": "Altura",
+    "unit": " km",
+    "items": [
+     {
+      "label": "Everest",
+      "value": 8.8
+     },
+     {
+      "label": "Monte Olimpo",
+      "value": 22,
+      "highlight": true
+     }
+    ]
+   },
+   "host": "point",
+   "narration": "Eso es casi dos veces y media la altura del Everest."
+  },
+  {
+   "kicker": "Gravedad",
+   "stat": {
+    "value": "38 %",
+    "label": "de lo que pesas en la Tierra"
+   },
+   "icons": [
+    "⚖️"
+   ],
+   "host": "cheer",
+   "narration": "Y allá pesarías mucho menos: la gravedad de Marte es apenas el treinta y ocho por ciento de la de la Tierra."
+  },
+  {
+   "kicker": "Imagínalo",
+   "anim": {
+    "type": "reaction",
+    "emoji": "🏀",
+    "text": "¡Saltos casi 3 veces más altos!",
+    "at": 0.3
+   },
+   "host": "cheer",
+   "narration": "Con el mismo impulso, saltarías casi tres veces más alto."
+  },
+  {
+   "kicker": "Tamaño",
+   "anim": {
+    "type": "compare3d",
+    "a": "mars",
+    "b": "earth",
+    "ratio": 1.9,
+    "a_label": "Marte",
+    "b_label": "Tierra",
+    "text": "¡Mide la mitad!"
+   },
+   "host": "point",
+   "narration": "Eso sí, es pequeño: mide más o menos la mitad que la Tierra."
+  },
+  {
+   "title": true,
+   "bg": "stage",
+   "text": "Síguenos para más curiosidades",
+   "icons": [
+    "🪐"
+   ],
+   "host": {
+    "pose": "wave",
+    "pos": "center"
+   },
+   "narration": "Síguenos para más curiosidades del espacio."
+  }
+ ]
+}

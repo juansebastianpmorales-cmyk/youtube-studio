@@ -1,0 +1,322 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "room",
+    "props": [
+     {
+      "m": "bed",
+      "at": [
+       1.4,
+       0,
+       3.6
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "who": "student",
+      "at": [
+       -0.3,
+       0,
+       3
+      ],
+      "pose": "shock"
+     },
+     {
+      "emoji": "⏰",
+      "at": [
+       0.5,
+       1.9,
+       3
+      ],
+      "size": 0.4,
+      "float": true
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.1,
+     3.3
+    ],
+    "dist": 3.6
+   },
+   "narration": "Un chico de diecisiete años estuvo once días sin dormir. Y lo hizo a propósito."
+  },
+  {
+   "story": {
+    "set": "room",
+    "props": [
+     {
+      "m": "desk",
+      "at": [
+       0,
+       0,
+       3.2
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "who": "student",
+      "at": [
+       -0.6,
+       0,
+       3.6
+      ],
+      "pose": "point"
+     },
+     {
+      "who": "kid",
+      "at": [
+       0.8,
+       0,
+       3.6
+      ],
+      "pose": "cheer",
+      "face": "left"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.1,
+     3.4
+    ],
+    "dist": 4,
+    "label": "San Diego · 1963"
+   },
+   "narration": "Se llamaba Randy Gardner. Era un estudiante de San Diego, y quería ganar la feria de ciencias de su escuela."
+  },
+  {
+   "story": {
+    "set": "room",
+    "props": [
+     {
+      "m": "desk",
+      "at": [
+       0,
+       0,
+       3.2
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "who": "student",
+      "at": [
+       0,
+       0,
+       3.8
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.1,
+     3.5
+    ],
+    "dist": 3.6,
+    "big": {
+     "text": "264 horas",
+     "sub": "sin dormir",
+     "at": 0.35,
+     "y": 0.13,
+     "scale": 0.7
+    }
+   },
+   "narration": "Su idea: romper el récord de horas sin dormir. Y lo logró: doscientas sesenta y cuatro horas. Casi once días."
+  },
+  {
+   "story": {
+    "set": "street",
+    "props": [
+     {
+      "m": "car",
+      "at": [
+       1.5,
+       0,
+       5
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "who": "student",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "walk",
+      "walk": {
+       "to": [
+        -1,
+        0,
+        3
+       ],
+       "at": 0,
+       "dur": 1
+      }
+     },
+     {
+      "who": "man",
+      "at": [
+       -1.5,
+       0,
+       3.2
+      ],
+      "pose": "wave"
+     }
+    ],
+    "shot": "dolly",
+    "look": [
+     0,
+     1.1,
+     3.5
+    ],
+    "dist": 4.5
+   },
+   "narration": "Sus amigos lo mantenían despierto: lo sacaban a caminar, a jugar básquet, a manejar por la ciudad."
+  },
+  {
+   "story": {
+    "set": "room",
+    "props": [
+     {
+      "m": "desk",
+      "at": [
+       0,
+       0,
+       3.2
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "who": "student",
+      "at": [
+       0,
+       0,
+       3.8
+      ],
+      "pose": "sad"
+     },
+     {
+      "emoji": "😵‍💫",
+      "at": [
+       0,
+       2.1,
+       3.8
+      ],
+      "size": 0.4,
+      "float": true
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.1,
+     3.5
+    ],
+    "dist": 3.8
+   },
+   "narration": "Pero su cerebro empezó a fallar. Se ponía de mal humor, olvidaba las cosas, y llegó a ver cosas que no estaban ahí."
+  },
+  {
+   "story": {
+    "set": "room",
+    "props": [
+     {
+      "m": "bed",
+      "at": [
+       0,
+       0,
+       3.4
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "who": "student",
+      "at": [
+       0,
+       0.6,
+       3.4
+      ],
+      "pose": "lie"
+     },
+     {
+      "emoji": "💤",
+      "at": [
+       0.5,
+       1.4,
+       3.3
+      ],
+      "size": 0.4,
+      "float": true
+     }
+    ],
+    "shot": "high",
+    "look": [
+     0,
+     0.7,
+     3.4
+    ],
+    "dist": 3.5,
+    "big": {
+     "text": "14 horas",
+     "sub": "de sueño",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.7
+    }
+   },
+   "narration": "Cuando terminó, durmió catorce horas seguidas. Y por suerte, se recuperó."
+  },
+  {
+   "story": {
+    "set": "room",
+    "props": [
+     {
+      "m": "bed",
+      "at": [
+       1.4,
+       0,
+       3.6
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "who": "student",
+      "at": [
+       -0.3,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.1,
+     3.3
+    ],
+    "dist": 3.6
+   },
+   "narration": "Hoy los récords mundiales ya no aceptan este tipo de intentos, porque es demasiado peligroso. ¿Cuánto es lo más que tú has aguantado sin dormir? Dímelo en los comentarios."
+  }
+ ]
+}

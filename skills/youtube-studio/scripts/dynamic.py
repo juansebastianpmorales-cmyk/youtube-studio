@@ -15,7 +15,7 @@ Extra top-level keys:  "music": "ambient" | "none" | path,  "sfx": true|false,
 """
 import difflib, json, math, os, re, subprocess, sys, tempfile, unicodedata
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 import make_video as mv
 
@@ -143,13 +143,19 @@ def word_times(pcm, text):
         a = a[::3]  # 48k -> 16k
         segs, _ = _whisper.transcribe(a, language="es", word_timestamps=True, initial_prompt=text)
         heard = [(w.start, w.end, w.word.strip()) for s in segs for w in s.words if w.word.strip()]
-        if heard:  # use the script's spelling wherever the words match; keep digits the model wrote
+        if heard:  # always show the script's words; take only the timing from what the model heard
             sm = difflib.SequenceMatcher(a=[norm(h[2]) for h in heard], b=[norm(w) for w in words], autojunk=False)
-            out = [list(h) for h in heard]
+            out = []
             for op, i1, i2, j1, j2 in sm.get_opcodes():
                 if op == "equal":
-                    for k in range(i2 - i1): out[i1 + k][2] = words[j1 + k]
-            return [tuple(o) for o in out]
+                    out += [(heard[i1 + k][0], heard[i1 + k][1], words[j1 + k]) for k in range(i2 - i1)]
+                elif j2 > j1:  # script words the model heard differently (or not at all): spread over that span
+                    t0 = heard[i1][0] if i2 > i1 else (out[-1][1] if out else 0.0)
+                    t1 = heard[i2 - 1][1] if i2 > i1 else (heard[i1][0] if i1 < len(heard) else t0 + 0.3 * (j2 - j1))
+                    t1 = max(t1, t0 + 0.12 * (j2 - j1)); tot = sum(len(w) + 1 for w in words[j1:j2]); c = t0
+                    for w in words[j1:j2]:
+                        dd = (t1 - t0) * (len(w) + 1) / tot; out.append((c, c + dd, w)); c += dd
+            return out
     except Exception as e:  # noqa: BLE001
         print(f"(word timing: whisper unavailable, using estimate: {type(e).__name__})", file=sys.stderr)
     dur = len(pcm) / 2 / SR; total = sum(len(w) + 1 for w in words); t, out = 0.0, []
@@ -237,7 +243,111 @@ def ambient_music(seconds):
     k = int(SR * 0.004); out = np.convolve(out, np.ones(k) / k, mode="same")  # soften
     return (out / (np.abs(out).max() + 1e-9) * 0.5).astype(np.float32)
 
+# ---------------------------------------------------------------- motion look layout
+def motion_elements(mo, sc, W, H, st, glow, card_accent, at, pops, dur=5.0, host=None):
+    """Build the animated elements of one scene in the 'motion' look (and 'studio', which adds the host)."""
+    els, top = _motion_elements(mo, sc, W, H, st, glow, card_accent, at, pops, dur, host)
+    if host is not None:
+        import studio
+        lay, env, prev = host[:3]
+        if lay and len(host) < 4:   # in a 3D world the host is drawn by the world itself
+            pos, pose, col = lay; enter = prev is None or prev[0] != pos
+            h_ = studio.Host(W, H, pos, pose, at + (0.3 if enter else 0), env, enter=enter)   # host enters after the content
+            if col: h_.saber_col = col
+            els.append(h_)
+            if enter: pops.append(at + 0.3)
+    return els, top
+
+def _motion_elements(mo, sc, W, H, st, glow, card_accent, at, pops, dur=5.0, host=None):
+    els, top = [], []
+    studio_look = host is not None
+    icons = list(sc.get("icons", []))[:4]; chips = list(sc.get("chips", []))[:6]
+    tall = H > W; tile = int(min(W, H) * 0.12)
+    if sc.get("anim"):  # animated cartoon in a rounded panel (scenes.py)
+        import scenes
+        ill = scenes.Illustration(sc["anim"], W, H, at, dur - 0.12)
+        els.append(ill); pops.append(at)
+        x, y, w, h = ill.box
+        spots = [(x + w - tile * 0.1, y - tile * 0.2), (x + tile * 0.1, y + h + tile * 0.05)]
+        for k, ch in enumerate(icons[:2]):
+            sx, sy = spots[k]
+            els.append(mo.Anim(mo.icon_tile(ch, tile), sx, sy, at + 0.5 + 0.15 * k, "pop", 0.4, bob=H * 0.006, bob_phase=k,
+                               rot=(8 if k == 0 else -8)))
+            pops.append(at + 0.5 + 0.15 * k)
+        if sc.get("kicker"):
+            s_ = to_sprite(lambda c: mv.draw_kicker(c, sc["kicker"], st["accent"], st["font"]), W, H, at, "slide", 0.3)
+            if s_: els.append(s_)
+        return els, at
+    if sc.get("title"):
+        hero_y = H * (0.28 if tall else 0.33); hs = int(min(W, H) * (0.24 if tall else 0.26))
+        if studio_look and host[0] and host[0][0] == "center":   # host stands below: lift the title
+            hero_y = H * (0.13 if tall else 0.2); hs = int(min(W, H) * (0.18 if tall else 0.2))
+        if sc.get("world") and not sc.get("globe") and not icons: pass   # the 3D world is the hero
+        elif sc.get("globe"):  # a spinning 3D planet as the hero (globe3d.py)
+            import globe3d
+            els.append(globe3d.GlobeHero(sc["globe"], W / 2, hero_y, hs, glow, at)); pops.append(at + 0.1)
+        else:
+            els.append(mo.Hero(icons[0] if icons else None, W / 2, hero_y, hs, glow, at)); pops.append(at + 0.1)
+        chips = (icons if sc.get("globe") else icons[1:]) + chips
+        if chips:
+            els += mo.chips_around(chips, W / 2, hero_y, W * (0.33 if tall else 0.26), hs * 0.85, at + 0.35, W, H, st["font"])
+        if sc.get("text"):
+            ty = H * (0.52 if tall else 0.66)
+            if studio_look and host[0] and host[0][0] == "center": ty = H * (0.3 if tall else 0.62)
+            tt = mo.title_text(sc["text"], W, H, ty, st["fg"], st["accent"], st["font"]); tt.start = at + 0.25
+            els.append(tt); pops.append(at + 0.25)
+        if sc.get("kicker"):
+            s_ = to_sprite(lambda c: mv.draw_kicker(c, sc["kicker"], st["accent"], st["font"]), W, H, at, "slide", 0.3)
+            if s_: els.append(s_)
+        return els, at
+    if sc.get("stat") or sc.get("bars") or (sc.get("text") and not sc.get("circles")):
+        if sc.get("stat"):
+            el = mo.StatCard(W, H, sc.get("kicker"), sc["stat"]["value"], sc["stat"].get("label"), card_accent, st["accent"],
+                             st["font"], at, icons[0] if icons else None)
+        elif sc.get("bars"):
+            el = mo.BarsCard(W, H, sc["bars"], card_accent, st["accent"], st["font"], at)
+        else:
+            el = mo.text_card(W, H, sc.get("kicker"), sc["text"], st["accent"], st["font"], at, icons[0] if icons else None)
+        els.append(el); pops.append(at)
+        x, y, w, h = mo.card_box(W, H)
+        rest = icons[1:] if (sc.get("stat") or sc.get("kicker")) else icons
+        spots = [(x + w - tile * 0.15, y - tile * 0.25), (x + tile * 0.15, y + h + tile * 0.1),
+                 (x + w + tile * 0.05, y + h * 0.55), (x - tile * 0.05, y + h * 0.3)]
+        for k, ch in enumerate(rest[:4]):
+            sx, sy = spots[k]
+            els.append(mo.Anim(mo.icon_tile(ch, tile), sx, sy, at + 0.45 + 0.15 * k, "pop", 0.4, bob=H * 0.006, bob_phase=k,
+                               rot=(-8 if k % 2 else 8)))
+            pops.append(at + 0.45 + 0.15 * k)
+        if chips:
+            els += mo.chips_around(chips, W / 2, y + h / 2, w * 0.55, h * 0.58, at + 0.6, W, H, st["font"])
+        return els, at
+    # circles or empty scene: dark stage
+    if sc.get("kicker"):
+        s_ = to_sprite(lambda c: mv.draw_kicker(c, sc["kicker"], st["accent"], st["font"]), W, H, at, "slide", 0.3)
+        if s_: top.append(s_); at += 0.12
+    if sc.get("circles"):
+        area = (0.14, 0.6) if tall else (0.16, 0.72)
+        s_ = to_sprite(lambda c: mv.draw_circles(c, sc["circles"], st["fg"], st["font"], area), W, H, at, "fade", 0.5)
+        if s_: els.append(s_); pops.append(at); at += 0.2
+    # right-hand column in landscape: a huge body is drawn as a curved limb from the left edge
+    slots = [(W * 0.92, H * 0.16), (W * 0.92, H * 0.4), (W * 0.92, H * 0.64), (W * 0.08, H * 0.84)] if W > H else \
+            [(W * 0.15, H * 0.12), (W * 0.85, H * 0.12), (W * 0.15, H * 0.6), (W * 0.85, H * 0.6)]
+    for k, ch in enumerate(icons):
+        x_, y_ = slots[k]
+        els.append(mo.Anim(mo.icon_tile(ch, tile), x_, y_, at + 0.1 + 0.15 * k, "pop", 0.4, bob=H * 0.006, bob_phase=k))
+        pops.append(at + 0.1 + 0.15 * k)
+    if chips:
+        els += mo.chips_around(chips, W / 2, H * 0.45, W * 0.36, H * 0.2, at + 0.4, W, H, st["font"])
+    return els + top, at
+
 # ---------------------------------------------------------------- render
+_story_scenes = []
+def _story_frame(job):
+    """One 3D story frame (world + overlays), rendered in a worker process."""
+    si, tt = job; sc = _story_scenes[si]; frame = sc["world"].render(tt)
+    for el in sc["els"]: el.draw(frame, tt)
+    return frame.tobytes()
+
 def render(a, sb, base):
     rel = lambda p: p if not p or os.path.isabs(p) else os.path.join(base, p)
     W, H = mv.SIZES.get(sb.get("format", "landscape"), mv.SIZES["landscape"])
@@ -247,14 +357,26 @@ def render(a, sb, base):
     speed = sb.get("speed", 1.0); mv.PIPER.update(sb.get("piper", {})); mv.ELEVEN.update(sb.get("elevenlabs", {}))
     use_caps, use_sfx, use_prog = sb.get("captions", True), sb.get("sfx", True), sb.get("progress", True)
     tmp = tempfile.mkdtemp()
-    caps = Captions(W, H, st["fg"], st["accent"], st["font"])
+    look = sb.get("look", "motion")
+    story_look = look == "story"          # the story acted out in 3D by 2D characters, narrator off-screen (story3d.py)
+    studio_look = look in ("studio", "story")
+    if studio_look: look = "motion"; import studio; host_env, prev_host = {}, None
+    if story_look: import story3d; story3d.BASE = base
+    if look == "motion":
+        import motion as mo
+        if not st["font"]: st["font"] = next((f for f in mo.INTER if os.path.exists(f)), None)
+        glow = mv.hex2rgb(st.get("glow", "#FF9A3C")); card_accent = st.get("card_accent", "#2563EB")
+        caps = studio.ChunkCaptions(W, H) if studio_look else mo.BoxCaptions(W, H, st["fg"], st["font"], H * (0.72 if H > W else 0.88))
+        particles = mo.Particles(W, H, glow); bg_cache = {}
+    else:
+        caps = Captions(W, H, st["fg"], st["accent"], st["font"])
     scenes, voice_pcm, subs, t = [], bytearray(), [], 0.0
-    pops, whooshes = [], []
+    pops, whooshes, fx_sounds = [], [], []
     print(f"preparing {len(sb['scenes'])} scenes…", file=sys.stderr)
     for i, sc in enumerate(sb["scenes"]):
         speech = b""
         if sc.get("narration"):
-            wav = f"{tmp}/s{i}.wav"; mv.tts(sc["narration"], voice, speed, wav); speech = mv.load_pcm(wav)
+            wav = f"{tmp}/s{i}.wav"; mv.tts(sc.get("say") or sc["narration"], voice, speed, wav); speech = mv.load_pcm(wav)
         speech_s = len(speech) / 2 / SR
         want = max(mv.LEAD + speech_s + mv.TAIL if speech else 0, float(sc.get("duration", 0)), 1.0)
         frames = int(-(-want * FPS // 1)); dur = frames / FPS; n = int(round(dur * SR))
@@ -263,10 +385,68 @@ def render(a, sb, base):
         if speech:
             said = mv.clean(sc["narration"])
             subs.append((t + mv.LEAD, t + mv.LEAD + speech_s, said))
-            if use_caps: caps.add(t + mv.LEAD, caption_groups(word_times(speech, said)))
+            if use_caps and story_look:
+                caps.add(t + mv.LEAD, caption_groups(word_times(speech, said)), H * float(sc.get("caption_y", 0.73)))
+            elif use_caps and studio_look:
+                lay = studio.host_layout(sc, W, H)
+                caps.add(t + mv.LEAD, caption_groups(word_times(speech, said)), studio.caption_y(lay, W, H))
+            elif use_caps: caps.add(t + mv.LEAD, caption_groups(word_times(speech, said)))
         # background, a little larger for drift
+        mid = None
         bw, bh = int(W * 1.1), int(H * 1.1)
-        bg = mv.background(bw, bh, sc.get("bg", st["bg"]), rel(sc.get("image"))).convert("RGB")
+        if story_look: bg = None
+        elif studio_look and not sc.get("image"):
+            kind = sc.get("bg") if sc.get("bg") in ("studio", "stage", "stars", "space") else ("stage" if sc.get("title") else "studio")
+            if kind not in bg_cache: bg_cache[kind] = studio.layers(kind, bw, bh)
+            bg, mid = bg_cache[kind]
+        elif look == "motion" and not sc.get("image"):
+            kind = "stars" if sc.get("bg", st["bg"]) == "stars" else "smoke"
+            if kind not in bg_cache:
+                bg_cache[kind] = mo.smoke_background(bw, bh, kind, mv.hex2rgb(st.get("smoke", "#3A3F55")), glow)
+            bg = bg_cache[kind]
+        else:
+            bg = mv.background(bw, bh, sc.get("bg", st["bg"]), rel(sc.get("image"))).convert("RGB")
+        if look == "motion" and story_look:
+            sp = sc.get("story", {"set": "field"})
+            world = story3d.Story(sp, W, H, t, dur, FPS, seed=i)
+            els = [story3d.Overlay(sp, W, H, t, dur, studio.BLACK_FONT[0] if os.path.exists(studio.BLACK_FONT[0]) else st["font"])]
+            if i > 0: whooshes.append(t)
+            ev = world.events()
+            for e in ev:
+                if e.get("sound"): fx_sounds.append((e["t"], e["sound"]))
+            if sp.get("big"): pops.append(t + dur * float(sp["big"].get("at", 0.25)))
+            for k in range(len(sp.get("icons", []))): pops.append(t + dur * float(sp.get("icons_at", 0.2)) + k * float(sp.get("icons_step", 0.3)))
+            trans = sc.get("transition", ["zoom", "whip", "wipe"][i % 3] if i > 0 else "none")
+            scenes.append({"start": t, "frames": frames, "bg": None, "mid": None, "world": world, "els": els, "fx": ev, "focus": None, "trans": trans, "dur": dur})
+            t += dur
+            continue
+        if look == "motion":
+            hl = None
+            if studio_look:
+                lay = studio.host_layout(sc, W, H); hl = (lay, host_env, prev_host); prev_host = lay
+                if sc.get("world"):   # 2D host as a cut-out inside a 3D world (world3d.py)
+                    import world3d
+                    world = world3d.World(sc["world"], W, H, lay, host_env, t + 0.12, dur, FPS); hl = (lay, host_env, prev_host, "world")
+                else: world = None
+            els, at = motion_elements(mo, sc, W, H, st, glow, card_accent, t + 0.12, pops, dur, hl)
+            if i > 0: whooshes.append(t)
+            ev, focus = [], None
+            for el in els:
+                if hasattr(el, "events"): ev += el.events()
+                if hasattr(el, "box") and type(el).__name__ == "Illustration":
+                    bx, by, bw_, bh_ = el.box; focus = (bx + bw_ / 2, by + bh_ / 2)
+            cam = sc.get("camera")
+            if cam:
+                fxy = cam.get("focus", [0.5, 0.45])
+                ev.append({"t": t + dur * cam.get("at", 0.3), "zoom": cam.get("zoom", 0.12), "focus": (W * fxy[0], H * fxy[1]), "dur": cam.get("dur", 0.8)})
+            if sc.get("shake_at") is not None: ev.append({"t": t + dur * sc["shake_at"], "shake": 18})
+            for e in ev:
+                snd = e.get("sound", "boom" if e.get("shake", 0) >= 12 else ("sparkle" if "burst" in e else None))
+                if snd: fx_sounds.append((e["t"], snd))
+            trans = sc.get("transition", ["zoom", "whip", "wipe"][i % 3] if i > 0 else "none")
+            scenes.append({"start": t, "frames": frames, "bg": bg, "mid": mid, "world": world if studio_look else None, "els": els, "fx": ev, "focus": focus, "trans": trans, "dur": dur})
+            t += dur
+            continue
         # elements, staggered
         els, top, at = [], [], t + 0.12
         if sc.get("kicker"):  # drawn last so big visuals never cover it
@@ -293,6 +473,7 @@ def render(a, sb, base):
         scenes.append({"start": t, "frames": frames, "bg": bg, "els": els + top})
         t += dur
     total = t
+    if studio_look: host_env["a"] = studio.voice_envelope(voice_pcm, SR, FPS); host_env["fps"] = FPS
     # ---- video: frame by frame into ffmpeg
     print(f"rendering {int(total * FPS)} frames…", file=sys.stderr)
     video = f"{tmp}/video.mp4"
@@ -301,18 +482,84 @@ def render(a, sb, base):
                            stdin=subprocess.PIPE)
     bar_h = max(6, H // 140); accent = mv.hex2rgb(st["accent"])
     fi = 0
-    for sc in scenes:
+    if look == "motion":
+        import fx as FX
+        prev_last = None; S = min(W, H)
+        near = studio.NearBokeh(W, H) if studio_look and not story_look else None
+        pool = None
+        if story_look and (os.cpu_count() or 1) > 1:     # frames are independent: use every core
+            import multiprocessing as mp
+            _story_scenes[:] = scenes; pool = mp.get_context("fork").Pool(os.cpu_count())
+        for si, sc in enumerate(scenes):
+            ready = pool.imap(_story_frame, [(si, (fi + q) / FPS) for q in range(sc["frames"])]) if pool else None
+            bg = sc["bg"]; bw, bh = bg.size if bg is not None else (W, H); ev = sc["fx"]; bursts = FX.Bursts(ev, S); trans = sc["trans"]
+            for f in range(sc["frames"]):
+                tt = fi / FPS; k = f / max(1, sc["frames"] - 1); lt = tt - sc["start"]
+                z, fx_, fy_ = FX.camera(ev, sc["start"], sc["dur"], W, H, lt, sc["focus"])
+                # parallax: one slow continuous pan; far moves least, mid more, front most, near bokeh fastest
+                px = math.sin(tt * 0.42) * 0.7 + math.sin(tt * 1.05 + 1) * 0.3; py = math.cos(tt * 0.33)
+                mx, my = (bw - W) / 2, (bh - H) / 2
+                ox = mx + px * W * 0.012 + (k - 0.5) * W * 0.02; oy = my + py * H * 0.006
+                if story_look:   # 3D story: the camera already moves; overlays straight onto the frame
+                    if ready: frame = Image.frombytes("RGBA", (W, H), next(ready))
+                    else:
+                        frame = sc["world"].render(tt)
+                        for el in sc["els"]: el.draw(frame, tt)
+                    dx, dy = FX.shake(ev, tt, fi)
+                    if dx or dy: frame = FX.offset(frame, int(dx), int(dy))
+                    FX.flash(frame, ev, tt)
+                    frame = FX.transition(trans, prev_last, frame, f / (0.32 * FPS)) if trans != "zoom" else frame
+                    if f == sc["frames"] - 1: prev_last = frame.copy()
+                    if use_caps: caps.draw(frame, tt)
+                    if use_prog: ImageDraw.Draw(frame).rectangle([0, H - bar_h, int(W * tt / total), H], fill=accent + (255,))
+                    enc.stdin.write(frame.convert("RGB").tobytes()); fi += 1
+                    continue
+                if sc.get("world") is not None: frame = sc["world"].render(tt)
+                else: frame = bg.crop((int(ox), int(oy), int(ox) + W, int(oy) + H)).convert("RGBA")
+                if sc.get("mid") is not None and sc.get("world") is None:
+                    ox2 = min(max(mx + px * W * 0.026 + (k - 0.5) * W * 0.035, 0), bw - W); oy2 = min(max(my + py * H * 0.012, 0), bh - H)
+                    frame.alpha_composite(sc["mid"].crop((int(ox2), int(oy2), int(ox2) + W, int(oy2) + H)))
+                if not story_look: particles.draw(frame, tt)
+                # constant micro-movement, so the picture never sits still (even in pauses)
+                z *= 1 + 0.006 * math.sin(tt * 1.3)
+                mdx = int(-px * W * 0.012 + S * 0.0035 * math.sin(tt * 1.7)); mdy = int(-py * H * 0.004 + S * 0.0035 * math.sin(tt * 1.15 + 1))
+                layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+                for el in sc["els"]: el.draw(layer, tt)
+                bursts.draw(layer, tt)
+                layer = FX.zoom(layer, z, fx_, fy_)
+                dx, dy = FX.shake(ev, tt, fi)
+                frame.alpha_composite(FX.offset(layer, int(dx + mdx), int(dy + mdy)))
+                if near is not None: near.draw(frame, tt, -px)
+                FX.flash(frame, ev, tt)
+                if trans == "zoom":
+                    pk = f / (0.28 * FPS)
+                    if pk < 1:
+                        zz = 1 + 0.07 * (1 - ease_out_cubic(pk)); frame = FX.zoom(frame, zz, W / 2, H / 2)
+                    if f < 5 and prev_last is not None: frame = frame.filter(ImageFilter.GaussianBlur(S / 70 * (1 - f / 5)))
+                else:
+                    frame = FX.transition(trans, prev_last, frame, f / (0.32 * FPS))
+                if f == sc["frames"] - 1: prev_last = frame.copy()
+                if use_caps: caps.draw(frame, tt)
+                if use_prog:
+                    ImageDraw.Draw(frame).rectangle([0, H - bar_h, int(W * tt / total), H], fill=accent + (255,))
+                enc.stdin.write(frame.convert("RGB").tobytes()); fi += 1
+            print(f"  {fi}/{int(total * FPS)} frames", file=sys.stderr, flush=True)
+        if pool: pool.close(); pool.join()
+    for sc in (scenes if look != "motion" else []):
         bg = sc["bg"]; bw, bh = bg.size
         for f in range(sc["frames"]):
             tt = fi / FPS; k = f / max(1, sc["frames"] - 1)
             ox = (bw - W) * (0.2 + 0.6 * k); oy = (bh - H) * (0.5 + 0.3 * math.sin(k * math.pi) - 0.15)
             frame = bg.crop((int(ox), int(oy), int(ox) + W, int(oy) + H)).convert("RGBA")
+            if look == "motion": particles.draw(frame, tt)
             for el in sc["els"]: el.draw(frame, tt)
             # punch-zoom on scene entry
             pk = f / (0.28 * FPS)
             if pk < 1:
                 z = 1 + 0.07 * (1 - ease_out_cubic(pk)); zw, zh = int(W * z), int(H * z)
                 big = frame.resize((zw, zh), Image.BILINEAR); frame = big.crop(((zw - W) // 2, (zh - H) // 2, (zw - W) // 2 + W, (zh - H) // 2 + H))
+            if sc.get("blur") and f < 5:
+                frame = frame.filter(ImageFilter.GaussianBlur(min(W, H) / 70 * (1 - f / 5)))
             if use_caps: caps.draw(frame, tt)
             if use_prog:
                 ImageDraw.Draw(frame).rectangle([0, H - bar_h, int(W * tt / total), H], fill=accent + (255,))
@@ -332,9 +579,17 @@ def render(a, sb, base):
             i0 = max(0, int((s - 0.18) * SR)); fx[i0:i0 + wh.size] += wh[:max(0, n - i0)]
         for s in pops:
             i0 = int(s * SR); fx[i0:i0 + pp.size] += pp[:max(0, n - i0)]
+        if fx_sounds:
+            import fx as FX
+            bank = {"boom": FX.boom(SR), "sparkle": FX.sparkle(SR), "saber": FX.saber(SR), "whoosh": sfx_whoosh(0.5)}
+            for s, name in fx_sounds:
+                snd = bank.get(name)
+                if snd is None: continue
+                i0 = max(0, int(s * SR)); fx[i0:i0 + snd.size] += snd[:max(0, n - i0)]
     music = sb.get("music", "ambient")
     mtrack = np.zeros(n, np.float32)
-    if music == "ambient": mtrack = ambient_music(total)[:n] * float(sb.get("music_volume", 0.10))
+    if music == "ambient":
+        m = ambient_music(total)[:n]; mtrack[:m.size] = m * float(sb.get("music_volume", 0.10))
     elif music and music != "none" and os.path.exists(rel(music)):
         m = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-stream_loop", "-1", "-i", rel(music), "-t", f"{total:.3f}",
                                           "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True).stdout, np.float32)
@@ -353,4 +608,4 @@ def render(a, sb, base):
     srt = os.path.splitext(a.output)[0] + ".srt"
     open(srt, "w").write("".join(f"{k}\n{mv.srt_time(s)} --> {mv.srt_time(e)}\n{txt}\n\n" for k, (s, e, txt) in enumerate(subs, 1)))
     import shutil; shutil.rmtree(tmp, ignore_errors=True)
-    print(json.dumps({"video": a.output, "subtitles": srt, "seconds": round(total, 2), "size": f"{W}x{H}", "edit": "dynamic"}))
+    print(json.dumps({"video": a.output, "subtitles": srt, "seconds": round(total, 2), "size": f"{W}x{H}", "edit": "dynamic", "look": look}))

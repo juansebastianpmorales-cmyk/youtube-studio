@@ -1,0 +1,146 @@
+{
+ "format": "short",
+ "look": "studio",
+ "voice": "auto",
+ "piper": {
+  "pitch": 1.26,
+  "tempo": 1.07,
+  "noise_scale": 0.6,
+  "noise_w": 0.7
+ },
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "title": true,
+   "text": "Pasó 3 días bajo el mar… y salió vivo",
+   "icons": [
+    "🌊"
+   ],
+   "host": {
+    "pose": "shock",
+    "pos": "center"
+   },
+   "narration": "Un hombre pasó casi tres días en el fondo del mar. Y salió vivo.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Nigeria, 2013",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "🚢",
+      "label": "Un remolcador"
+     }
+    ],
+    "bg": "sea",
+    "grow": true
+   },
+   "host": "point",
+   "narration": "Se llamaba Harrison Okene, y era cocinero en un barco remolcador frente a Nigeria.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "De madrugada",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     "🌊",
+     "🚢",
+     "⬇️"
+    ],
+    "arrows": true,
+    "bg": "sea"
+   },
+   "host": "shock",
+   "narration": "Una ola gigante volcó el barco de madrugada, y se hundió hasta el fondo, a unos treinta metros.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "El milagro",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "🫧",
+      "label": "Una burbuja de aire"
+     }
+    ],
+    "bg": "sea",
+    "grow": true
+   },
+   "host": "think",
+   "narration": "Pero Harrison quedó atrapado en una burbuja de aire, dentro del barco volteado.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Ahí abajo",
+   "text": "Oscuridad total, agua helada y una lata de refresco",
+   "icons": [
+    "🌑",
+    "🥤"
+   ],
+   "host": "shrug",
+   "narration": "En total oscuridad, con el agua helada hasta el pecho, y solo una lata de refresco.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "¿Cuánto tiempo?",
+   "stat": {
+    "value": "60 h",
+    "label": "atrapado en el fondo del mar"
+   },
+   "icons": [
+    "⏳",
+    "🫧"
+   ],
+   "host": "shock",
+   "narration": "Así aguantó unas sesenta horas.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "El rescate",
+   "anim": {
+    "type": "reaction",
+    "emoji": "🤿",
+    "text": "¡Está vivo!",
+    "at": 0.3
+   },
+   "host": "cheer",
+   "narration": "Hasta que unos buzos llegaron a buscar cuerpos… y una mano los agarró. Era él. Estaba vivo.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "title": true,
+   "text": "¿Tú habrías aguantado?",
+   "icons": [
+    "🌊"
+   ],
+   "host": {
+    "pose": "wave",
+    "pos": "center"
+   },
+   "narration": "¿Tú habrías aguantado? Dímelo en los comentarios.",
+   "world": {
+    "preset": "studio"
+   }
+  }
+ ]
+}

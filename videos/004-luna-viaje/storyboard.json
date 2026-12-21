@@ -1,0 +1,25 @@
+{
+ "format": "short",
+ "voice": "auto",
+ "style": {"bg": "stars", "fg": "#FFFFFF", "accent": "#FFB000"},
+ "scenes": [
+  {"bg": "stars", "title": true, "text": "¿Cuánto tardarías en llegar a la Luna?", "icons": ["🌕"], "chips": ["🚗 En carro", "✈️ En avión", "🚶 Caminando"],
+   "narration": "¿Cuánto tardarías en llegar a la Luna en carro? La respuesta te va a sorprender."},
+  {"bg": "stars", "kicker": "Distancia", "stat": {"value": "384.400 km", "label": "distancia promedio a la Luna"}, "icons": ["📏", "🌕"],
+   "narration": "La Luna está, en promedio, a unos trescientos ochenta y cuatro mil kilómetros de nosotros."},
+  {"bg": "stars", "kicker": "En carro", "anim": {"type": "journey", "vehicle": "🚗", "count": "5 meses", "target": "moon"}, "icons": ["🚗"],
+   "narration": "Si fueras en carro, a cien kilómetros por hora y sin parar nunca, tardarías más de cinco meses."},
+  {"bg": "stars", "kicker": "En avión", "anim": {"type": "journey", "vehicle": "✈️", "count": "18 días", "target": "moon"}, "icons": ["✈️"],
+   "narration": "En un avión comercial, a novecientos kilómetros por hora, serían casi dieciocho días."},
+  {"bg": "stars", "kicker": "Caminando", "anim": {"type": "journey", "vehicle": "🚶", "count": "9 años", "target": "moon"}, "icons": ["🥵"],
+   "narration": "¿Y caminando? Casi nueve años, sin detenerte ni para dormir."},
+  {"bg": "stars", "kicker": "Apolo 11", "stat": {"value": "3 días", "label": "tardaron los astronautas en llegar, en 1969"}, "icons": ["🚀", "👨‍🚀"],
+   "narration": "Los astronautas del Apolo once tardaron unos tres días, viajando a miles de kilómetros por hora."},
+  {"bg": "stars", "kicker": "La luz", "stat": {"value": "1,3 s", "label": "tarda la luz en ir de la Tierra a la Luna"}, "icons": ["💡"],
+   "narration": "Y la luz hace ese mismo viaje en poco más de un segundo."},
+  {"bg": "stars", "kicker": "Dato extra", "text": "Todos los planetas caben entre la Tierra y la Luna", "icons": ["🪐", "🤯"],
+   "narration": "Y un dato extra: en esa distancia promedio cabrían todos los demás planetas del sistema solar, uno al lado del otro."},
+  {"bg": "stars", "title": true, "text": "Síguenos para más curiosidades", "icons": ["🪐"],
+   "narration": "Síguenos para más curiosidades del universo."}
+ ]
+}

@@ -1,0 +1,141 @@
+{
+ "format": "short",
+ "look": "studio",
+ "voice": "auto",
+ "piper": {
+  "pitch": 1.26,
+  "tempo": 1.07,
+  "noise_scale": 0.6,
+  "noise_w": 0.7
+ },
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "title": true,
+   "text": "Salió a pescar… y regresó 14 meses después",
+   "icons": [
+    "🎣"
+   ],
+   "host": {
+    "pose": "shock",
+    "pos": "center"
+   },
+   "narration": "Un pescador salió de México a pescar por un día. Y lo encontraron catorce meses después, al otro lado del océano.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Chiapas, 2012",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "🎣",
+      "label": "José Salvador Alvarenga"
+     },
+     {
+      "e": "🚤"
+     }
+    ],
+    "bg": "sea"
+   },
+   "host": "point",
+   "narration": "Se llamaba José Salvador Alvarenga. En noviembre de dos mil doce salió en una lancha desde la costa de Chiapas.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "La tormenta",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     "⛈️",
+     "🚤",
+     "⚙️"
+    ],
+    "arrows": true,
+    "bg": "sea",
+    "caption": "Se descompuso el motor"
+   },
+   "host": "shock",
+   "narration": "Una tormenta lo sacó mar adentro, y el motor se descompuso. Sin radio. Sin remos.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Cómo sobrevivió",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "🐟",
+      "label": "Peces crudos"
+     },
+     {
+      "e": "🐢",
+      "label": "Tortugas"
+     },
+     {
+      "e": "🌧️",
+      "label": "Agua de lluvia"
+     }
+    ],
+    "bg": "sea"
+   },
+   "host": "think",
+   "narration": "Comía peces y tortugas que atrapaba con las manos, y bebía agua de lluvia.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "¿Cuánto tiempo?",
+   "anim": {
+    "type": "calendar",
+    "count": "438 días"
+   },
+   "host": "shock",
+   "narration": "Y así pasaron los días. Cien. Doscientos. Cuatrocientos treinta y ocho.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "¿Dónde llegó?",
+   "stat": {
+    "value": "≈ 10 000 km",
+    "label": "de deriva hasta las Islas Marshall"
+   },
+   "icons": [
+    "🏝️",
+    "🌊"
+   ],
+   "host": "shock",
+   "narration": "Hasta que la corriente lo llevó a una isla en las Islas Marshall, a unos diez mil kilómetros de donde salió.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "title": true,
+   "text": "¿Tú habrías aguantado?",
+   "icons": [
+    "🎣"
+   ],
+   "host": {
+    "pose": "wave",
+    "pos": "center"
+   },
+   "narration": "¿Tú habrías aguantado tanto tiempo? Dímelo en los comentarios.",
+   "world": {
+    "preset": "studio"
+   }
+  }
+ ]
+}

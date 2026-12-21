@@ -1,0 +1,155 @@
+{
+ "format": "short",
+ "look": "studio",
+ "voice": "auto",
+ "piper": {
+  "pitch": 1.26,
+  "tempo": 1.07,
+  "noise_scale": 0.6,
+  "noise_w": 0.7
+ },
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "title": true,
+   "text": "Consiguió una casa con un clip",
+   "icons": [
+    "📎"
+   ],
+   "host": {
+    "pose": "shock",
+    "pos": "center"
+   },
+   "narration": "Un hombre consiguió una casa empezando con un simple clip rojo. Y no gastó ni un peso.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Canadá, 2005",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "📎",
+      "label": "Un clip rojo"
+     }
+    ],
+    "bg": "room",
+    "grow": true
+   },
+   "host": "point",
+   "narration": "Se llamaba Kyle MacDonald. En 2005 subió a internet una foto de un clip rojo.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "El plan",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     "📎",
+     "🖊️"
+    ],
+    "arrows": true,
+    "bg": "day"
+   },
+   "host": "think",
+   "narration": "Su plan era cambiarlo por algo un poquito mejor. Y alguien le dio una pluma con forma de pez.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Cambio tras cambio",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     "🖊️",
+     "🚪",
+     "⛺",
+     "🔌"
+    ],
+    "arrows": true,
+    "bg": "day"
+   },
+   "host": "point",
+   "narration": "La pluma la cambió por una perilla de puerta, la perilla por una estufa de campamento, y la estufa por un generador.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Y aquí se pone raro",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     "🛷",
+     "🚐",
+     "🎤",
+     "🔮"
+    ],
+    "arrows": true,
+    "bg": "snow"
+   },
+   "host": "shock",
+   "narration": "Luego vinieron una motonieve, una camioneta, un contrato para grabar un disco, y hasta una bola de nieve de juguete que un actor quería a toda costa.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "En total",
+   "stat": {
+    "value": "14",
+    "label": "cambios en un año"
+   },
+   "icons": [
+    "🔁"
+   ],
+   "host": "think",
+   "narration": "Catorce cambios en un año. Y el último fue el más loco.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "El último cambio",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "🏠",
+      "label": "Kipling, Canadá"
+     }
+    ],
+    "bg": "snow",
+    "grow": true
+   },
+   "host": "cheer",
+   "narration": "Un pueblo de Canadá, Kipling, le dio una casa de verdad a cambio de un papel en una película.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "title": true,
+   "text": "¿Tú qué cambiarías?",
+   "icons": [
+    "📎"
+   ],
+   "host": {
+    "pose": "wave",
+    "pos": "center"
+   },
+   "narration": "¿Y tú, qué cambiarías? Dímelo en los comentarios.",
+   "world": {
+    "preset": "studio"
+   }
+  }
+ ]
+}

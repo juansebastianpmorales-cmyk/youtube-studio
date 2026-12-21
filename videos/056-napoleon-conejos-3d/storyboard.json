@@ -1,0 +1,474 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "emperor",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shock",
+      "face": "left"
+     },
+     {
+      "emoji": "🐰",
+      "at": [
+       -1.2,
+       0,
+       2.6
+      ],
+      "size": 0.45,
+      "hop": true
+     },
+     {
+      "emoji": "🐰",
+      "at": [
+       -1.8,
+       0,
+       3.4
+      ],
+      "size": 0.45,
+      "hop": true
+     },
+     {
+      "emoji": "🐰",
+      "at": [
+       -0.8,
+       0,
+       3.8
+      ],
+      "size": 0.45,
+      "hop": true
+     }
+    ],
+    "shot": "push",
+    "look": [
+     -0.5,
+     0.9,
+     3
+    ],
+    "dist": 4.5,
+    "cars": false
+   },
+   "narration": "Napoleón conquistó media Europa. Pero, según cuentan, una vez tuvo que huir de un ejército… de conejos."
+  },
+  {
+   "story": {
+    "set": "field",
+    "props": [
+     {
+      "m": "palace",
+      "at": [
+       0,
+       0,
+       12
+      ],
+      "scale": 0.9
+     },
+     {
+      "m": "tree",
+      "at": [
+       -5,
+       0,
+       8
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "who": "emperor",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     },
+     {
+      "who": "officer",
+      "at": [
+       0.8,
+       0,
+       3.2
+      ],
+      "pose": "idle",
+      "face": "left"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1,
+     4
+    ],
+    "label": "1807",
+    "cars": false
+   },
+   "narration": "Fue en mil ochocientos siete. Napoleón acababa de firmar un tratado de paz, y quiso celebrarlo con una cacería de conejos."
+  },
+  {
+   "story": {
+    "set": "field",
+    "props": [
+     {
+      "m": "crate",
+      "at": [
+       -1.5,
+       0,
+       4
+      ]
+     },
+     {
+      "m": "crate",
+      "at": [
+       -0.4,
+       0,
+       4.2
+      ]
+     },
+     {
+      "m": "crate",
+      "at": [
+       0.7,
+       0,
+       4
+      ]
+     },
+     {
+      "m": "crate",
+      "at": [
+       1.8,
+       0,
+       4.3
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "who": "officer",
+      "at": [
+       -2.5,
+       0,
+       2.6
+      ],
+      "pose": "point"
+     },
+     {
+      "emoji": "🐰",
+      "at": [
+       -1.5,
+       0.95,
+       4
+      ],
+      "size": 0.35
+     },
+     {
+      "emoji": "🐰",
+      "at": [
+       0.7,
+       0.95,
+       4
+      ],
+      "size": 0.35
+     }
+    ],
+    "shot": "dolly",
+    "look": [
+     0,
+     0.8,
+     3.8
+    ],
+    "cars": false
+   },
+   "narration": "Su jefe de estado mayor se encargó de todo. Consiguió cientos de conejos, quizá miles, y los metió en jaulas alrededor del campo."
+  },
+  {
+   "story": {
+    "set": "field",
+    "props": [
+     {
+      "m": "house",
+      "at": [
+       4,
+       0,
+       10
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "who": "farmer",
+      "at": [
+       -1,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "emoji": "🐰",
+      "at": [
+       0.3,
+       0,
+       3
+      ],
+      "size": 0.45,
+      "hop": true
+     },
+     {
+      "emoji": "🥕",
+      "at": [
+       -0.35,
+       0.9,
+       2.8
+      ],
+      "size": 0.25
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     0.8,
+     3
+    ],
+    "dist": 4,
+    "cars": false
+   },
+   "narration": "Pero cometió un error: no eran conejos salvajes. Eran conejos de granja, acostumbrados a que la gente les diera de comer."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "emperor",
+      "at": [
+       1.5,
+       0,
+       3
+      ],
+      "pose": "shock",
+      "face": "left"
+     },
+     {
+      "emoji": "🐰",
+      "at": [
+       -3,
+       0,
+       2.5
+      ],
+      "size": 0.45,
+      "walk": {
+       "to": [
+        0.8,
+        0,
+        2.8
+       ],
+       "at": 0.1,
+       "dur": 0.7
+      }
+     },
+     {
+      "emoji": "🐰",
+      "at": [
+       -3.5,
+       0,
+       3.3
+      ],
+      "size": 0.45,
+      "walk": {
+       "to": [
+        0.6,
+        0,
+        3.3
+       ],
+       "at": 0.15,
+       "dur": 0.7
+      }
+     },
+     {
+      "emoji": "🐰",
+      "at": [
+       -4,
+       0,
+       2.8
+      ],
+      "size": 0.45,
+      "walk": {
+       "to": [
+        0.2,
+        0,
+        3
+       ],
+       "at": 0.2,
+       "dur": 0.7
+      }
+     },
+     {
+      "emoji": "🐰",
+      "at": [
+       -3.8,
+       0,
+       3.8
+      ],
+      "size": 0.45,
+      "walk": {
+       "to": [
+        0.9,
+        0,
+        3.7
+       ],
+       "at": 0.25,
+       "dur": 0.7
+      }
+     },
+     {
+      "emoji": "🐰",
+      "at": [
+       -4.4,
+       0,
+       2.2
+      ],
+      "size": 0.45,
+      "walk": {
+       "to": [
+        0.4,
+        0,
+        2.3
+       ],
+       "at": 0.3,
+       "dur": 0.65
+      }
+     }
+    ],
+    "shot": "low",
+    "look": [
+     0,
+     0.7,
+     3
+    ],
+    "dist": 5,
+    "cars": false
+   },
+   "narration": "Cuando abrieron las jaulas, los conejos no huyeron. Corrieron directo hacia Napoleón y sus hombres, pensando que les traían comida."
+  },
+  {
+   "story": {
+    "set": "field",
+    "props": [
+     {
+      "m": "carriage",
+      "at": [
+       3,
+       0,
+       5
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "who": "emperor",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "walk": {
+       "to": [
+        2.6,
+        0,
+        4.6
+       ],
+       "at": 0.4,
+       "dur": 0.5
+      },
+      "pose": "fall"
+     },
+     {
+      "emoji": "🐰",
+      "at": [
+       -0.8,
+       0,
+       2.8
+      ],
+      "size": 0.45,
+      "hop": true
+     },
+     {
+      "emoji": "🐰",
+      "at": [
+       -0.3,
+       0,
+       3.4
+      ],
+      "size": 0.45,
+      "hop": true
+     },
+     {
+      "emoji": "🐰",
+      "at": [
+       0.5,
+       0,
+       2.6
+      ],
+      "size": 0.45,
+      "hop": true
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0.5,
+     0.8,
+     3.5
+    ],
+    "dist": 5.5,
+    "cars": false
+   },
+   "narration": "Se le subían a las piernas. Sus hombres los espantaban con látigos y palos, pero eran demasiados. Y el gran emperador terminó escapando a su carruaje."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "emoji": "🐰",
+      "at": [
+       0,
+       0,
+       2.5
+      ],
+      "size": 0.7,
+      "hop": true
+     }
+    ],
+    "shot": "low",
+    "look": [
+     0,
+     0.5,
+     2.5
+    ],
+    "dist": 3.5,
+    "big": {
+     "text": "1 - 0",
+     "sub": "Conejos vs. Napoleón",
+     "at": 0.15,
+     "y": 0.15,
+     "scale": 0.8
+    },
+    "cars": false
+   },
+   "narration": "¿Tú qué habrías hecho frente a ese ejército? Dímelo en los comentarios."
+  }
+ ]
+}

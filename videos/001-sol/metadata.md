@@ -30,3 +30,6 @@ sol, qué tan grande es el sol, tamaño del sol, sol a escala, sistema solar a e
 ## Ajustes
 - Categoría: 27 (Educación) · Idioma: es · Hecho para niños: no
 - Contenido sintético realista (`--ai`): no hace falta (son gráficos y voz narrada, no imitan a personas ni hechos reales)
+
+## Publicación
+- https://youtu.be/vbxaUaBuVb0 · programado: 2026-12-18 18:00 (hora de México) · playlist PLAhngMqxNbt0

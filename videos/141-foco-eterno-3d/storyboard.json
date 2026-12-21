@@ -1,0 +1,251 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "officer",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "California",
+    "props": [
+     {
+      "m": "bulb",
+      "at": [
+       0.9,
+       2.2,
+       3.2
+      ],
+      "glow": true
+     }
+    ]
+   },
+   "narration": "Este foco lleva encendido más de ciento veinte años."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "officer",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "🚒",
+     "💡",
+     "📅"
+    ],
+    "icons_at": 0.4,
+    "props": [
+     {
+      "m": "bulb",
+      "at": [
+       0.6,
+       2.2,
+       3.4
+      ],
+      "glow": true
+     }
+    ]
+   },
+   "narration": "Está en una estación de bomberos de Livermore, en California. Lo encendieron en mil novecientos uno."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "officer",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "big": {
+     "text": "+1 millón",
+     "sub": "de horas",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.5
+    },
+    "props": [
+     {
+      "m": "bulb",
+      "at": [
+       0.6,
+       2.2,
+       3.4
+      ],
+      "glow": true
+     }
+    ]
+   },
+   "narration": "Desde entonces, casi nunca se ha apagado. Solo por cortes de luz o mudanzas muy cortas."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "low",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "🔅",
+     "🧵",
+     "🔌"
+    ],
+    "icons_at": 0.4,
+    "props": [
+     {
+      "m": "bulb",
+      "at": [
+       0.6,
+       2.2,
+       3.4
+      ],
+      "glow": true
+     }
+    ]
+   },
+   "narration": "¿Su secreto? Brilla muy poquito, con un filamento grueso, y casi nunca lo apagan y prenden."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "officer",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     },
+     {
+      "who": "kid",
+      "at": [
+       0.8,
+       0,
+       3.2
+      ],
+      "pose": "cheer",
+      "face": "left"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "bulb",
+      "at": [
+       0.2,
+       2.2,
+       3.6
+      ],
+      "glow": true
+     }
+    ]
+   },
+   "narration": "Tiene récord Guinness, fiestas de cumpleaños… y hasta una cámara que lo transmite en vivo por internet."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "bulb",
+      "at": [
+       0.8,
+       2.2,
+       3.4
+      ],
+      "glow": true
+     }
+    ]
+   },
+   "narration": "¿Cuánto te duran a ti los focos? Dímelo en los comentarios."
+  }
+ ]
+}

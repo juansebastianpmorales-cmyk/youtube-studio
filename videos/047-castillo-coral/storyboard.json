@@ -1,0 +1,143 @@
+{
+ "format": "short",
+ "look": "studio",
+ "voice": "auto",
+ "piper": {
+  "pitch": 1.26,
+  "tempo": 1.07,
+  "noise_scale": 0.6,
+  "noise_w": 0.7
+ },
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "title": true,
+   "text": "Movió piedras de toneladas… él solo",
+   "icons": [
+    "🪨"
+   ],
+   "host": {
+    "pose": "shock",
+    "pos": "center"
+   },
+   "narration": "Un hombre que medía un metro cincuenta movió piedras de varias toneladas él solo. Y nadie lo vio hacerlo.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Florida, 1923",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "👨",
+      "label": "Edward Leedskalnin"
+     }
+    ],
+    "bg": "day",
+    "grow": true
+   },
+   "host": "point",
+   "narration": "Se llamaba Edward Leedskalnin, un inmigrante de Letonia que llegó a Florida.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "¿Por qué?",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "💔",
+      "label": "Su novia lo dejó"
+     }
+    ],
+    "bg": "day",
+    "grow": true
+   },
+   "host": "think",
+   "narration": "Su prometida lo dejó un día antes de la boda. Y él decidió construirle algo enorme.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Su obra",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     "🪨",
+     "🪨",
+     "🏰",
+     "🌙"
+    ],
+    "bg": "day",
+    "caption": "El Castillo de Coral"
+   },
+   "host": "shock",
+   "narration": "Durante unos veintiocho años, construyó un castillo entero con bloques de piedra de coral. Algunos pesaban varias toneladas.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "El misterio",
+   "text": "Trabajaba de noche y nunca dejó que nadie lo viera",
+   "icons": [
+    "🌙",
+    "🤫"
+   ],
+   "host": "shrug",
+   "narration": "Y lo raro: trabajaba de noche, solo, y nunca dejó que nadie lo viera. Decía que conocía los secretos de quienes construyeron las pirámides.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "¿Cómo lo hizo?",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "⚙️",
+      "label": "Poleas"
+     },
+     {
+      "e": "⛓️",
+      "label": "Cadenas"
+     },
+     {
+      "e": "🔺",
+      "label": "Trípodes"
+     }
+    ],
+    "bg": "day"
+   },
+   "host": "point",
+   "narration": "Los expertos creen que usó poleas, cadenas y trípodes muy ingeniosos. Se encontraron algunas de sus herramientas.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "title": true,
+   "text": "¿Tú cómo crees que lo hizo?",
+   "icons": [
+    "🏰"
+   ],
+   "host": {
+    "pose": "wave",
+    "pos": "center"
+   },
+   "narration": "¿Tú cómo crees que lo hizo? Dímelo en los comentarios.",
+   "world": {
+    "preset": "studio"
+   }
+  }
+ ]
+}

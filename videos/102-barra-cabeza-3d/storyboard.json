@@ -1,0 +1,306 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "farmer",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "train",
+      "at": [
+       3,
+       0,
+       12
+      ],
+      "scale": 0.8
+     }
+    ],
+    "label": "Vermont, 1848"
+   },
+   "narration": "A este hombre le atravesó la cabeza una barra de hierro… y siguió hablando."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "farmer",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "carry"
+     },
+     {
+      "who": "man",
+      "at": [
+       0.9,
+       0,
+       3.3
+      ],
+      "pose": "idle",
+      "face": "left"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "rock",
+      "at": [
+       1.8,
+       0,
+       5
+      ],
+      "scale": 1.2
+     },
+     {
+      "m": "rock",
+      "at": [
+       -2,
+       0,
+       6
+      ]
+     }
+    ],
+    "icons": [
+     "🚂",
+     "🪨",
+     "🧨"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Se llamaba Phineas Gage y trabajaba construyendo vías de tren. Su trabajo era meter pólvora en las rocas para abrir camino."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "farmer",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "fall"
+     }
+    ],
+    "shot": "low",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "rock",
+      "at": [
+       0.8,
+       0,
+       4.2
+      ],
+      "scale": 1.2
+     }
+    ],
+    "fx": [
+     {
+      "type": "explosion",
+      "at": 0.4,
+      "pos": [
+       0.8,
+       0.6,
+       4.2
+      ]
+     },
+     {
+      "type": "shake",
+      "at": 0.4,
+      "amount": 12
+     }
+    ]
+   },
+   "narration": "Un día, la pólvora explotó antes de tiempo. La barra de hierro con la que trabajaba salió disparada…"
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "farmer",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "big": {
+     "text": "1 metro",
+     "sub": "de hierro",
+     "at": 0.35,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "Entró por su mejilla, pasó detrás de su ojo izquierdo y salió por la parte de arriba de su cabeza."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "doctor",
+      "at": [
+       -0.7,
+       0,
+       3
+      ],
+      "pose": "shock"
+     },
+     {
+      "who": "farmer",
+      "at": [
+       0.7,
+       0,
+       3.2
+      ],
+      "pose": "point",
+      "face": "left"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "cart",
+      "at": [
+       2.3,
+       0,
+       5
+      ]
+     }
+    ]
+   },
+   "narration": "Pero no murió. Ni siquiera se desmayó por mucho tiempo: llegó sentado en una carreta y le contó al médico lo que había pasado."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "doctor",
+      "at": [
+       -0.7,
+       0,
+       3
+      ],
+      "pose": "think"
+     },
+     {
+      "who": "farmer",
+      "at": [
+       0.7,
+       0,
+       3.2
+      ],
+      "pose": "sad",
+      "face": "left"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "bed",
+      "at": [
+       0.7,
+       0,
+       3.4
+      ]
+     }
+    ],
+    "icons": [
+     "🧠",
+     "😠",
+     "❓"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Sobrevivió. Pero según sus médicos, su carácter cambió tanto que sus amigos decían que ya no era el mismo."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Su caso ayudó a los científicos a entender que cada parte del cerebro tiene una función. ¿Lo conocías? Dímelo en los comentarios."
+  }
+ ]
+}

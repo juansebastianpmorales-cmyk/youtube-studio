@@ -1,0 +1,326 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "forest",
+    "props": [
+     {
+      "m": "pine",
+      "at": [
+       -2,
+       0,
+       6
+      ],
+      "scale": 1.8
+     },
+     {
+      "m": "tree",
+      "at": [
+       2.2,
+       0,
+       6.5
+      ],
+      "scale": 1.5
+     }
+    ],
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shock"
+     },
+     {
+      "emoji": "⭐",
+      "at": [
+       0,
+       2.6,
+       4
+      ],
+      "size": 0.5,
+      "float": true
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.5
+   },
+   "narration": "En la Tierra hay más árboles… que estrellas en nuestra galaxia."
+  },
+  {
+   "story": {
+    "set": "night",
+    "props": [
+     {
+      "m": "house",
+      "at": [
+       3,
+       0,
+       8
+      ],
+      "color": "#7fa7c9"
+     }
+    ],
+    "actors": [
+     {
+      "who": "girl",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "who": "man",
+      "at": [
+       0.8,
+       0,
+       3.2
+      ],
+      "pose": "think",
+      "face": "left"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.8,
+     4
+    ],
+    "dist": 5,
+    "big": {
+     "text": "~ 300 mil millones",
+     "sub": "de estrellas en la Vía Láctea",
+     "at": 0.35,
+     "y": 0.13,
+     "scale": 0.5
+    }
+   },
+   "narration": "Se calcula que la Vía Láctea tiene entre cien y cuatrocientos mil millones de estrellas. Muchísimas, ¿no?"
+  },
+  {
+   "story": {
+    "set": "forest",
+    "props": [
+     {
+      "m": "pine",
+      "at": [
+       -1.5,
+       0,
+       5
+      ],
+      "scale": 1.5
+     },
+     {
+      "m": "pine",
+      "at": [
+       1.6,
+       0,
+       5.5
+      ],
+      "scale": 1.7
+     }
+    ],
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "emoji": "🛰️",
+      "at": [
+       0,
+       3.5,
+       5
+      ],
+      "size": 0.6,
+      "float": true
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.6,
+     4
+    ],
+    "dist": 5,
+    "label": "Estudio de 2015"
+   },
+   "narration": "Pero en dos mil quince, unos científicos usaron fotos de satélite y conteos en bosques de todo el mundo para calcular cuántos árboles hay."
+  },
+  {
+   "story": {
+    "set": "forest",
+    "props": [
+     {
+      "m": "pine",
+      "at": [
+       -2,
+       0,
+       6
+      ],
+      "scale": 1.6
+     },
+     {
+      "m": "tree",
+      "at": [
+       2,
+       0,
+       6
+      ],
+      "scale": 1.4
+     }
+    ],
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     }
+    ],
+    "fx": [
+     {
+      "type": "burst",
+      "at": 0.3,
+      "pos": [
+       0,
+       2.5,
+       4
+      ]
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.4,
+    "big": {
+     "text": "3 billones",
+     "sub": "de árboles",
+     "at": 0.3,
+     "y": 0.13,
+     "scale": 0.65
+    }
+   },
+   "narration": "El resultado: unos tres billones de árboles. Eso es tres millones de millones. Varias veces más que las estrellas de la galaxia."
+  },
+  {
+   "story": {
+    "set": "field",
+    "props": [
+     {
+      "m": "tree",
+      "at": [
+       0,
+       0,
+       6
+      ],
+      "scale": 1.3
+     }
+    ],
+    "actors": [
+     {
+      "who": "farmer",
+      "at": [
+       -1,
+       0,
+       3
+      ],
+      "pose": "sad"
+     },
+     {
+      "emoji": "🪓",
+      "at": [
+       1,
+       1.3,
+       3.2
+      ],
+      "size": 0.4,
+      "float": true,
+      "keep_emoji": true
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.3,
+     4
+    ],
+    "dist": 4.4
+   },
+   "narration": "Aunque hay un detalle triste: según ese mismo estudio, desde que empezó la agricultura, la Tierra perdió casi la mitad de sus árboles."
+  },
+  {
+   "story": {
+    "set": "field",
+    "props": [
+     {
+      "m": "tree",
+      "at": [
+       0,
+       0,
+       5
+      ],
+      "scale": 0.6,
+      "pop": 0.5
+     }
+    ],
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -1,
+       0,
+       3
+      ],
+      "pose": "carry"
+     },
+     {
+      "who": "girl",
+      "at": [
+       1,
+       0,
+       3
+      ],
+      "pose": "cheer",
+      "face": "left"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1,
+     3.8
+    ],
+    "dist": 4.2
+   },
+   "narration": "¿Tú has plantado algún árbol? Dímelo en los comentarios."
+  }
+ ]
+}

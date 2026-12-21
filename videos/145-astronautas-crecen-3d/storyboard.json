@@ -1,0 +1,199 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "space",
+    "actors": [
+     {
+      "who": "astronaut",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "cheer",
+      "float": true
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "satellite",
+      "at": [
+       1.5,
+       0,
+       6
+      ]
+     }
+    ]
+   },
+   "narration": "En el espacio, los astronautas crecen… hasta unos cinco centímetros."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "🦴",
+     "🌍",
+     "⬇️"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "En la Tierra, la gravedad aprieta los discos que hay entre los huesos de la columna."
+  },
+  {
+   "story": {
+    "set": "space",
+    "actors": [
+     {
+      "who": "astronaut",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shock",
+      "float": true
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "big": {
+     "text": "+3 %",
+     "sub": "de altura",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "Pero en el espacio no hay ese peso. Los discos se estiran… y la espalda se alarga."
+  },
+  {
+   "story": {
+    "set": "space",
+    "actors": [
+     {
+      "who": "astronaut",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug",
+      "float": true
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "satellite",
+      "at": [
+       1.5,
+       0,
+       6
+      ]
+     }
+    ],
+    "icons": [
+     "👨‍🚀",
+     "📏",
+     "😣"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Por eso los trajes espaciales deben dejar espacio extra. Y algunos astronautas sienten dolor de espalda."
+  },
+  {
+   "story": {
+    "set": "station",
+    "actors": [
+     {
+      "who": "astronaut",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "sad"
+     }
+    ],
+    "shot": "low",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "cars": false
+   },
+   "narration": "Al volver a la Tierra, la gravedad vuelve a hacer su trabajo… y en unos meses regresan a su estatura normal."
+  },
+  {
+   "story": {
+    "set": "space",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug",
+      "float": true
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "¿Irías al espacio para ser un poco más alto? Dímelo en los comentarios."
+  }
+ ]
+}

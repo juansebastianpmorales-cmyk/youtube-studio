@@ -1,0 +1,353 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "moon",
+    "props": [
+     {
+      "m": "lander",
+      "at": [
+       3,
+       0,
+       7
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "emoji": "🖼️",
+      "at": [
+       0,
+       0,
+       2.5
+      ],
+      "size": 0.45
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     0.4,
+     2.5
+    ],
+    "dist": 3
+   },
+   "narration": "Un astronauta dejó una foto en la Luna. Y sigue ahí hasta hoy."
+  },
+  {
+   "story": {
+    "set": "field",
+    "props": [
+     {
+      "m": "house",
+      "at": [
+       0,
+       0,
+       8
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "who": "pilot",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "wave"
+     },
+     {
+      "who": "woman",
+      "at": [
+       -1,
+       0,
+       3.2
+      ]
+     },
+     {
+      "who": "kid",
+      "at": [
+       1,
+       0,
+       3
+      ]
+     },
+     {
+      "who": "kid",
+      "at": [
+       1.7,
+       0,
+       3.2
+      ],
+      "shirt": "#4a90d9"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0.3,
+     1,
+     3.5
+    ],
+    "label": "Charlie Duke · 1972"
+   },
+   "narration": "Se llamaba Charlie Duke. En mil novecientos setenta y dos lo eligieron para viajar a la Luna, en la misión Apolo dieciséis."
+  },
+  {
+   "story": {
+    "set": "room",
+    "props": [
+     {
+      "m": "bed",
+      "at": [
+       -2,
+       0,
+       4
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "who": "pilot",
+      "at": [
+       0.5,
+       0,
+       3
+      ],
+      "pose": "think",
+      "face": "left"
+     },
+     {
+      "who": "kid",
+      "at": [
+       -0.5,
+       0,
+       2.8
+      ],
+      "pose": "point"
+     },
+     {
+      "who": "kid",
+      "at": [
+       -1.1,
+       0,
+       3
+      ],
+      "pose": "cheer",
+      "shirt": "#4a90d9"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     0.9,
+     3
+    ],
+    "dist": 4
+   },
+   "narration": "Antes del viaje, sus dos hijos le preguntaron si podían ir con él a la Luna."
+  },
+  {
+   "story": {
+    "set": "room",
+    "props": [
+     {
+      "m": "table",
+      "at": [
+       0,
+       0,
+       3
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "who": "pilot",
+      "at": [
+       0,
+       0,
+       4
+      ],
+      "pose": "carry"
+     },
+     {
+      "emoji": "🖼️",
+      "at": [
+       0,
+       0.85,
+       3
+      ],
+      "size": 0.45
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     0.9,
+     3.3
+    ],
+    "dist": 3.4
+   },
+   "narration": "No podía llevarlos. Pero tuvo una idea: llevaría una foto de toda la familia, y la dejaría allá."
+  },
+  {
+   "story": {
+    "set": "space",
+    "props": [
+     {
+      "m": "rocket",
+      "at": [
+       0,
+       0,
+       8
+      ],
+      "move": {
+       "to": [
+        0,
+        6,
+        8
+       ],
+       "at": 0,
+       "dur": 1
+      }
+     }
+    ],
+    "fx": [
+     {
+      "type": "smoke",
+      "pos": [
+       0,
+       0,
+       8
+      ],
+      "drift": 0
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     4,
+     8
+    ],
+    "dist": 9
+   },
+   "narration": "Y así, el veintiuno de abril de mil novecientos setenta y dos, Charlie Duke caminó sobre la Luna."
+  },
+  {
+   "story": {
+    "set": "moon",
+    "props": [
+     {
+      "m": "lander",
+      "at": [
+       3,
+       0,
+       7
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "who": "astronaut",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "carry"
+     },
+     {
+      "emoji": "🖼️",
+      "at": [
+       0.4,
+       0,
+       2.6
+      ],
+      "size": 0.4,
+      "appear": 0.5
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0.2,
+     0.8,
+     3
+    ],
+    "dist": 4.5
+   },
+   "narration": "Antes de irse, puso la foto en el suelo lunar, dentro de una bolsita de plástico."
+  },
+  {
+   "story": {
+    "set": "moon",
+    "actors": [
+     {
+      "emoji": "🖼️",
+      "at": [
+       0,
+       0,
+       2.5
+      ],
+      "size": 0.5
+     }
+    ],
+    "shot": "low",
+    "look": [
+     0,
+     0.3,
+     2.5
+    ],
+    "dist": 2.6,
+    "big": {
+     "text": "«Esta es la familia",
+     "sub": "del astronauta Duke, del planeta Tierra»",
+     "at": 0.1,
+     "y": 0.13,
+     "scale": 0.4
+    }
+   },
+   "narration": "Atrás escribió: Esta es la familia del astronauta Duke, del planeta Tierra, que llegó a la Luna en abril de mil novecientos setenta y dos."
+  },
+  {
+   "story": {
+    "set": "moon",
+    "props": [
+     {
+      "m": "lander",
+      "at": [
+       3,
+       0,
+       7
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "emoji": "🖼️",
+      "at": [
+       0,
+       0,
+       2.5
+      ],
+      "size": 0.4
+     }
+    ],
+    "shot": "pull",
+    "look": [
+     0.5,
+     0.5,
+     3
+    ],
+    "dist": 4
+   },
+   "narration": "Todavía sigue ahí. Aunque el sol de la Luna, sin aire que lo filtre, seguramente ya la desteñió. ¿Qué dejarías tú en la Luna? Dímelo en los comentarios."
+  }
+ ]
+}

@@ -1,0 +1,252 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "soldier",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "emoji": "🐧",
+      "at": [
+       0.8,
+       0,
+       3.4
+      ],
+      "size": 0.7
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "Escocia"
+   },
+   "narration": "Este pingüino es general del ejército."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "soldier",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "idle",
+      "shirt": "#b22222"
+     },
+     {
+      "who": "soldier",
+      "at": [
+       0.4,
+       0,
+       3.2
+      ],
+      "pose": "idle",
+      "shirt": "#b22222"
+     },
+     {
+      "emoji": "🐧",
+      "at": [
+       1.4,
+       0,
+       3.6
+      ],
+      "size": 0.7
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "🐧",
+     "🇳🇴",
+     "🎖️"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Se llama Sir Nils Olav. Vive en el zoológico de Edimburgo y es la mascota de la Guardia Real de Noruega."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "soldier",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "cheer",
+      "shirt": "#b22222"
+     },
+     {
+      "emoji": "🐧",
+      "at": [
+       0.8,
+       0,
+       3.4
+      ],
+      "size": 0.7
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Todo empezó en los años setenta, cuando la guardia adoptó a un pingüino. Desde entonces, cada pingüino que lleva el nombre sube de rango."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "officer",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "emoji": "🐧",
+      "at": [
+       0.8,
+       0,
+       3.4
+      ],
+      "size": 0.8
+     }
+    ],
+    "shot": "low",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "statue",
+      "at": [
+       2,
+       0,
+       6
+      ]
+     }
+    ],
+    "big": {
+     "text": "SIR",
+     "sub": "Nils Olav",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.5
+    }
+   },
+   "narration": "En dos mil ocho, lo nombraron caballero: «Sir» Nils Olav. Hasta tiene una estatua."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "soldier",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "cheer",
+      "shirt": "#b22222"
+     },
+     {
+      "emoji": "🐧",
+      "at": [
+       0.8,
+       0,
+       3.4
+      ],
+      "size": 0.8
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "🎖️",
+     "🥁",
+     "🐧"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Y en dos mil veintitrés lo ascendieron a general de división, en una ceremonia con soldados desfilando frente a él."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     },
+     {
+      "emoji": "🐧",
+      "at": [
+       0.8,
+       0,
+       3.4
+      ],
+      "size": 0.7
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Probablemente sea el pingüino con más medallas del mundo. ¿Lo conocías? Dímelo en los comentarios."
+  }
+ ]
+}

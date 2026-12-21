@@ -1,0 +1,152 @@
+{
+ "format": "short",
+ "look": "studio",
+ "voice": "auto",
+ "piper": {
+  "pitch": 1.26,
+  "tempo": 1.07,
+  "noise_scale": 0.6,
+  "noise_w": 0.7
+ },
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "title": true,
+   "text": "Ganó la lotería 14 veces",
+   "icons": [
+    "🎟️"
+   ],
+   "host": {
+    "pose": "shock",
+    "pos": "center"
+   },
+   "narration": "Un hombre ganó la lotería catorce veces. Y no fue suerte.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Rumania",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "🧮",
+      "label": "Stefan Mandel, economista"
+     }
+    ],
+    "bg": "city",
+    "grow": true
+   },
+   "host": "point",
+   "narration": "Se llamaba Stefan Mandel, un economista que se hizo una pregunta muy simple.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Su pregunta",
+   "text": "¿Y si compro TODAS las combinaciones?",
+   "icons": [
+    "🤔",
+    "🎟️"
+   ],
+   "host": "think",
+   "narration": "¿Qué pasaría si compro todas las combinaciones posibles de números?",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "El cálculo",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "💰",
+      "label": "Premio enorme"
+     },
+     {
+      "e": "⚖️"
+     },
+     {
+      "e": "🎟️",
+      "label": "Boletos más baratos"
+     }
+    ],
+    "bg": "lab"
+   },
+   "host": "point",
+   "narration": "Si el premio era más grande que lo que costaban todos los boletos juntos, ganaría seguro.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Su equipo",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     "👥",
+     "🖨️",
+     "🎟️",
+     "🎟️",
+     "🎟️"
+    ],
+    "bg": "room"
+   },
+   "host": "shock",
+   "narration": "Así que juntó inversionistas, y un equipo que llenaba millones de boletos con computadoras e impresoras.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Virginia, 1992",
+   "stat": {
+    "value": "27 mill.",
+    "label": "de dólares ganó en un solo premio"
+   },
+   "icons": [
+    "💵",
+    "🇺🇸"
+   ],
+   "host": "cheer",
+   "narration": "Su golpe más grande fue en Estados Unidos: compró millones de boletos y ganó un premio de veintisiete millones de dólares.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "¿Y luego?",
+   "text": "Cambiaron las reglas para que nadie más pudiera hacerlo",
+   "icons": [
+    "📜",
+    "🚫"
+   ],
+   "host": "shrug",
+   "narration": "Después de eso, muchas loterías cambiaron sus reglas para que nadie lo volviera a hacer.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "title": true,
+   "text": "¿Lo habrías intentado?",
+   "icons": [
+    "🎟️"
+   ],
+   "host": {
+    "pose": "wave",
+    "pos": "center"
+   },
+   "narration": "¿Tú lo habrías intentado? Dímelo en los comentarios.",
+   "world": {
+    "preset": "studio"
+   }
+  }
+ ]
+}

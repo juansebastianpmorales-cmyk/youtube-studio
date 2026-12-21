@@ -1,0 +1,204 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "desert",
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false,
+    "fx": [
+     {
+      "type": "lightning",
+      "at": 0.3
+     }
+    ]
+   },
+   "narration": "Cuando un rayo cae en la arena, puede crear vidrio."
+  },
+  {
+   "story": {
+    "set": "desert",
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false,
+    "big": {
+     "text": "30 000 °C",
+     "sub": "un rayo",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.5
+    }
+   },
+   "narration": "Un rayo puede calentar el aire a unos treinta mil grados, varias veces más que la superficie del Sol."
+  },
+  {
+   "story": {
+    "set": "desert",
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false,
+    "fx": [
+     {
+      "type": "lightning",
+      "at": 0.4
+     }
+    ]
+   },
+   "narration": "Al entrar en la arena, ese calor la derrite al instante en el camino que sigue la electricidad."
+  },
+  {
+   "story": {
+    "set": "desert",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false,
+    "big": {
+     "text": "FULGURITA",
+     "sub": "vidrio de rayo",
+     "at": 0.45,
+     "y": 0.13,
+     "scale": 0.5
+    },
+    "props": [
+     {
+      "m": "rock",
+      "at": [
+       1,
+       0,
+       3.8
+      ],
+      "scale": 0.4
+     }
+    ]
+   },
+   "narration": "Cuando se enfría, queda un tubo de vidrio con forma de raíz. Se llama fulgurita."
+  },
+  {
+   "story": {
+    "set": "desert",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "pan",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false,
+    "icons": [
+     "⚡",
+     "⏳",
+     "🔍"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Por fuera es rugosa, con arena pegada, y por dentro puede ser lisa y brillante. Algunas miden varios metros."
+  },
+  {
+   "story": {
+    "set": "desert",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false
+   },
+   "narration": "¿Te gustaría encontrar una? Dímelo en los comentarios."
+  }
+ ]
+}

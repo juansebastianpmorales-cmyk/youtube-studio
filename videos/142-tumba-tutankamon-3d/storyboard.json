@@ -1,0 +1,367 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "desert",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shock",
+      "hat": "ranger"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "mountain",
+      "at": [
+       2.5,
+       0,
+       15
+      ],
+      "scale": 0.6,
+      "color": "#d8b46a"
+     },
+     {
+      "m": "mountain",
+      "at": [
+       -3,
+       0,
+       18
+      ],
+      "scale": 0.5,
+      "color": "#d8b46a"
+     }
+    ],
+    "label": "Egipto, 1922",
+    "dress": false
+   },
+   "narration": "Este hombre buscó una tumba durante años… y encontró un tesoro intacto."
+  },
+  {
+   "story": {
+    "set": "desert",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "think",
+      "hat": "ranger"
+     },
+     {
+      "who": "noble",
+      "at": [
+       0.8,
+       0,
+       3.2
+      ],
+      "pose": "idle",
+      "face": "left"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "mountain",
+      "at": [
+       2.5,
+       0,
+       15
+      ],
+      "scale": 0.6,
+      "color": "#d8b46a"
+     },
+     {
+      "m": "mountain",
+      "at": [
+       -3,
+       0,
+       18
+      ],
+      "scale": 0.5,
+      "color": "#d8b46a"
+     }
+    ],
+    "dress": false,
+    "icons": [
+     "🏺",
+     "🗺️",
+     "⛏️"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Se llamaba Howard Carter, un arqueólogo británico. Buscaba la tumba de un faraón casi olvidado: Tutankamón."
+  },
+  {
+   "story": {
+    "set": "desert",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "sad",
+      "hat": "ranger"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "mountain",
+      "at": [
+       2.5,
+       0,
+       15
+      ],
+      "scale": 0.6,
+      "color": "#d8b46a"
+     },
+     {
+      "m": "mountain",
+      "at": [
+       -3,
+       0,
+       18
+      ],
+      "scale": 0.5,
+      "color": "#d8b46a"
+     }
+    ],
+    "dress": false
+   },
+   "narration": "Pasaron años sin encontrar nada. Su patrocinador estaba a punto de dejar de pagar la excavación."
+  },
+  {
+   "story": {
+    "set": "desert",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shock",
+      "hat": "ranger"
+     }
+    ],
+    "shot": "low",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "mountain",
+      "at": [
+       2.5,
+       0,
+       15
+      ],
+      "scale": 0.6,
+      "color": "#d8b46a"
+     },
+     {
+      "m": "mountain",
+      "at": [
+       -3,
+       0,
+       18
+      ],
+      "scale": 0.5,
+      "color": "#d8b46a"
+     }
+    ],
+    "dress": false,
+    "fx": [
+     {
+      "type": "shake",
+      "at": 0.5,
+      "amount": 8
+     }
+    ]
+   },
+   "narration": "Pero en noviembre de mil novecientos veintidós, su equipo encontró un escalón escondido bajo la arena."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shock",
+      "hat": "ranger"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "🕯️",
+     "✨",
+     "👑"
+    ],
+    "icons_at": 0.45,
+    "props": [
+     {
+      "m": "moneybag",
+      "at": [
+       1,
+       0,
+       3.6
+      ],
+      "scale": 0.7
+     },
+     {
+      "m": "medal",
+      "at": [
+       1.6,
+       0,
+       3.8
+      ],
+      "scale": 0.6
+     }
+    ]
+   },
+   "narration": "Al asomarse con una vela, le preguntaron si veía algo. Y él respondió: «Sí… cosas maravillosas»."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "cheer",
+      "hat": "ranger"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "statue",
+      "at": [
+       1.6,
+       0,
+       5
+      ]
+     }
+    ],
+    "big": {
+     "text": "+5 000",
+     "sub": "objetos",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "Dentro había más de cinco mil objetos: joyas, carros, estatuas… y la famosa máscara de oro del faraón."
+  },
+  {
+   "story": {
+    "set": "desert",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "mountain",
+      "at": [
+       2.5,
+       0,
+       15
+      ],
+      "scale": 0.6,
+      "color": "#d8b46a"
+     },
+     {
+      "m": "mountain",
+      "at": [
+       -3,
+       0,
+       18
+      ],
+      "scale": 0.5,
+      "color": "#d8b46a"
+     }
+    ],
+    "dress": false
+   },
+   "narration": "Es una de las pocas tumbas de faraón encontradas casi completas. ¿Te gustaría verla? Dímelo en los comentarios."
+  }
+ ]
+}

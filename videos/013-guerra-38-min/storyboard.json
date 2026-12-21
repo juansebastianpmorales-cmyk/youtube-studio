@@ -1,0 +1,152 @@
+{
+ "format": "short",
+ "look": "studio",
+ "voice": "auto",
+ "piper": {
+  "pitch": 1.26,
+  "tempo": 1.07,
+  "noise_scale": 0.6,
+  "noise_w": 0.7
+ },
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "title": true,
+   "text": "Una guerra más corta que una película",
+   "icons": [
+    "⚔️"
+   ],
+   "host": {
+    "pose": "shock",
+    "pos": "center"
+   },
+   "narration": "Hubo una guerra tan corta que no te alcanzaría ni para ver una película.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "1896",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "🏝️",
+      "label": "Zanzíbar"
+     }
+    ],
+    "bg": "sea",
+    "grow": true
+   },
+   "host": "point",
+   "narration": "Fue en Zanzíbar, una isla frente a la costa de África, en 1896.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "El problema",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     "⚰️",
+     "👑"
+    ],
+    "arrows": true,
+    "bg": "desert"
+   },
+   "host": "think",
+   "narration": "Murió el sultán, y su primo se sentó en el trono sin pedirle permiso a los británicos, que controlaban la zona.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "El ultimátum",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "⏰",
+      "label": "9:00 a. m."
+     }
+    ],
+    "bg": "city",
+    "caption": "Ríndete o atacamos"
+   },
+   "host": "point",
+   "narration": "Los británicos le dieron hasta las nueve de la mañana para irse. No se fue.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "9:02",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     "🚢",
+     "💥",
+     "🏰"
+    ],
+    "bg": "sea"
+   },
+   "host": "shock",
+   "narration": "A las nueve y dos minutos, sus barcos empezaron a disparar contra el palacio.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "¿Cuánto duró?",
+   "stat": {
+    "value": "38 min",
+    "label": "duró la guerra, más o menos"
+   },
+   "icons": [
+    "⏱️",
+    "🏳️"
+   ],
+   "host": "shock",
+   "narration": "Y alrededor de treinta y ocho minutos después, todo había terminado. Es la guerra más corta de la historia.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "¿Y el sultán?",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     "🏃",
+     "🏛️"
+    ],
+    "arrows": true,
+    "bg": "city"
+   },
+   "host": "shrug",
+   "narration": "El sultán escapó y se refugió en el consulado de Alemania.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "title": true,
+   "text": "¿La conocías?",
+   "icons": [
+    "⚔️"
+   ],
+   "host": {
+    "pose": "wave",
+    "pos": "center"
+   },
+   "narration": "¿La conocías? Dímelo en los comentarios.",
+   "world": {
+    "preset": "studio"
+   }
+  }
+ ]
+}

@@ -1,0 +1,135 @@
+{
+ "format": "short",
+ "look": "studio",
+ "voice": "auto",
+ "piper": {
+  "pitch": 1.26,
+  "tempo": 1.07,
+  "noise_scale": 0.6,
+  "noise_w": 0.7
+ },
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "title": true,
+   "globe": "moon",
+   "text": "Dejó una foto en la Luna",
+   "host": {
+    "pose": "shock",
+    "pos": "center"
+   },
+   "narration": "Un astronauta dejó una foto en la Luna. Y sigue ahí hasta hoy.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "1972",
+   "anim": {
+    "type": "rocket"
+   },
+   "host": "point",
+   "narration": "En mil novecientos setenta y dos, Charlie Duke viajó a la Luna en la misión Apolo dieciséis.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Antes de irse",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     "👨",
+     "👩",
+     "👦",
+     "👦"
+    ],
+    "bg": "room"
+   },
+   "host": "think",
+   "narration": "Antes del viaje, sus dos hijos le preguntaron si podían ir con él a la Luna.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Su idea",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "🖼️",
+      "label": "Una foto familiar"
+     }
+    ],
+    "bg": "room",
+    "grow": true
+   },
+   "host": "point",
+   "narration": "No podía llevarlos. Pero tuvo una idea: llevaría una foto de toda la familia.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "En la Luna",
+   "anim": {
+    "type": "planet3d",
+    "planet": "moon",
+    "label": "Apolo 16"
+   },
+   "host": "cheer",
+   "narration": "Y en la Luna, la dejó en el suelo, con un mensaje escrito atrás.",
+   "world": {
+    "preset": "moon",
+    "footprints": true
+   }
+  },
+  {
+   "kicker": "El mensaje",
+   "text": "«Esta es la familia del astronauta Duke…»",
+   "icons": [
+    "✍️",
+    "🌕"
+   ],
+   "host": "think",
+   "narration": "Decía que esa era la familia del astronauta Duke, del planeta Tierra, que llegó a la Luna en abril de mil novecientos setenta y dos.",
+   "world": {
+    "preset": "moon",
+    "footprints": true
+   }
+  },
+  {
+   "kicker": "¿Y hoy?",
+   "text": "Sigue ahí, aunque el sol seguramente ya la desteñió",
+   "icons": [
+    "☀️",
+    "🖼️"
+   ],
+   "host": "shrug",
+   "narration": "Todavía sigue ahí. Aunque el sol de la Luna, sin aire que lo filtre, seguramente ya la desteñió.",
+   "world": {
+    "preset": "moon",
+    "footprints": true
+   }
+  },
+  {
+   "title": true,
+   "text": "¿Qué dejarías tú en la Luna?",
+   "icons": [
+    "🌕"
+   ],
+   "host": {
+    "pose": "wave",
+    "pos": "center"
+   },
+   "narration": "¿Qué dejarías tú en la Luna? Dímelo en los comentarios.",
+   "world": {
+    "preset": "studio"
+   }
+  }
+ ]
+}

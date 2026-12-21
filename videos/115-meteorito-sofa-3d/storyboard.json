@@ -1,0 +1,287 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "woman",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "Alabama, 1954"
+   },
+   "narration": "A esta mujer le cayó un meteorito… mientras dormía la siesta."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "woman",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "lie"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "bed",
+      "at": [
+       0,
+       0,
+       3.3
+      ]
+     }
+    ]
+   },
+   "narration": "Se llamaba Ann Hodges. Una tarde de noviembre estaba recostada en el sofá de su casa."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "who": "kid",
+      "at": [
+       0.8,
+       0,
+       3.2
+      ],
+      "pose": "shock",
+      "face": "left"
+     }
+    ],
+    "shot": "low",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "fx": [
+     {
+      "type": "explosion",
+      "at": 0.4,
+      "pos": [
+       1,
+       5,
+       12
+      ]
+     }
+    ],
+    "icons": [
+     "☄️",
+     "🔥",
+     "👀"
+    ],
+    "icons_at": 0.5
+   },
+   "narration": "Afuera, la gente vio una bola de fuego cruzar el cielo."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "woman",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "fx": [
+     {
+      "type": "shake",
+      "at": 0.25,
+      "amount": 14
+     },
+     {
+      "type": "smoke",
+      "at": 0.25,
+      "pos": [
+       0.5,
+       2,
+       3.5
+      ]
+     }
+    ],
+    "big": {
+     "text": "4 kg",
+     "sub": "del espacio",
+     "at": 0.45,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "Una piedra atravesó el techo, rebotó en el radio… y la golpeó en la cadera."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "doctor",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "think"
+     },
+     {
+      "who": "woman",
+      "at": [
+       0.8,
+       0,
+       3.2
+      ],
+      "pose": "point",
+      "face": "left"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "rock",
+      "at": [
+       0.5,
+       0,
+       3.2
+      ],
+      "scale": 0.3
+     }
+    ]
+   },
+   "narration": "Solo le quedó un moretón enorme. Era un meteorito, una roca del espacio."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "woman",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     },
+     {
+      "who": "lawyer",
+      "at": [
+       0.8,
+       0,
+       3.2
+      ],
+      "pose": "point",
+      "face": "left"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "⚖️",
+     "🏠",
+     "🪨"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Luego hubo una pelea: la dueña de la casa también quería quedarse con el meteorito."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "statue",
+      "at": [
+       2,
+       0,
+       6
+      ]
+     }
+    ]
+   },
+   "narration": "Hoy está en un museo. Y Ann es una de las pocas personas confirmadas en ser golpeadas por un meteorito. ¿Lo sabías? Dímelo en los comentarios."
+  }
+ ]
+}

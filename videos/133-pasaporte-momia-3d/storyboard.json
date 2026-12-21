@@ -1,0 +1,251 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "desert",
+    "actors": [
+     {
+      "who": "guard",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "mountain",
+      "at": [
+       2,
+       0,
+       14
+      ],
+      "scale": 0.6,
+      "color": "#d8b46a"
+     },
+     {
+      "m": "mountain",
+      "at": [
+       -3,
+       0,
+       17
+      ],
+      "scale": 0.5,
+      "color": "#d8b46a"
+     }
+    ],
+    "label": "1976",
+    "dress": false
+   },
+   "narration": "Una momia de más de tres mil años… recibió un pasaporte."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "think"
+     },
+     {
+      "who": "prisoner",
+      "at": [
+       0.9,
+       0,
+       3.2
+      ],
+      "pose": "lie",
+      "hair": "#d9c9a0",
+      "shirt": "#e8dcc0"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "bed",
+      "at": [
+       0.9,
+       0,
+       3.4
+      ]
+     }
+    ],
+    "icons": [
+     "👑",
+     "🏺",
+     "⚱️"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Era la momia del faraón Ramsés segundo, uno de los reyes más poderosos del antiguo Egipto."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "En mil novecientos setenta y seis, los científicos notaron que la momia se estaba dañando por hongos."
+  },
+  {
+   "story": {
+    "set": "station",
+    "actors": [
+     {
+      "who": "officer",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "who": "scientist",
+      "at": [
+       0.8,
+       0,
+       3.2
+      ],
+      "pose": "idle",
+      "face": "left"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "plane",
+      "at": [
+       2.5,
+       0,
+       10
+      ]
+     }
+    ],
+    "cars": false,
+    "big": {
+     "text": "PASAPORTE",
+     "sub": "profesión: rey",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.45
+    }
+   },
+   "narration": "Decidieron llevarla a París para restaurarla. Y según se cuenta, Egipto le preparó un pasaporte para viajar."
+  },
+  {
+   "story": {
+    "set": "station",
+    "actors": [
+     {
+      "who": "soldier",
+      "at": [
+       -0.8,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     },
+     {
+      "who": "soldier",
+      "at": [
+       0.8,
+       0,
+       3.2
+      ],
+      "pose": "cheer",
+      "face": "left"
+     }
+    ],
+    "shot": "low",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "cars": false,
+    "icons": [
+     "🎖️",
+     "🇫🇷",
+     "🎺"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Al llegar a Francia, fue recibida con honores militares, como un jefe de Estado."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "La limpiaron, la trataron y la devolvieron a Egipto. ¿Lo sabías? Dímelo en los comentarios."
+  }
+ ]
+}

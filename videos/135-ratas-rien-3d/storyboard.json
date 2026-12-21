@@ -1,0 +1,277 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     },
+     {
+      "emoji": "🐁",
+      "at": [
+       0.8,
+       1.0,
+       3.2
+      ],
+      "size": 0.5
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "table",
+      "at": [
+       0.8,
+       0,
+       3.2
+      ]
+     }
+    ]
+   },
+   "narration": "Las ratas se ríen… cuando les haces cosquillas."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "think"
+     },
+     {
+      "emoji": "🐁",
+      "at": [
+       0.8,
+       1.0,
+       3.2
+      ],
+      "size": 0.5
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "table",
+      "at": [
+       0.8,
+       0,
+       3.2
+      ]
+     },
+     {
+      "m": "tv",
+      "at": [
+       -2,
+       0,
+       5
+      ]
+     }
+    ],
+    "icons": [
+     "🔬",
+     "🎧",
+     "🐀"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Lo descubrió el científico Jaak Panksepp. Usó un aparato que capta sonidos tan agudos… que los humanos no podemos oír."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "emoji": "🐁",
+      "at": [
+       0.8,
+       1.0,
+       3.2
+      ],
+      "size": 0.5
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "table",
+      "at": [
+       0.8,
+       0,
+       3.2
+      ]
+     }
+    ]
+   },
+   "narration": "Cuando les hacía cosquillas en la panza, las ratas soltaban chillidos ultrasónicos. Una especie de risa."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "shock"
+     },
+     {
+      "emoji": "🐁",
+      "at": [
+       0.9,
+       1.0,
+       3.2
+      ],
+      "size": 0.5
+     }
+    ],
+    "shot": "low",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "table",
+      "at": [
+       0.8,
+       0,
+       3.2
+      ]
+     }
+    ],
+    "big": {
+     "text": "JAJAJA",
+     "sub": "(ultrasónico)",
+     "at": 0.45,
+     "y": 0.13,
+     "scale": 0.5
+    }
+   },
+   "narration": "Y lo mejor: después buscaban la mano del científico… para que les hiciera más cosquillas."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "🎮",
+     "🤝",
+     "❤️"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Los científicos creen que esta risa ayuda a las ratas jóvenes a jugar y a hacer amigos."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     },
+     {
+      "emoji": "🐁",
+      "at": [
+       0.8,
+       1.0,
+       3.2
+      ],
+      "size": 0.5
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "table",
+      "at": [
+       0.8,
+       0,
+       3.2
+      ]
+     }
+    ]
+   },
+   "narration": "Así que reír no es solo cosa de humanos. ¿Lo sabías? Dímelo en los comentarios."
+  }
+ ]
+}

@@ -1,0 +1,151 @@
+{
+ "format": "short",
+ "look": "studio",
+ "voice": "auto",
+ "piper": {
+  "pitch": 1.26,
+  "tempo": 1.07,
+  "noise_scale": 0.6,
+  "noise_w": 0.7
+ },
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "title": true,
+   "text": "Encontró su anillo dentro de una zanahoria",
+   "icons": [
+    "🥕"
+   ],
+   "host": {
+    "pose": "shock",
+    "pos": "center"
+   },
+   "narration": "Una mujer encontró su anillo perdido dentro de una zanahoria. Dieciséis años después.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Suecia, 1995",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "👩‍🍳",
+      "label": "Lena"
+     },
+     {
+      "e": "💍"
+     }
+    ],
+    "bg": "room"
+   },
+   "host": "point",
+   "narration": "En mil novecientos noventa y cinco, una mujer en Suecia, Lena Påhlsson, se quitó su anillo de bodas para cocinar.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Y desapareció",
+   "anim": {
+    "type": "reaction",
+    "emoji": "😱",
+    "text": "¿Dónde está?",
+    "at": 0.3
+   },
+   "host": "shock",
+   "narration": "Y cuando lo fue a buscar, ya no estaba. Lo buscó por toda la casa. Nada.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Los años pasan",
+   "anim": {
+    "type": "calendar",
+    "count": "16 años"
+   },
+   "host": "think",
+   "narration": "Pasaron los años. Y se olvidó del anillo.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "2011",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "🌱",
+      "label": "Su jardín"
+     },
+     {
+      "e": "🥕"
+     }
+    ],
+    "arrows": true,
+    "bg": "day"
+   },
+   "host": "point",
+   "narration": "Hasta que en dos mil once, sacando verduras de su jardín, sacó una zanahoria muy rara.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "La sorpresa",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "🥕"
+     },
+     {
+      "e": "💍",
+      "label": "¡Su anillo!"
+     }
+    ],
+    "bg": "day",
+    "caption": "La zanahoria creció dentro"
+   },
+   "host": "cheer",
+   "narration": "¡La zanahoria había crecido justo por dentro de su anillo!",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "¿Cómo llegó ahí?",
+   "text": "Seguramente se fue con las cáscaras al abono",
+   "icons": [
+    "🗑️",
+    "🌱"
+   ],
+   "host": "think",
+   "narration": "Lo más probable es que el anillo se fue con las cáscaras de verdura al abono, y de ahí terminó en la tierra del jardín.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "title": true,
+   "text": "¿Qué has perdido tú?",
+   "icons": [
+    "💍"
+   ],
+   "host": {
+    "pose": "wave",
+    "pos": "center"
+   },
+   "narration": "¿Qué has perdido tú que te gustaría encontrar así? Dímelo en los comentarios.",
+   "world": {
+    "preset": "studio"
+   }
+  }
+ ]
+}

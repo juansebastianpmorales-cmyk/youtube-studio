@@ -1,0 +1,251 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "underwater",
+    "actors": [
+     {
+      "who": "diver",
+      "at": [
+       -1,
+       0,
+       3
+      ],
+      "pose": "shock"
+     },
+     {
+      "emoji": "🦈",
+      "at": [
+       1,
+       1.5,
+       4
+      ],
+      "size": 0.9,
+      "float": true
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "rock",
+      "at": [
+       2,
+       0,
+       6
+      ]
+     }
+    ]
+   },
+   "narration": "Los tiburones existían antes que los árboles."
+  },
+  {
+   "story": {
+    "set": "underwater",
+    "actors": [
+     {
+      "who": "diver",
+      "at": [
+       -1,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "emoji": "🦈",
+      "at": [
+       0.8,
+       1.6,
+       4.5
+      ],
+      "size": 0.9,
+      "move": {
+       "to": [
+        -0.8,
+        1.8,
+        5
+       ],
+       "at": 0.1,
+       "dur": 0.8
+      }
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "big": {
+     "text": "450 millones",
+     "sub": "de años",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.5
+    }
+   },
+   "narration": "Los fósiles más antiguos de tiburones tienen unos cuatrocientos cincuenta millones de años."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.8,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "tree",
+      "at": [
+       1.4,
+       0,
+       5
+      ],
+      "scale": 0.6,
+      "pop": 0.4
+     }
+    ],
+    "dress": false,
+    "extras": false,
+    "big": {
+     "text": "385 millones",
+     "sub": "los primeros árboles",
+     "at": 0.45,
+     "y": 0.13,
+     "scale": 0.5
+    }
+   },
+   "narration": "Y los primeros árboles aparecieron mucho después: hace unos trescientos ochenta y cinco millones de años."
+  },
+  {
+   "story": {
+    "set": "forest",
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       -0.8,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "O sea, los tiburones ya nadaban en los océanos… decenas de millones de años antes del primer bosque."
+  },
+  {
+   "story": {
+    "set": "underwater",
+    "actors": [
+     {
+      "who": "diver",
+      "at": [
+       -1,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     },
+     {
+      "emoji": "🦈",
+      "at": [
+       1,
+       1.5,
+       4
+      ],
+      "size": 0.9,
+      "float": true
+     },
+     {
+      "emoji": "🐢",
+      "at": [
+       -1.8,
+       2.2,
+       5.5
+      ],
+      "size": 0.5,
+      "float": true
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Y sobrevivieron a cinco extinciones masivas, incluida la que acabó con los dinosaurios."
+  },
+  {
+   "story": {
+    "set": "underwater",
+    "actors": [
+     {
+      "who": "diver",
+      "at": [
+       -1,
+       0,
+       3
+      ],
+      "pose": "wave"
+     },
+     {
+      "emoji": "🦈",
+      "at": [
+       1,
+       1.5,
+       4
+      ],
+      "size": 0.8,
+      "float": true
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "¿Te dan miedo los tiburones? Dímelo en los comentarios."
+  }
+ ]
+}

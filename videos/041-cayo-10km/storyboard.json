@@ -1,0 +1,148 @@
+{
+ "format": "short",
+ "look": "studio",
+ "voice": "auto",
+ "piper": {
+  "pitch": 1.26,
+  "tempo": 1.07,
+  "noise_scale": 0.6,
+  "noise_w": 0.7
+ },
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "title": true,
+   "text": "Cayó desde 10 km… y sobrevivió",
+   "icons": [
+    "✈️"
+   ],
+   "host": {
+    "pose": "shock",
+    "pos": "center"
+   },
+   "narration": "Una mujer cayó desde diez kilómetros de altura. Sin paracaídas. Y sobrevivió.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "1972",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "👩‍✈️",
+      "label": "Vesna Vulović"
+     }
+    ],
+    "bg": "day",
+    "grow": true
+   },
+   "host": "point",
+   "narration": "Se llamaba Vesna Vulović, y era azafata en un avión que volaba sobre Europa.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "En pleno vuelo",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     "✈️",
+     "💥"
+    ],
+    "arrows": true,
+    "bg": "day"
+   },
+   "host": "shock",
+   "narration": "De repente, el avión explotó en el aire, a más de diez kilómetros de altura.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "La caída",
+   "stat": {
+    "value": "10 160 m",
+    "label": "de caída: récord Guinness"
+   },
+   "icons": [
+    "⬇️",
+    "🌲"
+   ],
+   "host": "shock",
+   "narration": "Vesna cayó atrapada dentro de un pedazo del avión, más de diez mil metros.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "¿Cómo sobrevivió?",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "🛒",
+      "label": "Atrapada por un carrito"
+     },
+     {
+      "e": "🌲",
+      "label": "Una ladera con nieve"
+     }
+    ],
+    "bg": "snow"
+   },
+   "host": "think",
+   "narration": "Se cree que un carrito de comida la dejó atrapada en su lugar, y que ese pedazo cayó en una ladera con árboles y nieve, que amortiguaron el golpe.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Despertó",
+   "text": "Pasó días en coma y meses en recuperación",
+   "icons": [
+    "🏥",
+    "🩹"
+   ],
+   "host": "point",
+   "narration": "Pasó días en coma y meses recuperándose. Pero volvió a caminar.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Lo más loco",
+   "anim": {
+    "type": "reaction",
+    "emoji": "✈️",
+    "text": "¡Volvió a volar!",
+    "at": 0.3
+   },
+   "host": "cheer",
+   "narration": "Y lo más loco: nunca le tuvo miedo a volar. Decía que no recordaba nada de la caída.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "title": true,
+   "text": "¿Tú volverías a subirte?",
+   "icons": [
+    "✈️"
+   ],
+   "host": {
+    "pose": "wave",
+    "pos": "center"
+   },
+   "narration": "¿Tú te volverías a subir a un avión? Dímelo en los comentarios.",
+   "world": {
+    "preset": "studio"
+   }
+  }
+ ]
+}

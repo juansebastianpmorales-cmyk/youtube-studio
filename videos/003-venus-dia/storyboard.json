@@ -1,0 +1,131 @@
+{
+ "format": "short",
+ "voice": "auto",
+ "style": {
+  "bg": "stars",
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "bg": "stars",
+   "title": true,
+   "text": "Un planeta donde el día dura más que el año",
+   "icons": [
+    "🪐",
+    "🤯"
+   ],
+   "narration": "Existe un planeta donde un día dura más que un año. Y está aquí al lado.",
+   "chips": [
+    "🔥 465 °C",
+    "🌅 Sale por el oeste"
+   ]
+  },
+  {
+   "bg": "stars",
+   "kicker": "Venus",
+   "circles": [
+    {
+     "label": "Tierra",
+     "size": 12742,
+     "color": "#3FA7FF"
+    },
+    {
+     "label": "Venus",
+     "size": 12104,
+     "color": "#E8B86A"
+    }
+   ],
+   "text": "Casi del mismo tamaño que la Tierra",
+   "icons": [
+    "🌍"
+   ],
+   "narration": "Es Venus, nuestro vecino. Es casi del mismo tamaño que la Tierra, pero es un lugar completamente distinto."
+  },
+  {
+   "bg": "stars",
+   "kicker": "Un giro",
+   "anim": {
+    "type": "spin",
+    "slow": "Venus",
+    "fast": "Tierra",
+    "slow_label": "243 días",
+    "fast_label": "1 día"
+   },
+   "icons": [
+    "🔄"
+   ],
+   "narration": "Venus gira sobre sí mismo lentísimo. Una vuelta completa le toma doscientos cuarenta y tres días terrestres."
+  },
+  {
+   "bg": "stars",
+   "kicker": "Un año",
+   "stat": {
+    "value": "225",
+    "label": "días terrestres en dar la vuelta al Sol"
+   },
+   "icons": [
+    "☀️"
+   ],
+   "narration": "Pero darle la vuelta al Sol solo le toma doscientos veinticinco días. O sea, gira sobre sí mismo más despacio de lo que tarda su año."
+  },
+  {
+   "bg": "stars",
+   "kicker": "Al revés",
+   "anim": {
+    "type": "sunrise_west"
+   },
+   "icons": [
+    "🌅"
+   ],
+   "narration": "Y hay más. Venus gira al revés que casi todos los planetas, así que allá el Sol sale por el oeste y se oculta por el este."
+  },
+  {
+   "bg": "stars",
+   "kicker": "Infierno",
+   "icons": [
+    "🔥"
+   ],
+   "narration": "Eso sí, no te gustaría verlo. Su superficie está a unos cuatrocientos sesenta y cinco grados, suficiente para derretir el plomo. Es más caliente que Mercurio, aunque está más lejos del Sol.",
+   "bars": {
+    "title": "Temperatura media",
+    "unit": " °C",
+    "items": [
+     {
+      "label": "Tierra",
+      "value": 15
+     },
+     {
+      "label": "Mercurio",
+      "value": 167
+     },
+     {
+      "label": "Venus",
+      "value": 465,
+      "highlight": true
+     }
+    ]
+   }
+  },
+  {
+   "bg": "stars",
+   "kicker": "¿Por qué?",
+   "anim": {
+    "type": "greenhouse"
+   },
+   "icons": [
+    "☁️"
+   ],
+   "narration": "La culpa es de su atmósfera, llena de dióxido de carbono, que atrapa el calor como un invernadero gigante."
+  },
+  {
+   "bg": "stars",
+   "title": true,
+   "text": "Síguenos para más curiosidades",
+   "icons": [
+    "🪐"
+   ],
+   "narration": "Síguenos para más curiosidades del universo."
+  }
+ ]
+}

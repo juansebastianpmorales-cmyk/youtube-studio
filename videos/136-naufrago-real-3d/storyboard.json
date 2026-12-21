@@ -1,0 +1,309 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "beach",
+    "actors": [
+     {
+      "who": "sailor",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "sad"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "palm",
+      "at": [
+       -2,
+       0,
+       6
+      ]
+     },
+     {
+      "m": "palm",
+      "at": [
+       2.2,
+       0,
+       7
+      ]
+     }
+    ],
+    "label": "Chile, 1704"
+   },
+   "narration": "Este marinero vivió solo en una isla durante más de cuatro años."
+  },
+  {
+   "story": {
+    "set": "beach",
+    "actors": [
+     {
+      "who": "captain",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "who": "sailor",
+      "at": [
+       0.8,
+       0,
+       3.2
+      ],
+      "pose": "shock",
+      "face": "left"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "boat",
+      "at": [
+       0,
+       0,
+       8
+      ]
+     }
+    ],
+    "dress": false,
+    "extras": false
+   },
+   "narration": "Se llamaba Alexander Selkirk. Discutió con su capitán porque pensaba que el barco estaba a punto de hundirse… y pidió que lo dejaran en una isla."
+  },
+  {
+   "story": {
+    "set": "beach",
+    "actors": [
+     {
+      "who": "sailor",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "boat",
+      "at": [
+       2,
+       0,
+       12
+      ]
+     }
+    ],
+    "fx": [
+     {
+      "type": "shake",
+      "at": 0.6,
+      "amount": 6
+     }
+    ]
+   },
+   "narration": "Cuando se arrepintió, ya era tarde. El barco se fue sin él. Por cierto: ese barco sí se hundió después."
+  },
+  {
+   "story": {
+    "set": "forest",
+    "actors": [
+     {
+      "who": "sailor",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "carry"
+     },
+     {
+      "emoji": "🐐",
+      "at": [
+       0.9,
+       0,
+       3.6
+      ],
+      "size": 0.7
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "palm",
+      "at": [
+       2,
+       0,
+       6
+      ]
+     }
+    ],
+    "icons": [
+     "🐐",
+     "🐟",
+     "🔥"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Sobrevivió cazando cabras, comiendo frutas y pescando. Se hizo ropa con piel de cabra."
+  },
+  {
+   "story": {
+    "set": "beach",
+    "actors": [
+     {
+      "who": "sailor",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "think"
+     },
+     {
+      "emoji": "🐈",
+      "at": [
+       0.9,
+       0,
+       3.6
+      ],
+      "size": 0.6
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "big": {
+     "text": "4 años",
+     "sub": "y 4 meses",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.5
+    }
+   },
+   "narration": "Las ratas lo molestaban de noche, así que domesticó gatos salvajes para que lo protegieran."
+  },
+  {
+   "story": {
+    "set": "beach",
+    "actors": [
+     {
+      "who": "sailor",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     },
+     {
+      "who": "captain",
+      "at": [
+       0.8,
+       0,
+       3.2
+      ],
+      "pose": "shock",
+      "face": "left"
+     }
+    ],
+    "shot": "low",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "boat",
+      "at": [
+       1.5,
+       0,
+       7
+      ]
+     }
+    ],
+    "label": "1709"
+   },
+   "narration": "Por fin, un barco lo rescató. Sus historias inspiraron una de las novelas más famosas: Robinson Crusoe."
+  },
+  {
+   "story": {
+    "set": "beach",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "palm",
+      "at": [
+       2,
+       0,
+       6
+      ]
+     }
+    ]
+   },
+   "narration": "Hoy la isla se llama Isla Robinson Crusoe. ¿Tú sobrevivirías? Dímelo en los comentarios."
+  }
+ ]
+}

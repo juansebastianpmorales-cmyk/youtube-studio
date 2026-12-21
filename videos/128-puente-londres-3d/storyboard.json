@@ -1,0 +1,246 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "businessman",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "1968"
+   },
+   "narration": "Un hombre compró un puente de Londres… y se lo llevó al desierto."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "officer",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "🌉",
+     "📉",
+     "🏷️"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "El viejo Puente de Londres se estaba hundiendo en el río. La ciudad decidió venderlo en vez de demolerlo."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "businessman",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "desk",
+      "at": [
+       1,
+       0,
+       3.8
+      ]
+     }
+    ],
+    "big": {
+     "text": "$2,46 M",
+     "sub": "",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "Lo compró Robert McCulloch, un empresario estadounidense, por unos dos millones y medio de dólares."
+  },
+  {
+   "story": {
+    "set": "beach",
+    "actors": [
+     {
+      "who": "sailor",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "carry"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "crate",
+      "at": [
+       0.8,
+       0,
+       3.6
+      ]
+     },
+     {
+      "m": "crate",
+      "at": [
+       1.6,
+       0,
+       4.2
+      ]
+     },
+     {
+      "m": "warship",
+      "at": [
+       -2,
+       0,
+       14
+      ]
+     }
+    ],
+    "icons": [
+     "🧱",
+     "🔢",
+     "🚢"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Lo desarmaron piedra por piedra, numeraron cada bloque… y lo enviaron en barco a través del océano."
+  },
+  {
+   "story": {
+    "set": "desert",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "shock"
+     },
+     {
+      "who": "woman",
+      "at": [
+       0.8,
+       0,
+       3.2
+      ],
+      "pose": "shock",
+      "face": "left"
+     }
+    ],
+    "shot": "low",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "Arizona"
+   },
+   "narration": "Lo volvieron a armar en Lake Havasu City, un pueblo en el desierto de Arizona."
+  },
+  {
+   "story": {
+    "set": "desert",
+    "actors": [
+     {
+      "who": "businessman",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Al principio parecía una locura. Pero el puente se volvió una atracción y el pueblo creció muchísimo."
+  },
+  {
+   "story": {
+    "set": "desert",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Hoy es una de las atracciones turísticas más visitadas de Arizona. ¿Comprarías un puente? Dímelo en los comentarios."
+  }
+ ]
+}

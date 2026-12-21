@@ -1,0 +1,158 @@
+{
+ "format": "short",
+ "look": "studio",
+ "voice": "auto",
+ "piper": {
+  "pitch": 1.26,
+  "tempo": 1.07,
+  "noise_scale": 0.6,
+  "noise_w": 0.7
+ },
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "title": true,
+   "text": "Sobrevivió a 3 barcos que se hundieron o chocaron",
+   "icons": [
+    "🚢"
+   ],
+   "host": {
+    "pose": "shock",
+    "pos": "center"
+   },
+   "narration": "Una mujer estuvo en tres barcos que sufrieron desastres. Y uno de ellos era muy, muy famoso.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Su trabajo",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "👩",
+      "label": "Violet Jessop"
+     }
+    ],
+    "bg": "sea",
+    "grow": true
+   },
+   "host": "point",
+   "narration": "Se llamaba Violet Jessop, y trabajaba atendiendo pasajeros en barcos de lujo.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Barco 1: 1911",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     "🚢",
+     "💥",
+     "🚢"
+    ],
+    "bg": "sea",
+    "caption": "El Olympic choca"
+   },
+   "host": "shock",
+   "narration": "En mil novecientos once, su barco, el Olympic, chocó contra un buque de guerra. Ella salió ilesa.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Barco 2: 1912",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "🧊"
+     },
+     {
+      "e": "🚢",
+      "label": "Titanic"
+     }
+    ],
+    "arrows": true,
+    "bg": "night"
+   },
+   "host": "shock",
+   "narration": "Un año después, se subió al barco hermano del Olympic. Se llamaba Titanic.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Esa noche",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "🛶",
+      "label": "Bote salvavidas 16"
+     },
+     {
+      "e": "👶"
+     }
+    ],
+    "bg": "night"
+   },
+   "host": "think",
+   "narration": "Cuando chocó con el iceberg, la subieron a un bote salvavidas. Y contó que alguien le puso un bebé en los brazos.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Barco 3: 1916",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     "🏥",
+     "🚢",
+     "💥"
+    ],
+    "bg": "sea",
+    "caption": "El Britannic"
+   },
+   "host": "shock",
+   "narration": "Y en mil novecientos dieciséis, como enfermera, estaba en el tercer hermano, el Britannic, cuando explotó y se hundió en la guerra.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Su apodo",
+   "text": "«Miss Insumergible»",
+   "icons": [
+    "🦸‍♀️",
+    "🌊"
+   ],
+   "host": "cheer",
+   "narration": "También sobrevivió. Por eso le dicen Miss Insumergible.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "title": true,
+   "text": "¿Tú te volverías a subir?",
+   "icons": [
+    "🚢"
+   ],
+   "host": {
+    "pose": "wave",
+    "pos": "center"
+   },
+   "narration": "¿Tú te volverías a subir a un barco? Dímelo en los comentarios.",
+   "world": {
+    "preset": "studio"
+   }
+  }
+ ]
+}

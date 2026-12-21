@@ -1,0 +1,260 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "space",
+    "props": [
+     {
+      "m": "satellite",
+      "at": [
+       1.6,
+       1.0,
+       7
+      ],
+      "scale": 2.0,
+      "spin": 12
+     }
+    ],
+    "actors": [
+     {
+      "emoji": "💿",
+      "at": [
+       0,
+       1.4,
+       3.2
+      ],
+      "size": 0.9,
+      "spin": 0.4,
+      "center": true
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     3.5
+    ],
+    "dist": 3.4
+   },
+   "narration": "Hay un disco de oro viajando por el espacio. Y está hecho para que lo encuentren extraterrestres."
+  },
+  {
+   "story": {
+    "set": "station",
+    "props": [
+     {
+      "m": "rocket",
+      "at": [
+       0,
+       0,
+       8
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -1,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "who": "woman",
+      "at": [
+       1,
+       0,
+       3.2
+      ],
+      "pose": "cheer",
+      "face": "left"
+     }
+    ],
+    "fx": [
+     {
+      "type": "smoke",
+      "at": 0.6,
+      "pos": [
+       0,
+       0,
+       8
+      ]
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     2,
+     6
+    ],
+    "dist": 6,
+    "label": "Voyager · 1977"
+   },
+   "narration": "En mil novecientos setenta y siete, la NASA lanzó dos naves, las Voyager. Y cada una lleva un disco de oro."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "props": [
+     {
+      "m": "table",
+      "at": [
+       0,
+       0,
+       3
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       0,
+       0,
+       3.9
+      ],
+      "pose": "think"
+     },
+     {
+      "emoji": "🎵",
+      "at": [
+       -0.5,
+       1.5,
+       3
+      ],
+      "size": 0.35,
+      "float": true
+     },
+     {
+      "emoji": "🗣️",
+      "at": [
+       0.5,
+       1.5,
+       3
+      ],
+      "size": 0.35,
+      "float": true
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.1,
+     3.4
+    ],
+    "dist": 4
+   },
+   "narration": "¿Qué tiene adentro? Saludos en cincuenta y cinco idiomas, sonidos de la Tierra como lluvia, pájaros y risas… y música de todo el mundo."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "props": [
+     {
+      "m": "table",
+      "at": [
+       0,
+       0,
+       3
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       0,
+       0,
+       3.9
+      ],
+      "pose": "point"
+     },
+     {
+      "emoji": "🗺️",
+      "at": [
+       0,
+       1.1,
+       3
+      ],
+      "size": 0.4
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.1,
+     3.4
+    ],
+    "dist": 3.6
+   },
+   "narration": "Y en la tapa, dibujos que explican cómo ponerlo a sonar, y un mapa para encontrar nuestro Sol."
+  },
+  {
+   "story": {
+    "set": "space",
+    "actors": [
+     {
+      "emoji": "🛰️",
+      "at": [
+       0,
+       1.4,
+       3.5
+      ],
+      "size": 0.7,
+      "float": true
+     }
+    ],
+    "shot": "pull",
+    "look": [
+     0,
+     1.4,
+     3.5
+    ],
+    "dist": 3,
+    "big": {
+     "text": "+ 20 mil millones",
+     "sub": "de kilómetros",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "Hoy la Voyager uno ya está a más de veinte mil millones de kilómetros. Es el objeto hecho por humanos más lejano que existe."
+  },
+  {
+   "story": {
+    "set": "space",
+    "actors": [
+     {
+      "emoji": "💿",
+      "at": [
+       0,
+       1.4,
+       3
+      ],
+      "size": 0.6,
+      "spin": 0.4,
+      "center": true
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     3
+    ],
+    "dist": 3.2
+   },
+   "narration": "Puede que nadie lo encuentre nunca. Pero si pasa, sabrán que estuvimos aquí. Si tú pudieras poner una canción en ese disco, ¿cuál sería? Dímelo en los comentarios."
+  }
+ ]
+}

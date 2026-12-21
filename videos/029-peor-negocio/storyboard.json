@@ -1,0 +1,153 @@
+{
+ "format": "short",
+ "look": "studio",
+ "voice": "auto",
+ "piper": {
+  "pitch": 1.26,
+  "tempo": 1.07,
+  "noise_scale": 0.6,
+  "noise_w": 0.7
+ },
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "title": true,
+   "text": "El peor negocio de su vida",
+   "icons": [
+    "🏠"
+   ],
+   "host": {
+    "pose": "shock",
+    "pos": "center"
+   },
+   "narration": "Un abogado hizo el peor negocio de su vida… con una abuelita de noventa años.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Francia, 1965",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "👵",
+      "label": "Jeanne, 90 años"
+     },
+     {
+      "e": "🏠"
+     }
+    ],
+    "bg": "city"
+   },
+   "host": "point",
+   "narration": "Jeanne Calment tenía noventa años y un departamento en el sur de Francia.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "El trato",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "🧑‍💼",
+      "label": "El abogado"
+     },
+     {
+      "e": "🤝"
+     },
+     {
+      "e": "👵"
+     }
+    ],
+    "bg": "room",
+    "caption": "Te pago cada mes… hasta que mueras"
+   },
+   "host": "think",
+   "narration": "Un abogado le propuso un trato: él le pagaría cada mes, y cuando ella muriera, el departamento sería suyo.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Su cálculo",
+   "text": "«Con 90 años, no le queda mucho»",
+   "icons": [
+    "🧮",
+    "😏"
+   ],
+   "host": "shrug",
+   "narration": "Seguro pensó que sería un gran negocio. Pero los años pasaron.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Y pasaron",
+   "anim": {
+    "type": "calendar",
+    "count": "30 años"
+   },
+   "host": "shock",
+   "narration": "Diez años. Veinte. Treinta. Y ella seguía viva.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "1995",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "🧑‍💼",
+      "label": "Murió primero"
+     }
+    ],
+    "bg": "night",
+    "grow": true
+   },
+   "host": "shock",
+   "narration": "En mil novecientos noventa y cinco, el abogado murió. Y ella seguía ahí. Su familia tuvo que seguir pagando.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "El récord",
+   "stat": {
+    "value": "122",
+    "label": "años vivió Jeanne Calment"
+   },
+   "icons": [
+    "🎂",
+    "👵"
+   ],
+   "host": "cheer",
+   "narration": "Jeanne vivió hasta los ciento veintidós años. Es la persona con la vida más larga comprobada de la historia.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "title": true,
+   "text": "¿Tú habrías hecho el trato?",
+   "icons": [
+    "🏠"
+   ],
+   "host": {
+    "pose": "wave",
+    "pos": "center"
+   },
+   "narration": "¿Tú habrías hecho el trato? Dímelo en los comentarios.",
+   "world": {
+    "preset": "studio"
+   }
+  }
+ ]
+}

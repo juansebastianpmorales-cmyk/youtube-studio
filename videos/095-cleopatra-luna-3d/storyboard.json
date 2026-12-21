@@ -1,0 +1,354 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "desert",
+    "actors": [
+     {
+      "who": "noble",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "point",
+      "shirt": "#e0b040"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "Egipto",
+    "dress": false,
+    "props": [
+     {
+      "m": "mountain",
+      "at": [
+       2.5,
+       0,
+       14
+      ],
+      "scale": 0.9,
+      "color": "#d9b36a"
+     },
+     {
+      "m": "mountain",
+      "at": [
+       -3.5,
+       0,
+       17
+      ],
+      "scale": 0.7,
+      "color": "#cfa75e"
+     },
+     {
+      "m": "palm",
+      "at": [
+       -2.6,
+       0,
+       6
+      ]
+     }
+    ]
+   },
+   "narration": "Cleopatra vivió más cerca de la llegada a la Luna… que de la construcción de la Gran Pirámide."
+  },
+  {
+   "story": {
+    "set": "desert",
+    "actors": [
+     {
+      "who": "farmer",
+      "at": [
+       -0.8,
+       0,
+       3
+      ],
+      "pose": "carry"
+     },
+     {
+      "who": "man",
+      "at": [
+       0.8,
+       0,
+       3.2
+      ],
+      "pose": "carry",
+      "face": "left"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "big": {
+     "text": "~2560 a. C.",
+     "sub": "la Gran Pirámide",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.5
+    },
+    "dress": false,
+    "props": [
+     {
+      "m": "mountain",
+      "at": [
+       2.5,
+       0,
+       14
+      ],
+      "scale": 0.9,
+      "color": "#d9b36a"
+     },
+     {
+      "m": "mountain",
+      "at": [
+       -3.5,
+       0,
+       17
+      ],
+      "scale": 0.7,
+      "color": "#cfa75e"
+     },
+     {
+      "m": "palm",
+      "at": [
+       -2.6,
+       0,
+       6
+      ]
+     }
+    ]
+   },
+   "narration": "La Gran Pirámide de Guiza se construyó hace unos cuatro mil quinientos años, alrededor del año dos mil quinientos sesenta antes de Cristo."
+  },
+  {
+   "story": {
+    "set": "desert",
+    "actors": [
+     {
+      "who": "noble",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "think",
+      "shirt": "#e0b040"
+     },
+     {
+      "who": "soldier",
+      "at": [
+       0.9,
+       0,
+       3.3
+      ],
+      "pose": "idle",
+      "face": "left"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "big": {
+     "text": "69 a. C.",
+     "sub": "nace Cleopatra",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.5
+    },
+    "dress": false,
+    "props": [
+     {
+      "m": "mountain",
+      "at": [
+       2.5,
+       0,
+       14
+      ],
+      "scale": 0.9,
+      "color": "#d9b36a"
+     },
+     {
+      "m": "mountain",
+      "at": [
+       -3.5,
+       0,
+       17
+      ],
+      "scale": 0.7,
+      "color": "#cfa75e"
+     },
+     {
+      "m": "palm",
+      "at": [
+       -2.6,
+       0,
+       6
+      ]
+     }
+    ]
+   },
+   "narration": "Cleopatra nació mucho después: en el año sesenta y nueve antes de Cristo. Para ella, la pirámide ya era antiquísima."
+  },
+  {
+   "story": {
+    "set": "moon",
+    "actors": [
+     {
+      "who": "astronaut",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "big": {
+     "text": "1969",
+     "sub": "llegada a la Luna",
+     "at": 0.35,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "Y la llegada a la Luna fue en mil novecientos sesenta y nueve."
+  },
+  {
+   "story": {
+    "set": "desert",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false,
+    "props": [
+     {
+      "m": "mountain",
+      "at": [
+       2.5,
+       0,
+       14
+      ],
+      "scale": 0.9,
+      "color": "#d9b36a"
+     },
+     {
+      "m": "mountain",
+      "at": [
+       -3.5,
+       0,
+       17
+      ],
+      "scale": 0.7,
+      "color": "#cfa75e"
+     },
+     {
+      "m": "palm",
+      "at": [
+       -2.6,
+       0,
+       6
+      ]
+     }
+    ]
+   },
+   "narration": "Haz la cuenta: entre la pirámide y Cleopatra pasaron unos dos mil quinientos años. Entre Cleopatra y la Luna, unos dos mil. El antiguo Egipto duró muchísimo."
+  },
+  {
+   "story": {
+    "set": "desert",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "wave"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false,
+    "props": [
+     {
+      "m": "mountain",
+      "at": [
+       2.5,
+       0,
+       14
+      ],
+      "scale": 0.9,
+      "color": "#d9b36a"
+     },
+     {
+      "m": "mountain",
+      "at": [
+       -3.5,
+       0,
+       17
+      ],
+      "scale": 0.7,
+      "color": "#cfa75e"
+     },
+     {
+      "m": "palm",
+      "at": [
+       -2.6,
+       0,
+       6
+      ]
+     }
+    ]
+   },
+   "narration": "¿Qué otro dato de historia te vuela la cabeza? Dímelo en los comentarios."
+  }
+ ]
+}

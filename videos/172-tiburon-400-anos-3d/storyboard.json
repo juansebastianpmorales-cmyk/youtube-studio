@@ -1,0 +1,180 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "underwater",
+    "actors": [
+     {
+      "emoji": "🦈",
+      "at": [
+       0,
+       1.4,
+       4.4
+      ],
+      "size": 1.1,
+      "float": true
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Este tiburón podría tener más de cuatrocientos años."
+  },
+  {
+   "story": {
+    "set": "underwater",
+    "actors": [
+     {
+      "emoji": "🦈",
+      "at": [
+       0,
+       1.4,
+       4.4
+      ],
+      "size": 1.1,
+      "float": true
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "🧊",
+     "🌊",
+     "🐢"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Es el tiburón de Groenlandia. Vive en aguas heladas y profundas del Atlántico Norte y nada muy, muy despacio."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "Groenlandia, 2016"
+   },
+   "narration": "En dos mil dieciséis, unos científicos estudiaron el cristalino de los ojos de varios de estos tiburones para calcular su edad."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "big": {
+     "text": "~400",
+     "sub": "años",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "El más grande podría tener unos cuatrocientos años, aunque el cálculo tiene un margen grande: entre unos doscientos setenta y quinientos."
+  },
+  {
+   "story": {
+    "set": "underwater",
+    "actors": [
+     {
+      "emoji": "🦈",
+      "at": [
+       0,
+       1.4,
+       4.4
+      ],
+      "size": 1.1,
+      "float": true
+     }
+    ],
+    "shot": "pan",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "big": {
+     "text": "1 cm",
+     "sub": "por año",
+     "at": 0.45,
+     "y": 0.13,
+     "scale": 0.5
+    }
+   },
+   "narration": "Crecen apenas un centímetro al año, y tardan más de un siglo en ser adultos."
+  },
+  {
+   "story": {
+    "set": "beach",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false
+   },
+   "narration": "Es el vertebrado que más vive que se conoce. ¿Lo sabías? Dímelo en los comentarios."
+  }
+ ]
+}

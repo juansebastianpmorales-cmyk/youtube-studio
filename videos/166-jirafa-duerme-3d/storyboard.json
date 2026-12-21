@@ -1,0 +1,235 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "emoji": "🦒",
+      "at": [
+       0.8,
+       1.6,
+       4.2
+      ],
+      "size": 1.3
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "Sabana africana",
+    "dress": false
+   },
+   "narration": "Las jirafas duermen muy poco."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "think"
+     },
+     {
+      "emoji": "🦒",
+      "at": [
+       0.8,
+       1.6,
+       4.2
+      ],
+      "size": 1.3
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false,
+    "icons": [
+     "😴",
+     "⏱️",
+     "🌙"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "En la naturaleza suelen dormir en siestas cortitas, de unos minutos cada una, varias veces al día y en la noche."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "shock"
+     },
+     {
+      "emoji": "🦒",
+      "at": [
+       0.8,
+       1.6,
+       4.2
+      ],
+      "size": 1.3
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false,
+    "big": {
+     "text": "−5 HORAS",
+     "sub": "al día",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "Algunos estudios calculan que en total duermen menos de cinco horas al día, y a veces mucho menos."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "think"
+     },
+     {
+      "emoji": "🦒",
+      "at": [
+       0.8,
+       1.6,
+       4.2
+      ],
+      "size": 1.3
+     },
+     {
+      "emoji": "🦁",
+      "at": [
+       -2.6,
+       0.8,
+       8
+      ],
+      "size": 0.8
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false
+   },
+   "narration": "¿Por qué? Porque una jirafa dormida es presa fácil para los leones. Y levantarse con esas patas tan largas toma tiempo."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "emoji": "🦒",
+      "at": [
+       0.8,
+       1.6,
+       4.2
+      ],
+      "size": 1.3
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false,
+    "icons": [
+     "🦒",
+     "🔄",
+     "💤"
+    ],
+    "icons_at": 0.45
+   },
+   "narration": "Por eso muchas veces descansan de pie. Para un sueño profundo se echan y doblan el cuello hasta apoyar la cabeza en el cuerpo."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false
+   },
+   "narration": "¿Tú cuántas horas duermes? Dímelo en los comentarios."
+  }
+ ]
+}

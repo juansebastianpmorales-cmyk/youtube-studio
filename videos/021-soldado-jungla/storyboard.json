@@ -1,0 +1,142 @@
+{
+ "format": "short",
+ "look": "studio",
+ "voice": "auto",
+ "piper": {
+  "pitch": 1.26,
+  "tempo": 1.07,
+  "noise_scale": 0.6,
+  "noise_w": 0.7
+ },
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "title": true,
+   "text": "Siguió peleando 29 años después",
+   "icons": [
+    "🪖"
+   ],
+   "host": {
+    "pose": "shock",
+    "pos": "center"
+   },
+   "narration": "Un soldado siguió peleando en la selva veintinueve años después de que terminó la guerra.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "1944",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "🪖",
+      "label": "Hiroo Onoda"
+     }
+    ],
+    "bg": "day",
+    "grow": true
+   },
+   "host": "point",
+   "narration": "Se llamaba Hiroo Onoda, un soldado japonés enviado a una isla de Filipinas en mil novecientos cuarenta y cuatro.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Su orden",
+   "text": "Nunca rendirse. Nunca quitarse la vida.",
+   "icons": [
+    "📜"
+   ],
+   "host": "think",
+   "narration": "Su orden era clara: nunca rendirse, pasara lo que pasara.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "1945",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     "📄",
+     "🙄"
+    ],
+    "arrows": true,
+    "bg": "day",
+    "caption": "«La guerra terminó»"
+   },
+   "host": "shrug",
+   "narration": "En mil novecientos cuarenta y cinco la guerra terminó. Le lanzaron volantes avisándole. Pero él pensó que eran una trampa.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Y siguió",
+   "anim": {
+    "type": "calendar",
+    "count": "29 años"
+   },
+   "host": "shock",
+   "narration": "Así que siguió escondido en la selva. Año tras año. Década tras década.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "1974",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "🧑",
+      "label": "Un joven viajero"
+     },
+     {
+      "e": "🪖"
+     }
+    ],
+    "bg": "day"
+   },
+   "host": "point",
+   "narration": "En mil novecientos setenta y cuatro, un joven viajero japonés lo encontró. Pero Onoda dijo que solo se rendiría con una condición.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "La condición",
+   "text": "Que su antiguo jefe viniera a darle la orden",
+   "icons": [
+    "🧓",
+    "📜"
+   ],
+   "host": "shock",
+   "narration": "Que su antiguo comandante viniera en persona a darle la orden. Y el comandante viajó hasta la isla para decírsela.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "title": true,
+   "text": "¿Tú le habrías creído a los volantes?",
+   "icons": [
+    "🪖"
+   ],
+   "host": {
+    "pose": "wave",
+    "pos": "center"
+   },
+   "narration": "¿Tú le habrías creído a los volantes? Dímelo en los comentarios.",
+   "world": {
+    "preset": "studio"
+   }
+  }
+ ]
+}

@@ -1,0 +1,281 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "space",
+    "actors": [
+     {
+      "who": "astronaut",
+      "at": [
+       -0.8,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "nebula": "#e0a050",
+    "big": {
+     "text": "VENUS",
+     "sub": "",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.6
+    }
+   },
+   "narration": "En este planeta, un día dura más que un año entero."
+  },
+  {
+   "story": {
+    "set": "space",
+    "actors": [
+     {
+      "who": "astronaut",
+      "at": [
+       -0.8,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "nebula": "#e0a050",
+    "big": {
+     "text": "225 días",
+     "sub": "su año",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "Es Venus. Para dar una vuelta completa alrededor del Sol, tarda doscientos veinticinco días terrestres. Ese es su año."
+  },
+  {
+   "story": {
+    "set": "desert",
+    "actors": [
+     {
+      "who": "astronaut",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "rock",
+      "at": [
+       -2,
+       0,
+       5
+      ]
+     },
+     {
+      "m": "rock",
+      "at": [
+       -2.6,
+       0,
+       6
+      ],
+      "scale": 1.2
+     },
+     {
+      "m": "rock",
+      "at": [
+       2.8,
+       0,
+       7
+      ],
+      "scale": 1.4
+     }
+    ],
+    "big": {
+     "text": "243 días",
+     "sub": "su día",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.55
+    },
+    "dress": false,
+    "extras": false
+   },
+   "narration": "Pero girar sobre sí mismo le cuesta muchísimo más: unos doscientos cuarenta y tres días. Ese es su día."
+  },
+  {
+   "story": {
+    "set": "desert",
+    "actors": [
+     {
+      "who": "astronaut",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "shock",
+      "walk": {
+       "to": [
+        0.4,
+        0,
+        3
+       ],
+       "at": 0.1,
+       "dur": 0.6
+      }
+     }
+    ],
+    "shot": "pan",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "rock",
+      "at": [
+       2,
+       0,
+       5
+      ]
+     },
+     {
+      "m": "rock",
+      "at": [
+       -2.6,
+       0,
+       6
+      ],
+      "scale": 1.2
+     },
+     {
+      "m": "rock",
+      "at": [
+       2.8,
+       0,
+       7
+      ],
+      "scale": 1.4
+     }
+    ],
+    "dress": false,
+    "extras": false
+   },
+   "narration": "O sea: en Venus, el año termina antes que el día."
+  },
+  {
+   "story": {
+    "set": "desert",
+    "actors": [
+     {
+      "who": "astronaut",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "emoji": "☀️",
+      "at": [
+       -2.2,
+       3,
+       6
+      ],
+      "size": 0.8,
+      "float": true
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "rock",
+      "at": [
+       -2.6,
+       0,
+       6
+      ],
+      "scale": 1.2
+     },
+     {
+      "m": "rock",
+      "at": [
+       2.8,
+       0,
+       7
+      ],
+      "scale": 1.4
+     }
+    ],
+    "label": "El Sol sale por el oeste",
+    "dress": false,
+    "extras": false
+   },
+   "narration": "Y hay algo más raro: Venus gira al revés que casi todos los planetas. Allí el Sol sale por el oeste."
+  },
+  {
+   "story": {
+    "set": "space",
+    "actors": [
+     {
+      "who": "astronaut",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "wave"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "nebula": "#e0a050"
+   },
+   "narration": "¿Te gustaría vivir un día que dura más que un año? Dímelo en los comentarios."
+  }
+ ]
+}

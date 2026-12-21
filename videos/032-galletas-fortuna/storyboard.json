@@ -1,0 +1,140 @@
+{
+ "format": "short",
+ "look": "studio",
+ "voice": "auto",
+ "piper": {
+  "pitch": 1.26,
+  "tempo": 1.07,
+  "noise_scale": 0.6,
+  "noise_w": 0.7
+ },
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "title": true,
+   "text": "Las galletas de la fortuna esconden un secreto",
+   "icons": [
+    "🥠"
+   ],
+   "host": {
+    "pose": "shock",
+    "pos": "center"
+   },
+   "narration": "Las galletas de la fortuna esconden un secreto. Y no es el papelito de adentro.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Lo que todos creen",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "🥠"
+     },
+     {
+      "e": "🥢"
+     }
+    ],
+    "bg": "city",
+    "caption": "¿Vienen de China?"
+   },
+   "host": "think",
+   "narration": "Casi todos creen que vienen de China, porque las regalan en restaurantes chinos.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "En China",
+   "anim": {
+    "type": "reaction",
+    "emoji": "🤷",
+    "text": "¿Galletas de qué?",
+    "at": 0.3
+   },
+   "host": "shrug",
+   "narration": "Pero en China casi nadie las conoce.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Su verdadero origen",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "🇯🇵",
+      "label": "Japón"
+     },
+     {
+      "e": "🍘",
+      "label": "Galletas de Kioto"
+     }
+    ],
+    "bg": "day"
+   },
+   "host": "point",
+   "narration": "Su origen más probable es Japón. En Kioto hacían unas galletas parecidas, con un mensaje doblado adentro.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "El gran salto",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "🧑‍🍳",
+      "label": "Inmigrantes japoneses"
+     },
+     {
+      "e": "🌉",
+      "label": "California"
+     }
+    ],
+    "arrows": true,
+    "bg": "day"
+   },
+   "host": "point",
+   "narration": "Inmigrantes japoneses las llevaron a California a principios del siglo veinte.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "¿Y cómo se volvieron chinas?",
+   "text": "Los restaurantes chinos las adoptaron y se hicieron famosas",
+   "icons": [
+    "🥡",
+    "🥠"
+   ],
+   "host": "think",
+   "narration": "Con los años, los restaurantes chinos de Estados Unidos las empezaron a regalar, y así se hicieron famosas en todo el mundo.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "title": true,
+   "text": "¿Lo sabías?",
+   "icons": [
+    "🥠"
+   ],
+   "host": {
+    "pose": "wave",
+    "pos": "center"
+   },
+   "narration": "O sea, son galletas japonesas, inventadas en Estados Unidos, famosas por restaurantes chinos. ¿Lo sabías? Dímelo en los comentarios.",
+   "world": {
+    "preset": "studio"
+   }
+  }
+ ]
+}

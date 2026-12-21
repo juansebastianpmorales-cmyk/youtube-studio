@@ -1,0 +1,140 @@
+{
+ "format": "short",
+ "look": "studio",
+ "voice": "auto",
+ "piper": {
+  "pitch": 1.26,
+  "tempo": 1.07,
+  "noise_scale": 0.6,
+  "noise_w": 0.7
+ },
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "title": true,
+   "globe": "neptune",
+   "text": "Hay un lugar del espacio que huele a ron",
+   "host": {
+    "pose": "shock",
+    "pos": "center"
+   },
+   "narration": "En el centro de nuestra galaxia hay una nube que huele a ron. Y sabría a frambuesa.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Su nombre",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "☁️",
+      "label": "Sagitario B2"
+     }
+    ],
+    "bg": "night",
+    "grow": true
+   },
+   "host": "point",
+   "narration": "Se llama Sagitario B dos. Es una nube enorme de gas y polvo, cerca del centro de la Vía Láctea.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Lo que buscaban",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "🔭",
+      "label": "Radiotelescopio"
+     },
+     {
+      "e": "🧪",
+      "label": "Moléculas"
+     }
+    ],
+    "bg": "night"
+   },
+   "host": "think",
+   "narration": "En dos mil nueve, unos científicos la estudiaron con un radiotelescopio buscando las moléculas de la vida.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Lo que encontraron",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "🧪",
+      "label": "Formiato de etilo"
+     }
+    ],
+    "bg": "lab",
+    "grow": true
+   },
+   "host": "shock",
+   "narration": "Y encontraron una sustancia llamada formiato de etilo.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "¿Y qué tiene?",
+   "anim": {
+    "type": "emojis",
+    "items": [
+     {
+      "e": "🍓",
+      "label": "Sabor frambuesa"
+     },
+     {
+      "e": "🥃",
+      "label": "Olor a ron"
+     }
+    ],
+    "bg": "lab"
+   },
+   "host": "cheer",
+   "narration": "Es justo lo que le da su sabor a las frambuesas. Y huele a ron.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "kicker": "Pero ojo",
+   "text": "También tiene sustancias muy tóxicas",
+   "icons": [
+    "☠️",
+    "🚫"
+   ],
+   "host": "shrug",
+   "narration": "Pero no te emociones: esa nube también tiene otras sustancias muy tóxicas. Mejor no la pruebes.",
+   "world": {
+    "preset": "studio"
+   }
+  },
+  {
+   "title": true,
+   "text": "¿Lo sabías?",
+   "icons": [
+    "🍓"
+   ],
+   "host": {
+    "pose": "wave",
+    "pos": "center"
+   },
+   "narration": "¿Sabías que el espacio podía oler a ron? Dímelo en los comentarios.",
+   "world": {
+    "preset": "studio"
+   }
+  }
+ ]
+}
