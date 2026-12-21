@@ -39,7 +39,8 @@
       "scale": 0.8
      }
     ],
-    "label": "Islandia, 1963"
+    "label": "Islandia, 1963",
+    "dress": false
    },
    "narration": "Unos pescadores vieron cómo nacía una isla en medio del mar."
   },
@@ -89,7 +90,8 @@
      "💨",
      "❓"
     ],
-    "icons_at": 0.4
+    "icons_at": 0.4,
+    "dress": false
    },
    "narration": "En noviembre de mil novecientos sesenta y tres, la tripulación de un barco vio humo negro saliendo del agua. Pensaron que era un barco en llamas."
   },
@@ -136,7 +138,8 @@
        14
       ]
      }
-    ]
+    ],
+    "dress": false
    },
    "narration": "Pero era un volcán submarino que estaba haciendo erupción. En pocos días ya asomaba una isla nueva."
   },
@@ -179,7 +182,8 @@
      "at": 0.4,
      "y": 0.13,
      "scale": 0.55
-    }
+    },
+    "dress": false
    },
    "narration": "La llamaron Surtsey. Las erupciones siguieron unos tres años y medio, hasta que la isla quedó de más de un kilómetro cuadrado."
   },
@@ -229,7 +233,8 @@
       ],
       "scale": 0.6
      }
-    ]
+    ],
+    "dress": false
    },
    "narration": "Desde entonces casi nadie puede pisarla. Solo algunos científicos van para ver cómo llegan solas las plantas, los insectos y las aves."
   },
@@ -253,7 +258,8 @@
      1.4,
      4
     ],
-    "dist": 4.6
+    "dist": 4.6,
+    "dress": false
    },
    "narration": "Es una isla más joven que muchos abuelos. ¿Te gustaría visitarla? Dímelo en los comentarios."
   }
