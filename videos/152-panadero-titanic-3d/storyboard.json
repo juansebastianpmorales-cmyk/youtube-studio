@@ -1,0 +1,239 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "night",
+    "actors": [
+     {
+      "who": "cook",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "Océano Atlántico, 1912"
+   },
+   "narration": "El panadero del Titanic sobrevivió horas en el agua helada… y se cuenta que tenía un secreto."
+  },
+  {
+   "story": {
+    "set": "night",
+    "actors": [
+     {
+      "who": "cook",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "carry"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "iceberg",
+      "at": [
+       -3,
+       0,
+       14
+      ],
+      "scale": 0.8
+     },
+     {
+      "m": "lifeboat",
+      "at": [
+       1.6,
+       0,
+       5
+      ],
+      "scale": 0.7
+     }
+    ],
+    "icons": [
+     "🚢",
+     "🧊",
+     "🚣"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Se llamaba Charles Joughin y era el jefe de panaderos. Cuando el barco chocó con el iceberg, ayudó a subir gente a los botes."
+  },
+  {
+   "story": {
+    "set": "night",
+    "actors": [
+     {
+      "who": "cook",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "chair",
+      "at": [
+       1.2,
+       0,
+       3.8
+      ],
+      "scale": 0.6
+     }
+    ]
+   },
+   "narration": "También tiró sillas de madera al mar para que sirvieran de flotadores a quienes cayeran al agua."
+  },
+  {
+   "story": {
+    "set": "night",
+    "actors": [
+     {
+      "who": "cook",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "🥃",
+     "🥶",
+     "❓"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Según su propio relato, antes de todo eso había tomado bastante whisky."
+  },
+  {
+   "story": {
+    "set": "beach",
+    "actors": [
+     {
+      "who": "cook",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "swim"
+     }
+    ],
+    "shot": "low",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "big": {
+     "text": "2 HORAS",
+     "sub": "en agua helada",
+     "at": 0.45,
+     "y": 0.13,
+     "scale": 0.5
+    }
+   },
+   "narration": "Cuando el barco se hundió, quedó en el agua helada. Contó que estuvo unas dos horas ahí antes de llegar a un bote."
+  },
+  {
+   "story": {
+    "set": "beach",
+    "actors": [
+     {
+      "who": "cook",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     },
+     {
+      "who": "sailor",
+      "at": [
+       0.8,
+       0,
+       3.2
+      ],
+      "pose": "wave"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Lo rescataron con apenas los pies hinchados. Algunos creen que el alcohol lo ayudó… aunque los médicos dicen que normalmente hace lo contrario."
+  },
+  {
+   "story": {
+    "set": "beach",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "¿Fue suerte, frío… o el whisky? Dímelo en los comentarios."
+  }
+ ]
+}

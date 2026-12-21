@@ -1,0 +1,238 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.3,
+       0,
+       3
+      ],
+      "pose": "walk"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "Suiza, 1941",
+    "props": [
+     {
+      "m": "dog",
+      "at": [
+       0.9,
+       0,
+       3.4
+      ],
+      "scale": 0.8
+     }
+    ]
+   },
+   "narration": "Un paseo con su perro le dio a este hombre la idea de un invento."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.3,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "🐕",
+     "🌿",
+     "😩"
+    ],
+    "icons_at": 0.4,
+    "props": [
+     {
+      "m": "dog",
+      "at": [
+       0.9,
+       0,
+       3.4
+      ],
+      "scale": 0.8
+     },
+     {
+      "m": "bush",
+      "at": [
+       1.8,
+       0,
+       5
+      ]
+     }
+    ]
+   },
+   "narration": "Se llamaba George de Mestral, un ingeniero suizo. Al volver de caminar, su ropa y el pelo de su perro estaban llenos de cadillos."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "🔬",
+     "📎",
+     "📎"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "En vez de solo quitarlos, los miró con un microscopio. Vio que tenían cientos de ganchitos diminutos."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Esos ganchos se atoraban en cualquier cosa con bucles, como la tela o el pelo. Y pensó: puedo copiar eso."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.2,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "pan",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "big": {
+     "text": "GANCHOS",
+     "sub": "+ BUCLES",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.5
+    }
+   },
+   "narration": "Le tomó años lograrlo: una cinta con ganchitos y otra con bucles que se pegan y se despegan con un tirón."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     },
+     {
+      "who": "woman",
+      "at": [
+       0.7,
+       0,
+       3.2
+      ],
+      "pose": "wave"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Así nació el velcro, que hoy usamos en tenis, mochilas y hasta en trajes de astronauta."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "La naturaleza lo inventó primero. ¿Tienes algo con velcro? Dímelo en los comentarios."
+  }
+ ]
+}

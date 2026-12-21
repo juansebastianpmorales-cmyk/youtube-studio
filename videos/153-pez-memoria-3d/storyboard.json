@@ -1,0 +1,224 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "emoji": "🐠",
+      "at": [
+       0.7,
+       1.2,
+       3.4
+      ],
+      "size": 0.6,
+      "float": true
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Dicen que los peces dorados solo recuerdan tres segundos. Pero eso es falso."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "think"
+     },
+     {
+      "emoji": "🐠",
+      "at": [
+       0.7,
+       1.2,
+       3.4
+      ],
+      "size": 0.6,
+      "float": true
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "🧪",
+     "🐟",
+     "🍤"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Científicos han hecho experimentos con ellos: les enseñan a empujar una palanca o a ir a un lugar para recibir comida."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "shock"
+     },
+     {
+      "emoji": "🐠",
+      "at": [
+       0.7,
+       1.2,
+       3.4
+      ],
+      "size": 0.6,
+      "float": true
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "big": {
+     "text": "MESES",
+     "sub": "no segundos",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "Y los peces aprendieron. Algunos recordaban el truco semanas e incluso meses después."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "girl",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "wave"
+     },
+     {
+      "emoji": "🐠",
+      "at": [
+       0.7,
+       1.2,
+       3.4
+      ],
+      "size": 0.6,
+      "float": true
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Hasta pueden aprender a qué hora les dan de comer y esperar en la parte de la pecera donde cae la comida."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "girl",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "think"
+     },
+     {
+      "emoji": "🐠",
+      "at": [
+       0.7,
+       1.2,
+       3.4
+      ],
+      "size": 0.6,
+      "float": true
+     }
+    ],
+    "shot": "pan",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "🎵",
+     "🔴",
+     "🔵"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Algunos estudios dicen que incluso reconocen sonidos o colores que se usaron para entrenarlos."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Así que la próxima vez que veas un pez dorado, quizá él sí se acuerde de ti. ¿Tienes peces? Dímelo en los comentarios."
+  }
+ ]
+}
