@@ -31,13 +31,13 @@
     "label": "Isla de Pascua",
     "props": [
      {
-      "m": "statue",
+      "m": "moai",
       "at": [
        1,
        0,
        5
       ],
-      "scale": 1.6,
+      "scale": 1.44,
       "color": "#7d7468"
      }
     ]
@@ -73,23 +73,23 @@
     "icons_at": 0.4,
     "props": [
      {
-      "m": "statue",
+      "m": "moai",
       "at": [
        1.2,
        0,
        6
       ],
-      "scale": 1.8,
+      "scale": 1.62,
       "color": "#7d7468"
      },
      {
-      "m": "statue",
+      "m": "moai",
       "at": [
        -2,
        0,
        8
       ],
-      "scale": 1.6,
+      "scale": 1.44,
       "color": "#7d7468"
      }
     ]
@@ -119,13 +119,13 @@
     "dist": 4.6,
     "props": [
      {
-      "m": "statue",
+      "m": "moai",
       "at": [
        1.2,
        0,
        5
       ],
-      "scale": 1.6,
+      "scale": 1.44,
       "color": "#7d7468"
      }
     ]
@@ -169,13 +169,13 @@
     ],
     "props": [
      {
-      "m": "statue",
+      "m": "moai",
       "at": [
        1,
        0,
        5
       ],
-      "scale": 2.2,
+      "scale": 1.98,
       "color": "#7d7468"
      }
     ]
@@ -211,13 +211,13 @@
     "icons_at": 0.4,
     "props": [
      {
-      "m": "statue",
+      "m": "moai",
       "at": [
        1.2,
        0,
        6
       ],
-      "scale": 1.8,
+      "scale": 1.62,
       "color": "#7d7468"
      }
     ]
@@ -247,13 +247,13 @@
     "dist": 4.6,
     "props": [
      {
-      "m": "statue",
+      "m": "moai",
       "at": [
        1.2,
        0,
        6
       ],
-      "scale": 1.6,
+      "scale": 1.44,
       "color": "#7d7468"
      }
     ]

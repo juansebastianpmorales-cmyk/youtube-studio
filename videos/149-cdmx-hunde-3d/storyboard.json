@@ -167,12 +167,13 @@
     "dist": 4.6,
     "props": [
      {
-      "m": "statue",
+      "m": "column",
       "at": [
        1.6,
        0,
        6
-      ]
+      ],
+      "scale": 1.0
      }
     ],
     "cars": false,
