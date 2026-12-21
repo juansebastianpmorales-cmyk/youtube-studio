@@ -27,7 +27,8 @@
      1.4,
      4
     ],
-    "dist": 4.6
+    "dist": 4.6,
+    "dress": false
    },
    "narration": "El desierto más grande del mundo no es de arena… es de hielo."
   },
@@ -110,7 +111,8 @@
       ],
       "scale": 0.6
      }
-    ]
+    ],
+    "dress": false
    },
    "narration": "Y la Antártida cumple: en gran parte de su interior cae muy poca nieve al año, menos que en muchos desiertos de arena."
   },
@@ -141,7 +143,8 @@
      "at": 0.4,
      "y": 0.13,
      "scale": 0.55
-    }
+    },
+    "dress": false
    },
    "narration": "Mide unos catorce millones de kilómetros cuadrados. Más grande que el Sahara."
   },
@@ -170,7 +173,8 @@
      {
       "type": "snow"
      }
-    ]
+    ],
+    "dress": false
    },
    "narration": "Ahí se midió una de las temperaturas más frías de la Tierra: casi noventa grados bajo cero."
   },
@@ -194,7 +198,8 @@
      1.4,
      4
     ],
-    "dist": 4.6
+    "dist": 4.6,
+    "dress": false
    },
    "narration": "Así que el desierto más grande está lleno de hielo. ¿Lo sabías? Dímelo en los comentarios."
   }
