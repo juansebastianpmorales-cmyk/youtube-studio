@@ -1,0 +1,213 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "beach",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "Mar Muerto",
+    "dress": false
+   },
+   "narration": "En este mar es casi imposible hundirse."
+  },
+  {
+   "story": {
+    "set": "beach",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false,
+    "icons": [
+     "🧂",
+     "💧",
+     "🗺️"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Se llama Mar Muerto y está entre Jordania, Israel y Palestina. Es en realidad un lago muy, muy salado."
+  },
+  {
+   "story": {
+    "set": "beach",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false,
+    "big": {
+     "text": "×10",
+     "sub": "más sal",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "Tiene alrededor de diez veces más sal que el océano. Esa agua tan densa empuja tu cuerpo hacia arriba."
+  },
+  {
+   "story": {
+    "set": "beach",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "lie"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false,
+    "icons": [
+     "🏊",
+     "📰",
+     "😎"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Por eso la gente flota sin esfuerzo, incluso acostada leyendo un periódico."
+  },
+  {
+   "story": {
+    "set": "beach",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "sad"
+     }
+    ],
+    "shot": "pan",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false
+   },
+   "narration": "Con tanta sal casi no hay peces ni plantas; solo algunos microbios. Por eso le dicen «muerto»."
+  },
+  {
+   "story": {
+    "set": "beach",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false,
+    "big": {
+     "text": "−430 m",
+     "sub": "bajo el nivel del mar",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.5
+    }
+   },
+   "narration": "Además, su orilla es uno de los lugares más bajos de la Tierra: más de cuatrocientos metros bajo el nivel del mar."
+  },
+  {
+   "story": {
+    "set": "beach",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false
+   },
+   "narration": "¿Te gustaría flotar ahí? Dímelo en los comentarios."
+  }
+ ]
+}

@@ -1,0 +1,236 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "woman",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "wave"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "Roma, Italia",
+    "cars": false,
+    "props": [
+     {
+      "m": "fountain",
+      "at": [
+       1.6,
+       0,
+       6
+      ],
+      "scale": 1.2
+     }
+    ]
+   },
+   "narration": "En esta fuente la gente tira más de un millón de euros al año."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "woman",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "carry"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "cars": false,
+    "icons": [
+     "🪙",
+     "🔙",
+     "🇮🇹"
+    ],
+    "icons_at": 0.4,
+    "props": [
+     {
+      "m": "fountain",
+      "at": [
+       1.6,
+       0,
+       6
+      ],
+      "scale": 1.2
+     }
+    ]
+   },
+   "narration": "Es la Fontana di Trevi. La tradición dice que si lanzas una moneda de espaldas por encima del hombro, volverás a Roma."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "cars": false,
+    "big": {
+     "text": "1.5 MILLONES",
+     "sub": "de euros al año",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.5
+    },
+    "props": [
+     {
+      "m": "moneybag",
+      "at": [
+       1,
+       0,
+       3.6
+      ],
+      "scale": 0.7
+     }
+    ]
+   },
+   "narration": "Según informes, se juntan alrededor de un millón y medio de euros cada año."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "officer",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "carry"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "cars": false,
+    "props": [
+     {
+      "m": "moneybag",
+      "at": [
+       1,
+       0,
+       3.6
+      ],
+      "scale": 0.7
+     }
+    ]
+   },
+   "narration": "Trabajadores de la ciudad recogen las monedas con regularidad."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "woman",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     },
+     {
+      "who": "kid",
+      "at": [
+       0.6,
+       0,
+       3.2
+      ],
+      "pose": "cheer"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "cars": false,
+    "icons": [
+     "🍞",
+     "🤝",
+     "❤️"
+    ],
+    "icons_at": 0.4,
+    "props": []
+   },
+   "narration": "Y ese dinero se dona en gran parte a Cáritas, una organización que ayuda a personas necesitadas."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "cars": false,
+    "props": []
+   },
+   "narration": "¿Tú lanzarías una moneda? Dímelo en los comentarios."
+  }
+ ]
+}

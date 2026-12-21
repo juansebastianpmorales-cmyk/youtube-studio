@@ -1,0 +1,212 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "Japón, 2011",
+    "fx": [
+     {
+      "type": "shake",
+      "at": 0.3,
+      "amount": 10
+     }
+    ]
+   },
+   "narration": "Un terremoto hizo que los días en la Tierra fueran un poquito más cortos."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "fall"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "fx": [
+     {
+      "type": "shake",
+      "at": 0.3,
+      "amount": 12
+     }
+    ],
+    "big": {
+     "text": "9.0",
+     "sub": "magnitud",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "En marzo de dos mil once ocurrió en Japón uno de los terremotos más fuertes jamás medidos: de magnitud nueve."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "🌍",
+     "⚖️",
+     "🔄"
+    ],
+    "icons_at": 0.4,
+    "props": [
+     {
+      "m": "tv",
+      "at": [
+       1,
+       0,
+       3.8
+      ],
+      "scale": 0.7
+     }
+    ]
+   },
+   "narration": "Fue tan potente que movió un poco la masa del planeta, acercándola más a su centro."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "clock",
+      "at": [
+       1,
+       0,
+       3.6
+      ],
+      "scale": 0.7
+     }
+    ]
+   },
+   "narration": "Es como una patinadora que gira y encoge los brazos: gira un poquito más rápido."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "pan",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "big": {
+     "text": "1.8 µs",
+     "sub": "más corto",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "Científicos de la NASA calcularon que el día se acortó unos 1.8 microsegundos. Eso es menos de una millonésima de segundo… casi dos."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Nadie lo nota, pero la Tierra cambió. ¿Lo sabías? Dímelo en los comentarios."
+  }
+ ]
+}

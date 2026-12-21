@@ -1,0 +1,191 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "underwater",
+    "actors": [
+     {
+      "emoji": "🐋",
+      "at": [
+       0,
+       1.6,
+       6
+      ],
+      "size": 1.6,
+      "float": true
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "El corazón más grande del mundo late dentro de este animal."
+  },
+  {
+   "story": {
+    "set": "underwater",
+    "actors": [
+     {
+      "emoji": "🐋",
+      "at": [
+       0,
+       1.6,
+       6
+      ],
+      "size": 1.6,
+      "float": true
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "big": {
+     "text": "30 m",
+     "sub": "de largo",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "La ballena azul es el animal más grande que ha existido. Puede medir unos treinta metros, más que una cancha de básquetbol."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "Canadá, 2014",
+    "big": {
+     "text": "180 kg",
+     "sub": "un solo corazón",
+     "at": 0.45,
+     "y": 0.13,
+     "scale": 0.5
+    }
+   },
+   "narration": "En dos mil catorce, unos científicos de Canadá conservaron el corazón de una ballena azul. Pesaba unos ciento ochenta kilos."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "cart",
+      "at": [
+       1,
+       0,
+       3.8
+      ],
+      "scale": 0.9
+     }
+    ]
+   },
+   "narration": "Era más o menos del tamaño de un carrito de golf."
+  },
+  {
+   "story": {
+    "set": "underwater",
+    "actors": [
+     {
+      "emoji": "🐋",
+      "at": [
+       0,
+       1.6,
+       6
+      ],
+      "size": 1.6,
+      "float": true
+     }
+    ],
+    "shot": "pan",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "❤️",
+     "🐢",
+     "🫧"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Cuando la ballena bucea, su corazón late muy lento, a veces solo dos veces por minuto, para ahorrar oxígeno."
+  },
+  {
+   "story": {
+    "set": "beach",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false
+   },
+   "narration": "Y se dice que su latido se puede detectar a más de un kilómetro… según estimaciones. ¿Lo sabías? Dímelo en los comentarios."
+  }
+ ]
+}
