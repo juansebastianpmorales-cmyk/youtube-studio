@@ -1,0 +1,276 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "beach",
+    "actors": [
+     {
+      "who": "soldier",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "Zanzíbar, 1896"
+   },
+   "narration": "La guerra más corta de la historia duró… unos treinta y ocho minutos."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "emperor",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "who": "officer",
+      "at": [
+       0.8,
+       0,
+       3.2
+      ],
+      "pose": "shock",
+      "face": "left"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "👑",
+     "🇬🇧",
+     "⚠️"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Zanzíbar era una isla de África. Cuando murió su sultán, otro hombre tomó el poder sin el permiso de los británicos."
+  },
+  {
+   "story": {
+    "set": "beach",
+    "actors": [
+     {
+      "who": "captain",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "warship",
+      "at": [
+       0.5,
+       0,
+       12
+      ],
+      "scale": 1.2
+     },
+     {
+      "m": "clock",
+      "at": [
+       -2,
+       0,
+       5
+      ]
+     }
+    ],
+    "big": {
+     "text": "9:00",
+     "sub": "ultimátum",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "Los británicos le dieron un ultimátum: debía irse antes de las nueve de la mañana."
+  },
+  {
+   "story": {
+    "set": "beach",
+    "actors": [
+     {
+      "who": "soldier",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "low",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "warship",
+      "at": [
+       0.5,
+       0,
+       12
+      ],
+      "scale": 1.2
+     }
+    ],
+    "fx": [
+     {
+      "type": "explosion",
+      "at": 0.4,
+      "pos": [
+       -2,
+       2,
+       14
+      ]
+     },
+     {
+      "type": "shake",
+      "at": 0.4,
+      "amount": 14
+     }
+    ]
+   },
+   "narration": "No se fue. A las nueve y dos minutos, los barcos británicos empezaron a disparar contra el palacio."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "officer",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "think"
+     },
+     {
+      "who": "soldier",
+      "at": [
+       0.8,
+       0,
+       3.2
+      ],
+      "pose": "sad",
+      "face": "left"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "fx": [
+     {
+      "type": "smoke",
+      "at": 0.1,
+      "pos": [
+       2.5,
+       0,
+       10
+      ]
+     }
+    ]
+   },
+   "narration": "En menos de una hora, el palacio quedó destruido y el nuevo sultán huyó."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "officer",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "⏱️",
+     "🏆",
+     "📖"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Fue tan rápida que entró al libro de los récords como la guerra más corta jamás registrada."
+  },
+  {
+   "story": {
+    "set": "beach",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "¿Sabías que existió una guerra así de corta? Dímelo en los comentarios."
+  }
+ ]
+}

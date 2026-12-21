@@ -1,0 +1,278 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "clock",
+      "at": [
+       1.5,
+       0,
+       6
+      ],
+      "scale": 2.5
+     }
+    ],
+    "label": "Londres, 1949"
+   },
+   "narration": "Unos pájaros atrasaron el reloj más famoso de Londres."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "who": "woman",
+      "at": [
+       0.8,
+       0,
+       3.2
+      ],
+      "pose": "idle",
+      "face": "left"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "clock",
+      "at": [
+       1.5,
+       0,
+       7
+      ],
+      "scale": 2.5
+     }
+    ],
+    "icons": [
+     "🕰️",
+     "🔔",
+     "🇬🇧"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "El Big Ben es la gran campana de la torre del reloj del Parlamento británico. Es famoso por ser muy puntual."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "emoji": "🐦",
+      "at": [
+       -0.4,
+       2.2,
+       4
+      ],
+      "size": 0.4
+     },
+     {
+      "emoji": "🐦",
+      "at": [
+       0.2,
+       2.4,
+       4
+      ],
+      "size": 0.4
+     },
+     {
+      "emoji": "🐦",
+      "at": [
+       0.8,
+       2.2,
+       4.2
+      ],
+      "size": 0.4
+     },
+     {
+      "emoji": "🐦",
+      "at": [
+       0.3,
+       2.0,
+       3.8
+      ],
+      "size": 0.4
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "clock",
+      "at": [
+       0.3,
+       0,
+       6
+      ],
+      "scale": 3.0
+     }
+    ]
+   },
+   "narration": "Pero una noche de agosto, una gran bandada de estorninos se posó sobre el minutero del reloj."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "low",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "clock",
+      "at": [
+       1.5,
+       0,
+       6
+      ],
+      "scale": 2.5
+     }
+    ],
+    "big": {
+     "text": "4,5 min",
+     "sub": "de retraso",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "Eran tantos que su peso frenó la aguja. El reloj se atrasó más de cuatro minutos."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "officer",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "clock",
+      "at": [
+       1.5,
+       0,
+       6
+      ],
+      "scale": 2.5
+     }
+    ],
+    "icons": [
+     "❄️",
+     "☀️",
+     "🔨"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "No es la única vez que el reloj tuvo problemas: también se ha detenido por nieve, por calor… y hasta por un martillo olvidado."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "clock",
+      "at": [
+       1.5,
+       0,
+       6
+      ],
+      "scale": 2.5
+     }
+    ]
+   },
+   "narration": "Para ajustarlo con precisión, a veces le ponen monedas sobre el péndulo. ¿Lo sabías? Dímelo en los comentarios."
+  }
+ ]
+}
