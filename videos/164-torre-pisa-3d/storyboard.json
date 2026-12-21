@@ -1,0 +1,226 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "Italia, 1178",
+    "props": [
+     {
+      "m": "tower",
+      "at": [
+       1.2,
+       0,
+       7
+      ],
+      "scale": 1.0
+     }
+    ]
+   },
+   "narration": "Esta torre empezó a inclinarse… antes de terminarla."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "farmer",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "carry"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false,
+    "icons": [
+     "🧱",
+     "🏗️",
+     "🟫"
+    ],
+    "icons_at": 0.4,
+    "props": [
+     {
+      "m": "tower",
+      "at": [
+       1.2,
+       0,
+       7
+      ],
+      "scale": 0.6
+     }
+    ]
+   },
+   "narration": "La Torre de Pisa se empezó a construir en mil ciento setenta y tres. Pero el suelo era blando, de arcilla y arena."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "farmer",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false,
+    "props": [
+     {
+      "m": "tower",
+      "at": [
+       1.2,
+       0,
+       7
+      ],
+      "scale": 0.7
+     }
+    ]
+   },
+   "narration": "Cuando iban en el tercer piso, ya se estaba ladeando. La obra se detuvo por casi cien años, en parte por guerras."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "tower",
+      "at": [
+       1.2,
+       0,
+       7
+      ],
+      "scale": 1.0
+     }
+    ]
+   },
+   "narration": "Al seguir construyendo, intentaron corregirla haciendo los pisos de arriba un poco torcidos hacia el otro lado."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "big": {
+     "text": "-40 cm",
+     "sub": "de inclinación",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.55
+    },
+    "props": [
+     {
+      "m": "tower",
+      "at": [
+       1.2,
+       0,
+       7
+      ],
+      "scale": 1.0
+     }
+    ]
+   },
+   "narration": "En los años noventa la cerraron al público. Los ingenieros sacaron tierra de debajo con cuidado y la enderezaron unos cuarenta centímetros."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Hoy sigue inclinada, pero mucho más estable. ¿Te tomarías la foto «sosteniéndola»? Dímelo en los comentarios."
+  }
+ ]
+}

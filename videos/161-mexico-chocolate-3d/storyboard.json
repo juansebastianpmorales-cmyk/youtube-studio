@@ -1,0 +1,219 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "forest",
+    "actors": [
+     {
+      "who": "noble",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "idle"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "Mesoamérica",
+    "props": [
+     {
+      "m": "cup",
+      "at": [
+       0.9,
+       0,
+       3.6
+      ],
+      "scale": 0.6
+     }
+    ]
+   },
+   "narration": "Mucho antes de ser un dulce, el chocolate era una bebida amarga."
+  },
+  {
+   "story": {
+    "set": "forest",
+    "actors": [
+     {
+      "who": "farmer",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "carry"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "🌱",
+     "🌶️",
+     "💧"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Los olmecas, mayas y mexicas cultivaban el cacao. Molían sus semillas y las mezclaban con agua, chile y especias."
+  },
+  {
+   "story": {
+    "set": "street",
+    "actors": [
+     {
+      "who": "noble",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "who": "farmer",
+      "at": [
+       0.7,
+       0,
+       3.2
+      ],
+      "pose": "carry",
+      "face": "left"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "big": {
+     "text": "CACAO",
+     "sub": "= dinero",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.55
+    },
+    "cars": false
+   },
+   "narration": "Las semillas de cacao eran tan valiosas que se usaban como dinero para comprar cosas."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "emperor",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "cup",
+      "at": [
+       0.8,
+       0,
+       3.6
+      ],
+      "scale": 0.6
+     }
+    ]
+   },
+   "narration": "Según los cronistas, al emperador Moctezuma le servían grandes cantidades de esta bebida espumosa."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "noble",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "pan",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "⛵",
+     "🍬",
+     "☕"
+    ],
+    "icons_at": 0.4,
+    "props": [
+     {
+      "m": "cup",
+      "at": [
+       0.8,
+       0,
+       3.6
+      ],
+      "scale": 0.6
+     }
+    ]
+   },
+   "narration": "Los españoles la llevaron a Europa, donde le agregaron azúcar. Ahí empezó a volverse dulce."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Así que el chocolate que comes tiene raíces en México y Centroamérica. ¿Lo sabías? Dímelo en los comentarios."
+  }
+ ]
+}

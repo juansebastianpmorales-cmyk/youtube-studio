@@ -1,0 +1,212 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "desert",
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "Argelia",
+    "dress": false,
+    "props": [
+     {
+      "m": "cactus",
+      "at": [
+       1.2,
+       0,
+       4
+      ],
+      "scale": 0.6
+     }
+    ]
+   },
+   "narration": "Ha nevado en el desierto del Sahara."
+  },
+  {
+   "story": {
+    "set": "desert",
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false,
+    "icons": [
+     "☀️",
+     "🌙",
+     "🥶"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Cerca del pueblo de Ain Sefra, en Argelia, a la entrada del desierto, hace mucho calor de día… pero en invierno las noches pueden ser muy frías."
+  },
+  {
+   "story": {
+    "set": "desert",
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false,
+    "fx": [
+     {
+      "type": "snow"
+     }
+    ]
+   },
+   "narration": "En febrero de mil novecientos setenta y nueve cayó nieve sobre las dunas rojas. La gente no lo podía creer."
+  },
+  {
+   "story": {
+    "set": "desert",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     },
+     {
+      "who": "ranger",
+      "at": [
+       0.7,
+       0,
+       3.2
+      ],
+      "pose": "wave",
+      "face": "left"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false,
+    "fx": [
+     {
+      "type": "snow"
+     }
+    ],
+    "big": {
+     "text": "NIEVE",
+     "sub": "en el Sahara",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "Y volvió a pasar varias veces, por ejemplo en dos mil dieciséis y dos mil dieciocho."
+  },
+  {
+   "story": {
+    "set": "desert",
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "pan",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false,
+    "icons": [
+     "❄️",
+     "☀️",
+     "💧"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Normalmente se derrite en pocas horas, cuando sale el sol."
+  },
+  {
+   "story": {
+    "set": "desert",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false
+   },
+   "narration": "Arena con nieve: algo que casi nadie se imagina. ¿Te gustaría verlo? Dímelo en los comentarios."
+  }
+ ]
+}

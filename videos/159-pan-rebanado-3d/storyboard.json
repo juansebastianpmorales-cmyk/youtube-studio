@@ -1,0 +1,210 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "cook",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "idle"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "Estados Unidos, 1928",
+    "props": [
+     {
+      "m": "croissant",
+      "at": [
+       0.9,
+       0,
+       3.6
+      ],
+      "scale": 0.6
+     }
+    ]
+   },
+   "narration": "Antes de mil novecientos veintiocho, el pan de caja no se vendía rebanado."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "⚙️",
+     "🍞",
+     "🔪"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Un inventor llamado Otto Rohwedder pasó años construyendo una máquina para cortar pan en rebanadas iguales."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "sad"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "fx": [
+     {
+      "type": "smoke",
+      "at": 0.3,
+      "pos": [
+       3.6,
+       0,
+       13
+      ]
+     }
+    ]
+   },
+   "narration": "Según se cuenta, un incendio destruyó su primer prototipo y sus planos. Tuvo que empezar de nuevo."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     },
+     {
+      "who": "cook",
+      "at": [
+       0.8,
+       0,
+       3.2
+      ],
+      "pose": "wave",
+      "face": "left"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "big": {
+     "text": "1928",
+     "sub": "primer pan rebanado",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "En mil novecientos veintiocho, una panadería de Misuri fue la primera en vender pan ya rebanado con su máquina."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "woman",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "walk"
+     },
+     {
+      "who": "kid",
+      "at": [
+       0.6,
+       0,
+       3.2
+      ],
+      "pose": "cheer"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Fue un éxito: en pocos años casi todo el pan de caja se vendía así."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Por eso en inglés dicen que algo genial es «lo mejor desde el pan rebanado». ¿Lo sabías? Dímelo en los comentarios."
+  }
+ ]
+}

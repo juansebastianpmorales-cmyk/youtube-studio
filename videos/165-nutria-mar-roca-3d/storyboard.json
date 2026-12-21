@@ -1,0 +1,196 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "beach",
+    "actors": [
+     {
+      "emoji": "🦦",
+      "at": [
+       0.3,
+       1.0,
+       3.4
+      ],
+      "size": 0.8,
+      "float": true
+     },
+     {
+      "who": "kid",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false
+   },
+   "narration": "Las nutrias marinas usan piedras como herramientas."
+  },
+  {
+   "story": {
+    "set": "beach",
+    "actors": [
+     {
+      "emoji": "🦦",
+      "at": [
+       0.3,
+       1.0,
+       3.4
+      ],
+      "size": 0.8,
+      "float": true
+     },
+     {
+      "who": "ranger",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false,
+    "icons": [
+     "🪨",
+     "🐚",
+     "💥"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Flotan boca arriba y se ponen una piedra sobre la panza. Luego golpean contra ella almejas y erizos hasta abrirlos."
+  },
+  {
+   "story": {
+    "set": "beach",
+    "actors": [
+     {
+      "emoji": "🦦",
+      "at": [
+       0.3,
+       1.0,
+       3.4
+      ],
+      "size": 0.8,
+      "float": true
+     },
+     {
+      "who": "ranger",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false,
+    "big": {
+     "text": "SU PIEDRA",
+     "sub": "favorita",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "Algunas guardan su piedra favorita en una bolsita de piel bajo el brazo, para usarla otra vez."
+  },
+  {
+   "story": {
+    "set": "beach",
+    "actors": [
+     {
+      "emoji": "🦦",
+      "at": [
+       -0.4,
+       1.0,
+       3.4
+      ],
+      "size": 0.7,
+      "float": true
+     },
+     {
+      "emoji": "🦦",
+      "at": [
+       0.5,
+       1.0,
+       3.6
+      ],
+      "size": 0.7,
+      "float": true
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false,
+    "icons": [
+     "🤝",
+     "🌿",
+     "😴"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Y para no separarse mientras duermen, a veces se toman de las manos o se enredan en algas."
+  },
+  {
+   "story": {
+    "set": "beach",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false
+   },
+   "narration": "Son de los pocos mamíferos que usan herramientas. ¿Cuál es tu animal favorito? Dímelo en los comentarios."
+  }
+ ]
+}

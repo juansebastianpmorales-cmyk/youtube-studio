@@ -1,0 +1,231 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "woman",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "Francia, 1903"
+   },
+   "narration": "Esta mujer ganó dos premios Nobel… en dos ciencias distintas."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "woman",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "🇵🇱",
+     "🎓",
+     "🇫🇷"
+    ],
+    "icons_at": 0.4,
+    "props": [
+     {
+      "m": "flask",
+      "at": [
+       1,
+       0,
+       3.8
+      ],
+      "scale": 0.7
+     }
+    ]
+   },
+   "narration": "Se llamaba Marie Curie. Nació en Polonia y se fue a París a estudiar, en una época en que muy pocas mujeres podían ir a la universidad."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "woman",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "who": "scientist",
+      "at": [
+       0.8,
+       0,
+       3.2
+      ],
+      "pose": "think",
+      "face": "left"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Junto con su esposo Pierre estudió unas piedras que soltaban energía invisible. Ella le puso nombre a ese fenómeno: radiactividad."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "woman",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "big": {
+     "text": "2 NOBEL",
+     "sub": "Física y Química",
+     "at": 0.4,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "En mil novecientos tres ganó el Nobel de Física. Y en mil novecientos once, el de Química."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "woman",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "carry"
+     }
+    ],
+    "shot": "pan",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "🚗",
+     "🩻",
+     "🏥"
+    ],
+    "icons_at": 0.4,
+    "props": [
+     {
+      "m": "car",
+      "at": [
+       1.4,
+       0,
+       4.6
+      ],
+      "scale": 0.8
+     }
+    ]
+   },
+   "narration": "En la Primera Guerra Mundial ayudó a llevar aparatos de rayos X en autos hasta los hospitales de campaña."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "woman",
+      "at": [
+       -0.3,
+       0,
+       3
+      ],
+      "pose": "sad"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Trabajó tanto con radiación que hasta hoy sus cuadernos se guardan en cajas especiales."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Fue la primera persona en ganar dos Nobel. ¿La conocías? Dímelo en los comentarios."
+  }
+ ]
+}
