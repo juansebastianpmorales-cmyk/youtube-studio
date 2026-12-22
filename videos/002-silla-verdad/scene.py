@@ -370,9 +370,9 @@ def shot(k, i):
         if z < 7: cli.pose(**client(t, 'panic', loc=(CX+.02*z, CY-.03, SEATZ+min(lift, 0)+z), sit=False, legs=((88, 82), (88, 82)) if i < B+1 else ((30, 40+30*sin(i)), (62, 20-30*sin(i))), rot=(-4*z, 9*z, 0), sq=.9 if i < B else 1.22-.03*(i-B) if i < B+7 else 1, arm=((38, 12), (38, 12)) if i < B+1 else ((165, -24), (172, -30)), elbow=(52, 52) if i < B else (12, 18), head=(-14, 0, 0)))
         up = out((i-B-1)/5); bgpose(i, t, 'up' if 1 < i-B < 21 else 'calm', look_up=26*up*(1-ease((i-19)/5)), torso=(0, -7*up*spring(max(0, dt), 2, 5), 0), arm=((58-30*up, 6+14*up), (8, 5+20*up*spring(max(0, dt), 2, 4))))
         smoke_burst(slice(0, 15), (CX, CY-.1, .45), dt, .7, 1.25, .5)
-        if i >= B+5: burst((i-B-5)/FPS); beam.hide_render = False; hl.data.energy = 1500; smoke_burst(slice(15, 26), (CX, CY, CEIL-.25), (i-B-5)/FPS, -.35, 1.0, .4, .8)
+        if i >= B+3: burst((i-B-3)/FPS); beam.hide_render = False; hl.data.energy = 1500; smoke_burst(slice(15, 26), (CX, CY, CEIL-.25), (i-B-3)/FPS, -.35, 1.0, .4, .8)
         for n, (o, p, v, w) in enumerate(deb):   # caen pedazos de techo
-            q = (i-B-5)/FPS-n*.004
+            q = (i-B-3)/FPS-n*.004
             if q > 0: o.location = (CX+p[0]*1.3+v[0]*.45*q, CY+p[1]+v[1]*.3*q, max(.05, 4.4-2*q-7.5*q*q)); o.rotation_euler = [a*q for a in w]
         hs = .09*math.exp(-max(0, dt)*9)*(i >= B); look((lerp(.45, .36, u)+hs*sin(i*2.3), lerp(-5.1, -4.65, u), 1.3+hs*sin(i*3.1)), (-.45, 1., 1.95+.35*out((i-B)/5)*(1-ease((i-11)/9))), 49, 4, (0, .8, 1.5))
     if k == 3:   # el protagonista, confiado
@@ -381,7 +381,7 @@ def shot(k, i):
         kid.pose(**client(t, f, torso=(0, 3*sin(t*4.5), 0), head=(-7*g+nod+6*p, 6*sin(t*4.5)+4, 10-6*g), arm=((38, 12), (lerp(38, 84, g), lerp(12, -16, g))), elbow=(52, lerp(52, 112+7*sin(t*11), g)), loc=(CX, CY-.03, SEATZ+.018*sin(t*9))))
         look((lerp(-.55, -.4, ease(u)), lerp(-2.7, -2.05, u), lerp(1.95, 1.98, u)), (.1, 1., 2.06), 43, 2.4, (0, .7, 2.1))
     if k == 4:   # despegue
-        B = 3; al = i < B+4; dt = (i-B)/FPS; lift = seatz(dt); z = fly(B, i, .52); H = B+4; hdt = (i-H)/FPS; c0 = Vector((.25, -2.75, .75)); hole = Vector((CX, CY, CEIL))
+        B = 3; al = i < B+4; dt = (i-B)/FPS; lift = seatz(dt); z = fly(B, i, .52); H = B+3; hdt = (i-H)/FPS; c0 = Vector((.25, -2.75, .75)); hole = Vector((CX, CY, CEIL))
         zz = SEATZ+min(lift, 0)+z; pos = Vector((CX, CY-.03, zz)); kk = 1.
         if zz > CEIL-.4:  # tras el techo sigue la línea de la cámara para verse por el hueco
             q = zz-(CEIL-.4); dr = (hole+Vector((0, 0, .0))-c0).normalized(); pos = Vector((CX, CY-.03, CEIL-.4))+dr*q*(1+q*.75)

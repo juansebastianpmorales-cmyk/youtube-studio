@@ -33,8 +33,8 @@ def one(p):
     x = x+cv2.resize(g, (W, H), interpolation=cv2.INTER_CUBIC).clip(0)
     x *= np.array([1.03, 1.0, .93], 'f4')*.75*VIG; x = np.clip((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14), 0, 1); l = x@np.array([.25, .65, .1], 'f4'); x = np.clip(l[..., None]+(x-l[..., None])*1.12, 0, 1)**(1/2.2)
     x = x+(np.array([1, .97, .9], 'f4')-x)*dust(i)
-    if i in (131, 132, 133): x = x+(1-x)*{131: .34, 132: .2, 133: .08}[i]     # destello, como en la referencia
-    if i in (66, 67): x = x+(1-x)*{66: .18, 67: .08}[i]
+    if i in (130, 131, 132): x = x+(1-x)*{130: .34, 131: .2, 132: .08}[i]     # destello, como en la referencia
+    if i in (64, 65): x = x+(1-x)*{64: .18, 65: .08}[i]
     if 143 <= i <= 149:     # destello en el cielo (suena en 144)
         z = np.sin(np.pi*(i-142.3)/8.5); a = np.radians(8*(i-143)); dx, dy = xx-572, yy-742; u = np.abs(dx*np.cos(a)+dy*np.sin(a)); v = np.abs(-dx*np.sin(a)+dy*np.cos(a)); L = 95*z
         g = np.clip(1.25-((u/L)**.5+(v/L)**.5), 0, .25)*4+.55*np.exp(-(dx**2+dy**2)/(2*(26*z)**2)); x = x+(1-x)*np.clip(g, 0, 1)[..., None].astype('f4')

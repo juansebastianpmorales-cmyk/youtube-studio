@@ -47,12 +47,12 @@ put(click(), fr(35), .3)
 for f in range(43, 67, 6): put(beep(988 if (f//6) % 2 else 784), fr(f), .20, .35)          # alarma (parpadeo cada 6 f)
 def launch(f):
     put(sweep(150, 90, .12)*env(int(.12*SR), .02, .08), fr(f-3), .30); put(boom(), fr(f), .72); put(boing(), fr(f)+.01, .32); put(whoosh(.45, 250, 5200, .35), fr(f)-.03, .55)
-launch(61); put(crack(), fr(66), .62); put(boom(), fr(66), .25); put(scream(.6), fr(62), .17, .15)
+launch(61); put(crack(), fr(64), .62); put(boom(), fr(64), .25); put(scream(.6), fr(62), .17, .15)
 for f, g in ((72, .3), (74, .4), (77, .25), (79, .32), (81, .2)): put(knock(rg.uniform(300, 620)), fr(f), g*.8, rg.uniform(-.7, .7))
 put(pop(420), fr(84), .16)                                                                # gesto de la mano
 for f in (90, 95, 99): put(pop(620), fr(f), .0)
 for f in (120, 126): put(beep(1175, .07), fr(f), .26, .35)                                  # alarma del protagonista
-launch(127); put(crack(), fr(131), .85); put(boom(), fr(131), .4); put(scream(.62), fr(128), .26)
+launch(127); put(crack(), fr(130), .85); put(boom(), fr(130), .4); put(scream(.62), fr(128), .26)
 for f, g in ((138, .3), (140, .42), (142, .28), (144, .34), (146, .2)): put(knock(rg.uniform(280, 600)), fr(f), g*.8, rg.uniform(-.7, .7))
 put(ding(2349, .8), fr(144), .36, .1); put(ding(3520, .6), fr(145), .16, .1); put(whoosh(.3, 500, 1800, .5), fr(140), .12)
 # --- música ambiente: cama cálida + pizzicato travieso, 120 bpm, Re menor ---
