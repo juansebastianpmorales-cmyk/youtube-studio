@@ -1,0 +1,12 @@
+// node render.js TL.json WEBDIR OUTDIR [frames "0,30,60" | "a-b"] [proceso/total] [calidad]  -> JPEG por fotograma
+const {chromium} = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
+(async () => { const [tlf, web, out, sel, part = '0/1', q = '.95'] = process.argv.slice(2), tl = JSON.parse(fs.readFileSync(tlf)); fs.mkdirSync(out, {recursive: true}); const [pi, pn] = part.split('/').map(Number);
+  const srv = http.createServer((r, s) => { const u = r.url.split('?')[0]; if (u === '/') return s.writeHead(200, {'content-type': 'text/html'}).end('<!doctype html><meta charset=utf-8><script src=/page.out.js></script>'); fs.readFile(path.join(web, path.basename(u)), (e, d) => { s.writeHead(e ? 404 : 200); s.end(d); }); }).listen(0); const port = srv.address().port;
+  let L = !sel || sel === 'all' ? [...Array(tl.frames).keys()] : sel === 'mid' || sel === 'ends' ? null : sel.includes('-') ? (([a, b]) => Array.from({length: b-a+1}, (_, i) => a+i))(sel.split('-').map(Number)) : sel.split(',').map(Number);
+  if (sel === 'ends') L = tl.lines.flatMap(l => l.cuts.flatMap((c, k) => [c+2, (k+1 < l.cuts.length ? l.cuts[k+1] : l.f1)-2]));
+  if (!L) L = tl.lines.flatMap(l => l.cuts.map((c, k) => { const e = k+1 < l.cuts.length ? l.cuts[k+1] : l.f1; return Math.floor(c+(e-c)*.62); }));
+  L = L.filter((_, i) => pn === 1 || (i/12|0)%pn === pi).filter(n => !fs.existsSync(`${out}/${String(n).padStart(5, '0')}.jpg`));
+  const b = await chromium.launch({args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']}), p = await b.newPage(); p.on('pageerror', e => { console.log('ERR', e.message); }); p.on('console', m => { if (m.type() === 'error') console.log('CON', m.text()); });
+  await p.goto(`http://localhost:${port}/`); await p.evaluate(t => window.boot(t), tl); await p.waitForFunction('window.ready'); const t0 = Date.now(); let k = 0;
+  for (const n of L) { try { const d = await p.evaluate(([n, q]) => window.frame(n, q), [n, +q]); const f = `${out}/${String(n).padStart(5, '0')}.jpg`; fs.writeFileSync(f+'.tmp', Buffer.from(d.slice(23), 'base64')); fs.renameSync(f+'.tmp', f); } catch (e) { console.log('FALLO', n, e.message.split('\n')[0]); } if (++k%50 === 0) console.log(k, '/', L.length, ((Date.now()-t0)/k|0)+'ms'); }
+  console.log('FIN', k, k ? ((Date.now()-t0)/k|0)+'ms/cuadro' : ''); await b.close(); srv.close(); })();
