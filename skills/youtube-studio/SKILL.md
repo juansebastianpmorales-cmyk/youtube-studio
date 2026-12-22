@@ -27,8 +27,9 @@ Agree on niche, audience, format (Shorts 1080x1920 vs landscape 1920x1080), tone
 Use the `youtube` skill to study what works in the niche before writing.
 
 ## 2. Make a video
-0. **Fixed opening (user's rule): the narration of every video starts with "En este pueblo"** Never add a "Parte 2" sign, line or caption, and do not promise a sequel in the description: the story just ends where it ends.
+0. **Fixed opening (user's rule): the narration of every video starts with "En este pueblo"**
    (also the first caption). Write the first sentence so it continues naturally from it.
+   **Fixed ending (user's rule): no "Parte 2".** Never add a "Parte 2" sign, line or caption, and do not promise a sequel in the description: the story just ends where it ends.
 1. Write the script, then a storyboard JSON (format in `make_video.py` docstring; example in the
    repo's `examples/demo.json`). Keep one idea per scene; Shorts under 60 s; hook in the first 2 s.
 2. Render, then look at a few frames before showing it to the user:
