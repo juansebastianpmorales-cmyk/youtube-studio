@@ -93,14 +93,17 @@ def ritmo():                                    # compás disco de 4 tiempos a 9
     return x*.8
 arp = lambda ms, g=.09, f=ding: seq(1.3, *[(k*g, f(note(m), .9), .8) for k, m in enumerate(ms)])
 def trompa(m, d): t = tt(d); return fade(lp(np.tanh(1.5*sum(2*((note(m+q)*t) % 1)-1 for q in (-.05, .05))), 2600), .02, .07)*.35
-S = dict(lanza=lanza, silbido=silbido, golpe=lambda: seq(.9, (0, boom(), 1), (.02, crujido(), .35)), crujido=crujido, tijera=lambda: seq(.2, (0, snip(), 1), (.07, snip(), .7)), pop=pop, viento=lambda: fade(bp(nz(1.1), 300, 1400)*.45, .3, .5),
+def campana():
+    d = 2.6; t = tt(d); return fade(sum(a*np.sin(PI2*f*t+k)*np.exp(-t*q) for k, (f, a, q) in enumerate(((146.8, .7, 1.1), (293.7, 1, 1.4), (349, .5, 1.9), (440, .45, 2.2), (587, .5, 2.8), (881, .25, 4), (1320, .15, 6)))), .002, .5)*.4+seq(d, (0, golpe_m(900), .4))
+def mosca(): t = tt(1.5); f = 210+30*np.sin(PI2*2.3*t)+12*np.sin(PI2*7*t); s = 2*((np.cumsum(f)/SR) % 1)-1; return fade(bp(np.tanh(2*s), 250, 2600)*(.55+.45*np.sin(PI2*1.3*t+1)), .08, .2)*.5
+S = dict(campana=campana, mosca=mosca, lanza=lanza, silbido=silbido, golpe=lambda: seq(.9, (0, boom(), 1), (.02, crujido(), .35)), crujido=crujido, tijera=lambda: seq(.2, (0, snip(), 1), (.07, snip(), .7)), pop=pop, viento=lambda: fade(bp(nz(1.1), 300, 1400)*.45, .3, .5),
  alarma=lambda: seq(.6, *[(k*.1, beep(988 if k % 2 else 784), 1) for k in range(6)]), trueno=trueno, susto=susto, miau=miau, grillo=lambda: seq(.9, *[(a+k*.045, fade(np.sin(PI2*4300*tt(.03)), .004, .01), .35) for a in (0, .4) for k in range(4)]),
  ding=ding, fiesta=fiesta, ronquido=ronquido, paso=lambda: seq(.9, (0, boom(), 1.1), (0, retumbo(.8), .4)), ladrido=ladrido, chirrido=lambda: seq(.45, (0, chirrido(), 1), (.2, chirrido()[::-1], .7)), tecla=lambda: seq(.4, *[(k*.09, clic(), rg.uniform(.4, .8)) for k in range(4)]),
  pasitos=lambda: seq(1.1, *[(k*.13, golpe_m(170+rg.uniform(-20, 30)), .7) for k in range(8)]), tictac=lambda: seq(1.6, *[(k*.4, golpe_m(1500 if k % 2 else 1900), .5) for k in range(4)]), telefono=telefono, latido=latido, estornudo=estornudo, retumbo=retumbo,
  cuac=lambda: cuac(rg.uniform(.9, 1.15)), cuacs=lambda: seq(1.9, *[(rg.uniform(0, 1.6), cuac(rg.uniform(.7, 1.45)), rg.uniform(.15, .5)) for _ in range(38)]), brillo=lambda: arp((86, 90, 93, 98), .06), silbato=lambda: fade(np.sin(osc(2750+130*np.sign(np.sin(PI2*32*tt(.6))))), .01, .06)*.4, publico=publico, disco=disco,
  fanfarria=lambda: seq(1.5, (0, trompa(62, .13), 1), (.15, trompa(62, .13), 1), (.3, trompa(66, .13), 1), (.45, trompa(69, .8), 1), (.45, trompa(62, .8), .7), (.45, trompa(66, .8), .7)), clic=clic, fush=lambda: seq(1., (0, whoosh(.9, 180, 6500, .3), 1.1), (.04, boom(), .4)), splash=lambda: fade(bp(nz(.35), 500, 3000)*np.exp(-tt(.35)*11), .004, .05)*.8,
  gallotriste=gallo, zumbido=lambda: fade(np.tanh(3*np.sin(PI2*100*tt(.7)))*(rg.random(33601)[(tt(.7)*24).astype(int)] > .4)*.25, .004, .05), coro=coro, ritmo=ritmo, toc=lambda: seq(.4, (0, golpe_m(150), 1.3), (0, boom(), .5)))
-RMS = dict(alarma=.10, silbato=.08, telefono=.10, chirrido=.09, ritmo=.13, cuac=.15, cuacs=.13, fiesta=.10, publico=.08, coro=.09, viento=.05, zumbido=.07)
+RMS = dict(mosca=.08, alarma=.10, silbato=.08, telefono=.10, chirrido=.09, ritmo=.13, cuac=.15, cuacs=.13, fiesta=.10, publico=.08, coro=.09, viento=.05, zumbido=.07)
 def fx(n, t, g):
     x = S[n](); a = np.sqrt(np.mean(np.sort(np.abs(x))[-int(.2*SR):]**2)); put(x/max(a, 1e-6)*RMS.get(n, .17)*1.5, t, g*.62, rg.uniform(-.22, .22))
 for i, l in enumerate(tl['lines']):
@@ -125,6 +128,7 @@ def palma(): return bp(nz(.12), 900, 5000)*env(5760, .001, .03)
 def bombo(): return sweep(110, 45, .2)*env(9600, .002, .06)
 m = tl['music']; sty = m['style']; b = 60/m['bpm']; T = tl['frames']/30; mu = lambda x, t, g, p=0: put(x, t, g, p, 'mu')
 P = {'travieso': [(50, 'm'), (50, 'm'), (55, 'm'), (57, 'M')], 'juguete': [(50, 'M'), (55, 'M'), (52, 'm'), (57, 'M')], 'calido': [(50, 'M'), (57, 'M'), (59, 'm'), (55, 'M')], 'misterio': [(45, 'm'), (41, 'M'), (50, 'm'), (52, 'M')]}[sty]
+if m.get('prog'): P = [tuple(x) for x in m['prog']]
 bar = 0; t = 0.
 while t < T+.1:
     r, q = P[bar % 4]; ch = [r, r+(4 if q == 'M' else 3), r+7]; hi = [c+12 for c in ch]; e = b/2; v = bar % 8 >= 4
