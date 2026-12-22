@@ -1,5 +1,5 @@
 # La silla de la verdad (Short, 5 s, 1080x1920, 30 fps)
-Voz: "En mi barrio, si mientes en esta silla, sales volando. Yo dije: ¡nunca miento!"
+Voz: "En este pueblo, si mientes en esta silla, sales volando. Yo dije: ¡nunca miento!"
 
     python3 voice.py MODELO.onnx                                      # dentro de DIR_VOZ
     python3 audio.py DIR_VOZ mix.wav

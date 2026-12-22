@@ -3,7 +3,7 @@ import subprocess,sys,numpy as np
 from scipy.io import wavfile
 def go(ls):
     # one take per phrase -> exact phrase boundaries
-    for k,t in enumerate(["En mi barrio, si mientes en esta silla,","sales volando.","Yo dije:","¡nunca miento!"]):
+    for k,t in enumerate(["En este pueblo, si mientes en esta silla,","sales volando.","Yo dije:","¡nunca miento!"]):
         o=f'p{k}_{ls}.wav'
         subprocess.run(['piper','-m',sys.argv[1],'-s','0','--length-scale',str(ls),'--noise-scale','0.55','--noise-w-scale','0.6','-f','r'+o],input=t.encode(),check=True,capture_output=True)
         a='silenceremove=start_periods=1:start_threshold=-42dB,areverse'
