@@ -4,7 +4,7 @@ from PIL import Image, ImageDraw, ImageFont
 from concurrent.futures import ProcessPoolExecutor
 D, AU, OUT, FONT = sys.argv[1:5]; PNG = sys.argv[6] if len(sys.argv) > 6 else None
 cv2.setNumThreads(1); W, H = 1080, 1920; CUTS = [0, 34, 57, 82, 124, 150]
-WORDS = [('en', .05, 0), ('mi', .15, 0), ('barrio', .28, 1), ('si', .70, 0), ('mientes', .81, 1), ('en', 1.14, 0), ('esta', 1.25, 0), ('silla', 1.48, 1), ('sales', 1.90, 0), ('volando', 2.23, 1),
+WORDS = [('en', .05, 0), ('mi', .15, 0), ('barrio', .28, 1), ('si', .70, 0), ('mientes', .81, 1), ('en', 1.14, 0), ('esta', 1.25, 0), ('silla', 1.48, 1), ('sales', 1.90, 0), ('volando', 2.23, 1), (None, 2.72, 0),
          ('yo', 2.76, 0), ('dije', 2.93, 0), ('nunca', 3.27, 1), ('miento', 3.61, 1), (None, 4.13, 0)]
 def caption(i):
     t = (i+.5)/30; c = [w for w in WORDS if w[1] <= t]

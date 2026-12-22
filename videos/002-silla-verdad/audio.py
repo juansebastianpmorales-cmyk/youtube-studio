@@ -82,6 +82,6 @@ fx = rev(buses['fx'], .16); vo = rev(buses['vo'], .045); mu = buses['mu']*.42
 e = np.sqrt(np.convolve((vo**2).mean(1), np.ones(2400)/2400, 'same')); duck = 1-.45*np.clip(e/.08, 0, 1); duck = np.convolve(duck, np.ones(2400)/2400, 'same')[:, None]
 fe = np.sqrt(np.convolve((fx**2).mean(1), np.ones(1200)/1200, 'same'))[:, None]
 mix = vo*1.0+fx*(.62+.38*(duck-.55)/.45)+mu*duck*(1-.4*np.clip(fe/.2, 0, 1)); mix = mix[:N]
-mix[-int(.05*SR):] *= np.linspace(1, 0, int(.05*SR))[:, None]; mix = np.tanh(mix*1.35)/1.1
+mix[-int(.05*SR):] *= np.linspace(1, 0, int(.05*SR))[:, None]; mix = np.clip(np.tanh(mix*1.35)/1.1*.89, -.8, .8)
 wavfile.write(OUT, SR, (np.clip(mix, -1, 1)*32000).astype('int16'))
 for n, x in (('vo', vo), ('fx', fx), ('mu', mu*duck)): wavfile.write(OUT.replace('.wav', f'_{n}.wav'), SR, (np.clip(x[:N], -1, 1)*32000).astype('int16'))
