@@ -16,7 +16,7 @@ for i, l in enumerate(st['lines']):
     if not os.path.exists(js):
         subprocess.run(['piper', '-m', VOZ, '-s', '0', '--length-scale', '0.80', '--noise-scale', '0.6', '--noise-w-scale', '0.65', '--sentence-silence', '0.12', '-f', wav+'.r.wav'], input=say.encode(), check=True, capture_output=True)
         tr = 'silenceremove=start_periods=1:start_threshold=-42dB,areverse,silenceremove=start_periods=1:start_threshold=-42dB,areverse'
-        fx = {'gigante': 'asetrate=22050*0.74,aresample=48000,atempo=0.838,', 'sombra': 'asetrate=22050*0.84,aresample=48000,atempo=1.12,aecho=0.8:0.5:55|110:0.28|0.16,', 'pato': 'asetrate=22050*1.45,aresample=48000,atempo=0.8,'}.get(v, 'atempo=1.06,')
+        fx = {'gigante': 'asetrate=22050*0.74,aresample=48000,atempo=0.838,', 'sombra': 'asetrate=22050*0.84,aresample=48000,atempo=1.12,aecho=0.8:0.5:55|110:0.28|0.16,', 'otro': 'asetrate=22050*0.88,aresample=48000,atempo=1.16,', 'nino': 'asetrate=22050*1.2,aresample=48000,atempo=0.92,', 'pato': 'asetrate=22050*1.45,aresample=48000,atempo=0.8,'}.get(v, 'atempo=1.06,')
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', wav+'.r.wav', '-af', tr+','+fx+'highpass=f=80,equalizer=f=3200:t=q:w=1:g=3,equalizer=f=220:t=q:w=1:g=-1.5,acompressor=threshold=-20dB:ratio=3.5:attack=4:release=70:makeup=2', '-ar', str(SR), '-ac', '1', wav], check=True)
         x = wavfile.read(wav)[1]/32768.; ws = whisper(np.interp(np.arange(0, len(x)/SR, 1/16000), np.arange(len(x))/SR, x).astype('f4')); json.dump([len(x)/SR, ws], open(js, 'w'))
     dur, ws = json.load(open(js)); toks = l['text'].split(); ns = [norm(t) for t in toks]; T = [None]*len(toks)
