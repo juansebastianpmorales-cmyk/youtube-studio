@@ -31,3 +31,23 @@ Descripción: ¿Qué saldría del tuyo? #historias #animacion #humor
 ## El semáforo
 Título: En este pueblo, si te mueves en rojo, te vuelves estatua 🚦
 Descripción: ¿Cuánto aguantarías sin moverte? #historias #animacion #humor #patos
+
+## El alcalde es un gato
+Título: En este pueblo el alcalde es un gato 🐱🎩
+Descripción: Su primera ley: siesta obligatoria. ¿Tú por quién votarías? #historias #animacion #gatos #humor
+
+## Lo que sueñas aparece
+Título: En este pueblo, lo que sueñas aparece en tu cama 😴
+Descripción: ¿Qué aparecería en la tuya? #historias #animacion #humor #sueños
+
+## La tienda que compra días
+Título: En este pueblo puedes vender tus lunes 📅
+Descripción: ¿Qué día venderías tú? #historias #animacion #amistad
+
+## El día al revés
+Título: En este pueblo, un día al año mandan los niños 👶
+Descripción: Ser grande cansa más de lo que parece. #historias #animacion #familia #humor
+
+## El botón rojo
+Título: En este pueblo hay un botón que nadie puede apretar 🔴
+Descripción: ¿Tú lo apretarías? #historias #animacion #misterio #humor

@@ -1,10 +1,11 @@
 # En este pueblo — historias 3D
 
-Ocho historias originales en vertical (1080x1920, 30 fps), una por archivo de vídeo. Todas empiezan con "En este pueblo".
+Trece historias originales en vertical (1080x1920, 30 fps), una por archivo de vídeo. Todas empiezan con "En este pueblo".
 
 - `engine.js`: personajes, escenarios, luces, cámara y subtítulos (three.js).
 - `stories.js`: guion, planos y efectos de cada historia (`silla`, `gigante`, `patos`, `sol`).
 - `stories2.js`: segunda tanda (`sombra`, `gravedad`, `huevo`, `semaforo`), sin "Parte 2".
+- `stories3.js`: tercera tanda (`gato`, `suenos`, `lunes`, `reves`, `boton`).
 - `export.js`: saca el texto y los efectos a JSON. `page.js`: página que dibuja cada fotograma.
 - `timeline.py`: voz (piper) y tiempos por palabra (whisper).
 - `audio.py`: mezcla de voz, efectos y música original.
