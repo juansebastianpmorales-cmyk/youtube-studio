@@ -698,61 +698,119 @@ def _part(faces, k):
     """Smooth part: no ink between its faces, one ink contour around it (parts are told apart by k)."""
     return [(pts, tuple(c[:3]) + (0.0, k)) for pts, c in faces]
 
+_LIGHT = np.array([-0.5, 0.55, -0.67])
+def _lit(c, pts, out, gloss=0.5, power=14, amb=0.55):
+    """Colour c with light baked in (key light up-left in front of the object, plus a glossy highlight)."""
+    n = np.cross(np.subtract(pts[1], pts[0]), np.subtract(pts[2], pts[0])); L = np.linalg.norm(n)
+    if L < 1e-12: return tuple(int(v) for v in c)
+    n = n / L
+    if np.dot(n, out) < 0: n = -n
+    h = _LIGHT + np.array([0, 0, -1.0]); h /= np.linalg.norm(h)
+    k = amb + (1 - amb) * 1.25 * max(0.0, float(n @ _LIGHT)); sp = gloss * max(0.0, float(n @ h)) ** power
+    return tuple(int(min(255, v * k + 255 * sp)) for v in c)
+
+VINE = [(0, .035), (.022, .062), (.05, .085), (.082, .088), (.078, .05), (.105, .045), (.135, .018), (.108, -.012), (.112, -.045), (.118, -.085), (.078, -.078), (.055, -.085), (.045, -.125), (.022, -.15), (0, -.18)]
+def _vine_leaf(place, k, bias, scale=1.0, tilt=0.0, relief=0.04):
+    """Raised metal vine leaf hanging from its stem; place(x, y, out) puts a point on the carrier surface."""
+    E = VINE + [(-x, y) for x, y in VINE[-2:0:-1]]; ce = (0.0, -0.02); ct, st = math.cos(tilt), math.sin(tilt); out = []
+    tips = {3, 6, 9, 14, 19, 22, 25}; GO = (226, 180, 88)
+    def pt(i, rho):
+        x, y = E[i % len(E)]; x = ce[0] + (x - ce[0]) * rho; y = ce[1] + (y - ce[1]) * rho
+        h = relief * (0.3 + 0.7 * math.sqrt(max(0.0, 1 - rho ** 2.4))) + (relief * 0.42 * math.sin(math.pi * min(1, rho * 0.95)) if (i % len(E)) in tips else 0)
+        x, y = x * scale, y * scale
+        return place(x * ct - y * st, x * st + y * ct, h)
+    R_ = (1.0, 0.8, 0.58, 0.36, 0.16, 0.0)
+    for i in range(len(E)):
+        x0, x1 = E[i], E[(i + 1) % len(E)]
+        def base(q): x, y = q[0] * scale, q[1] * scale; return place(x * ct - y * st, x * st + y * ct, 0.0)
+        out.append(([base(x0), base(x1), pt(i + 1, 1.0), pt(i, 1.0)], (128, 88, 30, bias, k)))      # thickness of the edge
+        for r0, r1 in zip(R_, R_[1:]):
+            q = [pt(i, r0), pt(i + 1, r0), pt(i + 1, r1)] + ([pt(i, r1)] if r1 > 0 else [])
+            out.append((q, _lit(GO, q, (0, 0, -1), 0.75, 10, 0.42) + (bias + 0.01, k)))
+    stem = [(0.0, 0.03, .03, .013), (-.006, .07, .036, .011), (-.002, .11, .036, .009), (.018, .145, .03, .008), (.034, .152, .026, .007)]
+    for (x0, y0, h0, w0), (x1, y1, h1, w1) in zip(stem, stem[1:]):
+        f = lambda x, y, h: place((x * ct - y * st) * scale, (x * st + y * ct) * scale, h)
+        out.append(([f(x0 - w0, y0, h0), f(x0, y0, h0 + .01), f(x1, y1, h1 + .01), f(x1 - w1, y1, h1)], (255, 226, 150, bias + 0.03, k + 1)))
+        out.append(([f(x0, y0, h0 + .01), f(x0 + w0, y0, h0), f(x1 + w1, y1, h1), f(x1, y1, h1 + .01)], (170, 122, 48, bias + 0.03, k + 1)))
+    return out
+
+def _metal(c, r, h, k, col=(222, 188, 112), n=20):
+    """Polished metal cylinder: bright and dark vertical bands."""
+    out = []
+    for i in range(n):
+        a0, a1 = 2 * math.pi * i / n, 2 * math.pi * (i + 1) / n; am = (a0 + a1) / 2; x = math.cos(am)
+        g = 0.62 + 0.5 * math.exp(-((x + 0.45) / 0.16) ** 2) + 0.3 * math.exp(-((x - 0.55) / 0.12) ** 2) - 0.22 * math.exp(-((x - 0.05) / 0.2) ** 2)
+        q = [(c[0] + r * math.cos(a0), c[1], c[2] + r * math.sin(a0)), (c[0] + r * math.cos(a1), c[1], c[2] + r * math.sin(a1)), (c[0] + r * math.cos(a1), c[1] + h, c[2] + r * math.sin(a1)), (c[0] + r * math.cos(a0), c[1] + h, c[2] + r * math.sin(a0))]
+        out.append((q, tuple(int(min(255, v * g * 1.15)) for v in col) + (0.0, k)))
+    out.append(([(c[0] + r * math.cos(2 * math.pi * i / n), c[1] + h, c[2] + r * math.sin(2 * math.pi * i / n)) for i in range(n)], (250, 226, 160, 0.0, k)))
+    return out
+
+_torso_cache = []
+def _torso_bottle():
+    if _torso_cache: return list(_torso_cache)
+    prof = [(0, .25, .165), (.06, .25, .17), (.13, .252, .182), (.2, .246, .178), (.28, .226, .16), (.36, .212, .148), (.44, .216, .15), (.52, .24, .158), (.6, .274, .168), (.68, .31, .172), (.745, .335, .165), (.79, .325, .15), (.825, .27, .13), (.855, .17, .112), (.88, .108, .1), (.9, .1, .095)]
+    PY, PA, PB = (np.array(v) for v in zip(*prof))
+    def ab(y): return float(np.interp(y, PY, PA)), float(np.interp(y, PY, PB))
+    G = lambda v, s_: math.exp(-(v / s_) ** 2)
+    sg = lambda v, w: 1 / (1 + math.exp(-max(-40, min(40, v / w))))
+    def bump(x, y):          # relief of the muscles, outwards
+        X = abs(x); h = 0.0
+        edge = 0.628 + 1.5 * (X - 0.12) ** 2                                   # lower edge of the pectorals
+        h += 0.05 * sg(y - edge, 0.007) * (1 - sg(y - 0.775, 0.022)) * (1 - 0.75 * G(X, 0.022)) * (1 - sg(X - 0.262, 0.016))
+        for cy, w in ((0.572, 0.062), (0.492, 0.058), (0.415, 0.054)):         # six-pack
+            h += 0.024 * math.exp(-abs((X - 0.057) / 0.043) ** 3.2) * math.exp(-abs((y - cy) / 0.034) ** 3.2)
+        for cy in (0.585, 0.525, 0.465): h += 0.015 * math.exp(-(((X - 0.165) + (y - cy) * 0.5) / 0.03) ** 2 - ((y - cy) / 0.022) ** 2)   # ribs
+        h += 0.02 * math.exp(-((X - 0.14) / 0.05) ** 2 - ((y - 0.37) / 0.05) ** 2)                                                      # obliques
+        v = y - (0.19 + 0.95 * (X - 0.06)); h -= 0.02 * G(v, 0.022) * sg(X - 0.06, 0.012) * (1 - sg(X - 0.2, 0.012))                     # V line
+        h += 0.028 * math.exp(-((X - 0.3) / 0.045) ** 2 - ((y - 0.735) / 0.05) ** 2)                                                    # shoulders
+        h -= 0.012 * G(x, 0.013) * sg(y - 0.3, 0.02) * (1 - sg(y - 0.8, 0.02)) + 0.014 * math.exp(-(x / 0.014) ** 2 - ((y - 0.355) / 0.014) ** 2)
+        h += 0.012 * math.exp(-((X - 0.075 - (0.835 - y) * 0.9) / 0.05) ** 2 - ((y - 0.815) / 0.012) ** 2)                               # collar bones
+        return h
+    def P(u, y, extra=0.0):   # u: angle, 0 = front (-z), positive to the right
+        a, b = ab(y); sq = 0.55 + 0.45 * min(1, y / 0.12)                       # squarer foot
+        f = lambda v: math.copysign(abs(v) ** sq, v); x, z = a * f(math.sin(u)), -b * f(math.cos(u))
+        h = (bump(x, y) * max(0.0, math.cos(u)) ** 0.35 if math.cos(u) > 0 else 0) + extra; L = math.hypot(x / a ** 2, z / b ** 2) or 1
+        return (x + x / a ** 2 / L * h, y, z + z / b ** 2 / L * h)
+    def tone(y, x, a):
+        c = _mix((58, 152, 156), (18, 86, 98), (y - .1) / .2) if y < .3 else _mix((18, 86, 98), (13, 56, 66), (y - .3) / .16) if y < .46 else _mix((13, 56, 66), (24, 25, 30), min(1, (y - .46) / .17))
+        clear = max(min(1, max(0, (0.125 - y) / 0.03)), min(1, max(0, (abs(x) / a - 0.84) / 0.1)) * min(1, max(0, (0.3 - y) / 0.08)))
+        return _mix(c, (206, 230, 232), clear)
+    F = []
+    us = list(np.linspace(-math.pi / 2, math.pi / 2, 67)) + list(np.linspace(math.pi / 2, 3 * math.pi / 2, 11))[1:]
+    ys = np.concatenate([np.linspace(0, 0.3, 24), np.linspace(0.3, 0.8, 66)[1:], np.linspace(0.8, 0.9, 8)[1:]])
+    V = [[P(u, float(y)) for u in us] for y in ys]
+    for j in range(len(ys) - 1):
+        ym = float(ys[j] + ys[j + 1]) / 2; a, _ = ab(ym)
+        for i in range(len(us) - 1):
+            q = [V[j][i], V[j][i + 1], V[j + 1][i + 1], V[j + 1][i]]; um = (us[i] + us[i + 1]) / 2
+            c = _lit(tone(ym, q[0][0], a), q, (math.sin(um), 0, -math.cos(um)), 0.55 if ym > 0.105 else 0.3, 16, 0.6)
+            if ym < 0.1 and abs(um) < 1.6 and int((um + 1.6) * 7) % 5 == 0: c = _mix(c, (120, 160, 166), 0.45)      # refractions in the foot
+            F.append((q, c + (0.0, 1)))
+    F.append(([V[-1][i] for i in range(len(us) - 1)], (30, 30, 34, 0.0, 1)))
+    def onbody(x, y, h):
+        y += 0.225; a, _ = ab(y); u = math.asin(max(-1, min(1, (x + 0.03) / a))); return P(u, y, h + 0.012 - bump(x + 0.03, y) * 0.6)
+    F += _vine_leaf(onbody, 40, 0.22, 1.0, 0.16, 0.055)
+    for q in range(3): F += _metal((0, 0.9 + 0.026 * q, 0), 0.104 - 0.004 * q, 0.02, 60 + q)
+    F += _metal((0, 0.978, 0), 0.085, 0.045, 64) + _metal((0, 1.023, 0), 0.072, 0.09, 65)
+    for q, _ in torus((0.052, 0.945, -0.125), 0.056, 0.0095, GOLD, n=20, m=6): F.append((q, _lit((222, 184, 104), q, np.mean(q, 0) - np.array([0.052, 0.945, -0.125]), 0.6, 8, 0.5) + (0.12, 70)))
+    _torso_cache[:] = F
+    return list(F)
+
 def scent_model(name, opt, col):
     F = []
     if name == "pedestal":
         c = col or (250, 243, 232); return _part(cyl((0, 0, 0), 0.62, 0.8, c, n=32, cap=False), 1) + _part([([(0.62 * math.cos(a), 0.8, 0.62 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 33)[:-1]], (255, 253, 248))], 2)
-    if name == "torsobottle":       # Le Beau Le Parfum: torso flacon, black fading to blue-green, golden leaf
-        prof = [(0, .25, .17), (.05, .25, .175), (.14, .252, .185), (.22, .245, .18), (.32, .228, .155), (.41, .218, .145), (.5, .24, .16), (.6, .285, .18), (.68, .315, .185), (.75, .325, .17), (.81, .29, .145), (.85, .19, .12), (.88, .11, .1), (.92, .1, .09)]
-        GLD = (236, 186, 62); n = 28; H_ = prof[-1][0]
-        def prof_at(y):
-            for (y0, a0, b0), (y1, a1, b1) in zip(prof, prof[1:]):
-                if y <= y1: k = (y - y0) / (y1 - y0); return a0 + (a1 - a0) * k, b0 + (b1 - b0) * k
-            return prof[-1][1:]
-        def P(x, y, out=0.004):
-            a, b = prof_at(y); return (x, y, -b * math.sqrt(max(0.0, 1 - (x / a) ** 2)) - out)
-        def tone(y):
-            k = y / H_
-            return (222, 238, 238) if k < 0.09 else _mix((222, 238, 238), (62, 150, 150), (k - 0.09) / 0.1) if k < 0.19 else _mix((62, 150, 150), (20, 84, 92), (k - 0.19) / 0.25) if k < 0.44 else _mix((20, 84, 92), (24, 25, 28), min(1, (k - 0.44) / 0.22))
-        ys = [H_ * k / 22 for k in range(23)]; body = []
-        for y0, y1 in zip(ys, ys[1:]):
-            (a0, b0), (a1, b1) = prof_at(y0), prof_at(y1)
-            for i in range(n):
-                t0, t1 = 2 * math.pi * i / n, 2 * math.pi * (i + 1) / n
-                c = tone((y0 + y1) / 2)
-                if 16 <= i <= 17: c = _mix(c, (255, 255, 255), 0.28)          # soft glass highlight
-                body.append(([(a0 * math.cos(t0), y0, b0 * math.sin(t0)), (a0 * math.cos(t1), y0, b0 * math.sin(t1)), (a1 * math.cos(t1), y1, b1 * math.sin(t1)), (a1 * math.cos(t0), y1, b1 * math.sin(t0))], c))
-        F += _part(body, 1)
-        def line(pts, c, w=0.005):
-            out = []
-            for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
-                L = math.hypot(x1 - x0, y1 - y0) or 1; nx, ny = -(y1 - y0) / L * w, (x1 - x0) / L * w
-                out.append(([P(x0 + nx, y0 + ny), P(x1 + nx, y1 + ny), P(x1 - nx, y1 - ny), P(x0 - nx, y0 - ny)], c + (0.12,)))
-            return out
-        MUS = (104, 128, 138)        # muscle contours
-        for s_ in (-1, 1):
-            F += line([(s_ * (0.012 + 0.2 * math.sin(q)), 0.665 - 0.06 * math.sin(2 * q) - 0.0 * q) for q in np.linspace(0, 1.45, 9)], MUS)
-            F += line([(s_ * 0.2, 0.3), (s_ * 0.15, 0.24), (s_ * 0.1, 0.2)], (40, 120, 118))
-            for y in (0.5, 0.42, 0.34): F += line([(s_ * 0.015, y), (s_ * 0.06, y - 0.012), (s_ * 0.1, y + 0.005)], MUS)
-        F += line([(0, 0.65), (0, 0.3)], MUS)
-        leaf = [(0, .0), (.03, .05), (.085, .035), (.075, .085), (.125, .105), (.08, .135), (.095, .185), (.045, .165), (0, .225)]
-        leaf = leaf + [(-x, y) for x, y in leaf[-2:0:-1]]; cy = 0.09
-        for grow, c, b in ((1.13, (60, 42, 12), .13), (1.0, GLD, .15)):
-            pts = [(x * grow, 0.11 + (y - 0.11) * grow + 0.055) for x, y in leaf]
-            for q0, q1 in zip(pts, pts[1:] + pts[:1]): F.append(([P(0, 0.165, .012), P(*q0, .012), P(*q1, .012)], c + (b,)))
-        for x, y in ((0, .22), (.08, .185), (-.08, .185), (.055, .11), (-.055, .11)): F += [([(a, b_, c_ - .012) for a, b_, c_ in q], (150, 104, 24, .19)) for q, _ in line([(0, 0.1), (x, y + 0.03)], GLD, 0.0035)]
-        for q in range(3): F += _part(cyl((0, 0.905 + 0.026 * q, 0), 0.098, 0.022, (214, 184, 112), n=16), 2 + q)
-        F += _part(cyl((0, 0.983, 0), 0.075, 0.13, (232, 206, 140), n=16), 6) + [(q, (246, 222, 150, 0.14)) for q, _ in torus((0.05, 0.945, -0.115), 0.052, 0.009, GLD, n=16, m=4)]
+    if name == "torsobottle":       # Le Beau Le Parfum: sculpted torso flacon, black fading to teal and clear glass
+        return _torso_bottle()
     elif name == "greentin":        # its can
         G_ = col or (112, 156, 132); GL = (222, 190, 112); r = 0.29
         F += _part(cyl((0, 0, 0), r, 1.1, G_, n=30), 1) + _part(cyl((0, 1.1, 0), r + 0.008, 0.02, GL, n=30), 2) + _part(cyl((0, 0, 0), r + 0.008, 0.02, GL, n=30, cap=False), 3)
-        for y in (0.08, 0.115, 0.15, 0.185, 0.89, 0.925, 0.96, 0.995): F += _wrap(-0.45, y, 0.45, y + 0.009, r + 0.002, (84, 124, 102), 0.1) + _wrap(-0.45, y + 0.009, 0.45, y + 0.016, r + 0.002, (144, 186, 162), 0.1)
+        for y in (0.08, 0.115, 0.15, 0.185, 0.89, 0.925, 0.96, 0.995): F += _wrap(-0.45, y, 0.45, y + 0.009, r + 0.002, (84, 124, 102), 0.25) + _wrap(-0.45, y + 0.009, 0.45, y + 0.016, r + 0.002, (144, 186, 162), 0.25)
         put = lambda y: (lambda a, b, c, d, q: _wrap(a, b + y, c, d + y, r + 0.004, q, 0.14))
         F += _text_quads("Jean Paul", 0.062, (240, 214, 140), put(0.735)) + _text_quads("GAULTIER", 0.058, (240, 214, 140), put(0.66)) + _text_quads("LE BEAU", 0.032, (240, 214, 140), put(0.59), 18)
-        leaf = [(0, .0), (.03, .05), (.085, .035), (.075, .085), (.125, .105), (.08, .135), (.095, .185), (.045, .165), (0, .225)]
-        leaf = leaf + [(-x, y) for x, y in leaf[-2:0:-1]]; W_ = lambda x, y: ((r + .006) * math.sin(x / r), y, -(r + .006) * math.cos(x / r))
-        for q0, q1 in zip(leaf, leaf[1:] + leaf[:1]): F.append(([W_(0, 0.42), W_(q0[0], 0.31 + q0[1]), W_(q1[0], 0.31 + q1[1])], (232, 200, 120, 0.14)))
-        F += _wrap(-0.13, 0.385, 0.13, 0.44, r + 0.008, (158, 28, 44), 0.18) + _text_quads("LE PARFUM", 0.026, (250, 232, 180), lambda a, b, c, d, q: _wrap(a, b + 0.4, c, d + 0.4, r + 0.01, q, 0.22), 18)
+        W_ = lambda x, y, h: ((r + .004 + h) * math.sin(x / r), y + 0.43, -(r + .004 + h) * math.cos(x / r))
+        F += _vine_leaf(W_, 40, 0.14, 0.95, 0.0, 0.02)
+        F += _wrap(-0.13, 0.385, 0.13, 0.44, r + 0.028, (158, 28, 44), 0.24) + _text_quads("LE PARFUM", 0.026, (250, 232, 180), lambda a, b, c, d, q: _wrap(a, b + 0.4, c, d + 0.4, r + 0.03, q, 0.3), 18)
     elif name in ("cocopalm", "coconuts"):
         def nut(x, y, z, r, k): return _part(sphere((x, y, z), r, (128, 82, 50), n=12, m=8), k) + [(q, c + (0.1,)) for q, c in sum((_disc((x + a * r, y + b * r, z), r * 0.12, (60, 36, 24), z=z - r * 0.93) for a, b in ((-.18, .2), (.18, .2), (0, -.08))), [])]
         if name == "cocopalm":
