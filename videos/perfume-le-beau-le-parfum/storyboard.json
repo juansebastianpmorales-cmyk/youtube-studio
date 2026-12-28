@@ -1,0 +1,999 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "extras": false,
+    "cars": false,
+    "dress": false,
+    "set": "beach",
+    "props": [
+     {
+      "m": "cocopalm",
+      "at": [
+       -1.75,
+       0,
+       4.6
+      ],
+      "scale": 1.05,
+      "yaw": 25.25,
+      "glow": true
+     },
+     {
+      "m": "cocopalm",
+      "at": [
+       1.9,
+       0,
+       5.2
+      ],
+      "scale": 1.15,
+      "yaw": 70.3,
+      "glow": true
+     },
+     {
+      "m": "cocopalm",
+      "at": [
+       -3.6,
+       0,
+       7.2
+      ],
+      "scale": 1.2,
+      "yaw": 46.79999999999998,
+      "glow": true
+     },
+     {
+      "m": "cocopalm",
+      "at": [
+       4.2,
+       0,
+       8
+      ],
+      "scale": 1.2,
+      "yaw": 65.4,
+      "glow": true
+     },
+     {
+      "m": "cocopalm",
+      "at": [
+       0.3,
+       0,
+       8.6
+      ],
+      "scale": 1.1,
+      "yaw": 11.1,
+      "glow": true
+     },
+     {
+      "m": "rock",
+      "at": [
+       -3.4,
+       0,
+       5.4
+      ],
+      "scale": 0.5
+     },
+     {
+      "m": "rock",
+      "at": [
+       3.3,
+       0,
+       6.2
+      ],
+      "scale": 0.6
+     },
+     {
+      "m": "pedestal",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "scale": 0.95
+     }
+    ],
+    "actors": [
+     {
+      "object": "torsobottle",
+      "at": [
+       0,
+       0.76,
+       2.95
+      ],
+      "size": 0.95
+     },
+     {
+      "object": "coconuts",
+      "at": [
+       -1.0,
+       0,
+       3.3
+      ],
+      "size": 0.32
+     },
+     {
+      "object": "coconuts",
+      "at": [
+       1.05,
+       0,
+       3.5
+      ],
+      "size": 0.3
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.35,
+     3
+    ],
+    "dist": 3.9,
+    "fx": [
+     {
+      "type": "mist",
+      "at": [
+       0.08,
+       0.28
+      ],
+      "pos": [
+       0.1,
+       2.35,
+       2.8
+      ],
+      "dir": 1,
+      "size": 0.9,
+      "color": "#d8fff4"
+     }
+    ],
+    "icons": [
+     "🥥",
+     "🌴",
+     "🌊"
+    ],
+    "icons_at": 0.25,
+    "icons_y": 0.1
+   },
+   "narration": "Si quieres oler a coco en una isla prohibida, este perfume es para ti."
+  },
+  {
+   "story": {
+    "extras": false,
+    "cars": false,
+    "dress": false,
+    "set": "minimal",
+    "wall": "#bfe9da",
+    "props": [
+     {
+      "m": "pedestal",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "scale": 1.35
+     }
+    ],
+    "actors": [
+     {
+      "object": "torsobottle",
+      "at": [
+       -0.4,
+       1.08,
+       2.85
+      ],
+      "size": 0.8
+     },
+     {
+      "object": "greentin",
+      "at": [
+       0.42,
+       1.08,
+       3.1
+      ],
+      "size": 0.78,
+      "appear": 0.68
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.65,
+     3
+    ],
+    "dist": 3.4,
+    "label": "Le Beau Le Parfum"
+   },
+   "narration": "Es Le Beau Le Parfum, de Jean Paul Gaultier. El frasco es un torso con una hoja dorada, y viene en su propia lata.",
+   "say": "Es Le Bo Le Parfám, de Yan Pol Gotié. El frasco es un torso con una hoja dorada, y viene en su propia lata."
+  },
+  {
+   "story": {
+    "extras": false,
+    "cars": false,
+    "dress": false,
+    "set": "field",
+    "props": [
+     {
+      "m": "pinaplant",
+      "at": [
+       -1.5,
+       0,
+       4.2
+      ],
+      "scale": 1,
+      "yaw": 34.5,
+      "glow": true
+     },
+     {
+      "m": "pinaplant",
+      "at": [
+       1.5,
+       0,
+       4.4
+      ],
+      "scale": 1,
+      "yaw": 55.5,
+      "glow": true
+     },
+     {
+      "m": "pinaplant",
+      "at": [
+       -2.8,
+       0,
+       5.6
+      ],
+      "scale": 1.1,
+      "yaw": 76.4,
+      "glow": true
+     },
+     {
+      "m": "pinaplant",
+      "at": [
+       0.1,
+       0,
+       5.8
+      ],
+      "scale": 1.1,
+      "yaw": 3.7,
+      "glow": true
+     },
+     {
+      "m": "pinaplant",
+      "at": [
+       2.9,
+       0,
+       5.9
+      ],
+      "scale": 1.1,
+      "yaw": 17.299999999999997,
+      "glow": true
+     },
+     {
+      "m": "pinaplant",
+      "at": [
+       -1.5,
+       0,
+       7.4
+      ],
+      "scale": 1.1,
+      "yaw": 34.5,
+      "glow": true
+     },
+     {
+      "m": "pinaplant",
+      "at": [
+       1.6,
+       0,
+       7.6
+      ],
+      "scale": 1.1,
+      "yaw": 59.2,
+      "glow": true
+     },
+     {
+      "m": "pinaplant",
+      "at": [
+       -3.8,
+       0,
+       8.6
+      ],
+      "scale": 1.2,
+      "yaw": 39.400000000000006,
+      "glow": true
+     },
+     {
+      "m": "pinaplant",
+      "at": [
+       4,
+       0,
+       8.8
+      ],
+      "scale": 1.2,
+      "yaw": 58,
+      "glow": true
+     },
+     {
+      "m": "pinaplant",
+      "at": [
+       0.2,
+       0,
+       9.6
+      ],
+      "scale": 1.2,
+      "yaw": 7.4,
+      "glow": true
+     },
+     {
+      "m": "cocopalm",
+      "at": [
+       -4.4,
+       0,
+       11
+      ],
+      "scale": 1.2,
+      "yaw": 17.19999999999999,
+      "glow": true
+     },
+     {
+      "m": "cocopalm",
+      "at": [
+       4.6,
+       0,
+       12
+      ],
+      "scale": 1.3,
+      "yaw": 80.19999999999999,
+      "glow": true
+     }
+    ],
+    "actors": [
+     {
+      "object": "pina",
+      "at": [
+       0,
+       0.3,
+       2.9
+      ],
+      "size": 0.85,
+      "appear": 0.15,
+      "float": true
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.15,
+     3
+    ],
+    "dist": 3.9,
+    "label": "1 · Salida"
+   },
+   "narration": "Arranca fresco y jugoso, con piña."
+  },
+  {
+   "story": {
+    "extras": false,
+    "cars": false,
+    "dress": false,
+    "set": "minimal",
+    "wall": "#ffd9a0",
+    "props": [
+     {
+      "m": "pedestal",
+      "at": [
+       0,
+       0,
+       3.0
+      ],
+      "scale": 1.0
+     }
+    ],
+    "actors": [
+     {
+      "object": "ginger",
+      "at": [
+       0,
+       0.84,
+       3
+      ],
+      "size": 0.75,
+      "appear": 0.08
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.25,
+     3
+    ],
+    "dist": 3.5,
+    "label": "1 · Salida"
+   },
+   "narration": "El jengibre le da un toque picosito."
+  },
+  {
+   "story": {
+    "extras": false,
+    "cars": false,
+    "dress": false,
+    "set": "field",
+    "props": [
+     {
+      "m": "cypress",
+      "at": [
+       -1.6,
+       0,
+       5
+      ],
+      "scale": 0.9,
+      "yaw": 30.799999999999997,
+      "glow": true
+     },
+     {
+      "m": "cypress",
+      "at": [
+       1.7,
+       0,
+       5.2
+      ],
+      "scale": 0.95,
+      "yaw": 62.9,
+      "glow": true
+     },
+     {
+      "m": "cypress",
+      "at": [
+       -3.0,
+       0,
+       7
+      ],
+      "scale": 1,
+      "yaw": 69.0,
+      "glow": true
+     },
+     {
+      "m": "cypress",
+      "at": [
+       3.2,
+       0,
+       7.2
+      ],
+      "scale": 1,
+      "yaw": 28.400000000000006,
+      "glow": true
+     },
+     {
+      "m": "cypress",
+      "at": [
+       -1.6,
+       0,
+       9.5
+      ],
+      "scale": 1,
+      "yaw": 30.799999999999997,
+      "glow": true
+     },
+     {
+      "m": "cypress",
+      "at": [
+       1.7,
+       0,
+       9.8
+      ],
+      "scale": 1,
+      "yaw": 62.9,
+      "glow": true
+     },
+     {
+      "m": "irisflower",
+      "at": [
+       -0.95,
+       0,
+       3.5
+      ],
+      "scale": 0.75,
+      "yaw": 54.85,
+      "glow": true
+     },
+     {
+      "m": "irisflower",
+      "at": [
+       1.0,
+       0,
+       3.6
+      ],
+      "scale": 0.75,
+      "yaw": 37.0,
+      "glow": true
+     },
+     {
+      "m": "irisflower",
+      "at": [
+       -0.5,
+       0,
+       4.2
+      ],
+      "scale": 0.75,
+      "yaw": 71.5,
+      "glow": true
+     },
+     {
+      "m": "irisflower",
+      "at": [
+       0.55,
+       0,
+       4.3
+      ],
+      "scale": 0.75,
+      "yaw": 20.35,
+      "glow": true
+     },
+     {
+      "m": "irisflower",
+      "at": [
+       -1.6,
+       0,
+       3.9
+      ],
+      "scale": 0.7,
+      "yaw": 30.799999999999997,
+      "glow": true
+     },
+     {
+      "m": "irisflower",
+      "at": [
+       1.7,
+       0,
+       4
+      ],
+      "scale": 0.7,
+      "yaw": 62.9,
+      "glow": true
+     }
+    ],
+    "actors": [
+     {
+      "object": "irisflower",
+      "at": [
+       0,
+       0,
+       2.8
+      ],
+      "size": 0.95
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.2,
+     3
+    ],
+    "dist": 3.8,
+    "label": "1 · Salida"
+   },
+   "narration": "Y algunas tiendas también mencionan iris y ciprés."
+  },
+  {
+   "story": {
+    "extras": false,
+    "cars": false,
+    "dress": false,
+    "set": "beach",
+    "props": [
+     {
+      "m": "cocopalm",
+      "at": [
+       -1.75,
+       0,
+       4.6
+      ],
+      "scale": 1.05,
+      "yaw": 25.25,
+      "glow": true
+     },
+     {
+      "m": "cocopalm",
+      "at": [
+       1.9,
+       0,
+       5.2
+      ],
+      "scale": 1.15,
+      "yaw": 70.3,
+      "glow": true
+     },
+     {
+      "m": "cocopalm",
+      "at": [
+       -3.6,
+       0,
+       7.2
+      ],
+      "scale": 1.2,
+      "yaw": 46.79999999999998,
+      "glow": true
+     },
+     {
+      "m": "cocopalm",
+      "at": [
+       4.2,
+       0,
+       8
+      ],
+      "scale": 1.2,
+      "yaw": 65.4,
+      "glow": true
+     },
+     {
+      "m": "cocopalm",
+      "at": [
+       0.3,
+       0,
+       8.6
+      ],
+      "scale": 1.1,
+      "yaw": 11.1,
+      "glow": true
+     },
+     {
+      "m": "rock",
+      "at": [
+       -3.4,
+       0,
+       5.4
+      ],
+      "scale": 0.5
+     },
+     {
+      "m": "rock",
+      "at": [
+       3.3,
+       0,
+       6.2
+      ],
+      "scale": 0.6
+     }
+    ],
+    "actors": [
+     {
+      "object": "coconuts",
+      "at": [
+       0,
+       0.5,
+       2.9
+      ],
+      "size": 0.8,
+      "appear": 0.3,
+      "float": true
+     },
+     {
+      "object": "coconuts",
+      "at": [
+       -1.05,
+       0,
+       3.5
+      ],
+      "size": 0.28
+     },
+     {
+      "object": "coconuts",
+      "at": [
+       1.1,
+       0,
+       3.7
+      ],
+      "size": 0.28
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.3,
+     3
+    ],
+    "dist": 3.9,
+    "label": "2 · Corazón"
+   },
+   "narration": "Luego llega el protagonista: el coco, cremoso y con un toque de madera."
+  },
+  {
+   "story": {
+    "extras": false,
+    "cars": false,
+    "dress": false,
+    "set": "forest",
+    "props": [
+     {
+      "m": "tree",
+      "at": [
+       -2.3,
+       0,
+       6
+      ],
+      "scale": 1.1,
+      "yaw": 4.900000000000006,
+      "glow": true
+     },
+     {
+      "m": "tree",
+      "at": [
+       2.5,
+       0,
+       6.6
+      ],
+      "scale": 1.2,
+      "yaw": 2.5,
+      "glow": true
+     },
+     {
+      "m": "bush",
+      "at": [
+       -1.6,
+       0,
+       5
+      ],
+      "scale": 1,
+      "yaw": 30.799999999999997,
+      "glow": true
+     },
+     {
+      "m": "bush",
+      "at": [
+       1.8,
+       0,
+       5.4
+      ],
+      "scale": 1,
+      "yaw": 66.60000000000001,
+      "glow": true
+     }
+    ],
+    "actors": [
+     {
+      "object": "tonka",
+      "at": [
+       -0.6,
+       0.25,
+       2.8
+      ],
+      "size": 0.6,
+      "appear": 0.45,
+      "float": true
+     },
+     {
+      "object": "logs",
+      "at": [
+       0.55,
+       0,
+       3.1
+      ],
+      "size": 0.7,
+      "appear": 0.7,
+      "glow": true
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.0,
+     3
+    ],
+    "dist": 3.7,
+    "label": "3 · Fondo"
+   },
+   "narration": "Y al final se queda lo cálido: haba tonka y sándalo."
+  },
+  {
+   "story": {
+    "extras": false,
+    "cars": false,
+    "dress": false,
+    "set": "minimal",
+    "wall": "#f6c07e",
+    "props": [
+     {
+      "m": "pedestal",
+      "at": [
+       0,
+       0,
+       3.0
+      ],
+      "scale": 1.0
+     }
+    ],
+    "actors": [
+     {
+      "object": "amber",
+      "at": [
+       0,
+       0.82,
+       3
+      ],
+      "size": 0.75,
+      "appear": 0.05
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.25,
+     3
+    ],
+    "dist": 3.5,
+    "label": "3 · Fondo"
+   },
+   "narration": "Con un fondo de ámbar."
+  },
+  {
+   "story": {
+    "extras": false,
+    "cars": false,
+    "dress": false,
+    "set": "minimal",
+    "wall": "#a9dfe0",
+    "props": [
+     {
+      "m": "pedestal",
+      "at": [
+       0,
+       0,
+       3.0
+      ],
+      "scale": 1.0
+     }
+    ],
+    "actors": [
+     {
+      "object": "torsobottle",
+      "at": [
+       0,
+       0.8,
+       3
+      ],
+      "size": 0.95
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.5,
+     3
+    ],
+    "dist": 3.6,
+    "big": {
+     "text": "2022",
+     "sub": "eau de parfum intense · para hombre",
+     "at": 0.1,
+     "y": 0.08,
+     "scale": 0.8
+    }
+   },
+   "narration": "Salió en dos mil veintidós, y lo creó el perfumista Quentin Bisch.",
+   "say": "Salió en dos mil veintidós, y lo creó el perfumista Kentán Bish."
+  },
+  {
+   "story": {
+    "extras": false,
+    "cars": false,
+    "dress": false,
+    "set": "beach",
+    "props": [
+     {
+      "m": "cocopalm",
+      "at": [
+       -1.75,
+       0,
+       4.6
+      ],
+      "scale": 1.05,
+      "yaw": 25.25,
+      "glow": true
+     },
+     {
+      "m": "cocopalm",
+      "at": [
+       1.9,
+       0,
+       5.2
+      ],
+      "scale": 1.15,
+      "yaw": 70.3,
+      "glow": true
+     },
+     {
+      "m": "cocopalm",
+      "at": [
+       -3.6,
+       0,
+       7.2
+      ],
+      "scale": 1.2,
+      "yaw": 46.79999999999998,
+      "glow": true
+     },
+     {
+      "m": "cocopalm",
+      "at": [
+       4.2,
+       0,
+       8
+      ],
+      "scale": 1.2,
+      "yaw": 65.4,
+      "glow": true
+     },
+     {
+      "m": "cocopalm",
+      "at": [
+       0.3,
+       0,
+       8.6
+      ],
+      "scale": 1.1,
+      "yaw": 11.1,
+      "glow": true
+     },
+     {
+      "m": "rock",
+      "at": [
+       -3.4,
+       0,
+       5.4
+      ],
+      "scale": 0.5
+     },
+     {
+      "m": "rock",
+      "at": [
+       3.3,
+       0,
+       6.2
+      ],
+      "scale": 0.6
+     },
+     {
+      "m": "pedestal",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "scale": 1.2
+     }
+    ],
+    "actors": [
+     {
+      "image": "product.png",
+      "at": [
+       0,
+       0.96,
+       2.95
+      ],
+      "size": 1.8
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.7,
+     3
+    ],
+    "dist": 3.3,
+    "icons": [
+     "🍍",
+     "🥥",
+     "🌳"
+    ],
+    "icons_at": 0.03,
+    "icons_step": 0.6,
+    "icons_y": 0.12
+   },
+   "narration": "Fresco, cremoso y cálido, todo en uno. ¿Te gustaría oler así? Sígueme para conocer más perfumes."
+  }
+ ]
+}

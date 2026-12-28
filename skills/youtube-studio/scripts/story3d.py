@@ -702,7 +702,99 @@ def scent_model(name, opt, col):
     F = []
     if name == "pedestal":
         c = col or (250, 243, 232); return _part(cyl((0, 0, 0), 0.62, 0.8, c, n=32, cap=False), 1) + _part([([(0.62 * math.cos(a), 0.8, 0.62 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 33)[:-1]], (255, 253, 248))], 2)
-    if name == "mangopalm":         # a palm loaded with mangoes
+    if name == "torsobottle":       # Le Beau Le Parfum: torso flacon, black fading to blue-green, golden leaf
+        prof = [(0, .25, .17), (.05, .25, .175), (.14, .252, .185), (.22, .245, .18), (.32, .228, .155), (.41, .218, .145), (.5, .24, .16), (.6, .285, .18), (.68, .315, .185), (.75, .325, .17), (.81, .29, .145), (.85, .19, .12), (.88, .11, .1), (.92, .1, .09)]
+        GLD = (236, 186, 62); n = 28; H_ = prof[-1][0]
+        def prof_at(y):
+            for (y0, a0, b0), (y1, a1, b1) in zip(prof, prof[1:]):
+                if y <= y1: k = (y - y0) / (y1 - y0); return a0 + (a1 - a0) * k, b0 + (b1 - b0) * k
+            return prof[-1][1:]
+        def P(x, y, out=0.004):
+            a, b = prof_at(y); return (x, y, -b * math.sqrt(max(0.0, 1 - (x / a) ** 2)) - out)
+        def tone(y):
+            k = y / H_
+            return (222, 238, 238) if k < 0.09 else _mix((222, 238, 238), (62, 150, 150), (k - 0.09) / 0.1) if k < 0.19 else _mix((62, 150, 150), (20, 84, 92), (k - 0.19) / 0.25) if k < 0.44 else _mix((20, 84, 92), (24, 25, 28), min(1, (k - 0.44) / 0.22))
+        ys = [H_ * k / 22 for k in range(23)]; body = []
+        for y0, y1 in zip(ys, ys[1:]):
+            (a0, b0), (a1, b1) = prof_at(y0), prof_at(y1)
+            for i in range(n):
+                t0, t1 = 2 * math.pi * i / n, 2 * math.pi * (i + 1) / n
+                c = tone((y0 + y1) / 2)
+                if 16 <= i <= 17: c = _mix(c, (255, 255, 255), 0.28)          # soft glass highlight
+                body.append(([(a0 * math.cos(t0), y0, b0 * math.sin(t0)), (a0 * math.cos(t1), y0, b0 * math.sin(t1)), (a1 * math.cos(t1), y1, b1 * math.sin(t1)), (a1 * math.cos(t0), y1, b1 * math.sin(t0))], c))
+        F += _part(body, 1)
+        def line(pts, c, w=0.005):
+            out = []
+            for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+                L = math.hypot(x1 - x0, y1 - y0) or 1; nx, ny = -(y1 - y0) / L * w, (x1 - x0) / L * w
+                out.append(([P(x0 + nx, y0 + ny), P(x1 + nx, y1 + ny), P(x1 - nx, y1 - ny), P(x0 - nx, y0 - ny)], c + (0.12,)))
+            return out
+        MUS = (104, 128, 138)        # muscle contours
+        for s_ in (-1, 1):
+            F += line([(s_ * (0.012 + 0.2 * math.sin(q)), 0.665 - 0.06 * math.sin(2 * q) - 0.0 * q) for q in np.linspace(0, 1.45, 9)], MUS)
+            F += line([(s_ * 0.2, 0.3), (s_ * 0.15, 0.24), (s_ * 0.1, 0.2)], (40, 120, 118))
+            for y in (0.5, 0.42, 0.34): F += line([(s_ * 0.015, y), (s_ * 0.06, y - 0.012), (s_ * 0.1, y + 0.005)], MUS)
+        F += line([(0, 0.65), (0, 0.3)], MUS)
+        leaf = [(0, .0), (.03, .05), (.085, .035), (.075, .085), (.125, .105), (.08, .135), (.095, .185), (.045, .165), (0, .225)]
+        leaf = leaf + [(-x, y) for x, y in leaf[-2:0:-1]]; cy = 0.09
+        for grow, c, b in ((1.13, (60, 42, 12), .13), (1.0, GLD, .15)):
+            pts = [(x * grow, 0.11 + (y - 0.11) * grow + 0.055) for x, y in leaf]
+            for q0, q1 in zip(pts, pts[1:] + pts[:1]): F.append(([P(0, 0.165, .012), P(*q0, .012), P(*q1, .012)], c + (b,)))
+        for x, y in ((0, .22), (.08, .185), (-.08, .185), (.055, .11), (-.055, .11)): F += [([(a, b_, c_ - .012) for a, b_, c_ in q], (150, 104, 24, .19)) for q, _ in line([(0, 0.1), (x, y + 0.03)], GLD, 0.0035)]
+        for q in range(3): F += _part(cyl((0, 0.905 + 0.026 * q, 0), 0.098, 0.022, (214, 184, 112), n=16), 2 + q)
+        F += _part(cyl((0, 0.983, 0), 0.075, 0.13, (232, 206, 140), n=16), 6) + [(q, (246, 222, 150, 0.14)) for q, _ in torus((0.05, 0.945, -0.115), 0.052, 0.009, GLD, n=16, m=4)]
+    elif name == "greentin":        # its can
+        G_ = col or (112, 156, 132); GL = (222, 190, 112); r = 0.29
+        F += _part(cyl((0, 0, 0), r, 1.1, G_, n=30), 1) + _part(cyl((0, 1.1, 0), r + 0.008, 0.02, GL, n=30), 2) + _part(cyl((0, 0, 0), r + 0.008, 0.02, GL, n=30, cap=False), 3)
+        for y in (0.08, 0.115, 0.15, 0.185, 0.89, 0.925, 0.96, 0.995): F += _wrap(-0.45, y, 0.45, y + 0.009, r + 0.002, (84, 124, 102), 0.1) + _wrap(-0.45, y + 0.009, 0.45, y + 0.016, r + 0.002, (144, 186, 162), 0.1)
+        put = lambda y: (lambda a, b, c, d, q: _wrap(a, b + y, c, d + y, r + 0.004, q, 0.14))
+        F += _text_quads("Jean Paul", 0.062, (240, 214, 140), put(0.735)) + _text_quads("GAULTIER", 0.058, (240, 214, 140), put(0.66)) + _text_quads("LE BEAU", 0.032, (240, 214, 140), put(0.59), 18)
+        leaf = [(0, .0), (.03, .05), (.085, .035), (.075, .085), (.125, .105), (.08, .135), (.095, .185), (.045, .165), (0, .225)]
+        leaf = leaf + [(-x, y) for x, y in leaf[-2:0:-1]]; W_ = lambda x, y: ((r + .006) * math.sin(x / r), y, -(r + .006) * math.cos(x / r))
+        for q0, q1 in zip(leaf, leaf[1:] + leaf[:1]): F.append(([W_(0, 0.42), W_(q0[0], 0.31 + q0[1]), W_(q1[0], 0.31 + q1[1])], (232, 200, 120, 0.14)))
+        F += _wrap(-0.13, 0.385, 0.13, 0.44, r + 0.008, (158, 28, 44), 0.18) + _text_quads("LE PARFUM", 0.026, (250, 232, 180), lambda a, b, c, d, q: _wrap(a, b + 0.4, c, d + 0.4, r + 0.01, q, 0.22), 18)
+    elif name in ("cocopalm", "coconuts"):
+        def nut(x, y, z, r, k): return _part(sphere((x, y, z), r, (128, 82, 50), n=12, m=8), k) + [(q, c + (0.1,)) for q, c in sum((_disc((x + a * r, y + b * r, z), r * 0.12, (60, 36, 24), z=z - r * 0.93) for a, b in ((-.18, .2), (.18, .2), (0, -.08))), [])]
+        if name == "cocopalm":
+            F += [(q, c) for q, c in scent_model("mangopalm", opt, None) if len(c) == 3]
+            for k, (x, y, z) in enumerate(((-0.2, 2.72, -0.2), (0.2, 2.7, -0.2), (0, 2.5, -0.26), (-0.36, 2.85, 0.0), (0.36, 2.85, 0.0))): F += nut(x, y, z, 0.2, k + 1)
+        else:                       # a whole coconut and an open half
+            F += nut(0.36, 0.42, 0.25, 0.42, 1); c0 = (-0.25, 0.4, -0.1); r = 0.42
+            F += _part(sphere(c0, r, (128, 82, 50), n=14, m=8), 2)
+            for k, (rr, c) in enumerate(((0.42, (104, 64, 40)), (0.37, (255, 252, 244)), (0.24, (226, 236, 232)))):
+                F.append(([(c0[0] + rr * math.cos(a), c0[1] + rr * math.sin(a), c0[2] - 0.3 - 0.02 * k) for a in np.linspace(0, 2 * math.pi, 25)[:-1]], c + (0.35 + 0.05 * k,)))
+    elif name == "pina":
+        n, m = 11, 8; rad = lambda j: 0.33 * math.sin(math.pi * (0.13 + 0.76 * j / m)) ** 0.6; yy = lambda j: 0.04 + 0.78 * j / m
+        for j in range(m):
+            for i in range(n):
+                q = lambda ii, jj: (rad(jj) * math.cos(2 * math.pi * (ii + 0.5 * jj) / n), yy(jj), rad(jj) * math.sin(2 * math.pi * (ii + 0.5 * jj) / n))
+                F.append(([q(i, j), q(i + 1, j), q(i + 1, j + 1), q(i, j + 1)], (246, 184, 52) if (i + j) % 2 else (232, 152, 38)))
+        for ring, (cnt, L, tilt) in enumerate(((8, 0.42, 0.95), (7, 0.52, 0.55), (5, 0.6, 0.2))):
+            for k in range(cnt):
+                a = 2 * math.pi * (k + 0.5 * ring) / cnt; ca, sa = math.cos(a), math.sin(a); r0 = 0.1; w = 0.065
+                tip = (ca * (r0 + L * math.sin(tilt)), 0.8 + L * math.cos(tilt), sa * (r0 + L * math.sin(tilt)))
+                F.append(([(ca * r0 - sa * w, 0.8, sa * r0 + ca * w), (ca * r0 + sa * w, 0.8, sa * r0 - ca * w), tip], (74 + 16 * ring, 160 + 14 * ring, 76)))
+    elif name == "pinaplant":
+        for k in range(9):
+            a = 2 * math.pi * k / 9; ca, sa = math.cos(a), math.sin(a)
+            F.append(([(ca * 0.1 - sa * 0.1, 0, sa * 0.1 + ca * 0.1), (ca * 0.1 + sa * 0.1, 0, sa * 0.1 - ca * 0.1), (ca * 0.85, 0.55 + 0.1 * (k % 2), sa * 0.85)], (84, 162, 82)))
+        F += [([(a * 0.62, b * 0.62 + 0.3, c * 0.62) for a, b, c in q], cc) for q, cc in scent_model("pina", {}, None)]
+    elif name == "irisflower":
+        V_, L_ = (112, 78, 200), (164, 132, 232)
+        F += cyl((0, 0, 0), 0.025, 0.72, (86, 150, 74), n=6) + [([(0.03, 0.05, 0), (0.2, 0.62, 0.02), (0.1, 0.05, 0.03)], (96, 164, 82)), ([(-0.03, 0.05, 0), (-0.22, 0.5, 0.02), (-0.1, 0.05, 0.03)], (80, 146, 72))]
+        def petal(a, L, w, c, z, k):
+            R_ = lambda u, v: (u * math.cos(a) - v * math.sin(a), 0.76 + u * math.sin(a) + v * math.cos(a), z)
+            return _part([([R_(0, 0)] + [R_(L * q, w * math.sin(math.pi * q ** 1.3)) for q in (.2, .4, .6, .8, .92)] + [R_(L, 0)] + [R_(L * q, -w * math.sin(math.pi * q ** 1.3)) for q in (.92, .8, .6, .4, .2)], c)], k)
+        for k, a in enumerate((1.05, 1.57, 2.09)): F += petal(a, 0.38, 0.13, L_, -0.03 - 0.02 * (k == 1), k + 1)
+        for k, a in enumerate((-0.25, 3.39, -1.57)): F += petal(a, 0.36, 0.15, V_, -0.09 - 0.03 * (k == 2), k + 5) + petal(a, 0.17, 0.035, (255, 206, 70), -0.14, k + 9)
+    elif name == "cypress":
+        F += cyl((0, 0, 0), 0.12, 0.5, (118, 82, 54), n=6)
+        prof = ((0.3, .12), (0.7, .5), (1.4, .58), (2.4, .46), (3.3, .26), (4.0, .02)); n = 9
+        for q, ((y0, r0), (y1, r1)) in enumerate(zip(prof, prof[1:])):
+            for i in range(n):
+                a0, a1 = 2 * math.pi * (i + q / 2) / n, 2 * math.pi * (i + 1 + q / 2) / n
+                F.append(([(r0 * math.cos(a0), y0, r0 * math.sin(a0)), (r0 * math.cos(a1), y0, r0 * math.sin(a1)), (r1 * math.cos(a1), y1, r1 * math.sin(a1)), (r1 * math.cos(a0), y1, r1 * math.sin(a0))], (58, 128 + 7 * (i % 3), 82)))
+    elif name == "mangopalm":         # a palm loaded with mangoes
         F += cyl((0, 0, 0), 0.17, 3.0, (166, 120, 76), n=8, r2=0.11)
         for k in range(8):
             leaf = [([(0, 3.0, -0.12), (0, 3.0, 0.12), (0.9, 3.3, 0.34), (0.9, 3.3, -0.34)], (92, 190, 82)), ([(0.9, 3.3, -0.34), (0.9, 3.3, 0.34), (1.9, 2.55, 0.0)], (72, 168, 74))]
@@ -799,7 +891,8 @@ def scent_model(name, opt, col):
         for x, y, z in ((-0.75, 1.35, -0.45), (-0.25, 1.6, -0.75), (0.4, 1.45, -0.6), (0.9, 1.5, -0.4), (-0.5, 2.1, -0.65), (0.45, 2.3, -0.85)):
             F += [([(a * 0.36 + x, b * 0.36 + y, c * 0.36 + z) for a, b, c in pts], q) for pts, q in fruit]
     return F
-SCENT = ("mangoperfume", "mangobox", "mango", "ginger", "pinkpepper", "vanilla", "tonka", "logs", "amber", "hazelnut", "mangotree", "pedestal", "mangopalm", "lemonfruit", "lemontree")
+SCENT = ("mangoperfume", "mangobox", "mango", "ginger", "pinkpepper", "vanilla", "tonka", "logs", "amber", "hazelnut", "mangotree", "pedestal", "mangopalm", "lemonfruit", "lemontree",
+         "torsobottle", "greentin", "cocopalm", "coconuts", "pina", "pinaplant", "irisflower", "cypress")
 SILHOUETTE = ("mangoperfume", "mango")     # one ink contour around the whole object
 
 EMOJI3D = {"🥭": "mango", "🖼": "frame", "🎟": "ticket", "📄": "paper", "📃": "paper", "📝": "note", "📜": "scroll", "🗺": "map", "⚪": "ball", "🥕": "carrot",
