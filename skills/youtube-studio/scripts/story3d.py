@@ -663,11 +663,11 @@ def _wrap(x0, y0, x1, y1, r, col, bias=0.06):
         out.append(([P(a, y0), P(b, y0), P(b, y1), P(a, y1)], tuple(col[:3]) + (bias,)))
     return out
 
-def _text_quads(txt, h, col, put, px=22):
+def _text_quads(txt, h, col, put, px=22, font=None):
     """Text as run-length quads; put(x0, y0, x1, y1, col) places one (x centred on 0, y up from 0)."""
     import studio
     path = next((p for p in studio.BLACK_FONT + ["/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"] if os.path.exists(p)), None)
-    f = ImageFont.truetype(path, px); box = f.getbbox(txt); w, hh = box[2] - box[0], box[3] - box[1]
+    f = ImageFont.truetype(font or path, px, layout_engine=ImageFont.Layout.BASIC) if font else ImageFont.truetype(path, px); box = f.getbbox(txt); w, hh = box[2] - box[0], box[3] - box[1]
     im = Image.new("L", (w, hh), 0); ImageDraw.Draw(im).text((-box[0], -box[1]), txt, font=f, fill=255)
     A = np.asarray(im) > 110; s = h / hh; out = []
     for j in range(hh):
@@ -796,8 +796,171 @@ def _torso_bottle():
     _torso_cache[:] = F
     return list(F)
 
+_ARABIC = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+_KHAMRAH = "\ufe93\ufeae\ufee4\ufea7"      # the Arabic word in presentation forms, already in visual order
+def _clip(poly, a, b, c):
+    """Part of a 2D polygon where a*x + b*y >= c."""
+    out = []
+    for p, q in zip(poly, poly[1:] + poly[:1]):
+        u, v = a * p[0] + b * p[1] - c, a * q[0] + b * q[1] - c
+        if u >= 0: out.append(p)
+        if (u >= 0) != (v >= 0): t = u / (u - v); out.append((p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t))
+    return out
+
+def _cut(rect, ang, step, tone, place, k, phase=0.0):
+    """Cut-crystal flutes over a rectangle (x0, y0, x1, y1): every flute is a dark edge, body, light side and a white glint."""
+    x0, y0, x1, y1 = rect; R0 = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]; a, b = -math.sin(ang), math.cos(ang); out = []
+    d = [a * x + b * y for x, y in R0]; i = math.floor(min(d) / step - 1)
+    while i * step < max(d):
+        for f0, f1, g, wh in ((0, .16, .62, 0), (.16, .52, .92, 0), (.52, .78, 1.12, .1), (.78, .9, 1.15, .62), (.9, 1, .8, 0)):
+            q = _clip(_clip(R0, a, b, (i + f0 + phase) * step), -a, -b, -(i + f1 + phase) * step)
+            if len(q) > 2:
+                c = tone(sum(x for x, _ in q) / len(q), sum(y for _, y in q) / len(q))
+                out.append(([place(x, y) for x, y in q], tuple(int(min(255, v * g + (255 - min(255, v * g)) * wh)) for v in c) + (0.0, k)))
+        i += 1
+    return out
+
+_khamrah_cache = []
+def _khamrah():
+    """Lattafa Khamrah: square cut-crystal decanter with amber juice, clear cut cap and a gold plate."""
+    if _khamrah_cache: return list(_khamrah_cache)
+    F = []; CL = (214, 210, 208)
+    G = lambda v, w: math.exp(-(v / w) ** 2)
+    def side(rot, w, ch, y0, y1, k, body, main):
+        cr, sr = math.cos(rot), math.sin(rot)
+        place = lambda x, y, z=0.0: (x * cr + (w + z) * sr, y, x * sr - (w + z) * cr)
+        W = w - ch; out = []; sh = 1.0 if main else 0.86
+        def amber(x, y):
+            c = _mix((214, 124, 34), (150, 74, 18), min(1, abs(x + 0.05) / 0.3)); c = _mix(c, (240, 168, 62), 0.55 * G(y - 0.5, 0.09)); return tuple(v * sh for v in c)
+        def clear(x, y): return tuple(v * sh for v in _mix(CL, (184, 140, 92), 0.25 if body else 0.0))
+        def cap(x, y):      # the gold sprayer glows through the middle of the cap
+            return tuple(v * sh for v in _mix((222, 220, 220), (232, 196, 96), 0.85 * G(x, 0.075) * (1 if y < y1 - 0.09 else 0.15)))
+        e = 0.035
+        if body:
+            n = 4
+            for a in range(n):
+                xa, xb = -W + e + (2 * W - 2 * e) * a / n, -W + e + (2 * W - 2 * e) * (a + 1) / n
+                for ya, yb in ((y0 + 0.11, y0 + 0.3), (y0 + 0.3, y1 - 0.14), (y1 - 0.14, y1 - 0.03)):
+                    out += _cut((xa, ya, xb, yb), 0.85 if main else -0.95, 0.062, amber, place, k)
+                out += _cut((xa, y0 + 0.02, xb, y0 + 0.11), (-0.85 if a < n / 2 else 0.85), 0.05, clear, place, k)
+            out += _cut((-W, y0, W, y0 + 0.02), 0, 0.03, clear, place, k) + _cut((-W, y1 - 0.03, W, y1), 0, 0.03, clear, place, k)
+        else:
+            for a in range(6):
+                xa, xb = -W + e + (2 * W - 2 * e) * a / 6, -W + e + (2 * W - 2 * e) * (a + 1) / 6
+                for ya, yb in ((y0 + 0.03, y1 - 0.09), (y1 - 0.09, y1 - 0.025)): out += _cut((xa, ya, xb, yb), -0.95 if main else 0.85, 0.07, cap, place, k)
+            out += _cut((-W, y0, W, y0 + 0.03), 0, 0.03, clear, place, k) + _cut((-W, y1 - 0.025, W, y1), 0, 0.025, clear, place, k)
+        for xa, xb in ((-W, -W + e), (W - e, W)): out += _cut((xa, y0 + 0.02, xb, y1 - 0.025), math.pi / 2, 0.0175, (lambda x, y: _mix(clear(x, y), (190, 112, 40), 0.35)) if body else clear, place, k)
+        r2 = rot + math.pi / 4; c2, s2 = math.cos(r2), math.sin(r2); D = (w + W) / math.sqrt(2); h = ch / math.sqrt(2)      # chamfered corner
+        out += _cut((-h, y0, h, y1), math.pi / 2, h * 0.7, lambda x, y: _mix((236, 234, 232), (206, 140, 66), 0.4 if body and y > y0 + 0.1 else 0), lambda x, y: (x * c2 + D * s2, y, x * s2 - D * c2), k)
+        return out
+    for q in range(4):
+        rot = q * math.pi / 2; F += side(rot, 0.31, 0.04, 0, 0.63, 1, True, q % 2 == 0) + side(rot, 0.302, 0.04, 0.642, 1.06, 2, False, q % 2 == 0)
+    def lid(w, ch, y, c, k): W = w - ch; F.append(([(-W, y, -w), (W, y, -w), (w, y, -W), (w, y, W), (W, y, w), (-W, y, w), (-w, y, W), (-w, y, -W)], c + (0.0, k)))
+    lid(0.31, 0.04, 0.63, (206, 178, 142), 1); lid(0.302, 0.04, 1.06, (240, 238, 238), 2); lid(0.2, 0.03, 1.061, (222, 218, 214), 2)
+    fl = lambda a, b, c, d, q, z=-0.322, bias=0.42: [([(a, b, z), (c, b, z), (c, d, z), (a, d, z)], tuple(q[:3]) + (bias,))]
+    px0, px1, py0, py1 = -0.05, 0.19, 0.13, 0.4                                   # gold plate, lower right
+    for a in range(9): F.append(([(px0 + (px1 - px0) * (a + da) / 9, yy, -0.32) for da, yy in ((0, py0), (1, py0), (1, py1), (0, py1))], _mix((255, 226, 134), (222, 160, 48), abs(a - 3) / 6) + (0.3, 3)))
+    cx = (px0 + px1) / 2; put = lambda dy: (lambda a, b, c, d, q: fl(a + cx, b + dy, c + cx, d + dy, q))
+    WH = (255, 253, 240)
+    F += _text_quads(_KHAMRAH, 0.078, WH, put(0.285), 26, _ARABIC) + _text_quads("KHAMRAH", 0.03, WH, put(0.23), 18) + _text_quads("Lattafa", 0.026, WH, put(0.168), 18)
+    _khamrah_cache[:] = _xform([([(x * 1.2, y, z * 1.2) for x, y, z in q], c) for q, c in F], (0, 0, 0), -15, 1)
+    return list(_khamrah_cache)
+
 def scent_model(name, opt, col):
     F = []
+    if name == "khamrah": return _khamrah()
+    if name == "khamrahbox":        # black carton with gold frame on a pale wood base
+        w, d = 0.37, 0.33; GD = (240, 200, 104)
+        F += _part(cbox((0, 0, 0), (2 * w, 0.24, 2 * d), (222, 198, 164)), 1) + _part(cbox((0, 0.24, 0), (2 * w, 1.06, 2 * d), (38, 36, 38)), 2)
+        z = -d - 0.004; fl = lambda a, b, c, d_, q: [([(a, b, z), (c, b, z), (c, d_, z), (a, d_, z)], tuple(q[:3]) + (0.3,))]
+        for k in range(9): F += fl(-w + 0.03 * (k % 3), 0.02 + 0.024 * k, w - 0.05 * (k % 2), 0.027 + 0.024 * k, (196, 164, 124))
+        for a, b, c, e in ((-w + .035, .28, w - .035, .3), (-w + .035, 1.24, w - .035, 1.26), (-w + .035, .28, -w + .055, 1.26), (w - .055, .28, w - .035, 1.26)): F += fl(a, b, c, e, GD)
+        for ang in (0.0, 0.17):     # two crossed squares
+            P = [(0.185 * x * math.cos(ang) - 0.185 * y * math.sin(ang), 0.8 + 0.185 * x * math.sin(ang) + 0.185 * y * math.cos(ang)) for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+            for (x0, y0), (x1, y1) in zip(P, P[1:] + P[:1]):
+                L = math.hypot(x1 - x0, y1 - y0); nx, ny = -(y1 - y0) / L * 0.004, (x1 - x0) / L * 0.004
+                F.append(([(x0 + nx, y0 + ny, z), (x1 + nx, y1 + ny, z), (x1 - nx, y1 - ny, z), (x0 - nx, y0 - ny, z)], GD + (0.3,)))
+        put = lambda dy: (lambda a, b, c, e, q: fl(a, b + dy, c, e + dy, q))
+        F += _text_quads(_KHAMRAH, 0.115, GD, put(0.79), 26, _ARABIC) + _text_quads("KHAMRAH", 0.042, GD, put(0.71), 18) + _text_quads("Lattafa", 0.04, GD, put(0.42), 18)
+        return _xform(F, (0, 0, 0), 14, 1)
+    if name in ("datepalm", "dates"):
+        def date(x, y, z, r, tilt, k, c=(136, 66, 30)):
+            q = []
+            for pts, _ in _rotz(sphere((x, y, z), r, c, n=14, m=10, squash=1.75), tilt, (x, y, z)):
+                m_ = np.mean(pts, 0) - np.array([x, y, z]); a = math.atan2(m_[2], m_[0]); w = 0.88 + 0.16 * math.cos(a * 7 + m_[1] / r * 1.5)
+                q.append((pts, _lit(tuple(v * w for v in c), pts, m_, 0.6, 12, 0.6) + (0.0, k)))
+            return q
+        if name == "dates":
+            for k, (x, y, z, t) in enumerate(((-0.42, 0.24, 0.05, 1.15), (0.42, 0.24, 0.08, -1.2), (0.0, 0.22, -0.18, 1.45), (-0.2, 0.52, 0.02, 0.75), (0.24, 0.52, 0.0, -0.7), (0.02, 0.82, 0.04, 0.12))):
+                F += date(x, y, z, 0.185, t, k + 1, ((136, 66, 30), (158, 82, 34), (120, 54, 26))[k % 3])
+            return F + _rotz(cyl((0.02, 1.12, 0.04), 0.07, 0.05, (214, 176, 98), n=8), 0.0)
+        F += [(q, c) for q, c in scent_model("mangopalm", opt, None) if len(c) == 3]
+        for j in range(6): F += _wrap(-0.2, 0.35 + 0.42 * j, 0.2, 0.39 + 0.42 * j, 0.165 - 0.008 * j, (122, 84, 50), 0.05)
+        k = 1
+        for bx, bz in ((-0.42, -0.25), (0.42, -0.25), (0.0, -0.45)):
+            F += cbox((bx * 0.9, 2.55, bz * 0.8), (0.05, 0.5, 0.05), (232, 180, 70))
+            for a, b, c in ((-.14, 2.5, 0), (.14, 2.5, 0), (0, 2.42, -.12), (-.1, 2.24, -.04), (.1, 2.24, -.04), (0, 2.04, 0)):
+                F += _part(sphere((bx + a, b, bz + c), 0.105, (170, 86, 34) if k % 2 else (204, 116, 44), n=8, m=5, squash=1.35), k); k += 1
+        return F
+    if name == "cinnamon":          # rolled quills tied together
+        for k, (x, y, z, L) in enumerate(((-0.24, 0.2, 0.05, 1.5), (0.24, 0.2, 0.05, 1.42), (0.0, 0.2, -0.14, 1.56), (-0.18, 0.51, 0.02, 1.46), (0.18, 0.51, 0.0, 1.5))):
+            c = ((172, 96, 48), (186, 108, 56), (158, 84, 42))[k % 3]
+            for pts, _ in cyl((x, y, -L / 2 + z), 0.17, L, c, n=16, axis="z", cap=False): F.append((pts, _lit(c, pts, np.mean(pts, 0) - np.array([x, y, np.mean(pts, 0)[2]]), 0.25, 10, 0.6) + (0.0, k + 1)))
+            zf = -L / 2 + z
+            F += [(q, cc + (0.02,)) for q, cc in _disc((x, y, 0), 0.165, (214, 146, 88), z=zf - 0.004)]
+            for t in range(26):     # spiral of the roll
+                a0, a1 = t * 0.5, (t + 1) * 0.5; r0, r1 = 0.15 - 0.0052 * t, 0.15 - 0.0052 * (t + 1); w = 0.011
+                P = lambda a, r: (x + r * math.cos(a), y + r * math.sin(a), zf - 0.01)
+                F.append(([P(a0, r0), P(a1, r1), P(a1, max(0, r1 - w)), P(a0, max(0, r0 - w))], (104, 52, 26, 0.05)))
+        return _xform(F, (0, 0, 0), 52, 1)
+    if name == "nutmeg":            # a whole nut and a cut half with its veins
+        for pts, c in sphere((0.33, 0.34, 0.12), 0.3, (150, 104, 66), n=16, m=10, squash=1.12):
+            m_ = np.mean(pts, 0) - np.array([0.33, 0.34, 0.12]); F.append((pts, _lit(tuple(v * (0.94 + 0.1 * math.sin(m_[0] * 60 + m_[1] * 25)) for v in c), pts, m_, 0.25, 10, 0.6) + (0.0, 1)))
+        F += _part(sphere((-0.28, 0.34, 0.0), 0.31, (128, 84, 52), n=16, m=9), 2)
+        for k, (r, c) in enumerate(((0.3, (110, 70, 44)), (0.27, (226, 190, 146)))): F += [(q, cc + (0.3 + 0.04 * k,)) for q, cc in _disc((-0.28, 0.34, 0), r, c, z=-0.2)]
+        for k in range(11):
+            a = k * 2 * math.pi / 11; pts = [(-0.28 + r * math.cos(a + 0.5 * math.sin(r * 26 + k)), 0.34 + r * math.sin(a + 0.5 * math.sin(r * 26 + k))) for r in (0.25, 0.2, 0.15, 0.1, 0.05)]
+            for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+                L = math.hypot(x1 - x0, y1 - y0) or 1; nx, ny = -(y1 - y0) / L * 0.011, (x1 - x0) / L * 0.011
+                F.append(([(x0 + nx, y0 + ny, -0.21), (x1 + nx, y1 + ny, -0.21), (x1 - nx, y1 - ny, -0.21), (x0 - nx, y0 - ny, -0.21)], (124, 70, 42, 0.42)))
+        return F
+    if name == "bergamot":          # green-yellow citrus with a cut half
+        def skin(x, y, z, r, k):
+            return [(pts, _lit(_mix((150, 184, 48), (214, 208, 70), (np.mean(pts, 0)[1] - y) / r * 0.5 + 0.5), pts, np.mean(pts, 0) - np.array([x, y, z]), 0.35, 12, 0.62) + (0.0, k)) for pts, _ in sphere((x, y, z), r, (170, 196, 60), n=18, m=12, squash=1.06)]
+        F += skin(0.33, 0.42, 0.2, 0.4, 1) + cyl((0.33, 0.83, 0.2), 0.03, 0.08, (110, 90, 50), n=6) + _rotz(blob((0.46, 0.87, 0.18), 0.17, (74, 158, 66), n=8, m=3, squash=0.25, jag=0.0), 0.3, (0.33, 0.9, 0.2)) + skin(-0.3, 0.38, -0.02, 0.38, 2)
+        for k, (r, c) in enumerate(((0.37, (176, 192, 60)), (0.34, (250, 248, 214)))): F += [(q, cc + (0.35 + 0.04 * k,)) for q, cc in _disc((-0.3, 0.38, 0), r, c, z=-0.25)]
+        for k in range(9):
+            a0, a1 = 2 * math.pi * (k + 0.07) / 9, 2 * math.pi * (k + 0.93) / 9; P = lambda a, r: (-0.3 + r * math.cos(a), 0.38 + r * math.sin(a), -0.27)
+            F.append(([P((a0 + a1) / 2, 0.04), P(a0, 0.28), P((a0 * 2 + a1) / 3, 0.305), P((a0 + a1 * 2) / 3, 0.305), P(a1, 0.28)], ((226, 224, 104) if k % 2 else (214, 216, 86)) + (0.47,)))
+        return F
+    if name == "praline":           # caramel squares full of nuts
+        for k, (x, y, z, yaw) in enumerate(((-0.36, 0, 0.1, 12), (0.38, 0, 0.1, -14), (0.0, 0.31, 0.0, 6))):
+            B = [(q, _lit((206, 122, 44) if k < 2 else (220, 136, 52), q, np.mean(q, 0) - np.array([0, 0.15, 0]), 0.3, 10, 0.68) + (0.0, 10 * k + 1)) for q, _ in cbox((0, 0, 0), (0.66, 0.3, 0.56), (206, 122, 44))]
+            for i, (a, b, c) in enumerate(((-.2, .3, -.14), (.05, .31, -.18), (.22, .3, -.02), (-.08, .31, .06), (.14, .3, .17), (-.24, .3, .16), (-.18, .13, -.28), (.1, .17, -.28), (.25, .1, -.28))):
+                B += [(q, _lit((238, 200, 142), q, np.mean(q, 0) - np.array([a, b, c]), 0.4, 10, 0.65) + (0.0, 10 * k + 2)) for q, _ in sphere((a, b, c), 0.085, WHITE, n=10, m=7)]
+            F += _xform(B, (x, y, z), yaw, 1)
+        return F
+    if name == "tuberose":          # nardo: a spike of white star flowers with pink buds on top
+        F += cyl((0, 0, 0), 0.028, 1.25, (104, 158, 84), n=6)
+        for s_ in (-1, 1): F.append(([(0.02 * s_, 0.02, 0), (0.3 * s_, 0.6, 0.04), (0.1 * s_, 0.02, 0.03)], (92, 158, 82)))
+        k = 1
+        for x, y, r, z in ((-0.17, 0.62, 0.2, -0.05), (0.18, 0.7, 0.2, -0.05), (-0.13, 0.9, 0.185, -0.09), (0.14, 1.0, 0.17, -0.09), (0.0, 0.76, 0.2, -0.16), (-0.05, 1.12, 0.14, -0.12)):
+            for ring in (0, 1):
+                for i in range(6 if not ring else 5):
+                    a = 2 * math.pi * i / (6 if not ring else 5) + 0.3 * ring + x * 3; L = r * (1 - 0.35 * ring); w = L * 0.3; zz = z - 0.025 * ring
+                    P = lambda u, v: (x + u * math.cos(a) - v * math.sin(a), y + u * math.sin(a) + v * math.cos(a), zz - 0.02 * u / L)
+                    F += _part([([P(0, 0), P(L * .35, w), P(L * .75, w * .85), P(L, 0), P(L * .75, -w * .85), P(L * .35, -w)], (255, 253, 246) if ring else (244, 236, 226))], k); k += 1
+            F += _part(sphere((x, y, z - 0.05), r * 0.16, (250, 222, 130), n=8, m=5), k); k += 1
+        for x, y, t in ((0.09, 1.22, -0.5), (-0.07, 1.3, 0.4), (0.03, 1.38, -0.1)): F += _part(_rotz(sphere((x, y, -0.02), 0.05, (244, 190, 196), n=8, m=6, squash=2.0), t, (x, y, 0)), k); k += 1
+        return F
+    if name == "resin":             # tears of myrrh and benzoin
+        for k, (x, y, z, r, c) in enumerate(((-0.34, 0.26, 0.05, 0.27, (172, 78, 34)), (0.32, 0.28, 0.08, 0.29, (226, 160, 74)), (0.0, 0.2, -0.24, 0.2, (240, 190, 110)), (-0.02, 0.6, 0.05, 0.25, (196, 100, 40)))):
+            F += [(q, _lit(c, q, np.mean(q, 0) - np.array([x, y, z]), 0.7, 9, 0.62) + (0.0, k + 1)) for q, _ in blob((x, y, z), r, c, n=9, m=6, jag=0.22, seed=k + 5)]
+        return F
+    if name == "pond":              # oasis water
+        for k, (r, c) in enumerate(((1.0, (150, 196, 120)), (0.93, (60, 160, 190)), (0.7, (92, 190, 210)))):
+            F.append(([(r * 1.7 * math.cos(a) * (1 + 0.06 * math.sin(3 * a)), 0.012 + 0.01 * k, r * math.sin(a) * (1 + 0.08 * math.cos(2 * a))) for a in np.linspace(0, 2 * math.pi, 29)[:-1]], c + (0.02 * k,)))
+        return F
     if name == "pedestal":
         c = col or (250, 243, 232); return _part(cyl((0, 0, 0), 0.62, 0.8, c, n=32, cap=False), 1) + _part([([(0.62 * math.cos(a), 0.8, 0.62 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 33)[:-1]], (255, 253, 248))], 2)
     if name == "torsobottle":       # Le Beau Le Parfum: sculpted torso flacon, black fading to teal and clear glass
@@ -950,7 +1113,8 @@ def scent_model(name, opt, col):
             F += [([(a * 0.36 + x, b * 0.36 + y, c * 0.36 + z) for a, b, c in pts], q) for pts, q in fruit]
     return F
 SCENT = ("mangoperfume", "mangobox", "mango", "ginger", "pinkpepper", "vanilla", "tonka", "logs", "amber", "hazelnut", "mangotree", "pedestal", "mangopalm", "lemonfruit", "lemontree",
-         "torsobottle", "greentin", "cocopalm", "coconuts", "pina", "pinaplant", "irisflower", "cypress")
+         "torsobottle", "greentin", "cocopalm", "coconuts", "pina", "pinaplant", "irisflower", "cypress",
+         "khamrah", "khamrahbox", "datepalm", "dates", "cinnamon", "nutmeg", "bergamot", "praline", "tuberose", "resin", "pond")
 SILHOUETTE = ("mangoperfume", "mango")     # one ink contour around the whole object
 
 EMOJI3D = {"🥭": "mango", "🖼": "frame", "🎟": "ticket", "📄": "paper", "📃": "paper", "📝": "note", "📜": "scroll", "🗺": "map", "⚪": "ball", "🥕": "carrot",
