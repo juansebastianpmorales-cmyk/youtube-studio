@@ -28,17 +28,6 @@
      4
     ],
     "dist": 4.6,
-    "props": [
-     {
-      "m": "mountain",
-      "at": [
-       2.8,
-       0,
-       22
-      ],
-      "scale": 0.95
-     }
-    ],
     "label": "Himalaya",
     "dress": false
    },
@@ -65,17 +54,6 @@
      4
     ],
     "dist": 4.6,
-    "props": [
-     {
-      "m": "mountain",
-      "at": [
-       2.8,
-       0,
-       22
-      ],
-      "scale": 0.95
-     }
-    ],
     "dress": false,
     "big": {
      "text": "8,849 M",
@@ -138,17 +116,6 @@
      4
     ],
     "dist": 4.6,
-    "props": [
-     {
-      "m": "mountain",
-      "at": [
-       2.8,
-       0,
-       22
-      ],
-      "scale": 0.95
-     }
-    ],
     "dress": false,
     "big": {
      "text": "MM",
@@ -181,17 +148,6 @@
      4
     ],
     "dist": 4.6,
-    "props": [
-     {
-      "m": "mountain",
-      "at": [
-       2.8,
-       0,
-       22
-      ],
-      "scale": 0.95
-     }
-    ],
     "dress": false,
     "fx": [
      {

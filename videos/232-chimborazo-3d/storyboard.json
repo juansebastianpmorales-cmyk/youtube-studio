@@ -28,17 +28,6 @@
      4
     ],
     "dist": 4.6,
-    "props": [
-     {
-      "m": "mountain",
-      "at": [
-       2.8,
-       0,
-       22
-      ],
-      "scale": 0.95
-     }
-    ],
     "label": "Ecuador",
     "dress": false
    },
@@ -95,17 +84,6 @@
      4
     ],
     "dist": 4.6,
-    "props": [
-     {
-      "m": "mountain",
-      "at": [
-       2.8,
-       0,
-       22
-      ],
-      "scale": 0.95
-     }
-    ],
     "dress": false,
     "big": {
      "text": "CHIMBORAZO",
@@ -163,17 +141,6 @@
      4
     ],
     "dist": 4.6,
-    "props": [
-     {
-      "m": "mountain",
-      "at": [
-       2.8,
-       0,
-       22
-      ],
-      "scale": 0.95
-     }
-    ],
     "dress": false
    },
    "narration": "Así que su cima es el lugar donde estás más cerca del espacio."
