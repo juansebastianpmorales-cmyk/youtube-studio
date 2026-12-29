@@ -1,0 +1,172 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "beach",
+    "actors": [
+     {
+      "who": "soldier",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "Escandinavia",
+    "dress": false
+   },
+   "narration": "Los vikingos casi seguro no usaban cascos con cuernos."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "⛑️",
+     "🔍",
+     "❌"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Los arqueólogos han encontrado cascos de la época vikinga, y no tienen cuernos."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "big": {
+     "text": "SIN",
+     "sub": "cuernos",
+     "at": 0.45,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "En una pelea, los cuernos serían un estorbo: se atoran y le dan al enemigo de dónde agarrar."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "noble",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "La idea se hizo famosa en el siglo diecinueve, con pinturas y vestuarios de ópera que los dibujaron así."
+  },
+  {
+   "story": {
+    "set": "beach",
+    "actors": [
+     {
+      "who": "soldier",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "pan",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false
+   },
+   "narration": "Y de ahí pasó a caricaturas y películas."
+  },
+  {
+   "story": {
+    "set": "beach",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false
+   },
+   "narration": "¿Tú creías que tenían cuernos? Dímelo en los comentarios."
+  }
+ ]
+}

@@ -1,0 +1,189 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "businessman",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "emoji": "📱",
+      "at": [
+       0.8,
+       1.3,
+       3.6
+      ],
+      "size": 0.5,
+      "keep_emoji": true
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "Nueva York, 1973"
+   },
+   "narration": "La primera llamada de celular se hizo con un aparato de más de un kilo."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "businessman",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "📞",
+     "📡",
+     "🏙️"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "En mil novecientos setenta y tres, Martin Cooper, de la empresa Motorola, hizo la primera llamada desde un teléfono celular de mano."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "businessman",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "big": {
+     "text": "~1 KG",
+     "sub": "de teléfono",
+     "at": 0.45,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "El aparato pesaba alrededor de un kilo. Era grande como un ladrillo."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "businessman",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "sad"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Su batería duraba unos treinta minutos de llamada… y tardaba horas en cargarse."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "girl",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     },
+     {
+      "emoji": "📱",
+      "at": [
+       0.8,
+       1.3,
+       3.6
+      ],
+      "size": 0.4,
+      "keep_emoji": true
+     }
+    ],
+    "shot": "pan",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Hoy un celular pesa unos doscientos gramos y hace muchísimo más."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "¿Cuál fue tu primer celular? Dímelo en los comentarios."
+  }
+ ]
+}

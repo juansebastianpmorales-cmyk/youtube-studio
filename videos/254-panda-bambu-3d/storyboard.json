@@ -1,0 +1,220 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "forest",
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "emoji": "🐼",
+      "at": [
+       0.8,
+       0.7,
+       4
+      ],
+      "size": 0.9
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "Sichuan, China",
+    "dress": false
+   },
+   "narration": "Este oso pasa casi todo el día comiendo."
+  },
+  {
+   "story": {
+    "set": "forest",
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "think"
+     },
+     {
+      "emoji": "🐼",
+      "at": [
+       0.8,
+       0.7,
+       4
+      ],
+      "size": 0.9
+     },
+     {
+      "emoji": "🎋",
+      "at": [
+       1.6,
+       1.4,
+       4.4
+      ],
+      "size": 0.8,
+      "keep_emoji": true
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false,
+    "icons": [
+     "🐼",
+     "🎋",
+     "🔋"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "El panda gigante come casi solo bambú. Y el bambú tiene muy pocos nutrientes."
+  },
+  {
+   "story": {
+    "set": "forest",
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "shock"
+     },
+     {
+      "emoji": "🐼",
+      "at": [
+       0.8,
+       0.7,
+       4
+      ],
+      "size": 0.9
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false,
+    "big": {
+     "text": "+12 H",
+     "sub": "comiendo",
+     "at": 0.45,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "Por eso puede pasar más de doce horas al día comiendo, y comer decenas de kilos."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Lo curioso: su estómago es de carnívoro, como el de otros osos. Digiere mal el bambú."
+  },
+  {
+   "story": {
+    "set": "forest",
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     },
+     {
+      "emoji": "🐼",
+      "at": [
+       0.8,
+       0.7,
+       4
+      ],
+      "size": 0.9
+     }
+    ],
+    "shot": "pan",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false
+   },
+   "narration": "Tiene un hueso extra en la muñeca que usa como pulgar para agarrar los tallos."
+  },
+  {
+   "story": {
+    "set": "forest",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false
+   },
+   "narration": "¿Lo sabías? Dímelo en los comentarios."
+  }
+ ]
+}

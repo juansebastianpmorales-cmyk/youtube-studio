@@ -1,0 +1,240 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "snow",
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "emoji": "🐧",
+      "at": [
+       0.6,
+       0.6,
+       3.6
+      ],
+      "size": 0.7
+     },
+     {
+      "emoji": "🐧",
+      "at": [
+       1.5,
+       0.6,
+       4
+      ],
+      "size": 0.7
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "Antártida",
+    "dress": false
+   },
+   "narration": "Algunos pingüinos enamoran… con una piedra."
+  },
+  {
+   "story": {
+    "set": "snow",
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "think"
+     },
+     {
+      "emoji": "🐧",
+      "at": [
+       0.6,
+       0.6,
+       3.6
+      ],
+      "size": 0.7
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "rock",
+      "at": [
+       1,
+       0,
+       3.4
+      ],
+      "scale": 0.3
+     }
+    ],
+    "dress": false,
+    "icons": [
+     "🐧",
+     "🪨",
+     "🪺"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Los pingüinos papúa y de Adelia hacen sus nidos con piedritas, porque casi no hay ramas."
+  },
+  {
+   "story": {
+    "set": "snow",
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     },
+     {
+      "emoji": "🐧",
+      "at": [
+       0.6,
+       0.6,
+       3.6
+      ],
+      "size": 0.7
+     },
+     {
+      "emoji": "🐧",
+      "at": [
+       1.5,
+       0.6,
+       4
+      ],
+      "size": 0.7
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false,
+    "big": {
+     "text": "UNA PIEDRA",
+     "sub": "de regalo",
+     "at": 0.45,
+     "y": 0.13,
+     "scale": 0.5
+    }
+   },
+   "narration": "Por eso una buena piedra es muy valiosa. Muchos machos buscan la mejor y se la llevan a la hembra."
+  },
+  {
+   "story": {
+    "set": "snow",
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "shock"
+     },
+     {
+      "emoji": "🐧",
+      "at": [
+       0.6,
+       0.6,
+       3.6
+      ],
+      "size": 0.7
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false
+   },
+   "narration": "Y sí: a veces se roban piedras de los nidos de los vecinos."
+  },
+  {
+   "story": {
+    "set": "snow",
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "pan",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false
+   },
+   "narration": "Un buen nido de piedras levanta los huevos y los protege del agua del deshielo."
+  },
+  {
+   "story": {
+    "set": "snow",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false
+   },
+   "narration": "¿Lo sabías? Dímelo en los comentarios."
+  }
+ ]
+}

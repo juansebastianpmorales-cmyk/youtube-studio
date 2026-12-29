@@ -1,0 +1,202 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "girl",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "shock"
+     },
+     {
+      "emoji": "🥛",
+      "at": [
+       0.7,
+       1.1,
+       3.6
+      ],
+      "size": 0.4
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "Tu vaso de agua"
+   },
+   "narration": "El agua que bebes hoy… pudo haberla bebido un dinosaurio."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "🌊",
+     "☁️",
+     "🌧️"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "En la Tierra casi no se crea agua nueva ni se pierde. La misma agua da vueltas y vueltas desde hace muchísimo tiempo."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "fx": [
+     {
+      "type": "rain",
+      "at": 0.4
+     }
+    ]
+   },
+   "narration": "Se evapora del mar, forma nubes, llueve, corre por los ríos… y vuelve a empezar. Es el ciclo del agua."
+  },
+  {
+   "story": {
+    "set": "forest",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shock"
+     },
+     {
+      "emoji": "🦕",
+      "at": [
+       1.4,
+       1.6,
+       6
+      ],
+      "size": 1.6
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "big": {
+     "text": "160 M",
+     "sub": "de años",
+     "at": 0.45,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "Los dinosaurios vivieron durante unos ciento sesenta millones de años, bebiendo de esa misma agua."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "girl",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     },
+     {
+      "emoji": "🥛",
+      "at": [
+       0.7,
+       1.1,
+       3.6
+      ],
+      "size": 0.4
+     }
+    ],
+    "shot": "pan",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Así que es posible que algunas moléculas de tu vaso hayan pasado por un dinosaurio. Imposible saberlo, pero posible."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "¿Te lo imaginabas? Dímelo en los comentarios."
+  }
+ ]
+}

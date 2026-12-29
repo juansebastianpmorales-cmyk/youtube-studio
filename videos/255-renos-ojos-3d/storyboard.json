@@ -1,0 +1,207 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "snow",
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "emoji": "🦌",
+      "at": [
+       0.9,
+       0.9,
+       4.2
+      ],
+      "size": 1
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "El Ártico",
+    "dress": false
+   },
+   "narration": "Los ojos de este animal cambian de color según la estación."
+  },
+  {
+   "story": {
+    "set": "snow",
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "think"
+     },
+     {
+      "emoji": "🦌",
+      "at": [
+       0.9,
+       0.9,
+       4.2
+      ],
+      "size": 1
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false,
+    "icons": [
+     "🟡",
+     "➡️",
+     "🔵"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "En verano, la parte del fondo del ojo de los renos es dorada. En invierno, se vuelve azul."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "big": {
+     "text": "DORADO",
+     "sub": "→ azul",
+     "at": 0.45,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "Lo descubrieron científicos en dos mil trece. El cambio les ayuda a ver en la oscuridad del invierno ártico."
+  },
+  {
+   "story": {
+    "set": "snow",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false,
+    "fx": [
+     {
+      "type": "snow",
+      "at": 0.1
+     }
+    ]
+   },
+   "narration": "Allá arriba, en invierno el sol casi no sale durante semanas. Ver con poca luz es cuestión de vida o muerte."
+  },
+  {
+   "story": {
+    "set": "snow",
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     },
+     {
+      "emoji": "🦌",
+      "at": [
+       0.9,
+       0.9,
+       4.2
+      ],
+      "size": 1
+     }
+    ],
+    "shot": "pan",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false
+   },
+   "narration": "Además, los renos pueden ver luz ultravioleta, que nosotros no vemos."
+  },
+  {
+   "story": {
+    "set": "snow",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false
+   },
+   "narration": "¿Lo sabías? Dímelo en los comentarios."
+  }
+ ]
+}

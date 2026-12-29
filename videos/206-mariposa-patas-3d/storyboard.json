@@ -1,0 +1,229 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "girl",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "emoji": "🦋",
+      "at": [
+       0.8,
+       1.6,
+       3.8
+      ],
+      "size": 0.5,
+      "float": true
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "flower",
+      "at": [
+       0.9,
+       0,
+       3.6
+      ]
+     }
+    ],
+    "label": "Un jardín"
+   },
+   "narration": "Las mariposas prueban la comida… con los pies."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "emoji": "🦋",
+      "at": [
+       0.8,
+       1.6,
+       3.8
+      ],
+      "size": 0.5,
+      "float": true
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "🦋",
+     "🦶",
+     "👅"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "En sus patas tienen pequeños sensores que detectan sabores."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "flower",
+      "at": [
+       0.9,
+       0,
+       3.6
+      ]
+     }
+    ],
+    "big": {
+     "text": "PATAS",
+     "sub": "que saborean",
+     "at": 0.45,
+     "y": 0.13,
+     "scale": 0.5
+    }
+   },
+   "narration": "Cuando una mamá mariposa se para en una hoja, la prueba con las patas para saber si es buena para sus orugas."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shock"
+     },
+     {
+      "emoji": "🦋",
+      "at": [
+       0.8,
+       1.6,
+       3.8
+      ],
+      "size": 0.5,
+      "float": true
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Si la planta es la correcta, pone ahí sus huevos."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "girl",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     },
+     {
+      "emoji": "🦋",
+      "at": [
+       0.8,
+       1.6,
+       3.8
+      ],
+      "size": 0.5,
+      "float": true
+     }
+    ],
+    "shot": "pan",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Y para beber el néctar usa una trompa larguísima que se enrolla como un resorte."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "¿Lo sabías? Dímelo en los comentarios."
+  }
+ ]
+}

@@ -1,0 +1,207 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "snow",
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "mountain",
+      "at": [
+       2.6,
+       0,
+       18
+      ],
+      "scale": 1.4
+     }
+    ],
+    "label": "Ecuador",
+    "dress": false
+   },
+   "narration": "El punto más cercano a las estrellas no es el Everest."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "🌍",
+     "↔️",
+     "⚪"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "La Tierra no es una bola perfecta: es un poco más ancha en el ecuador, como si estuviera algo aplastada."
+  },
+  {
+   "story": {
+    "set": "snow",
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "mountain",
+      "at": [
+       2.6,
+       0,
+       18
+      ],
+      "scale": 1.4
+     }
+    ],
+    "dress": false,
+    "big": {
+     "text": "CHIMBORAZO",
+     "sub": "6,263 m",
+     "at": 0.45,
+     "y": 0.13,
+     "scale": 0.45
+    }
+   },
+   "narration": "Por eso el volcán Chimborazo, en Ecuador, es el punto de la superficie más alejado del centro de la Tierra."
+  },
+  {
+   "story": {
+    "set": "snow",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false
+   },
+   "narration": "Medido desde el nivel del mar, el Everest es más alto. Pero medido desde el centro del planeta, gana el Chimborazo por unos dos kilómetros."
+  },
+  {
+   "story": {
+    "set": "snow",
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     }
+    ],
+    "shot": "pan",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "mountain",
+      "at": [
+       2.6,
+       0,
+       18
+      ],
+      "scale": 1.4
+     }
+    ],
+    "dress": false
+   },
+   "narration": "Así que su cima es el lugar donde estás más cerca del espacio."
+  },
+  {
+   "story": {
+    "set": "snow",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false
+   },
+   "narration": "¿Lo sabías? Dímelo en los comentarios."
+  }
+ ]
+}

@@ -1,0 +1,205 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "cook",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "emoji": "🥑",
+      "at": [
+       0.8,
+       1.1,
+       3.6
+      ],
+      "size": 0.5
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "México"
+   },
+   "narration": "El guacamole tiene cientos de años de historia."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "farmer",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "think"
+     },
+     {
+      "emoji": "🥑",
+      "at": [
+       0.8,
+       1.1,
+       3.6
+      ],
+      "size": 0.5
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "🥑",
+     "🇲🇽",
+     "⏳"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "El aguacate es originario de México y Centroamérica. Se come aquí desde hace miles de años."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "cook",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "big": {
+     "text": "AHUACAMOLLI",
+     "sub": "salsa de aguacate",
+     "at": 0.45,
+     "y": 0.13,
+     "scale": 0.4
+    }
+   },
+   "narration": "Los mexicas ya preparaban una salsa de aguacate machacado. La palabra viene del náhuatl: ahuacamolli."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shock"
+     },
+     {
+      "emoji": "🥑",
+      "at": [
+       0.8,
+       1.1,
+       3.6
+      ],
+      "size": 0.5
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Dato extra: se cree que el aguacate antes dependía de animales gigantes, ya extintos, para esparcir sus enormes semillas."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "cook",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     },
+     {
+      "emoji": "🥑",
+      "at": [
+       0.8,
+       1.1,
+       3.6
+      ],
+      "size": 0.5
+     }
+    ],
+    "shot": "pan",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Hoy México es el mayor productor de aguacate del mundo."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "¿Con totopos o en tacos? Dímelo en los comentarios."
+  }
+ ]
+}

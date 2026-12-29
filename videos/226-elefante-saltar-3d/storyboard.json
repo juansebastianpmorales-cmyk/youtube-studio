@@ -1,0 +1,210 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "emoji": "🐘",
+      "at": [
+       1,
+       1.2,
+       4.6
+      ],
+      "size": 1.5
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "Sabana africana",
+    "dress": false
+   },
+   "narration": "Este gigante no puede saltar."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "think"
+     },
+     {
+      "emoji": "🐘",
+      "at": [
+       1,
+       1.2,
+       4.6
+      ],
+      "size": 1.5
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false,
+    "big": {
+     "text": "+6 T",
+     "sub": "de peso",
+     "at": 0.45,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "Un elefante adulto puede pesar más de seis toneladas. Y nunca despega las cuatro patas del suelo al mismo tiempo."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "🦴",
+     "🏛️",
+     "⬆️"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Sus huesos de las patas están hechos para aguantar peso, como columnas, no para impulsarse."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "shock"
+     },
+     {
+      "emoji": "🐘",
+      "at": [
+       1,
+       1.2,
+       4.6
+      ],
+      "size": 1.5
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false
+   },
+   "narration": "Pero no es lento: caminando rápido puede llegar a unos veinticinco kilómetros por hora."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     },
+     {
+      "emoji": "🐘",
+      "at": [
+       1,
+       1.2,
+       4.6
+      ],
+      "size": 1.5
+     }
+    ],
+    "shot": "pan",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false
+   },
+   "narration": "Y no le hace falta saltar: con esa trompa alcanza lo que quiera."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false
+   },
+   "narration": "¿Lo sabías? Dímelo en los comentarios."
+  }
+ ]
+}

@@ -1,0 +1,178 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "Ahora mismo"
+   },
+   "narration": "Seguramente vas a bostezar antes de que termine este video."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "think"
+     },
+     {
+      "who": "woman",
+      "at": [
+       0.6,
+       0,
+       3.4
+      ],
+      "pose": "idle"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "🥱",
+     "👀",
+     "🥱"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Bostezar es contagioso. Ver, oír o incluso leer sobre un bostezo puede provocarte uno."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "big": {
+     "text": "CONTAGIOSO",
+     "sub": "",
+     "at": 0.45,
+     "y": 0.13,
+     "scale": 0.5
+    }
+   },
+   "narration": "Algunos estudios encontraron que se contagia más entre familiares y amigos que entre desconocidos."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Y los perros a veces bostezan cuando ven bostezar a su dueño."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "pan",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "¿Por qué bostezamos? Todavía no está del todo claro. Una idea es que ayuda a enfriar el cerebro."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "¿Ya bostezaste? Dímelo en los comentarios."
+  }
+ ]
+}

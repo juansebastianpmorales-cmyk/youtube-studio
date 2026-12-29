@@ -1,0 +1,197 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "girl",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "emoji": "🧊",
+      "at": [
+       0.8,
+       1.1,
+       3.6
+      ],
+      "size": 0.5
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "Tu vaso"
+   },
+   "narration": "El hielo flota. Y eso es muy raro."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "🧊",
+     "💧",
+     "⬆️"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Casi todas las sustancias, al volverse sólidas, se vuelven más pesadas y se hunden en su propio líquido."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shock"
+     },
+     {
+      "emoji": "🧊",
+      "at": [
+       0.8,
+       1.1,
+       3.6
+      ],
+      "size": 0.5
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "big": {
+     "text": "+9%",
+     "sub": "de volumen",
+     "at": 0.45,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "El agua es diferente: al congelarse, sus moléculas se acomodan dejando más espacio. Se expande."
+  },
+  {
+   "story": {
+    "set": "snow",
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false
+   },
+   "narration": "Por eso en invierno los lagos se congelan por arriba, y debajo el agua sigue líquida."
+  },
+  {
+   "story": {
+    "set": "underwater",
+    "actors": [
+     {
+      "who": "diver",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     },
+     {
+      "emoji": "🐟",
+      "at": [
+       1,
+       1.4,
+       4
+      ],
+      "size": 0.4
+     }
+    ],
+    "shot": "pan",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Gracias a eso, los peces sobreviven al invierno bajo el hielo."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "¿Lo sabías? Dímelo en los comentarios."
+  }
+ ]
+}

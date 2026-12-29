@@ -1,0 +1,170 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "space",
+    "actors": [
+     {
+      "who": "astronaut",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "Sistema solar"
+   },
+   "narration": "El planeta más caliente no es el más cercano al Sol."
+  },
+  {
+   "story": {
+    "set": "space",
+    "actors": [
+     {
+      "who": "astronaut",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "☀️",
+     "☿️",
+     "♀️"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Mercurio es el más cercano. Pero el más caliente es Venus, el segundo."
+  },
+  {
+   "story": {
+    "set": "desert",
+    "actors": [
+     {
+      "who": "astronaut",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false,
+    "big": {
+     "text": "~460 °C",
+     "sub": "en Venus",
+     "at": 0.45,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "En Venus la temperatura ronda los cuatrocientos sesenta grados. Suficiente para derretir el plomo."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "¿Por qué? Su atmósfera es muy gruesa y está llena de dióxido de carbono. Atrapa el calor como una cobija."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "pan",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Mercurio casi no tiene atmósfera: de día se calienta muchísimo, pero de noche se congela."
+  },
+  {
+   "story": {
+    "set": "space",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "¿Lo sabías? Dímelo en los comentarios."
+  }
+ ]
+}

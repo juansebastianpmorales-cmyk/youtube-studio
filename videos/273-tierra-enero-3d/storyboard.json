@@ -1,0 +1,178 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "snow",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "Enero",
+    "dress": false,
+    "fx": [
+     {
+      "type": "snow",
+      "at": 0.1
+     }
+    ]
+   },
+   "narration": "En enero la Tierra está más cerca del Sol que en julio."
+  },
+  {
+   "story": {
+    "set": "space",
+    "actors": [
+     {
+      "who": "astronaut",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "🌍",
+     "☀️",
+     "📅"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "La órbita de la Tierra no es un círculo perfecto. A inicios de enero pasamos por el punto más cercano al Sol."
+  },
+  {
+   "story": {
+    "set": "space",
+    "actors": [
+     {
+      "who": "astronaut",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "big": {
+     "text": "~5 M KM",
+     "sub": "más cerca",
+     "at": 0.45,
+     "y": 0.13,
+     "scale": 0.5
+    }
+   },
+   "narration": "Estamos unos cinco millones de kilómetros más cerca que a inicios de julio."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Entonces, ¿por qué hace frío en el norte? Porque las estaciones no dependen de la distancia, sino de la inclinación de la Tierra."
+  },
+  {
+   "story": {
+    "set": "beach",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     }
+    ],
+    "shot": "pan",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false
+   },
+   "narration": "En enero, el hemisferio norte está inclinado lejos del Sol. Mientras, en Argentina o Chile es verano."
+  },
+  {
+   "story": {
+    "set": "snow",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false
+   },
+   "narration": "¿Lo sabías? Dímelo en los comentarios."
+  }
+ ]
+}

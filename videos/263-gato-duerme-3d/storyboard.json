@@ -1,0 +1,196 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "girl",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "emoji": "🐈",
+      "at": [
+       0.8,
+       0.4,
+       3.6
+      ],
+      "size": 0.6
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "Tu casa"
+   },
+   "narration": "Tu gato pasa dormido más de la mitad de su vida."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "doctor",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "think"
+     },
+     {
+      "emoji": "🐈",
+      "at": [
+       0.8,
+       0.4,
+       3.6
+      ],
+      "size": 0.6
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "big": {
+     "text": "12–16 H",
+     "sub": "de sueño",
+     "at": 0.45,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "Los gatos duermen en promedio entre doce y dieciséis horas al día."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "🐈",
+     "🐭",
+     "🔋"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Son cazadores: en la naturaleza, cazar gasta mucha energía en ratos cortos. Dormir les ayuda a recargar."
+  },
+  {
+   "story": {
+    "set": "night",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Por eso están más activos al amanecer y al atardecer: es cuando salen sus presas."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "girl",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     },
+     {
+      "emoji": "🐈",
+      "at": [
+       0.8,
+       0.4,
+       3.6
+      ],
+      "size": 0.6
+     }
+    ],
+    "shot": "pan",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Y mucho de ese tiempo es sueño ligero: con una oreja atenta, por si acaso."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "¿Dónde duerme tu gato? Dímelo en los comentarios."
+  }
+ ]
+}

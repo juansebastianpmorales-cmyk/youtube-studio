@@ -1,0 +1,175 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "soldier",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "Roma, hace ~2000 años",
+    "cars": false
+   },
+   "narration": "El Coliseo de Roma tenía techo… y se podía abrir y cerrar."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "soldier",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "cars": false,
+    "icons": [
+     "☀️",
+     "⛱️",
+     "🏟️"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Se llamaba velario: un enorme toldo de tela que cubría las gradas para dar sombra."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "sailor",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "carry"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "cars": false,
+    "big": {
+     "text": "TECHO",
+     "sub": "retráctil",
+     "at": 0.45,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "Para moverlo usaban cuerdas y postes. Según se cuenta, lo manejaban marineros, expertos en velas."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "noble",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "cars": false
+   },
+   "narration": "Cabían unas cincuenta mil personas. Sin sombra, el sol de verano habría sido insoportable."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "pan",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "cars": false
+   },
+   "narration": "Todavía se ven, en lo alto del muro, las piedras donde se sostenían los postes."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "cars": false
+   },
+   "narration": "¿Lo sabías? Dímelo en los comentarios."
+  }
+ ]
+}

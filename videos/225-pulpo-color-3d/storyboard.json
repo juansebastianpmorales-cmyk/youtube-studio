@@ -1,0 +1,200 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "underwater",
+    "actors": [
+     {
+      "who": "diver",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "emoji": "🐙",
+      "at": [
+       0.8,
+       1,
+       3.8
+      ],
+      "size": 0.8,
+      "float": true
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "El océano"
+   },
+   "narration": "Este animal cambia de color en un instante… y aun así se cree que no ve los colores."
+  },
+  {
+   "story": {
+    "set": "underwater",
+    "actors": [
+     {
+      "who": "diver",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "shock"
+     },
+     {
+      "emoji": "🐙",
+      "at": [
+       0.8,
+       1,
+       3.8
+      ],
+      "size": 0.8,
+      "float": true
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "🐙",
+     "🎨",
+     "⚡"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "El pulpo tiene en la piel miles de bolsitas de color que puede abrir y cerrar en menos de un segundo."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "big": {
+     "text": "¿DALTÓNICO?",
+     "sub": "quizás",
+     "at": 0.45,
+     "y": 0.13,
+     "scale": 0.5
+    }
+   },
+   "narration": "Pero sus ojos tienen un solo tipo de receptor de luz. Por eso se cree que ve casi sin colores."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Los científicos tienen ideas: algunos estudios sugieren que su piel podría detectar la luz por sí misma."
+  },
+  {
+   "story": {
+    "set": "underwater",
+    "actors": [
+     {
+      "who": "diver",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     },
+     {
+      "emoji": "🐙",
+      "at": [
+       0.8,
+       1,
+       3.8
+      ],
+      "size": 0.8,
+      "float": true
+     }
+    ],
+    "shot": "pan",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Sea como sea, se camufla tan bien que puede volverse casi invisible sobre las rocas."
+  },
+  {
+   "story": {
+    "set": "beach",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false
+   },
+   "narration": "¿Lo sabías? Dímelo en los comentarios."
+  }
+ ]
+}

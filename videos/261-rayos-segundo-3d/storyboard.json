@@ -1,0 +1,190 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "forest_storm",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "Ahora mismo",
+    "fx": [
+     {
+      "type": "lightning",
+      "at": 0.4
+     },
+     {
+      "type": "rain",
+      "at": 0.1
+     }
+    ]
+   },
+   "narration": "Ahora mismo están cayendo decenas de rayos en el planeta."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "big": {
+     "text": "~44",
+     "sub": "rayos por segundo",
+     "at": 0.45,
+     "y": 0.13,
+     "scale": 0.5
+    }
+   },
+   "narration": "Según la NASA, en la Tierra caen unos cuarenta y cuatro rayos cada segundo, en promedio."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "⚡",
+     "🌍",
+     "📅"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Eso es más de tres millones de rayos al día."
+  },
+  {
+   "story": {
+    "set": "forest_storm",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "fx": [
+     {
+      "type": "lightning",
+      "at": 0.5
+     },
+     {
+      "type": "rain",
+      "at": 0.1
+     }
+    ]
+   },
+   "narration": "La mayoría cae sobre tierra firme, sobre todo en zonas tropicales donde hay muchas tormentas."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "pan",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "Venezuela"
+   },
+   "narration": "Uno de los lugares con más rayos del mundo es el lago de Maracaibo, en Venezuela."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "¿Te dan miedo los rayos? Dímelo en los comentarios."
+  }
+ ]
+}

@@ -24,11 +24,12 @@
       "emoji": "🐦",
       "at": [
        0.8,
-       1.8,
-       4
+       1.5,
+       3.6
       ],
-      "size": 0.45,
-      "float": true
+      "size": 0.5,
+      "float": true,
+      "keep_emoji": true
      }
     ],
     "shot": "push",
@@ -38,6 +39,7 @@
      4
     ],
     "dist": 4.6,
+    "label": "Un jardín con flores",
     "props": [
      {
       "m": "flower",
@@ -47,8 +49,7 @@
        3.6
       ]
      }
-    ],
-    "label": "Un jardín con flores"
+    ]
    },
    "narration": "El corazón de este pajarito late más rápido que casi cualquier otro."
   },
@@ -69,11 +70,12 @@
       "emoji": "🐦",
       "at": [
        0.8,
-       1.8,
-       4
+       1.5,
+       3.6
       ],
-      "size": 0.45,
-      "float": true
+      "size": 0.5,
+      "float": true,
+      "keep_emoji": true
      }
     ],
     "shot": "orbit",
@@ -83,6 +85,13 @@
      4
     ],
     "dist": 4.6,
+    "big": {
+     "text": "+1000",
+     "sub": "latidos por minuto",
+     "at": 0.45,
+     "y": 0.13,
+     "scale": 0.5
+    },
     "props": [
      {
       "m": "flower",
@@ -92,14 +101,7 @@
        3.6
       ]
      }
-    ],
-    "big": {
-     "text": "+1000",
-     "sub": "latidos por minuto",
-     "at": 0.45,
-     "y": 0.13,
-     "scale": 0.5
-    }
+    ]
    },
    "narration": "Es el colibrí. Cuando vuela, su corazón puede latir más de mil veces por minuto."
   },
@@ -150,11 +152,12 @@
       "emoji": "🐦",
       "at": [
        0.8,
-       1.8,
-       4
+       1.5,
+       3.6
       ],
-      "size": 0.45,
-      "float": true
+      "size": 0.5,
+      "float": true,
+      "keep_emoji": true
      }
     ],
     "shot": "crane",

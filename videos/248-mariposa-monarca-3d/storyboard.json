@@ -1,0 +1,209 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "forest",
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "emoji": "🦋",
+      "at": [
+       0.8,
+       1.7,
+       3.8
+      ],
+      "size": 0.5,
+      "float": true
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "Michoacán, México"
+   },
+   "narration": "Esta mariposa viaja miles de kilómetros para pasar el invierno en México."
+  },
+  {
+   "story": {
+    "set": "forest",
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "think"
+     },
+     {
+      "emoji": "🦋",
+      "at": [
+       0.8,
+       1.7,
+       3.8
+      ],
+      "size": 0.5,
+      "float": true
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "🇨🇦",
+     "➡️",
+     "🇲🇽"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Cada otoño, millones de mariposas monarca salen de Canadá y Estados Unidos rumbo al centro de México."
+  },
+  {
+   "story": {
+    "set": "forest",
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "big": {
+     "text": "+4,000 KM",
+     "sub": "de viaje",
+     "at": 0.45,
+     "y": 0.13,
+     "scale": 0.5
+    }
+   },
+   "narration": "Algunas recorren más de cuatro mil kilómetros, con alas tan delgadas como el papel."
+  },
+  {
+   "story": {
+    "set": "forest",
+    "actors": [
+     {
+      "who": "girl",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     },
+     {
+      "emoji": "🦋",
+      "at": [
+       0.8,
+       1.7,
+       3.8
+      ],
+      "size": 0.5,
+      "float": true
+     },
+     {
+      "emoji": "🦋",
+      "at": [
+       1.5,
+       2.2,
+       4.4
+      ],
+      "size": 0.4,
+      "float": true
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Llegan a los bosques de oyamel de Michoacán y el Estado de México, y cubren los árboles por completo."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "pan",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Lo más increíble: ninguna de ellas había hecho el viaje antes. Los científicos creen que se guían por el Sol."
+  },
+  {
+   "story": {
+    "set": "forest",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "¿Las has visto? Dímelo en los comentarios."
+  }
+ ]
+}

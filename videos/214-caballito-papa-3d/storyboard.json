@@ -1,0 +1,170 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "underwater",
+    "actors": [
+     {
+      "who": "diver",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "El océano"
+   },
+   "narration": "En esta especie, el que se embaraza es el papá."
+  },
+  {
+   "story": {
+    "set": "underwater",
+    "actors": [
+     {
+      "who": "diver",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "🥚",
+     "👜",
+     "👨"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Es el caballito de mar. La mamá deposita sus huevos en una bolsa que el papá tiene en la panza."
+  },
+  {
+   "story": {
+    "set": "underwater",
+    "actors": [
+     {
+      "who": "diver",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "big": {
+     "text": "PAPÁ",
+     "sub": "embarazado",
+     "at": 0.45,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "El papá los cuida y los alimenta ahí dentro durante unas semanas."
+  },
+  {
+   "story": {
+    "set": "underwater",
+    "actors": [
+     {
+      "who": "diver",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Cuando llega el momento, el papá da a luz: salen cientos, a veces más de mil caballitos diminutos."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "pan",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Es uno de los pocos animales del mundo donde el macho lleva a las crías dentro de su cuerpo."
+  },
+  {
+   "story": {
+    "set": "beach",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false
+   },
+   "narration": "¿Lo sabías? Dímelo en los comentarios."
+  }
+ ]
+}

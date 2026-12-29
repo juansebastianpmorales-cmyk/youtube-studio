@@ -1,0 +1,213 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "wheat",
+    "actors": [
+     {
+      "who": "farmer",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "Michoacán, 1943"
+   },
+   "narration": "Un día, en su milpa, a este campesino le salió un volcán."
+  },
+  {
+   "story": {
+    "set": "wheat",
+    "actors": [
+     {
+      "who": "farmer",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "fx": [
+     {
+      "type": "smoke",
+      "at": 0.3,
+      "pos": [
+       2.4,
+       0,
+       10
+      ]
+     }
+    ]
+   },
+   "narration": "El veinte de febrero de mil novecientos cuarenta y tres, Dionisio Pulido vio que la tierra de su terreno se abría y echaba humo."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "farmer",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "mountain",
+      "at": [
+       2.4,
+       0,
+       14
+      ],
+      "scale": 0.6,
+      "color": "#4A3B36"
+     }
+    ],
+    "fx": [
+     {
+      "type": "smoke",
+      "at": 0.2,
+      "pos": [
+       2.4,
+       0,
+       13
+      ]
+     }
+    ],
+    "dress": false
+   },
+   "narration": "En un día ya había un montículo. En una semana, el volcán medía decenas de metros."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "mountain",
+      "at": [
+       2.4,
+       0,
+       14
+      ],
+      "scale": 1,
+      "color": "#4A3B36"
+     }
+    ],
+    "dress": false,
+    "big": {
+     "text": "1943",
+     "sub": "nace un volcán",
+     "at": 0.45,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "Así nació el Paricutín. Hizo erupción durante nueve años y creció más de cuatrocientos metros."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "oldman",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "sad"
+     }
+    ],
+    "shot": "pan",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false
+   },
+   "narration": "La lava cubrió dos pueblos. De uno solo quedó asomándose la torre de su iglesia."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false
+   },
+   "narration": "¿Lo conoces? Dímelo en los comentarios."
+  }
+ ]
+}

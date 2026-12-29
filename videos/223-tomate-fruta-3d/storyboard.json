@@ -1,0 +1,197 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "cook",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "emoji": "🍅",
+      "at": [
+       0.8,
+       1.2,
+       3.6
+      ],
+      "size": 0.6
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "Tu cocina"
+   },
+   "narration": "El tomate es una fruta. Y también fue verdura… por ley."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "emoji": "🍅",
+      "at": [
+       0.8,
+       1.2,
+       3.6
+      ],
+      "size": 0.6
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "🌼",
+     "🍅",
+     "🌱"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Para los botánicos, el tomate es un fruto: viene de la flor y tiene semillas adentro."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "lawyer",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "EE. UU., 1893",
+    "big": {
+     "text": "1893",
+     "sub": "¿verdura?",
+     "at": 0.45,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "Pero en mil ochocientos noventa y tres, la Corte Suprema de Estados Unidos dijo que, para los impuestos, era una verdura."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "lawyer",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "¿La razón? La gente lo comía en ensaladas y comidas, no de postre."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "farmer",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     },
+     {
+      "emoji": "🍅",
+      "at": [
+       0.8,
+       1.2,
+       3.6
+      ],
+      "size": 0.6
+     }
+    ],
+    "shot": "pan",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Y un dato para nosotros: el tomate viene de América, y la palabra viene del náhuatl, tomatl."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "¿Fruta o verdura? Dímelo en los comentarios."
+  }
+ ]
+}

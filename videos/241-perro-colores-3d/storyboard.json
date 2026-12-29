@@ -1,0 +1,206 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "girl",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "emoji": "🐕",
+      "at": [
+       0.8,
+       0.5,
+       3.6
+      ],
+      "size": 0.7
+     },
+     {
+      "emoji": "⚾",
+      "at": [
+       1.6,
+       0.2,
+       3.8
+      ],
+      "size": 0.3,
+      "keep_emoji": true
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "Un parque"
+   },
+   "narration": "Tu perro no ve en blanco y negro."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "big": {
+     "text": "MITO",
+     "sub": "blanco y negro",
+     "at": 0.45,
+     "y": 0.13,
+     "scale": 0.5
+    }
+   },
+   "narration": "Eso es un mito. Los perros sí ven colores, pero menos que nosotros."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "🔵",
+     "🟡",
+     "❓"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Ven bien los azules y los amarillos. Pero el rojo y el verde los confunden, parecidos a cafés o grises."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "girl",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "shock"
+     },
+     {
+      "emoji": "🐕",
+      "at": [
+       0.8,
+       0.5,
+       3.6
+      ],
+      "size": 0.7
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Por eso una pelota roja sobre el pasto verde puede costarle trabajo encontrarla con la vista."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "girl",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     },
+     {
+      "emoji": "🐕",
+      "at": [
+       0.8,
+       0.5,
+       3.6
+      ],
+      "size": 0.7
+     }
+    ],
+    "shot": "pan",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Un consejo: los juguetes azules o amarillos los ven mucho mejor. Y su nariz hace el resto."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "¿De qué color es el juguete de tu perro? Dímelo en los comentarios."
+  }
+ ]
+}

@@ -1,0 +1,199 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "street",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shock"
+     },
+     {
+      "emoji": "🐦‍⬛",
+      "at": [
+       0.9,
+       1.8,
+       4
+      ],
+      "size": 0.5,
+      "keep_emoji": true
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "Seattle, Estados Unidos"
+   },
+   "narration": "Si molestas a un cuervo, te puede recordar durante años."
+  },
+  {
+   "story": {
+    "set": "street",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "🎭",
+     "🐦‍⬛",
+     "🔬"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "En un estudio, científicos de Seattle se pusieron una máscara y atraparon a unos cuervos, sin lastimarlos, para estudiarlos."
+  },
+  {
+   "story": {
+    "set": "street",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shock"
+     },
+     {
+      "emoji": "🐦‍⬛",
+      "at": [
+       0.9,
+       1.8,
+       4
+      ],
+      "size": 0.5,
+      "keep_emoji": true
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "big": {
+     "text": "AÑOS",
+     "sub": "de memoria",
+     "at": 0.45,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "Años después, cuando alguien caminaba con esa misma máscara, los cuervos lo regañaban con graznidos."
+  },
+  {
+   "story": {
+    "set": "street",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Y lo más impresionante: cuervos que nunca habían sido atrapados también lo regañaban. Aprendieron de los otros."
+  },
+  {
+   "story": {
+    "set": "street",
+    "actors": [
+     {
+      "who": "girl",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     },
+     {
+      "emoji": "🐦‍⬛",
+      "at": [
+       0.9,
+       1.8,
+       4
+      ],
+      "size": 0.5,
+      "keep_emoji": true
+     }
+    ],
+    "shot": "pan",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Así que mejor llévate bien con los cuervos de tu barrio."
+  },
+  {
+   "story": {
+    "set": "street",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "¿Lo sabías? Dímelo en los comentarios."
+  }
+ ]
+}

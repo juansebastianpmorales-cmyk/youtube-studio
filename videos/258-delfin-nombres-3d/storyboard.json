@@ -1,0 +1,193 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "underwater",
+    "actors": [
+     {
+      "emoji": "🐬",
+      "at": [
+       0,
+       1.6,
+       5
+      ],
+      "size": 1.1,
+      "float": true
+     },
+     {
+      "emoji": "🐬",
+      "at": [
+       1.6,
+       2.1,
+       6.2
+      ],
+      "size": 0.9,
+      "float": true
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "El océano"
+   },
+   "narration": "Los delfines se llaman por su nombre."
+  },
+  {
+   "story": {
+    "set": "underwater",
+    "actors": [
+     {
+      "emoji": "🐬",
+      "at": [
+       0,
+       1.6,
+       5
+      ],
+      "size": 1.1,
+      "float": true
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "🐬",
+     "🎵",
+     "🏷️"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Cada delfín tiene un silbido propio, único, que lo identifica. Los científicos lo llaman silbido firma."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "big": {
+     "text": "SU",
+     "sub": "nombre",
+     "at": 0.45,
+     "y": 0.13,
+     "scale": 0.6
+    }
+   },
+   "narration": "En experimentos, cuando ponían el silbido de un delfín, ese delfín respondía. Los demás, casi no."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Y pueden recordar el silbido de un compañero incluso después de veinte años sin verlo, según un estudio."
+  },
+  {
+   "story": {
+    "set": "underwater",
+    "actors": [
+     {
+      "emoji": "🐬",
+      "at": [
+       0,
+       1.6,
+       5
+      ],
+      "size": 1.1,
+      "float": true
+     },
+     {
+      "emoji": "🐬",
+      "at": [
+       1.6,
+       2.1,
+       6.2
+      ],
+      "size": 0.9,
+      "float": true
+     }
+    ],
+    "shot": "pan",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Así se encuentran en el mar inmenso."
+  },
+  {
+   "story": {
+    "set": "beach",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false
+   },
+   "narration": "¿Lo sabías? Dímelo en los comentarios."
+  }
+ ]
+}

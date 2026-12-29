@@ -1,0 +1,208 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "snow",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "iceberg",
+      "at": [
+       2,
+       0,
+       10
+      ],
+      "scale": 1
+     }
+    ],
+    "label": "Antártida",
+    "dress": false
+   },
+   "narration": "Casi toda el agua dulce del planeta está congelada en un solo lugar."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "🌊",
+     "🧂",
+     "💧"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Casi toda el agua de la Tierra es salada, la de los océanos. El agua dulce es solo una pequeña parte."
+  },
+  {
+   "story": {
+    "set": "snow",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "iceberg",
+      "at": [
+       2,
+       0,
+       10
+      ],
+      "scale": 1
+     }
+    ],
+    "dress": false,
+    "big": {
+     "text": "~70%",
+     "sub": "del agua dulce",
+     "at": 0.45,
+     "y": 0.13,
+     "scale": 0.55
+    },
+    "fx": [
+     {
+      "type": "snow",
+      "at": 0.1
+     }
+    ]
+   },
+   "narration": "Y de esa agua dulce, alrededor del setenta por ciento está en el hielo de la Antártida."
+  },
+  {
+   "story": {
+    "set": "snow",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false,
+    "big": {
+     "text": "+4 KM",
+     "sub": "de hielo",
+     "at": 0.45,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "En algunas partes, el hielo tiene más de cuatro kilómetros de grosor."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "pan",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Si todo ese hielo se derritiera, el nivel del mar subiría decenas de metros. Por eso los científicos lo vigilan."
+  },
+  {
+   "story": {
+    "set": "snow",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false
+   },
+   "narration": "¿Lo sabías? Dímelo en los comentarios."
+  }
+ ]
+}

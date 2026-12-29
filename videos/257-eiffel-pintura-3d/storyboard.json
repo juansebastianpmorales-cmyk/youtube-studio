@@ -1,0 +1,208 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "tower",
+      "at": [
+       2.2,
+       0,
+       12
+      ],
+      "scale": 1.2
+     }
+    ],
+    "label": "París, Francia",
+    "cars": false
+   },
+   "narration": "Pintar la Torre Eiffel lleva más de un año."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "tower",
+      "at": [
+       2.2,
+       0,
+       12
+      ],
+      "scale": 1.2
+     }
+    ],
+    "cars": false,
+    "icons": [
+     "🗼",
+     "🎨",
+     "🔁"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Se vuelve a pintar más o menos cada siete años, para protegerla del óxido."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "cars": false,
+    "big": {
+     "text": "~60 T",
+     "sub": "de pintura",
+     "at": 0.45,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "Cada vez se usan alrededor de sesenta toneladas de pintura."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "carry"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "tower",
+      "at": [
+       2.2,
+       0,
+       12
+      ],
+      "scale": 1.2
+     }
+    ],
+    "cars": false
+   },
+   "narration": "Y se hace a mano, con brochas. Decenas de pintores colgados de cuerdas, trabajando por partes."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "woman",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     }
+    ],
+    "shot": "pan",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "cars": false
+   },
+   "narration": "Su color oficial es un café especial, que se llama «café Torre Eiffel»."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "cars": false
+   },
+   "narration": "¿La has visto? Dímelo en los comentarios."
+  }
+ ]
+}

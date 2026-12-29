@@ -1,0 +1,194 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "emoji": "🧂",
+      "at": [
+       0.8,
+       1.1,
+       3.6
+      ],
+      "size": 0.5,
+      "keep_emoji": true
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "Antigua Roma",
+    "cars": false
+   },
+   "narration": "La palabra «salario» tiene que ver con la sal."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "soldier",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "cars": false,
+    "big": {
+     "text": "SAL",
+     "sub": "→ salario",
+     "at": 0.45,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "Salario viene del latín salarium, que viene de sal."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "soldier",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "emoji": "🧂",
+      "at": [
+       0.8,
+       1.1,
+       3.6
+      ],
+      "size": 0.5,
+      "keep_emoji": true
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "cars": false,
+    "icons": [
+     "🧂",
+     "🪙",
+     "⚔️"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Según una explicación muy contada, a los soldados romanos se les daba dinero para comprar sal. Pero los historiadores no están seguros de eso."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Lo que sí es seguro: la sal era valiosísima. Servía para conservar la comida antes de que existieran los refrigeradores."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "cook",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     }
+    ],
+    "shot": "pan",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "cars": false
+   },
+   "narration": "Por eso había caminos dedicados a transportarla, como la Vía Salaria en Italia."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "cars": false
+   },
+   "narration": "¿Lo sabías? Dímelo en los comentarios."
+  }
+ ]
+}
