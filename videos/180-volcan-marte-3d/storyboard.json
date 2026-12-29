@@ -28,18 +28,6 @@
      4
     ],
     "dist": 4.6,
-    "props": [
-     {
-      "m": "mountain",
-      "at": [
-       2.8,
-       0,
-       22
-      ],
-      "scale": 0.95,
-      "color": "#B5553A"
-     }
-    ],
     "label": "Marte",
     "dress": false
    },
@@ -66,18 +54,6 @@
      4
     ],
     "dist": 4.6,
-    "props": [
-     {
-      "m": "mountain",
-      "at": [
-       2.8,
-       0,
-       22
-      ],
-      "scale": 0.95,
-      "color": "#B5553A"
-     }
-    ],
     "dress": false,
     "big": {
      "text": "22 KM",
@@ -151,18 +127,6 @@
      4
     ],
     "dist": 4.6,
-    "props": [
-     {
-      "m": "mountain",
-      "at": [
-       2.8,
-       0,
-       22
-      ],
-      "scale": 0.95,
-      "color": "#B5553A"
-     }
-    ],
     "dress": false
    },
    "narration": "Y es tan ancho que, si estuvieras parado en él, no verías la cima: se perdería detrás del horizonte."
