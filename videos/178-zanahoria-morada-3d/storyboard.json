@@ -1,0 +1,197 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "farmer",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "emoji": "🥕",
+      "at": [
+       0.7,
+       1.2,
+       3.6
+      ],
+      "size": 0.6
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "Asia, hace siglos"
+   },
+   "narration": "Las primeras zanahorias no eran anaranjadas."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "farmer",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "think"
+     },
+     {
+      "emoji": "🥕",
+      "at": [
+       0.7,
+       1.2,
+       3.6
+      ],
+      "size": 0.6
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "🟣",
+     "🟡",
+     "🥕"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Las zanahorias que se cultivaban hace siglos solían ser moradas o amarillas."
+  },
+  {
+   "story": {
+    "set": "wheat",
+    "actors": [
+     {
+      "who": "farmer",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "walk"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "Países Bajos",
+    "big": {
+     "text": "~1600",
+     "sub": "se vuelven naranjas",
+     "at": 0.45,
+     "y": 0.13,
+     "scale": 0.5
+    }
+   },
+   "narration": "Fue en los Países Bajos, hace unos cuatrocientos años, donde se hicieron populares las anaranjadas."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "noble",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "wave"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Según una historia muy contada, fue para honrar a la familia real de Orange. Pero los historiadores dicen que eso no está comprobado."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "farmer",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     },
+     {
+      "emoji": "🥕",
+      "at": [
+       0.7,
+       1.2,
+       3.6
+      ],
+      "size": 0.6
+     }
+    ],
+    "shot": "pan",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Lo más probable es que simplemente crecían bien y sabían rico. Y se quedaron."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "¿Comerías una zanahoria morada? Dímelo en los comentarios."
+  }
+ ]
+}

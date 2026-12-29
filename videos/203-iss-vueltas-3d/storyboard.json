@@ -1,0 +1,191 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "space",
+    "actors": [
+     {
+      "who": "astronaut",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "wave"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "satellite",
+      "at": [
+       1.4,
+       0,
+       6
+      ],
+      "scale": 1.2
+     }
+    ],
+    "label": "Estación Espacial"
+   },
+   "narration": "Estos astronautas ven unos dieciséis amaneceres cada día."
+  },
+  {
+   "story": {
+    "set": "space",
+    "actors": [
+     {
+      "who": "astronaut",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "satellite",
+      "at": [
+       1.4,
+       0,
+       6
+      ],
+      "scale": 1.2
+     }
+    ],
+    "big": {
+     "text": "~16",
+     "sub": "vueltas al día",
+     "at": 0.45,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "La Estación Espacial Internacional da una vuelta a la Tierra cada hora y media, más o menos."
+  },
+  {
+   "story": {
+    "set": "space",
+    "actors": [
+     {
+      "who": "astronaut",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "🚀",
+     "🌎",
+     "⏱️"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Va a unos veintiocho mil kilómetros por hora. Podría cruzar México en unos minutos."
+  },
+  {
+   "story": {
+    "set": "space",
+    "actors": [
+     {
+      "who": "astronaut",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Por eso cada cuarenta y cinco minutos les toca día, y otros cuarenta y cinco, noche."
+  },
+  {
+   "story": {
+    "set": "night",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "pan",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Y desde la Tierra a veces puedes verla de noche: un punto brillante que cruza el cielo rápido, sin parpadear."
+  },
+  {
+   "story": {
+    "set": "night",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "¿La has visto? Dímelo en los comentarios."
+  }
+ ]
+}

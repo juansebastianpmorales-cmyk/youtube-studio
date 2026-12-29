@@ -1,0 +1,214 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "street",
+    "actors": [
+     {
+      "who": "officer",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "emoji": "🐕",
+      "at": [
+       0.8,
+       0.5,
+       3.6
+      ],
+      "size": 0.7
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "Cualquier ciudad"
+   },
+   "narration": "La nariz de tu perro es una súper herramienta."
+  },
+  {
+   "story": {
+    "set": "street",
+    "actors": [
+     {
+      "who": "officer",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "think"
+     },
+     {
+      "emoji": "🐕",
+      "at": [
+       0.8,
+       0.5,
+       3.6
+      ],
+      "size": 0.7
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "👃",
+     "🐕",
+     "🧍"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Los perros tienen cientos de millones de receptores de olor. Nosotros tenemos unos pocos millones."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "big": {
+     "text": "×10,000",
+     "sub": "o más",
+     "at": 0.45,
+     "y": 0.13,
+     "scale": 0.5
+    }
+   },
+   "narration": "Se calcula que huelen entre diez mil y cien mil veces mejor que nosotros."
+  },
+  {
+   "story": {
+    "set": "station",
+    "actors": [
+     {
+      "who": "officer",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "emoji": "🐕",
+      "at": [
+       0.8,
+       0.5,
+       3.6
+      ],
+      "size": 0.7
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Por eso ayudan a encontrar personas perdidas y a revisar maletas en los aeropuertos."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "doctor",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "think"
+     },
+     {
+      "emoji": "🐕",
+      "at": [
+       0.8,
+       0.5,
+       3.6
+      ],
+      "size": 0.7
+     }
+    ],
+    "shot": "pan",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Y hay estudios donde perros entrenados detectaron algunas enfermedades por el olor."
+  },
+  {
+   "story": {
+    "set": "street",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     },
+     {
+      "emoji": "🐕",
+      "at": [
+       0.8,
+       0.5,
+       3.6
+      ],
+      "size": 0.7
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "¿Tu perro qué olfatea primero? Dímelo en los comentarios."
+  }
+ ]
+}

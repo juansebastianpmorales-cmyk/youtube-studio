@@ -1,0 +1,173 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "underwater",
+    "actors": [
+     {
+      "emoji": "🐬",
+      "at": [
+       0,
+       1.6,
+       5
+      ],
+      "size": 1.1,
+      "float": true
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "El océano"
+   },
+   "narration": "Este animal duerme con medio cerebro despierto."
+  },
+  {
+   "story": {
+    "set": "underwater",
+    "actors": [
+     {
+      "emoji": "🐬",
+      "at": [
+       0,
+       1.6,
+       5
+      ],
+      "size": 1.1,
+      "float": true
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "🐬",
+     "💨",
+     "😴"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Los delfines necesitan subir a la superficie a respirar. No pueden dormirse del todo o se ahogarían."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "big": {
+     "text": "½",
+     "sub": "cerebro dormido",
+     "at": 0.45,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "Por eso apagan una mitad del cerebro mientras la otra sigue alerta. Luego cambian de lado."
+  },
+  {
+   "story": {
+    "set": "underwater",
+    "actors": [
+     {
+      "emoji": "🐬",
+      "at": [
+       0,
+       1.6,
+       5
+      ],
+      "size": 1.1,
+      "float": true
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Incluso cierran solo un ojo, el del lado que está descansando."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "pan",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Así pueden seguir nadando, respirando y vigilando a los tiburones mientras descansan."
+  },
+  {
+   "story": {
+    "set": "beach",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false
+   },
+   "narration": "¿Tú podrías dormir así? Dímelo en los comentarios."
+  }
+ ]
+}

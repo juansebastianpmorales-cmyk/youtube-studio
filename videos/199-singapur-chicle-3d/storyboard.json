@@ -1,0 +1,169 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "Singapur"
+   },
+   "narration": "En este país está prohibido vender chicle."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "officer",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "big": {
+     "text": "1992",
+     "sub": "sin chicle",
+     "at": 0.45,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "Desde mil novecientos noventa y dos, en Singapur no se puede vender chicle en las tiendas."
+  },
+  {
+   "story": {
+    "set": "station",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "🚇",
+     "🍬",
+     "🚪"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Según se cuenta, un motivo fue que la gente pegaba chicles en las puertas del metro y hacían que los trenes se retrasaran."
+  },
+  {
+   "story": {
+    "set": "street",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "sad"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "También se gastaba mucho dinero en quitar chicles de calles y edificios."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "doctor",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "pan",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Hoy hay una excepción: algunos chicles medicinales se pueden comprar en farmacia."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "¿Podrías vivir sin chicle? Dímelo en los comentarios."
+  }
+ ]
+}

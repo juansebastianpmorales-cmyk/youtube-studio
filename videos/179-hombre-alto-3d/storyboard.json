@@ -1,0 +1,211 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "street",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "wave",
+      "scale": 1.55
+     },
+     {
+      "who": "kid",
+      "at": [
+       -1.2,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "Estados Unidos, 1940"
+   },
+   "narration": "Este es el hombre más alto que se ha medido en la historia."
+  },
+  {
+   "story": {
+    "set": "street",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "idle",
+      "scale": 1.55
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "big": {
+     "text": "2.72 m",
+     "sub": "de altura",
+     "at": 0.45,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "Se llamaba Robert Wadlow. Medía dos metros con setenta y dos centímetros."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "doctor",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "who": "man",
+      "at": [
+       0.5,
+       0,
+       3
+      ],
+      "pose": "idle",
+      "scale": 1.55
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Crecía y crecía por un problema en una glándula que controla el crecimiento."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "sit",
+      "scale": 1.55
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "chair",
+      "at": [
+       0,
+       0,
+       3.3
+      ]
+     }
+    ],
+    "icons": [
+     "👞",
+     "🛏️",
+     "🧥"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Necesitaba ropa, camas y zapatos hechos a la medida. Sus zapatos eran enormes."
+  },
+  {
+   "story": {
+    "set": "street",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "wave",
+      "scale": 1.55
+     },
+     {
+      "who": "woman",
+      "at": [
+       -1.2,
+       0,
+       3
+      ],
+      "pose": "wave"
+     }
+    ],
+    "shot": "pan",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Le decían «el gigante gentil», porque era muy amable con todos."
+  },
+  {
+   "story": {
+    "set": "street",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "¿Cuánto mides tú? Dímelo en los comentarios."
+  }
+ ]
+}

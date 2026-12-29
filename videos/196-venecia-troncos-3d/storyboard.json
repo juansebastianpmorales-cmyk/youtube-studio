@@ -1,0 +1,182 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "emoji": "🛶",
+      "at": [
+       1,
+       0.3,
+       4.2
+      ],
+      "size": 0.8
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "Venecia, Italia",
+    "cars": false
+   },
+   "narration": "Esta ciudad flota… sobre un bosque escondido."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "cars": false,
+    "icons": [
+     "🌊",
+     "🏝️",
+     "🏛️"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Venecia se construyó sobre islas de lodo, en una laguna. El suelo era demasiado blando."
+  },
+  {
+   "story": {
+    "set": "forest",
+    "actors": [
+     {
+      "who": "farmer",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "carry"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "big": {
+     "text": "MILLONES",
+     "sub": "de troncos",
+     "at": 0.45,
+     "y": 0.13,
+     "scale": 0.5
+    }
+   },
+   "narration": "La solución: clavar millones de troncos de madera en el lodo, uno junto a otro."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "¿Y por qué no se pudren? Porque quedaron bajo el agua y el lodo, casi sin oxígeno. Con el tiempo se endurecieron."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     }
+    ],
+    "shot": "pan",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "cars": false
+   },
+   "narration": "Algunos de esos troncos llevan ahí, según se calcula, más de mil años."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "cars": false
+   },
+   "narration": "¿Te gustaría ir a Venecia? Dímelo en los comentarios."
+  }
+ ]
+}

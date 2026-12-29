@@ -1,0 +1,219 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "girl",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "emoji": "🐦",
+      "at": [
+       0.8,
+       1.8,
+       4
+      ],
+      "size": 0.45,
+      "float": true
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "flower",
+      "at": [
+       0.9,
+       0,
+       3.6
+      ]
+     }
+    ],
+    "label": "Un jardín con flores"
+   },
+   "narration": "El corazón de este pajarito late más rápido que casi cualquier otro."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "girl",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "shock"
+     },
+     {
+      "emoji": "🐦",
+      "at": [
+       0.8,
+       1.8,
+       4
+      ],
+      "size": 0.45,
+      "float": true
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "flower",
+      "at": [
+       0.9,
+       0,
+       3.6
+      ]
+     }
+    ],
+    "big": {
+     "text": "+1000",
+     "sub": "latidos por minuto",
+     "at": 0.45,
+     "y": 0.13,
+     "scale": 0.5
+    }
+   },
+   "narration": "Es el colibrí. Cuando vuela, su corazón puede latir más de mil veces por minuto."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "doctor",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "❤️",
+     "⏱️",
+     "🧍"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "El tuyo, en reposo, late más o menos setenta veces por minuto."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "think"
+     },
+     {
+      "emoji": "🐦",
+      "at": [
+       0.8,
+       1.8,
+       4
+      ],
+      "size": 0.45,
+      "float": true
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Sus alas también son rapidísimas: decenas de aleteos por segundo. Por eso zumban."
+  },
+  {
+   "story": {
+    "set": "night",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "sad"
+     }
+    ],
+    "shot": "pan",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Gasta tanta energía que en las noches frías entra en una especie de sueño profundo para ahorrarla."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "¿Has visto un colibrí de cerca? Dímelo en los comentarios."
+  }
+ ]
+}

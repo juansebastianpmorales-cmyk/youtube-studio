@@ -1,0 +1,199 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "station",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "train",
+      "at": [
+       1.5,
+       0,
+       6
+      ]
+     }
+    ],
+    "label": "Japón, 2015"
+   },
+   "narration": "Este tren casi va tan rápido como un avión."
+  },
+  {
+   "story": {
+    "set": "station",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "train",
+      "at": [
+       1.5,
+       0,
+       6
+      ]
+     }
+    ],
+    "icons": [
+     "🧲",
+     "🚄",
+     "⬆️"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Es un tren de levitación magnética. No tiene ruedas que toquen la vía: flota unos centímetros sobre ella."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "train",
+      "at": [
+       1.5,
+       0,
+       6
+      ]
+     }
+    ],
+    "big": {
+     "text": "603 KM/H",
+     "sub": "récord",
+     "at": 0.45,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "En dos mil quince, en una prueba en Japón, llegó a seiscientos tres kilómetros por hora."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Como no roza la vía, casi no tiene fricción. Por eso puede ir tan rápido."
+  },
+  {
+   "story": {
+    "set": "station",
+    "actors": [
+     {
+      "who": "woman",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     }
+    ],
+    "shot": "pan",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Japón construye una línea así entre Tokio y Nagoya, aunque todavía no está terminada."
+  },
+  {
+   "story": {
+    "set": "station",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "¿Te subirías? Dímelo en los comentarios."
+  }
+ ]
+}

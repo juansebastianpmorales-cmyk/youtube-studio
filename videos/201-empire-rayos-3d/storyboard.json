@@ -1,0 +1,192 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "city_night",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "Nueva York",
+    "fx": [
+     {
+      "type": "lightning",
+      "at": 0.4
+     }
+    ]
+   },
+   "narration": "«Un rayo nunca cae dos veces en el mismo lugar». Falso."
+  },
+  {
+   "story": {
+    "set": "city_night",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "building",
+      "at": [
+       1.8,
+       0,
+       8
+      ],
+      "scale": 1.6
+     }
+    ],
+    "big": {
+     "text": "~20",
+     "sub": "rayos al año",
+     "at": 0.45,
+     "y": 0.13,
+     "scale": 0.55
+    },
+    "fx": [
+     {
+      "type": "lightning",
+      "at": 0.5
+     }
+    ]
+   },
+   "narration": "El Empire State, en Nueva York, recibe en promedio unos veinte rayos al año."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "⚡",
+     "🏢",
+     "⬇️"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Los rayos buscan el camino más fácil hacia el suelo. Los edificios altos y puntiagudos son perfectos."
+  },
+  {
+   "story": {
+    "set": "city_night",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Por eso tienen pararrayos: guían la electricidad hasta la tierra sin dañar el edificio."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     }
+    ],
+    "shot": "pan",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Así que si hay tormenta, mejor estar dentro de un edificio que bajo un árbol."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "¿Lo sabías? Dímelo en los comentarios."
+  }
+ ]
+}

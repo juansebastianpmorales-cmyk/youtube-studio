@@ -1,0 +1,208 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "desert",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "mountain",
+      "at": [
+       2.4,
+       0,
+       16
+      ],
+      "scale": 1.1,
+      "color": "#D8B878"
+     }
+    ],
+    "label": "Guiza, Egipto",
+    "dress": false
+   },
+   "narration": "Este fue el edificio más alto del mundo durante casi cuatro mil años."
+  },
+  {
+   "story": {
+    "set": "desert",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false,
+    "big": {
+     "text": "146 M",
+     "sub": "de altura",
+     "at": 0.45,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "La Gran Pirámide de Guiza se construyó hace unos cuatro mil quinientos años. Medía unos ciento cuarenta y seis metros."
+  },
+  {
+   "story": {
+    "set": "desert",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "crate",
+      "at": [
+       1,
+       0,
+       3.6
+      ]
+     }
+    ],
+    "dress": false,
+    "icons": [
+     "🧱",
+     "🏗️",
+     "⚖️"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Está hecha con más de dos millones de bloques de piedra. Algunos pesan varias toneladas."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Ningún edificio la superó hasta que, según se calcula, la catedral de Lincoln, en Inglaterra, la pasó en la Edad Media."
+  },
+  {
+   "story": {
+    "set": "desert",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "pan",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "mountain",
+      "at": [
+       2.4,
+       0,
+       16
+      ],
+      "scale": 1.1,
+      "color": "#D8B878"
+     }
+    ],
+    "dress": false
+   },
+   "narration": "Hoy mide un poco menos, porque perdió su punta y su capa exterior lisa."
+  },
+  {
+   "story": {
+    "set": "desert",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false
+   },
+   "narration": "¿Te gustaría visitarla? Dímelo en los comentarios."
+  }
+ ]
+}

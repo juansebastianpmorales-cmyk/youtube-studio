@@ -1,0 +1,220 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "desert",
+    "actors": [
+     {
+      "who": "astronaut",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "mountain",
+      "at": [
+       2.6,
+       0,
+       18
+      ],
+      "scale": 1.6,
+      "color": "#B5553A"
+     }
+    ],
+    "label": "Marte",
+    "dress": false
+   },
+   "narration": "El volcán más grande que conocemos no está en la Tierra."
+  },
+  {
+   "story": {
+    "set": "desert",
+    "actors": [
+     {
+      "who": "astronaut",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "mountain",
+      "at": [
+       2.6,
+       0,
+       18
+      ],
+      "scale": 1.6,
+      "color": "#B5553A"
+     }
+    ],
+    "dress": false,
+    "big": {
+     "text": "22 KM",
+     "sub": "de altura",
+     "at": 0.45,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "Está en Marte y se llama Monte Olimpo. Mide unos veintidós kilómetros de alto."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "mountain",
+      "at": [
+       2.6,
+       0,
+       18
+      ],
+      "scale": 0.8
+     }
+    ],
+    "icons": [
+     "🏔️",
+     "🔴",
+     "📏"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "El Everest, la montaña más alta de la Tierra, mide menos de nueve. El Olimpo es más de dos veces más alto."
+  },
+  {
+   "story": {
+    "set": "desert",
+    "actors": [
+     {
+      "who": "astronaut",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "mountain",
+      "at": [
+       2.6,
+       0,
+       18
+      ],
+      "scale": 1.6,
+      "color": "#B5553A"
+     }
+    ],
+    "dress": false
+   },
+   "narration": "Y es tan ancho que, si estuvieras parado en él, no verías la cima: se perdería detrás del horizonte."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "pan",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Creció tanto porque en Marte la lava salió por el mismo lugar durante muchísimo tiempo."
+  },
+  {
+   "story": {
+    "set": "desert",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false
+   },
+   "narration": "¿Te gustaría escalarlo? Dímelo en los comentarios."
+  }
+ ]
+}

@@ -1,0 +1,200 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "frame",
+      "at": [
+       0.8,
+       0,
+       3.6
+      ]
+     }
+    ],
+    "label": "Francia, 1826"
+   },
+   "narration": "La primera foto de la historia tardó horas en tomarse."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "📷",
+     "🪟",
+     "🏠"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "La tomó Nicéphore Niépce desde la ventana de su casa, alrededor de mil ochocientos veintiséis."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "sit"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "clock",
+      "at": [
+       0.9,
+       0,
+       3.6
+      ],
+      "scale": 0.7
+     }
+    ],
+    "big": {
+     "text": "HORAS",
+     "sub": "para una foto",
+     "at": 0.45,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "Usó una placa cubierta con un material que se endurecía con la luz. Tuvo que dejarla expuesta durante horas; algunos creen que hasta días."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "frame",
+      "at": [
+       0.8,
+       0,
+       3.6
+      ]
+     }
+    ]
+   },
+   "narration": "El resultado: una imagen borrosa de techos y edificios. Como el sol se movió, se ve iluminada de los dos lados."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "girl",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     }
+    ],
+    "shot": "pan",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Hoy tu celular toma una foto en una fracción de segundo."
+  },
+  {
+   "story": {
+    "set": "city",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "¿Cuántas fotos tienes en tu celular? Dímelo en los comentarios."
+  }
+ ]
+}

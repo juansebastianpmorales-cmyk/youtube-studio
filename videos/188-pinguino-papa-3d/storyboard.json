@@ -1,0 +1,244 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "snow",
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "emoji": "🐧",
+      "at": [
+       0.8,
+       0.6,
+       3.8
+      ],
+      "size": 0.8
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "Antártida",
+    "dress": false
+   },
+   "narration": "Este papá pasa dos meses sin comer para cuidar un huevo."
+  },
+  {
+   "story": {
+    "set": "snow",
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "think"
+     },
+     {
+      "emoji": "🐧",
+      "at": [
+       0.8,
+       0.6,
+       3.8
+      ],
+      "size": 0.8
+     },
+     {
+      "emoji": "🥚",
+      "at": [
+       0.8,
+       0.15,
+       3.6
+      ],
+      "size": 0.25
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false
+   },
+   "narration": "Los pingüinos emperador ponen un solo huevo en pleno invierno. La mamá se lo pasa al papá y se va al mar a comer."
+  },
+  {
+   "story": {
+    "set": "snow",
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "shock"
+     },
+     {
+      "emoji": "🐧",
+      "at": [
+       0.8,
+       0.6,
+       3.8
+      ],
+      "size": 0.8
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false,
+    "big": {
+     "text": "~2 MESES",
+     "sub": "sin comer",
+     "at": 0.45,
+     "y": 0.13,
+     "scale": 0.55
+    },
+    "fx": [
+     {
+      "type": "snow",
+      "at": 0.1
+     }
+    ]
+   },
+   "narration": "El papá lo guarda sobre sus patas, bajo un pliegue de piel calientito, durante unos dos meses."
+  },
+  {
+   "story": {
+    "set": "snow",
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "sad"
+     },
+     {
+      "emoji": "🐧",
+      "at": [
+       0.8,
+       0.6,
+       3.8
+      ],
+      "size": 0.8
+     },
+     {
+      "emoji": "🐧",
+      "at": [
+       1.6,
+       0.6,
+       4.6
+      ],
+      "size": 0.8
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false,
+    "fx": [
+     {
+      "type": "snow",
+      "at": 0.1
+     }
+    ]
+   },
+   "narration": "Para soportar el frío extremo, los papás se juntan en grupo y se van turnando para estar en el centro."
+  },
+  {
+   "story": {
+    "set": "snow",
+    "actors": [
+     {
+      "who": "ranger",
+      "at": [
+       -0.6,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     },
+     {
+      "emoji": "🐧",
+      "at": [
+       0.8,
+       0.6,
+       3.8
+      ],
+      "size": 0.8
+     }
+    ],
+    "shot": "pan",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false
+   },
+   "narration": "Cuando la mamá vuelve, el papá por fin se va a comer. Ha perdido muchísimo peso."
+  },
+  {
+   "story": {
+    "set": "snow",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false
+   },
+   "narration": "¿Lo sabías? Dímelo en los comentarios."
+  }
+ ]
+}

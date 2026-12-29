@@ -1,0 +1,208 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "beach",
+    "actors": [
+     {
+      "who": "girl",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "emoji": "⭐",
+      "at": [
+       0.7,
+       0.2,
+       3.6
+      ],
+      "size": 0.5
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "La playa",
+    "dress": false
+   },
+   "narration": "Este animal no tiene cerebro… ni sangre."
+  },
+  {
+   "story": {
+    "set": "beach",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "think"
+     },
+     {
+      "emoji": "⭐",
+      "at": [
+       0.7,
+       0.2,
+       3.6
+      ],
+      "size": 0.5
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false
+   },
+   "narration": "La estrella de mar no es un pez. Es pariente de los erizos de mar."
+  },
+  {
+   "story": {
+    "set": "underwater",
+    "actors": [
+     {
+      "who": "diver",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "swim"
+     },
+     {
+      "emoji": "⭐",
+      "at": [
+       0.7,
+       0.4,
+       3.6
+      ],
+      "size": 0.5
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "🧠",
+     "❌",
+     "💧"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "En lugar de sangre, mueve agua de mar por su cuerpo para llevar lo que necesita."
+  },
+  {
+   "story": {
+    "set": "underwater",
+    "actors": [
+     {
+      "who": "diver",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shock"
+     },
+     {
+      "emoji": "⭐",
+      "at": [
+       0.7,
+       0.4,
+       3.6
+      ],
+      "size": 0.5
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "big": {
+     "text": "UN OJO",
+     "sub": "en cada brazo",
+     "at": 0.45,
+     "y": 0.13,
+     "scale": 0.5
+    }
+   },
+   "narration": "Tiene un ojito sencillo en la punta de cada brazo. Y si pierde un brazo, muchas veces le vuelve a crecer."
+  },
+  {
+   "story": {
+    "set": "underwater",
+    "actors": [
+     {
+      "who": "diver",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "pan",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Y para comer, ¡puede sacar su estómago por la boca para envolver su comida!"
+  },
+  {
+   "story": {
+    "set": "beach",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false
+   },
+   "narration": "¿Has visto una? Dímelo en los comentarios."
+  }
+ ]
+}

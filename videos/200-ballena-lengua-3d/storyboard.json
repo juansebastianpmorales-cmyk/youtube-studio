@@ -1,0 +1,183 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "underwater",
+    "actors": [
+     {
+      "emoji": "🐋",
+      "at": [
+       0,
+       1.6,
+       6
+      ],
+      "size": 1.6,
+      "float": true
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "El océano"
+   },
+   "narration": "La lengua de este animal pesa como un elefante."
+  },
+  {
+   "story": {
+    "set": "underwater",
+    "actors": [
+     {
+      "emoji": "🐋",
+      "at": [
+       0,
+       1.6,
+       6
+      ],
+      "size": 1.6,
+      "float": true
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "La ballena azul es el animal más grande del planeta. Y todo en ella es enorme."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "big": {
+     "text": "~2.7 T",
+     "sub": "solo la lengua",
+     "at": 0.45,
+     "y": 0.13,
+     "scale": 0.5
+    }
+   },
+   "narration": "Su lengua puede pesar alrededor de dos toneladas y media. Más o menos lo que un elefante."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "🐋",
+     "🧍",
+     "🚫"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Pero su garganta es pequeña para su tamaño. No podría tragarse a una persona."
+  },
+  {
+   "story": {
+    "set": "underwater",
+    "actors": [
+     {
+      "emoji": "🐋",
+      "at": [
+       0,
+       1.6,
+       6
+      ],
+      "size": 1.6,
+      "float": true
+     },
+     {
+      "emoji": "🦐",
+      "at": [
+       1.2,
+       1,
+       4
+      ],
+      "size": 0.3,
+      "float": true
+     }
+    ],
+    "shot": "pan",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Come kril, unos animalitos parecidos a camarones. Toneladas al día."
+  },
+  {
+   "story": {
+    "set": "beach",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "dress": false
+   },
+   "narration": "¿Lo sabías? Dímelo en los comentarios."
+  }
+ ]
+}

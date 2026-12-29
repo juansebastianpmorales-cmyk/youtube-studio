@@ -1,0 +1,220 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "street",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "cheer"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "chair",
+      "at": [
+       0.6,
+       0,
+       3.4
+      ]
+     }
+    ],
+    "label": "California, 1982"
+   },
+   "narration": "Este hombre voló en una silla de jardín… amarrada a globos."
+  },
+  {
+   "story": {
+    "set": "street",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       -0.3,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "emoji": "🎈",
+      "at": [
+       0.6,
+       2.6,
+       3.4
+      ],
+      "size": 0.8,
+      "float": true
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "chair",
+      "at": [
+       0.6,
+       0,
+       3.4
+      ]
+     }
+    ],
+    "icons": [
+     "🎈",
+     "🪑",
+     "🥪"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Se llamaba Larry Walters. Siempre soñó con volar, así que ató decenas de globos de helio a su silla."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shock"
+     },
+     {
+      "emoji": "🎈",
+      "at": [
+       0,
+       2.6,
+       3.4
+      ],
+      "size": 0.8,
+      "float": true
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "big": {
+     "text": "4,800 m",
+     "sub": "de altura",
+     "at": 0.45,
+     "y": 0.13,
+     "scale": 0.55
+    }
+   },
+   "narration": "Esperaba subir un poco. Pero cuando soltó las cuerdas, subió muchísimo: a unos cuatro mil ochocientos metros."
+  },
+  {
+   "story": {
+    "set": "field",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "shock"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "props": [
+     {
+      "m": "plane",
+      "at": [
+       2,
+       0,
+       15
+      ],
+      "scale": 1
+     }
+    ]
+   },
+   "narration": "Según la historia, unos pilotos de avión lo vieron pasar y avisaron a la torre de control."
+  },
+  {
+   "story": {
+    "set": "street",
+    "actors": [
+     {
+      "who": "man",
+      "at": [
+       0,
+       0,
+       3
+      ],
+      "pose": "sad"
+     }
+    ],
+    "shot": "pan",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Para bajar, reventó algunos globos con un rifle de aire. Aterrizó enredado en cables de luz, pero sano."
+  },
+  {
+   "story": {
+    "set": "street",
+    "actors": [
+     {
+      "who": "officer",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Lo multaron. ¿Tú te subirías? Dímelo en los comentarios."
+  }
+ ]
+}

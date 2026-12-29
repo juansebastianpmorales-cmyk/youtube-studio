@@ -1,0 +1,216 @@
+{
+ "format": "short",
+ "look": "story",
+ "voice": "auto",
+ "style": {
+  "fg": "#FFFFFF",
+  "accent": "#FFB000"
+ },
+ "scenes": [
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "girl",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "emoji": "🐈",
+      "at": [
+       0.7,
+       0.4,
+       3.6
+      ],
+      "size": 0.6
+     },
+     {
+      "emoji": "🎂",
+      "at": [
+       1.3,
+       0.9,
+       3.8
+      ],
+      "size": 0.4
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "label": "Una casa"
+   },
+   "narration": "Tu gato no puede saborear lo dulce."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "girl",
+      "at": [
+       -0.5,
+       0,
+       3
+      ],
+      "pose": "shock"
+     },
+     {
+      "emoji": "🐈",
+      "at": [
+       0.7,
+       0.4,
+       3.6
+      ],
+      "size": 0.6
+     }
+    ],
+    "shot": "orbit",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6,
+    "icons": [
+     "🍬",
+     "❌",
+     "👅"
+    ],
+    "icons_at": 0.4
+   },
+   "narration": "Los gatos tienen un gen del sabor dulce que no funciona. Su lengua no lo detecta."
+  },
+  {
+   "story": {
+    "set": "lab",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "think"
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Tiene sentido: en la naturaleza los gatos comen casi solo carne. No necesitan detectar el azúcar de la fruta."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "scientist",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "point"
+     },
+     {
+      "emoji": "🐈",
+      "at": [
+       0.7,
+       0.4,
+       3.6
+      ],
+      "size": 0.6
+     },
+     {
+      "emoji": "🥛",
+      "at": [
+       1.3,
+       0.9,
+       3.8
+      ],
+      "size": 0.4
+     }
+    ],
+    "shot": "crane",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Si tu gato se acerca a un pastel, probablemente sea por la grasa o la leche, no por el azúcar."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "doctor",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "point"
+     }
+    ],
+    "shot": "pan",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "Y ojo: muchos dulces y la leche pueden caerles mal. Mejor dales comida de gato."
+  },
+  {
+   "story": {
+    "set": "room",
+    "actors": [
+     {
+      "who": "kid",
+      "at": [
+       -0.4,
+       0,
+       3
+      ],
+      "pose": "shrug"
+     },
+     {
+      "emoji": "🐈",
+      "at": [
+       0.7,
+       0.4,
+       3.6
+      ],
+      "size": 0.6
+     }
+    ],
+    "shot": "push",
+    "look": [
+     0,
+     1.4,
+     4
+    ],
+    "dist": 4.6
+   },
+   "narration": "¿Tienes gato? Dímelo en los comentarios."
+  }
+ ]
+}
