@@ -32,11 +32,11 @@
      {
       "m": "mountain",
       "at": [
-       2.6,
+       2.8,
        0,
-       18
+       22
       ],
-      "scale": 1.4
+      "scale": 0.95
      }
     ],
     "label": "Ecuador",
@@ -99,11 +99,11 @@
      {
       "m": "mountain",
       "at": [
-       2.6,
+       2.8,
        0,
-       18
+       22
       ],
-      "scale": 1.4
+      "scale": 0.95
      }
     ],
     "dress": false,
@@ -167,11 +167,11 @@
      {
       "m": "mountain",
       "at": [
-       2.6,
+       2.8,
        0,
-       18
+       22
       ],
-      "scale": 1.4
+      "scale": 0.95
      }
     ],
     "dress": false
